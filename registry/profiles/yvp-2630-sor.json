@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2630-sor",
+  "abbreviation": "sor",
+  "name": "Soumraye Bible Portions",
+  "language": "sor",
+  "externalIds": {
+    "youversion": 2630
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "EXO",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "EPH",
+      "1TH",
+      "2TH",
+      "1TI",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:dd2b05722239f149ce1a76c7de61f48603c9e21f0d8dbd5e23f30469825370f6"
+}

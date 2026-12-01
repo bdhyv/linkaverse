@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2335-key",
+  "abbreviation": "key",
+  "name": "Kupia NT",
+  "language": "key",
+  "externalIds": {
+    "youversion": 2335
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "2": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cca15978d05a71a7ed06ba38eaa1ee0d3f895804dd24f83da20aa98e0a4aabec"
+}

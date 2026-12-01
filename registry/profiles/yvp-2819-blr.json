@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2819-blr",
+  "abbreviation": "blr",
+  "name": "Blang New Testament",
+  "language": "blr",
+  "externalIds": {
+    "youversion": 2819
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c75698de37e008eebfa2e0684cad1dc27e6cb411716c6f1f5f238e0ceb29b370"
+}

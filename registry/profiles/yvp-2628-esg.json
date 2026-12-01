@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2628-esg",
+  "abbreviation": "ESG",
+  "name": "Aheri Gondi",
+  "language": "esg",
+  "externalIds": {
+    "youversion": 2628
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "12": 43
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e49359cd221cd7aa3aeb2c450b18fb94345f6f90a2719a9b959fe66bf2fba24e"
+}

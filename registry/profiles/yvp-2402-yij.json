@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2402-yij",
+  "abbreviation": "yij",
+  "name": "Yindjibarndi Luke",
+  "language": "yij",
+  "externalIds": {
+    "youversion": 2402
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {
+    "LUK": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4c92e2d93ef712c0a0d505a4749cb16d0e1309a5cffa28f06511f47db26849bb"
+}

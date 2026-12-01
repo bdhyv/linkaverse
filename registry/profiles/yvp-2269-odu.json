@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2269-odu",
+  "abbreviation": "ODU",
+  "name": "Odual New Testament",
+  "language": "odu",
+  "externalIds": {
+    "youversion": 2269
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5df1c7e8e5d2578f502d191e21a89ac16eac5c0aae54d979de83764989186694"
+}

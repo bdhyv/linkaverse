@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2382-lik",
+  "abbreviation": "lik",
+  "name": "Lika NT",
+  "language": "lik",
+  "externalIds": {
+    "youversion": 2382
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:38875b177e1b53be985473057fbed10263f9fc6785fb235e2b76ff08a31ebf68"
+}

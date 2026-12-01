@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2551-mnh",
+  "abbreviation": "mnh",
+  "name": "Mono NT",
+  "language": "mnh",
+  "externalIds": {
+    "youversion": 2551
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d3f217ac8cf73de04b42630a2d2e37bd53681167e5388dd365b354467b1ea621"
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2549-jonah",
+  "abbreviation": "Jonah",
+  "name": "Jonah",
+  "language": "tpx",
+  "externalIds": {
+    "youversion": 2549
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1f02ded06b8b5e597fffff13c164b53418dca8cd65ecfb163e88ea4b954f943b"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2524-mnv",
+  "abbreviation": "mnv",
+  "name": "Rennell-Bellona Gospels",
+  "language": "mnv",
+  "externalIds": {
+    "youversion": 2524
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a1d6693fffe55b56be12d4db241a17583f44f20a4db964bb57e41b4a1a8cc7b3"
+}

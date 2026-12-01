@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2442-lef",
+  "abbreviation": "lef",
+  "name": "The Bible in the Lɛlɛmi language, Ghana, West Africa",
+  "language": "lef",
+  "externalIds": {
+    "youversion": 2442
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "21": 29,
+      "25": 9,
+      "26": 31
+    },
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "4": 21
+    },
+    "2CH": {
+      "10": 15,
+      "31": 20
+    },
+    "EZK": {
+      "10": 21,
+      "48": 30
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JER": {
+      "9": 25,
+      "26": 20,
+      "34": 21,
+      "39": 17,
+      "41": 17,
+      "43": 12
+    },
+    "ROM": {
+      "8": 38
+    },
+    "ZEC": {
+      "1": 19,
+      "14": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1fbc63712c4effb7b101f018cbe82f3cf7c4db9a1902a059cdb5cef2aa848ebc"
+}

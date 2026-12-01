@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2164-rap",
+  "abbreviation": "rap",
+  "name": "New Testament",
+  "language": "rap",
+  "externalIds": {
+    "youversion": 2164
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:72742f38dac09b406f19c2d353df584c2234ee4e238b4dcac4ea6ad53235da58"
+}

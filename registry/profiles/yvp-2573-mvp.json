@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2573-mvp",
+  "abbreviation": "mvp",
+  "name": "Duri Bible",
+  "language": "mvp",
+  "externalIds": {
+    "youversion": 2573
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JOS",
+      "RUT",
+      "EST",
+      "PRO",
+      "DAN",
+      "AMO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "4": 36
+    },
+    "DAN": {
+      "5": 30,
+      "6": 29,
+      "10": 20
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JOS": {
+      "3": 16,
+      "12": 9,
+      "18": 25,
+      "23": 15
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "7": 26
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2d0e4afc295f7990593799e7d1d6bd5b7b1fb3d6fb11347b10e5f5c343103567"
+}

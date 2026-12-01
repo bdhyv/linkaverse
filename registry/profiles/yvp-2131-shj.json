@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2131-shj",
+  "abbreviation": "SHJ",
+  "name": "Caning Bible Translation",
+  "language": "shj",
+  "externalIds": {
+    "youversion": 2131
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ccff3c656e8da797ea6d4166bb75775879570bbd4d3895cc9f0b844dd582e611"
+}

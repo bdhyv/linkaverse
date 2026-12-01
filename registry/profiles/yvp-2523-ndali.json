@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2523-ndali",
+  "abbreviation": "Ndali",
+  "name": "Ndali New Testament",
+  "language": "ndh",
+  "externalIds": {
+    "youversion": 2523
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a7395498d2dcd6f7e54f2fe907b5bb8f23720130edd866ff1a7e02a93e5b0984"
+}

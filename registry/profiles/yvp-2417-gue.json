@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2417-gue",
+  "abbreviation": "gue",
+  "name": "Gurindji (Ruth)",
+  "language": "gue",
+  "externalIds": {
+    "youversion": 2417
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "RUT": {
+      "3": 14,
+      "4": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e153a952ac9ea6d59aefcec5b1d3045fbe19520f066f3981baf8ec2052816162"
+}

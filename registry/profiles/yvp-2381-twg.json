@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2381-twg",
+  "abbreviation": "TWG",
+  "name": "The Word of God",
+  "language": "kyb",
+  "externalIds": {
+    "youversion": 2381
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:38664b548a48d87e5dd0c8d110815394f75dcc7b367aea1e61bcedd6061babad"
+}

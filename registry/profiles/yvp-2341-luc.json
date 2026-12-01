@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2341-luc",
+  "abbreviation": "LUC",
+  "name": "New Testament in Aringa",
+  "language": "luc",
+  "externalIds": {
+    "youversion": 2341
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "EPH": {
+      "3": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e856e301cebbe257ff3a2310cf10ff3d02e5e9e2aa56be3d072d3a8d5d39d673"
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2134-div",
+  "abbreviation": "div",
+  "name": "The Holy Book in Dhivehi",
+  "language": "dv",
+  "externalIds": {
+    "youversion": 2134
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "RUT",
+      "1SA",
+      "2SA",
+      "PRO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2SA": {
+      "17": 28
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "GEN": {
+      "15": 18,
+      "16": 15,
+      "17": 24,
+      "20": 17,
+      "35": 28,
+      "36": 40
+    },
+    "LUK": {
+      "3": 23
+    },
+    "MAT": {
+      "12": 49,
+      "28": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:47def41bfd200401ba8aff2ed200c70fd740c0e885d0b14056b671ce6996e964"
+}

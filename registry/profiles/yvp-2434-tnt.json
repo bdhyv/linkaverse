@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2434-tnt",
+  "abbreviation": "TNT",
+  "name": "The New Testament",
+  "language": "ibl",
+  "externalIds": {
+    "youversion": 2434
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53,
+      "21": 37
+    },
+    "MAT": {
+      "11": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:96367fa3be0d781c7d8856f17d523a239e4c51358217bf7a35d8b6d5d471d481"
+}

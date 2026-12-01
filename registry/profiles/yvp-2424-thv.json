@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2424-thv",
+  "abbreviation": "thv",
+  "name": "Tamahaq (written version)",
+  "language": "thv",
+  "externalIds": {
+    "youversion": 2424
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:110409dca0f679338dbc52f077739760522e16d11aa3eb17cc2049a03e67062e"
+}

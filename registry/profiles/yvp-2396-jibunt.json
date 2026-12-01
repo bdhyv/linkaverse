@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2396-jibunt",
+  "abbreviation": "JibuNT",
+  "name": "Jibu NT",
+  "language": "jib",
+  "externalIds": {
+    "youversion": 2396
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "4": 36
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7129e7c3930213942fc718ddab17062f572d8522be7a86e786055a1be787f72d"
+}

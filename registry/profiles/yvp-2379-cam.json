@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2379-cam",
+  "abbreviation": "cam",
+  "name": "Cemuhi New Testament",
+  "language": "cam",
+  "externalIds": {
+    "youversion": 2379
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "COL": {
+      "2": 22
+    },
+    "HEB": {
+      "5": 13,
+      "6": 19
+    },
+    "JHN": {
+      "19": 41
+    },
+    "LUK": {
+      "21": 37
+    },
+    "MAT": {
+      "16": 27
+    },
+    "ROM": {
+      "4": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0af558b5068090ebd98fdca7c8c2023b255228f3d0be7ffef5436f7eed0a174f"
+}
