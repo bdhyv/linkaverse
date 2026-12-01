@@ -1,0 +1,58 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-819-hhbd-chapter",
+  "cases": [
+    {
+      "id": "yvp-819-hhbd.closing",
+      "category": "split_merge",
+      "source": "yvp-819-hhbd",
+      "sourceRef": "3JN 1:14",
+      "target": "yvp-1980-irvhin",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "3JN 1:14-15"
+        ]
+      }
+    },
+    {
+      "id": "yvp-819-hhbd.verse15",
+      "category": "round_trip",
+      "source": "yvp-1980-irvhin",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-819-hhbd",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "3JN 1:14"
+        ]
+      }
+    },
+    {
+      "id": "yvp-819-hhbd.verse14",
+      "category": "round_trip",
+      "source": "yvp-1980-irvhin",
+      "sourceRef": "3JN 1:14",
+      "target": "yvp-819-hhbd",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "3JN 1:14"
+        ]
+      }
+    },
+    {
+      "id": "yvp-819-hhbd.preceding",
+      "category": "range_mapping",
+      "source": "yvp-819-hhbd",
+      "sourceRef": "3JN 1:1-13",
+      "target": "yvp-1980-irvhin",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "3JN 1:1-13"
+        ]
+      }
+    }
+  ]
+}
