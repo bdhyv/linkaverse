@@ -29,3 +29,6 @@ jobs:
 
       - name: Check invariants for an NT-only profile across all three runtimes
         run: python3 tools/check_invariants.py --node yvp-1000-med
+
+      - name: Run Rust conformance suite offline
+        run: cargo test --locked --offline --manifest-path packages/rust/Cargo.toml -- --nocapture
