@@ -27,7 +27,7 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 ## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
 - [x] Ship deterministic swarm pre-filter (`tools/swarm/prefilter.py`) and dual-worker consensus adjudicator (`tools/swarm/adjudicate.py`)
 - [x] Seed copyright-free translation profile registry (123 live YouVersion Platform profiles + `kjv-1769`, `niv-2011`, clustered into 71 SHA-256 structural fingerprints in `docs/audits/yvp-fingerprint-clusters.md`)
-- [ ] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON (`work/OPEN_TASKS.md` D3-D4)
+- [x] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON (`tools/extract_structure.py` + `tools/sniff.py`, `work/OPEN_TASKS.md` D3-D4)
 - [ ] Run end-to-end swarm pilot against public-domain corpora (`work/OPEN_TASKS.md` D5)
 - [ ] Expand open translation profiles across all 1,479 YouVersion Platform Bibles and public-domain editions (`work/OPEN_TASKS.md` Tracks Y & B)
 
