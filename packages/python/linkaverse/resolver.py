@@ -39,10 +39,12 @@ class _NodeIndex:
         max_verses: dict[str, list[int]],
         rules: tuple[MappingRule, ...],
         profile: TranslationProfile | None = None,
+        parent_max_verses: dict[str, list[int]] | None = None,
     ) -> None:
         self.node_id = node_id
         self.parent_id = parent_id
         self.max_verses = max_verses
+        self.parent_max_verses = parent_max_verses or max_verses
         self.profile = profile
         self.forward: dict[VersePoint, EdgeEntry] = {}
         self.inverse: dict[VersePoint, EdgeEntry] = {}
@@ -55,7 +57,7 @@ class _NodeIndex:
     def _index_rule(self, rule: MappingRule) -> None:
         try:
             src_pts = expand_span_points(rule.source, self.max_verses)
-            dst_pts = expand_span_points(rule.target, self.max_verses)
+            dst_pts = expand_span_points(rule.target, self.parent_max_verses)
         except ValueError:
             # Skip cross-chapter spans missing maxVerses metadata during indexing
             return
@@ -104,11 +106,17 @@ class LinkaverseEngine:
         self._nodes: dict[str, _NodeIndex] = {}
 
         for sid, scheme in schemes.items():
+            parent_mv = (
+                schemes[scheme.based_on].max_verses
+                if scheme.based_on and scheme.based_on in schemes
+                else scheme.max_verses
+            )
             self._nodes[sid] = _NodeIndex(
                 node_id=sid,
                 parent_id=scheme.based_on,
                 max_verses=scheme.max_verses,
                 rules=scheme.mappings,
+                parent_max_verses=parent_mv,
             )
 
         for pid, profile in profiles.items():
@@ -129,6 +137,7 @@ class LinkaverseEngine:
                 max_verses=merged_max,
                 rules=profile.mapping_overrides,
                 profile=profile,
+                parent_max_verses=base.max_verses,
             )
 
     @classmethod

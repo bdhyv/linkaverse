@@ -39,6 +39,7 @@ class NodeIndex {
   readonly nodeId: string;
   readonly parentId: string | null;
   readonly maxVerses: Readonly<Record<string, readonly number[]>>;
+  readonly parentMaxVerses: Readonly<Record<string, readonly number[]>>;
   readonly profile: TranslationProfile | null;
   readonly forward = new Map<string, EdgeEntry>();
   readonly inverse = new Map<string, EdgeEntry>();
@@ -51,10 +52,12 @@ class NodeIndex {
     maxVerses: Readonly<Record<string, readonly number[]>>,
     rules: readonly MappingRule[],
     profile: TranslationProfile | null = null,
+    parentMaxVerses?: Readonly<Record<string, readonly number[]>>,
   ) {
     this.nodeId = nodeId;
     this.parentId = parentId;
     this.maxVerses = maxVerses;
+    this.parentMaxVerses = parentMaxVerses ?? maxVerses;
     this.profile = profile;
     for (const rule of rules) {
       this.indexRule(rule);
@@ -66,7 +69,7 @@ class NodeIndex {
     let dstPts: VersePoint[];
     try {
       srcPts = expandSpanPoints(rule.source, this.maxVerses);
-      dstPts = expandSpanPoints(rule.target, this.maxVerses);
+      dstPts = expandSpanPoints(rule.target, this.parentMaxVerses);
     } catch {
       return;
     }
@@ -177,7 +180,14 @@ export class LinkaverseEngine {
     this.profiles = profiles;
 
     for (const [sid, scheme] of schemes) {
-      this.nodes.set(sid, new NodeIndex(sid, scheme.basedOn, scheme.maxVerses, scheme.mappings));
+      const parentMv =
+        scheme.basedOn && schemes.has(scheme.basedOn)
+          ? schemes.get(scheme.basedOn)!.maxVerses
+          : scheme.maxVerses;
+      this.nodes.set(
+        sid,
+        new NodeIndex(sid, scheme.basedOn, scheme.maxVerses, scheme.mappings, null, parentMv),
+      );
     }
 
     for (const [pid, profile] of profiles) {
@@ -201,7 +211,14 @@ export class LinkaverseEngine {
       }
       this.nodes.set(
         pid,
-        new NodeIndex(pid, profile.baseScheme, mergedMax, profile.mappingOverrides, profile),
+        new NodeIndex(
+          pid,
+          profile.baseScheme,
+          mergedMax,
+          profile.mappingOverrides,
+          profile,
+          base.maxVerses,
+        ),
       );
     }
   }

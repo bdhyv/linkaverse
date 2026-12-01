@@ -254,6 +254,96 @@
       "sourceRef": "MAL 4:1-6",
       "target": "yvp-143-nrt",
       "expected": { "status": "exact", "targets": ["MAL 4:1-6"] }
+    },
+    {
+      "id": "hybrid.lsg.mrk.9-44.to-niv",
+      "category": "subverse",
+      "description": "French LSG Mark 9:44 is the second half of org Mark 9:43 (not the omitted TR verse 44), resolving partially to NIV Mark 9:43b.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "partial", "targets": ["MRK 9:43b"] }
+    },
+    {
+      "id": "hybrid.lsg.mrk.9-51.to-niv",
+      "category": "subverse",
+      "description": "French LSG Mark 9:51 resolves to NIV Mark 9:50b.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "MRK 9:51",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "partial", "targets": ["MRK 9:50b"] }
+    },
+    {
+      "id": "hybrid.lsg.mrk.10-53.to-niv",
+      "category": "subverse",
+      "description": "French LSG Mark 10:53 resolves to NIV Mark 10:52b.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "MRK 10:53",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "partial", "targets": ["MRK 10:52b"] }
+    },
+    {
+      "id": "hybrid.lsg.mal.4-1.to-org",
+      "category": "chapter_boundary",
+      "description": "French LSG Malachi 4:1 overrides its org baseScheme to map to org Malachi 3:19.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "MAL 4:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["MAL 3:19"] }
+    },
+    {
+      "id": "hybrid.lsg.mal.4-1.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Malachi 4:1 matches NIV Malachi 4:1 across a multi-hop path through org and eng.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "MAL 4:1",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "exact", "targets": ["MAL 4:1"] }
+    },
+    {
+      "id": "hybrid.lsg.gen.31-55.to-org",
+      "category": "chapter_boundary",
+      "description": "French LSG Genesis 31:55 overrides org baseScheme to map to org Genesis 32:1.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "GEN 31:55",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["GEN 32:1"] }
+    },
+    {
+      "id": "hybrid.lsg.gen.31-55.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Genesis 31:55 aligns cleanly with NIV Genesis 31:55.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "GEN 31:55",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "exact", "targets": ["GEN 31:55"] }
+    },
+    {
+      "id": "hybrid.lsg.psa.51-3.to-niv",
+      "category": "psalm_superscription",
+      "description": "French LSG retains org Hebrew superscription numbering in Psalms (PSA 51:3 -> NIV PSA 51:1) while using English OT chapter boundaries.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "PSA 51:3",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "renumbered", "targets": ["PSA 51:1"] }
+    },
+    {
+      "id": "hybrid.niv.rev.12-18.org-to-niv",
+      "category": "chapter_boundary",
+      "description": "Original/Greek Revelation 12:18 merges into the opening of NIV11 Revelation 13:1.",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "merged", "targets": ["REV 13:1"] }
+    },
+    {
+      "id": "hybrid.niv.rev.13-1.niv-to-org",
+      "category": "chapter_boundary",
+      "description": "NIV11 Revelation 13:1 splits back into org Revelation 12:18 and 13:1.",
+      "source": "yvp-111-niv11",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["REV 12:18", "REV 13:1"] }
     }
   ]
 }

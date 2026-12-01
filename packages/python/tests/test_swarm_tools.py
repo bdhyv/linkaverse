@@ -74,6 +74,36 @@ class TestSwarmTools(unittest.TestCase):
         self.assertEqual(res["decision"], "rejected_invalid_output")
         self.assertTrue(any("MAL 4:2" in e for e in res["workerAErrors"]))
 
+    def test_apply_consensus_merges_and_rejects_text(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "apply_consensus", Path(__file__).resolve().parents[3] / "tools/swarm/apply_consensus.py"
+        )
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        prof = {"id": "yvp-test", "mappingOverrides": []}
+        consensus = {
+            "status": "consensus",
+            "mappings": [
+                {"source": "REV 13:1", "target": "REV 12:18-13:1", "kind": "split"},
+                {"source": "JHN 3:16", "target": "JHN 3:16", "kind": "renumbered"},
+            ],
+        }
+        updated, changed = mod.apply_consensus_to_profile(prof, consensus)
+        self.assertEqual(changed, 1)
+        self.assertEqual(len(updated["mappingOverrides"]), 1)
+
+        with self.assertRaises(ValueError):
+            mod.apply_consensus_to_profile(prof, {"status": "dispute", "mappings": []})
+        with self.assertRaises(ValueError):
+            mod.apply_consensus_to_profile(
+                prof,
+                {"status": "consensus", "mappings": [{"source": "JHN 3:16", "target": "JHN 3:16", "text": "forbidden"}]},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

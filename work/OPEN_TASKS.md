@@ -48,7 +48,7 @@ Add sharded suite files (`conformance/v1/<topic>.json`) following `spec/schemas/
 - [x] **C1 (`psalms.json`):** 20 vectors covering Psalms 9-10 merge, 114-115 merge, 116 split, 147 split, and two-verse superscriptions (`PSA 51, 52, 54, 60`) across `org`, `eng`, `lxx`, `vul`, `rso`, `rsc`.
 - [x] **C2 (`chapter-boundaries.json`):** 26 vectors covering `GEN 31-32`, `EXO 8`, `LEV 5-6`, `NUM 16-17/25-26/29-30`, `1SA 20-21`, `1KI 4-5`, `NEH 3-4`, `ISA 8-9/63-64`, `DAN 3-4`, `HOS 1-2/11-14`, `JOL 2-4`, `JON 1-2`, `MAL 3-4`, and OT sub-verse splits.
 - [x] **C3 (`nt-variants.json`):** 18 vectors covering critical-text omissions (`MAT 17:21` through `ROM 16:24`) between `kjv-1769` and `niv-2011`, plus `ACT 19:40-41`, `2CO 13:12-14`, `3JN 1:14-15`, `REV 12:18/13:1`.
-- [ ] **C4 (`ranges-and-bridges.json`):** Cross-chapter ranges, verse bridges (`GEN 1:1-2`), and round-trip invariants.
+- [x] **C4 (`ranges-and-bridges.json`):** Cross-chapter ranges, Psalm range merges/splits, partial-omission ranges, multi-hop chains, and live-verified hybrid YVP overrides (`yvp-93-lsg`, `yvp-111-niv11`).
 
 ## Track D: Multi-language resolvers & tooling
 

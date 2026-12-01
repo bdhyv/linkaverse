@@ -109,6 +109,73 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "GEN 31:55",
+      "target": "GEN 32:1",
+      "kind": "renumbered",
+      "note": "Verified against live YVP chapter blocks: LSG follows English chapter boundary at GEN 31:55 (org GEN 32:1)."
+    },
+    {
+      "source": "GEN 32:1-32",
+      "target": "GEN 32:2-33",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG GEN 32:1-32 shifts +1 relative to org GEN 32:2-33."
+    },
+    {
+      "source": "MAL 4:1-6",
+      "target": "MAL 3:19-24",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG follows English 4-chapter Malachi boundary (MAL 4:1-6 = org MAL 3:19-24)."
+    },
+    {
+      "source": "MRK 10:52",
+      "target": "MRK 10:52a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 10:52 across 10:52 and 10:53."
+    },
+    {
+      "source": "MRK 10:53",
+      "target": "MRK 10:52b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 10:53 is the second half of org MRK 10:52."
+    },
+    {
+      "source": "MRK 9:43",
+      "target": "MRK 9:43a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:43 across 9:43 and 9:44 while omitting the TR verse 44."
+    },
+    {
+      "source": "MRK 9:44",
+      "target": "MRK 9:43b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:44 is the second half of org MRK 9:43 (not the omitted TR variant)."
+    },
+    {
+      "source": "MRK 9:45",
+      "target": "MRK 9:45a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:45 across 9:45 and 9:46 while omitting the TR verse 46."
+    },
+    {
+      "source": "MRK 9:46",
+      "target": "MRK 9:45b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:46 is the second half of org MRK 9:45 (not the omitted TR variant)."
+    },
+    {
+      "source": "MRK 9:50",
+      "target": "MRK 9:50a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:50 across 9:50 and 9:51."
+    },
+    {
+      "source": "MRK 9:51",
+      "target": "MRK 9:50b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:51 is the second half of org MRK 9:50."
+    }
+  ],
   "fingerprint": "sha256:f431f93a43b3d9b748b036cad8c1d458b378aeec743e85e731dc0de88f75efca"
 }

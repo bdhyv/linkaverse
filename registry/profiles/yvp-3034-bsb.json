@@ -134,6 +134,13 @@
     }
   ],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "REV 13:1",
+      "target": "REV 12:18-13:1",
+      "kind": "split",
+      "note": "Verified against live YVP chapter blocks: REV 13:1 opens with the dragon standing on the seashore (org/eng REV 12:18) followed by the beast rising from the sea (org/eng REV 13:1)."
+    }
+  ],
   "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
 }
