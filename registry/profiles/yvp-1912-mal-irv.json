@@ -17,7 +17,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ROM 16:24-25"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:ea3e0f0ad4a8a5e0a5ddfbf722452b2021e1af4dbcb63540ca29b13832bd13ad"
 }

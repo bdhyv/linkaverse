@@ -48,7 +48,22 @@
       "4": 18
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "ACT 15:34",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 15:33-35",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 28:29",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 28:28-30",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:32639d6298fdf844070d1aecb9921f93e476e114972bf390eb1209e0325231f0"

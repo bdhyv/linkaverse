@@ -23,7 +23,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 7:25-26",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:15a5478d2fdef3787edcdc64ab79abf91e03eefb8ebcc0b0fe0ccb5d22ad1e73"
 }

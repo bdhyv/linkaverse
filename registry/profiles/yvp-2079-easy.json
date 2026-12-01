@@ -33,7 +33,9 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:e514b45e41e94d8f5679070df51fb071d33116fdcb5f9341148a22b3b93b3f1d"

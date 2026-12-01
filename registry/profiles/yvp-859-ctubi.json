@@ -104,7 +104,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MAT 23:35-36",
+    "MRK 7:15-16"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",
