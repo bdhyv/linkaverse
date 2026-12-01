@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-21-bds",
+  "abbreviation": "BDS",
+  "name": "La Bible du Semeur (The Bible of the Sower)",
+  "language": "fr",
+  "externalIds": {
+    "youversion": 21
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "25": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5e92de6671d9e9547fcf8f5767d8a36c5cca2b1ee3fa88d4b639254de15db265"
+}

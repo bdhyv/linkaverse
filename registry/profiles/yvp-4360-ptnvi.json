@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4360-ptnvi",
+  "abbreviation": "ptNVI",
+  "name": "Nova Versão Internacional 2011 (Brazilian Portuguese NVI)",
+  "language": "pt",
+  "externalIds": {
+    "youversion": 4360
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "20": 43
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5ae85247e4d10b5a1c550b33990a1d4773da095d7b2604fca6ab35adaf3f59e7"
+}

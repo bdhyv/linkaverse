@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-73-hfa",
+  "abbreviation": "Hfa",
+  "name": "Hoffnung für alle (Hope for All)",
+  "language": "de",
+  "externalIds": {
+    "youversion": 73
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "4": 21,
+      "30": 29
+    },
+    "2CH": {
+      "35": 26
+    },
+    "2KI": {
+      "10": 35,
+      "12": 21
+    },
+    "2SA": {
+      "9": 12,
+      "17": 28
+    },
+    "DAN": {
+      "10": 20
+    },
+    "DEU": {
+      "13": 18
+    },
+    "ECC": {
+      "8": 16
+    },
+    "EXO": {
+      "9": 34
+    },
+    "EZK": {
+      "42": 16
+    },
+    "GEN": {
+      "16": 15,
+      "20": 17,
+      "35": 28,
+      "36": 40,
+      "41": 56
+    },
+    "HAG": {
+      "1": 14
+    },
+    "ISA": {
+      "10": 33,
+      "20": 5
+    },
+    "JER": {
+      "9": 24,
+      "43": 12
+    },
+    "JOL": {
+      "4": 20
+    },
+    "JOS": {
+      "14": 14,
+      "23": 15
+    },
+    "PSA": {
+      "116": 18
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a224cdca125cc9d08dcb2f1616f8aeacb9a13cc86c520e67353dbb19865e38f3"
+}

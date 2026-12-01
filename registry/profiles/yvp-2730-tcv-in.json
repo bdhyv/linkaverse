@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2730-tcv-in",
+  "abbreviation": "TCV-IN",
+  "name": "Indian Tamil Contemporary Version 2022",
+  "language": "ta",
+  "externalIds": {
+    "youversion": 2730
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc"
+}

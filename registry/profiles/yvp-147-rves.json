@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-147-rves",
+  "abbreviation": "RVES",
+  "name": "Reina-Valera Antigua",
+  "language": "es",
+  "externalIds": {
+    "youversion": 147
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
+}

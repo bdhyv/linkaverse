@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1636-slnt",
+  "abbreviation": "SLNT",
+  "name": "Slovenian Living New Testament",
+  "language": "sl",
+  "externalIds": {
+    "youversion": 1636
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9551eaf95ba8e8ab3fdfa00413f73606e105101038f597d42a426a931fddd6ba"
+}

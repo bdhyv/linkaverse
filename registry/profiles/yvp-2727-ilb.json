@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2727-ilb",
+  "abbreviation": "ILB",
+  "name": "Firman Allah Yang Hidup 2020",
+  "language": "id",
+  "externalIds": {
+    "youversion": 2727
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "15": 40
+    },
+    "HEB": {
+      "13": 24
+    },
+    "JHN": {
+      "2": 24,
+      "20": 30
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "3": 23,
+      "11": 53,
+      "21": 37
+    },
+    "MAT": {
+      "11": 29,
+      "17": 26
+    },
+    "MRK": {
+      "12": 43,
+      "13": 35
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 23,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a249d197e2e478a4218d5c8a84f987d38c38ef441aab078233756e91a3753952"
+}

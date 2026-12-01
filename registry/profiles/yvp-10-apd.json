@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-10-apd",
+  "abbreviation": "APD",
+  "name": "Hiligaynon Contemporary Bible 2022",
+  "language": "hil",
+  "externalIds": {
+    "youversion": 10
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "4": 21
+    },
+    "2CH": {
+      "35": 26
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2KI": {
+      "8": 28
+    },
+    "2TH": {
+      "2": 16
+    },
+    "AMO": {
+      "7": 16
+    },
+    "EST": {
+      "3": 14
+    },
+    "EXO": {
+      "24": 17
+    },
+    "EZK": {
+      "36": 37
+    },
+    "GEN": {
+      "17": 26,
+      "20": 17,
+      "36": 40
+    },
+    "JER": {
+      "27": 21
+    },
+    "LEV": {
+      "5": 18,
+      "9": 23,
+      "12": 7,
+      "14": 54,
+      "15": 32,
+      "19": 36
+    },
+    "PSA": {
+      "67": 6
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "8": 38
+    },
+    "ZEC": {
+      "9": 16,
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:497f3b17caa5823896103216330baa9d432d462a29b4f48332787f44840ecbff"
+}

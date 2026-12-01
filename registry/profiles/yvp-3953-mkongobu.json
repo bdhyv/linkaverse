@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3953-mkongobu",
+  "abbreviation": "MKongoBu",
+  "name": "Projet de Traduction Bible en mashi du Congo",
+  "language": "shr",
+  "externalIds": {
+    "youversion": 3953
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "TOB",
+      "JDT",
+      "EST",
+      "1MA",
+      "2MA",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "WIS",
+      "SIR",
+      "ISA",
+      "JER",
+      "LAM",
+      "BAR",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CH": {
+      "14": 23
+    },
+    "BAR": {
+      "6": 72
+    },
+    "DAN": {
+      "3": 23,
+      "13": 64,
+      "14": 41
+    },
+    "EST": {
+      "1": 0
+    },
+    "EXO": {
+      "20": 25
+    },
+    "EZK": {
+      "20": 49
+    },
+    "GEN": {
+      "44": 35
+    },
+    "HOS": {
+      "8": 7
+    },
+    "MAL": {
+      "4": 6
+    },
+    "NUM": {
+      "25": 18
+    },
+    "PSA": {
+      "81": 15,
+      "116": 9
+    },
+    "SIR": {
+      "1": 0
+    },
+    "TOB": {
+      "5": 22,
+      "7": 16,
+      "10": 13,
+      "11": 18,
+      "12": 21,
+      "13": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:214bb389054f0f4dee915082a31d18747428018e072f1655b625c7d41cf6da9b"
+}

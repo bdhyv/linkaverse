@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-126-ntr",
+  "abbreviation": "NTR",
+  "name": "New Romanian Translation 2021",
+  "language": "ro",
+  "externalIds": {
+    "youversion": 126
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:eb736260b7fae41a031f4d8637214e60a3795f0232b0df35aa07bb99b587a537"
+}

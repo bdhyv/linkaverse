@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-320-tsi",
+  "abbreviation": "TSI",
+  "name": "Plain Indonesian Translation",
+  "language": "id",
+  "externalIds": {
+    "youversion": 320
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "EZR",
+      "NEH",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "ISA",
+      "LAM",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1KI": {
+      "12": 32
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2CO": {
+      "3": 17
+    },
+    "2KI": {
+      "8": 28
+    },
+    "2SA": {
+      "17": 28
+    },
+    "2TI": {
+      "1": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "AMO": {
+      "7": 16
+    },
+    "DAN": {
+      "10": 20
+    },
+    "DEU": {
+      "32": 50
+    },
+    "EXO": {
+      "28": 41,
+      "34": 34
+    },
+    "GEN": {
+      "15": 19,
+      "16": 15,
+      "17": 26,
+      "20": 17,
+      "35": 28,
+      "36": 40,
+      "41": 56
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JOS": {
+      "3": 16,
+      "18": 21,
+      "23": 15
+    },
+    "LEV": {
+      "4": 33,
+      "14": 54
+    },
+    "LUK": {
+      "3": 23
+    },
+    "MRK": {
+      "11": 32
+    },
+    "NUM": {
+      "3": 49,
+      "26": 64,
+      "27": 22
+    },
+    "PSA": {
+      "12": 7,
+      "116": 18
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38,
+      "14": 24,
+      "16": 25
+    },
+    "ZEC": {
+      "12": 12,
+      "14": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1817f4ab46ed4d416ca997f4ed897564d13dab99dfac6111e327c7db011d0c33"
+}

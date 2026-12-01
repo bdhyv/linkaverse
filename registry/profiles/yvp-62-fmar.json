@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-62-fmar",
+  "abbreviation": "FMAR",
+  "name": "Martin 1744",
+  "language": "fr",
+  "externalIds": {
+    "youversion": 62
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "23": 28
+    },
+    "2CO": {
+      "13": 13
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "19": 40
+    },
+    "ECC": {
+      "11": 8
+    },
+    "EST": {
+      "7": 9
+    },
+    "EZK": {
+      "20": 44
+    },
+    "HOS": {
+      "1": 10,
+      "11": 11
+    },
+    "ISA": {
+      "9": 20
+    },
+    "JOB": {
+      "38": 38,
+      "41": 25
+    },
+    "JON": {
+      "1": 16
+    },
+    "NUM": {
+      "12": 15,
+      "29": 39
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "3": 30,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:462e257b337702d4835ce60ac5ad4cdd0269b5e9a162c8efc201cfbb63cfc588"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-161-sk73",
+  "abbreviation": "SK73",
+  "name": "Karl XII 1873",
+  "language": "sv",
+  "externalIds": {
+    "youversion": 161
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "23": 28
+    },
+    "2CO": {
+      "13": 13
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "13": 51,
+      "19": 40
+    },
+    "DAN": {
+      "4": 34
+    },
+    "ECC": {
+      "5": 19,
+      "6": 11
+    },
+    "HAG": {
+      "1": 14
+    },
+    "HOS": {
+      "13": 15
+    },
+    "JOB": {
+      "38": 38,
+      "41": 25
+    },
+    "JON": {
+      "1": 16
+    },
+    "NUM": {
+      "12": 15,
+      "29": 39
+    },
+    "REV": {
+      "12": 17
+    },
+    "SNG": {
+      "6": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:919f745d87d43e3d83a30cc23391f8d337b68fb5eaed72694310aca26c1fc9eb"
+}

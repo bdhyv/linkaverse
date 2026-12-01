@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-86-klb",
+  "abbreviation": "KLB",
+  "name": "Korean Living Bible 1985",
+  "language": "ko",
+  "externalIds": {
+    "youversion": 86
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "1": 51
+    },
+    "1KI": {
+      "6": 37,
+      "10": 28,
+      "12": 32,
+      "21": 28
+    },
+    "1SA": {
+      "4": 21,
+      "21": 14,
+      "30": 27
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2CH": {
+      "16": 13
+    },
+    "2KI": {
+      "12": 20,
+      "25": 29
+    },
+    "2SA": {
+      "17": 28
+    },
+    "DAN": {
+      "10": 20
+    },
+    "DEU": {
+      "5": 32
+    },
+    "GEN": {
+      "17": 26,
+      "20": 17,
+      "36": 40
+    },
+    "JER": {
+      "52": 33
+    },
+    "JOB": {
+      "23": 16
+    },
+    "JOS": {
+      "2": 23,
+      "8": 34
+    },
+    "LEV": {
+      "14": 54
+    },
+    "NUM": {
+      "3": 49
+    },
+    "RUT": {
+      "4": 18
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7d9f80c72b19d16d659f794c275c15510c7aeeb37899eddf7cad4387f3e99650"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1638-vcb",
+  "abbreviation": "VCB",
+  "name": "Vietnamese Contemporary Bible",
+  "language": "vi",
+  "externalIds": {
+    "youversion": 1638
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9163486d3a6aa558ce69d07e5b389df7360cb7d7cdcd818924bf0a4bbb538e4c"
+}

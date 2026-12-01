@@ -288,6 +288,11 @@ def main(argv: list[str] | None = None) -> int:
 
     index_payload = api_get(f"/v1/bibles/{args.bible_id}/index", app_key)
     max_verses, books_order = parse_index_structure(index_payload)
+    if not books_order:
+        sys.stderr.write(
+            f"Skipping Bible {args.bible_id} ({meta.get('abbreviation', '')}): /index returned 0 indexed books.\n"
+        )
+        return 2
     schemes_dir = REPO_ROOT / "data/compiled/schemes"
     base_id, base_scheme, overrides = score_against_schemes(max_verses, schemes_dir)
 

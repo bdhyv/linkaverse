@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3881-snpd4",
+  "abbreviation": "SNPD4",
+  "name": "BIBLIA to jest Pismo Święte Starego i Nowego Przymierza",
+  "language": "pl",
+  "externalIds": {
+    "youversion": 3881
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1KI": {
+      "4": 34,
+      "5": 18
+    },
+    "2SA": {
+      "18": 33,
+      "19": 43
+    },
+    "EXO": {
+      "7": 25,
+      "8": 32,
+      "21": 36,
+      "22": 31
+    },
+    "GEN": {
+      "31": 55,
+      "32": 32
+    },
+    "HOS": {
+      "13": 16,
+      "14": 9
+    },
+    "ISA": {
+      "64": 12
+    },
+    "LEV": {
+      "5": 19,
+      "6": 30
+    },
+    "NUM": {
+      "25": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9340c2abb3d36b07f5cfda7d6bc43c3ca42ddc95d4c5fb9ae2a2237e09fffa59"
+}

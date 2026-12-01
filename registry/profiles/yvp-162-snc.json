@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-162-snc",
+  "abbreviation": "SNC",
+  "name": "Czech Living New Testament 2012",
+  "language": "cs",
+  "externalIds": {
+    "youversion": 162
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "16": 23
+    },
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "4": 36,
+      "25": 25
+    },
+    "COL": {
+      "2": 22
+    },
+    "EPH": {
+      "6": 23
+    },
+    "HEB": {
+      "3": 18
+    },
+    "JHN": {
+      "2": 24,
+      "12": 49,
+      "14": 30,
+      "20": 30
+    },
+    "LUK": {
+      "3": 24,
+      "20": 46
+    },
+    "MAT": {
+      "11": 29,
+      "13": 57,
+      "24": 50
+    },
+    "REV": {
+      "12": 17,
+      "15": 7,
+      "21": 26
+    },
+    "ROM": {
+      "5": 20,
+      "8": 38,
+      "14": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:159297c28017404a73a0220acf999c6657335887df7edd113d65322d35d26fca"
+}

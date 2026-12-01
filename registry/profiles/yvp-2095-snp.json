@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2095-snp",
+  "abbreviation": "SNP",
+  "name": "Polish Bible 2018",
+  "language": "pl",
+  "externalIds": {
+    "youversion": 2095
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1KI": {
+      "4": 34,
+      "5": 18
+    },
+    "2SA": {
+      "18": 33,
+      "19": 43
+    },
+    "EXO": {
+      "7": 25,
+      "8": 32,
+      "21": 36,
+      "22": 31
+    },
+    "GEN": {
+      "31": 55,
+      "32": 32
+    },
+    "HOS": {
+      "13": 16,
+      "14": 9
+    },
+    "ISA": {
+      "64": 12
+    },
+    "LEV": {
+      "5": 19,
+      "6": 30
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:84f7b088e3c1578a5e2aab318d35ec70cdc7a64e6d6cfd2c22b88130ef895cbb"
+}

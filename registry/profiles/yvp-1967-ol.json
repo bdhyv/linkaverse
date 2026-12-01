@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1967-ol",
+  "abbreviation": "OL",
+  "name": "O Livro",
+  "language": "pt-PT",
+  "externalIds": {
+    "youversion": 1967
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "26": 31
+    },
+    "1SA": {
+      "30": 27
+    },
+    "2SA": {
+      "13": 37
+    },
+    "EZK": {
+      "42": 16
+    },
+    "EZR": {
+      "6": 21
+    },
+    "GEN": {
+      "20": 17,
+      "35": 28
+    },
+    "ISA": {
+      "7": 23,
+      "52": 14
+    },
+    "JER": {
+      "27": 21
+    },
+    "JOS": {
+      "17": 17
+    },
+    "NUM": {
+      "31": 51
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a31c686f10e8f009e75902b2e8d7c83abf86c72748f0c9be3383d461c200ff9a"
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2307-nld1939",
+  "abbreviation": "nld1939",
+  "name": "Dutch Bible 1939",
+  "language": "nl",
+  "externalIds": {
+    "youversion": 2307
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "TOB",
+      "JDT",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "WIS",
+      "SIR",
+      "ISA",
+      "JER",
+      "LAM",
+      "BAR",
+      "EZK",
+      "DAG",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "1MA",
+      "2MA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1MA": {
+      "10": 88
+    },
+    "2MA": {
+      "10": 37
+    },
+    "3JN": {
+      "1": 14
+    },
+    "BAR": {
+      "1": 22
+    },
+    "DAG": {
+      "3": 30,
+      "13": 65,
+      "14": 41
+    },
+    "JDT": {
+      "1": 12,
+      "2": 18,
+      "3": 15,
+      "4": 17,
+      "5": 29,
+      "7": 25,
+      "8": 34,
+      "9": 19,
+      "10": 20,
+      "11": 21,
+      "13": 31,
+      "14": 18,
+      "15": 15,
+      "16": 31
+    },
+    "REV": {
+      "12": 17
+    },
+    "SIR": {
+      "16": 31,
+      "20": 31,
+      "26": 28,
+      "30": 24,
+      "33": 33,
+      "35": 24,
+      "36": 27,
+      "41": 27
+    },
+    "TOB": {
+      "1": 25,
+      "2": 23,
+      "3": 24,
+      "4": 23,
+      "5": 28,
+      "6": 22,
+      "7": 20,
+      "8": 24,
+      "9": 12,
+      "11": 21,
+      "13": 23,
+      "14": 17
+    },
+    "WIS": {
+      "2": 25,
+      "7": 29,
+      "17": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:af127e09f338715ca9c1d3fe484db2570fbf2da14a7bc7bc8ee6de05f0b41350"
+}

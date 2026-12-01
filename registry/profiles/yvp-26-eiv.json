@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-26-eiv",
+  "abbreviation": "EIV",
+  "name": "Hungarian: The New Testament: Life, Truth and Light",
+  "language": "hu",
+  "externalIds": {
+    "youversion": 26
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "13": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "1": 52
+    },
+    "LUK": {
+      "23": 57
+    },
+    "REV": {
+      "2": 28,
+      "4": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d3b75b5263b47c08fd067e45a6ac30611182925bf3bae47a653d79295df72c55"
+}

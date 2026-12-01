@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-98-mtds",
+  "abbreviation": "MTDS",
+  "name": "Quichua-Chimborazo New Testament 2016",
+  "language": "qug",
+  "externalIds": {
+    "youversion": 98
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a14c2d0ca3247eabb4e5c064d916e21d3a606db29bc73ddd0ea970b67582559d"
+}

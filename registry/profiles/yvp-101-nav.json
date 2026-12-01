@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-101-nav",
+  "abbreviation": "NAV",
+  "name": "New Arabic Version",
+  "language": "ar",
+  "externalIds": {
+    "youversion": 101
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1TI": {
+      "6": 22
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5d6001625ab8cf01eea024f48f94db53de7cf7c43e0e5431775e170db14a2ceb"
+}

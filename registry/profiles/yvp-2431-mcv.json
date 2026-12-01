@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2431-mcv",
+  "abbreviation": "MCV",
+  "name": "Malayalam Contemporary Version 2020",
+  "language": "ml",
+  "externalIds": {
+    "youversion": 2431
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2KI": {
+      "8": 28
+    },
+    "ACT": {
+      "28": 30
+    },
+    "EZR": {
+      "7": 27
+    },
+    "JER": {
+      "9": 25,
+      "41": 17
+    },
+    "LAM": {
+      "5": 21
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "28": 19
+    },
+    "NUM": {
+      "25": 17
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fbbe78b51dfa6903bf17bdfbc2a161f8c8f8342f3364d1c942b2c10ee488fd00"
+}
