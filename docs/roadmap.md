@@ -7,7 +7,7 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [x] Three-layer architecture (`docs/architecture.md`)
 - [x] Draft JSON Schemas (`spec/schemas/`)
 - [x] Starter language-agnostic conformance vectors (`conformance/v1/canonical-edge-cases.json`)
-- [ ] Formalize the Linkaverse URI / portable verse-link envelope spec (`spec/link-format.md`)
+- [x] Formalize the Linkaverse URI / portable verse-link envelope spec (`spec/link-format.md`)
 
 ## Phase 1: Upstream data ingestion and mathematical audit
 - [x] Build zero-dependency upstream auditor (`tools/audit_upstream.py`)

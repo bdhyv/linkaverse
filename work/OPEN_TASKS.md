@@ -57,4 +57,4 @@ Add sharded suite files (`conformance/v1/<topic>.json`) following `spec/schemas/
 - [x] **D3 (USFM/USX structural extractor `tools/extract_structure.py`):** Parse a local USFM or USX directory into the structural JSON format consumed by `tools/swarm/prefilter.py` (maxVerses, skippedVerses, bridges, zero text persisted).
 - [ ] **D4 (Structural sniffer `tools/sniff.py`):** Score an input structure JSON against all compiled schemes and TVTMS chapter rules to output a draft `TranslationProfile` with confidence score.
 - [ ] **D5 (Swarm pilot runner `tools/swarm/run_pilot.py`):** Connect `prefilter.py` and `adjudicate.py` to an open-licensed corpus (for example, Russian Synodal 1876 or Clementine Vulgate vs OSHB/SBLGNT) to test end-to-end dual-model chapter verification.
-- [ ] **D6 (Linkaverse URI spec `spec/link-format.md`):** Formalize a portable URI and JSON envelope for deep-linking Bible passages across translations with graceful fallback semantics.
+- [x] **D6 (Linkaverse URI spec `spec/link-format.md`):** Formalize a portable URI and JSON envelope for deep-linking Bible passages across translations with graceful fallback semantics.
