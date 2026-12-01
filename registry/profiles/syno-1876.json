@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "syno-1876",
+  "abbreviation": "SYNO",
+  "name": "Russian Synodal Bible (1876, 66-book edition)",
+  "language": "ru",
+  "editionYear": 1876,
+  "baseScheme": "rsc",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "JOS": {
+      "24": 36
+    },
+    "PRO": {
+      "4": 29,
+      "13": 26
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f0ed9f87ad5e41136e4f4d6377c5b430c27ac802f1119dc4bdab451e7fc77456"
+}

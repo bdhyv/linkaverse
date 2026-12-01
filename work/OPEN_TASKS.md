@@ -36,7 +36,7 @@ Remember: **zero copyrighted Scripture text.** Commit structural metadata only (
 - [ ] **B2 (`nrsv-1989`):** NRSV structural profile (matches TVTMS English standard: `2CO 13:13`, `3JN 1:15`, `REV 12:18`, 66-book or deuterocanon variant).
 - [x] **B3 (`bsb`):** Berean Standard Bible structural profile verified against the [publisher translation table](../docs/audits/bsb-profile.md).
 - [x] **B4 (`web`):** [World English Bible Classic](../docs/audits/web-profile.md), American English with the Apocrypha.
-- [ ] **B5 (`syno-1876`):** Russian Synodal 1876 (public domain) structural profile (inherits `rso`/`rsc`, `ROM 14:24-26`, Psalm numbering).
+- [x] **B5 (`syno-1876`):** [Russian Synodal 1876, 66-book edition](../docs/audits/syno-1876-profile.md), with checks for Romans and Psalm numbering.
 - [ ] **B6 (`lut-1912`):** German Luther 1912 (public domain) hybrid structural profile (verify against TVTMS German/Luther notes).
 - [x] **B7 (`rvr-1909`):** Spanish Reina-Valera 1909 structural profile from the [versioned USX release](../docs/audits/rvr-1909-profile.md).
 - [ ] **B8 (`lsg-1910`):** French Louis Segond 1910 (public domain) structural profile.

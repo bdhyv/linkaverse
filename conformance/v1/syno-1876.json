@@ -1,0 +1,46 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "syno-1876",
+  "description": "Edition-scoped checks of inherited rsc mappings for Romans and Psalms.",
+  "cases": [
+    {
+      "id": "syno-1876.doxology-forward",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ROM 16:25-27",
+      "target": "syno-1876",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 14:24-26"
+        ]
+      }
+    },
+    {
+      "id": "syno-1876.doxology-reverse",
+      "category": "round_trip",
+      "source": "syno-1876",
+      "sourceRef": "ROM 14:24-26",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:25-27"
+        ]
+      }
+    },
+    {
+      "id": "syno-1876.psalm-number",
+      "category": "psalm_numbering",
+      "source": "syno-1876",
+      "sourceRef": "PSA 22:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 23:1"
+        ]
+      }
+    }
+  ]
+}
