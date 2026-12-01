@@ -1,3 +1,6 @@
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -137,4 +140,43 @@ test("packed browser bundle + web/engine.js passes all v1 conformance vectors", 
     }
   }
   assert.ok(total >= 120, `Expected at least 120 vectors in web bundle check, ran ${total}`);
+});
+
+test("compact data retains all resolver inputs and matches both engines across the suite", t => {
+  const temp = fs.mkdtempSync(path.join(tmpdir(), "linkaverse-compact-"));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  const output = execFileSync("python3", [
+    path.join(repoRoot, "tools/build_bundle.py"), "--compact", "--out", path.join(temp, "compact.json"),
+  ], { encoding: "utf-8" });
+  assert.match(output, /Wrote/);
+  const bytes = fs.readFileSync(path.join(temp, "compact.json"));
+  assert.ok(gzipSync(bytes, { level: 9 }).length < 80 * 1024);
+  const wire = JSON.parse(bytes.toString());
+  const web = new LinkaverseBundleEngine(wire);
+  const sdk = LinkaverseEngine.fromBundle(wire);
+  const full = JSON.parse(fs.readFileSync(path.join(repoRoot, "web/bundle.json"), "utf-8"));
+  // Remove only the metadata the compact format explicitly excludes.
+  for (const scheme of Object.values(full.schemes) as any[]) {
+    for (const rule of scheme.mappings) delete rule.n;
+  }
+  for (const profile of Object.values(full.profiles) as any[]) {
+    delete profile.name;
+    delete profile.fp;
+    for (const rule of profile.mo ?? []) delete rule.n;
+    for (const omission of profile.om ?? []) delete omission.note;
+  }
+  assert.deepEqual(web.bundle, full);
+  assert.deepEqual(sdk.availableIds(), engine.availableIds());
+  const suites = path.join(repoRoot, "conformance/v1");
+  for (const filename of fs.readdirSync(suites).filter(name => name.endsWith(".json"))) {
+    const suite = JSON.parse(fs.readFileSync(path.join(suites, filename), "utf8")) as ConformanceSuite;
+    for (const v of suite.cases) {
+      const args = [v.sourceRef, v.source, v.target] as const;
+      const { note: _expectedNote, ...expected } = engine.resolve(...args);
+      for (const runtime of [sdk, web]) {
+        const { note: _note, ...actual } = runtime.resolve(...args);
+        assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected)), v.id);
+      }
+    }
+  }
 });

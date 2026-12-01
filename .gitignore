@@ -21,3 +21,4 @@ target/
 # Local caches and raw downloaded corpora
 .cache/
 data/raw/
+/web/bundle.compact.json
