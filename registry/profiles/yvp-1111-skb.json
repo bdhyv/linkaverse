@@ -130,7 +130,62 @@
       "2": 13
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "JHN 5:4",
+      "reason": "textual_variant",
+      "fallbackAnchor": "JHN 5:3-5",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "LUK 23:17",
+      "reason": "textual_variant",
+      "fallbackAnchor": "LUK 23:16-18",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MAT 18:11",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MAT 18:10-12",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MAT 23:14",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MAT 23:13-15",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MRK 7:16",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MRK 7:15-17",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    },
+    {
+      "ref": "MRK 15:28",
+      "reason": "textual_variant",
+      "fallbackAnchor": "MRK 15:27-29",
+      "note": "No numbered marker in the Platform index or chapter HTML. Both adjacent markers are present. See docs/audits/yvp-european-omissions.md."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:72ea414396eded7ef836e1ce5c705c3dcea7bd9cdee15b5d2adb63c61518d21e"
