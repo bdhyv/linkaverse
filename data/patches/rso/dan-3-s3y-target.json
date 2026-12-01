@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "dan-3-s3y-target",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance standard-mappings/rso.json and org.json, audited in docs/audits/copenhagen-alliance-audit.md (rso Target out of bounds: DAN 3:24-90 -> DAG 3:24-90, org has no DAG).",
+    "Copenhagen Alliance standard-mappings/vul.json and conformance/v1/s3y-root.json: embedded 67-verse Song of the Three Young Men (DAN 3:24-90) maps to standalone org S3Y 1:1-67."
+  ],
+  "remove": [
+    "DAN 3:24-90"
+  ],
+  "add": [
+    {
+      "source": "DAN 3:24-90",
+      "target": "S3Y 1:1-67",
+      "kind": "cross_book",
+      "note": "Replaces absent org target DAG 3:24-90 with standalone org S3Y 1:1-67 (67 verses, matching vul DAN 3:24-90 -> S3Y 1:1-67).",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-audit"
+    }
+  ]
+}

@@ -10,6 +10,14 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "name": "Linkaverse patch (psalm-and-daniel-fixes.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, ethiopian_custom Uneven ranges, Target out of bounds, and Duplicate source references).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-and-daniel-fixes.json): Mirrors data/patches/lxx/psalm-heading-dedup.json (PSA 9:22, 113:9, 147:0), data/patches/lxx/daniel-dedup.json (DAG 5 max 30), and data/patches/vul/deuterocanon-and-jonah-fixes.json (DAG 13 -> SUS 1:1-63, DAG 14 -> BEL 1:1-42).",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (sparse-chapter-maxima.json): https://github.com/ubsicap/versification_json/blob/0833abd5252e810fc76e80919a3109ed9c9cc3ae/examples/ethiopian_custom.vrs (version 1.2): select Original, then apply explicitly numbered chapter overrides for EXO, 2CH, ESG, PSA and JER. The values in each sparse VRS line exactly match the source JSON array before restoring its labels.",
       "license": "CC-BY-4.0"
     },
@@ -711,12 +719,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 9:22",
-      "target": "PSA 10:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 9:22-39",
       "target": "PSA 10:1-18",
       "kind": "parallel_range",
@@ -1347,12 +1349,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 113:9",
-      "target": "PSA 115:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 113:9-26",
       "target": "PSA 115:1-18",
       "kind": "parallel_range",
@@ -1554,12 +1550,6 @@
       "source": "PSA 146:0-11",
       "target": "PSA 147:0-11",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 147:0",
-      "target": "PSA 147:12",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -1809,12 +1799,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 5:1-31",
-      "target": "DAN 5:1-31",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAG 6:1-28",
       "target": "DAN 6:1-28",
       "kind": "cross_book",
@@ -1893,18 +1877,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 13:1-63",
-      "target": "SUS 1:63",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 14:1-42",
-      "target": "BEL 1:42",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "REP 1:1-28",
       "target": "PRO 25:1-28",
       "kind": "cross_book",
@@ -1939,6 +1911,27 @@
       "target": "MAN 1:1-15",
       "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 5:1-30",
+      "target": "DAN 5:1-30",
+      "kind": "cross_book",
+      "note": "Trims out-of-bounds verse 31 from upstream DAG 5:1-31 -> DAN 5:1-31 (org DAN 5 max is 30, matching lxx/daniel-dedup.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 13:1-63",
+      "target": "SUS 1:1-63",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'SUS 1:63' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 14:1-42",
+      "target": "BEL 1:1-42",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'BEL 1:42' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
     }
   ]
 }

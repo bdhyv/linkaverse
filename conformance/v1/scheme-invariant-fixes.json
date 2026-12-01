@@ -1,0 +1,151 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "scheme-invariant-fixes",
+  "description": "Regression vectors for mechanical scheme patches eliminating all 133 declared-bijection failures (eng S3Y, rso DAN 3 -> S3Y), colliding Psalm verse-0 headings in rso/rsc/ethiopian_custom, and truncated ethiopian_custom DAG 13-14 targets.",
+  "cases": [
+    {
+      "id": "inv.eng-s3y-to-org",
+      "category": "canon_deuterocanon",
+      "source": "eng",
+      "sourceRef": "S3Y 1:1",
+      "target": "org",
+      "expected": { "status": "exact", "targets": ["S3Y 1:1"] }
+    },
+    {
+      "id": "inv.org-s3y-to-eng",
+      "category": "canon_deuterocanon",
+      "source": "org",
+      "sourceRef": "S3Y 1:67",
+      "target": "eng",
+      "expected": { "status": "exact", "targets": ["S3Y 1:67"] }
+    },
+    {
+      "id": "inv.rso-dan3-to-org-s3y",
+      "category": "canon_deuterocanon",
+      "source": "rso",
+      "sourceRef": "DAN 3:24-90",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["S3Y 1:1-67"] }
+    },
+    {
+      "id": "inv.org-s3y-to-rso-dan3",
+      "category": "canon_deuterocanon",
+      "source": "org",
+      "sourceRef": "S3Y 1:1-67",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["DAN 3:24-90"] }
+    },
+    {
+      "id": "inv.rso-dan3-to-vul-roundtrip",
+      "category": "canon_deuterocanon",
+      "source": "rso",
+      "sourceRef": "DAN 3:24",
+      "target": "vul",
+      "expected": { "status": "exact", "targets": ["DAN 3:24"] }
+    },
+    {
+      "id": "inv.rso-psa-9-22-to-org",
+      "category": "psalm_superscription",
+      "source": "rso",
+      "sourceRef": "PSA 9:22",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 10:1"] }
+    },
+    {
+      "id": "inv.org-psa-10-1-to-rso",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 10:1",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+    },
+    {
+      "id": "inv.rso-psa-115-1-to-org",
+      "category": "psalm_superscription",
+      "source": "rso",
+      "sourceRef": "PSA 115:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:10"] }
+    },
+    {
+      "id": "inv.org-psa-116-10-to-rso",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 116:10",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["PSA 115:1"] }
+    },
+    {
+      "id": "inv.rsc-psa-115-1-to-org",
+      "category": "psalm_superscription",
+      "source": "rsc",
+      "sourceRef": "PSA 115:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:10"] }
+    },
+    {
+      "id": "inv.org-psa-116-10-to-rsc",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 116:10",
+      "target": "rsc",
+      "expected": { "status": "renumbered", "targets": ["PSA 115:1"] }
+    },
+    {
+      "id": "inv.rsc-psa-147-1-to-org",
+      "category": "psalm_superscription",
+      "source": "rsc",
+      "sourceRef": "PSA 147:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:12"] }
+    },
+    {
+      "id": "inv.org-psa-147-12-to-rsc",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 147:12",
+      "target": "rsc",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:1"] }
+    },
+    {
+      "id": "inv.rso-psa-147-1-to-org",
+      "category": "psalm_superscription",
+      "source": "rso",
+      "sourceRef": "PSA 147:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:12"] }
+    },
+    {
+      "id": "inv.org-psa-147-12-to-rso",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 147:12",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:1"] }
+    },
+    {
+      "id": "inv.ethiopian-dag13-to-org-sus",
+      "category": "canon_deuterocanon",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 13:1-63",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["SUS 1:1-63"] }
+    },
+    {
+      "id": "inv.ethiopian-dag14-to-org-bel",
+      "category": "canon_deuterocanon",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 14:1-42",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["BEL 1:1-42"] }
+    },
+    {
+      "id": "inv.ethiopian-psa-9-22-roundtrip",
+      "category": "psalm_superscription",
+      "source": "org",
+      "sourceRef": "PSA 10:1",
+      "target": "ethiopian_custom",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+    }
+  ]
+}

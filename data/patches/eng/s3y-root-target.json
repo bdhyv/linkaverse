@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "eng",
+  "topic": "s3y-root-target",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance standard-mappings/eng.json and org.json, audited in docs/audits/copenhagen-alliance-audit.md (org and eng Target out of bounds sections).",
+    "Matches data/patches/org/s3y-root.json: org has S3Y (1:1-67) and no DAG book, so eng S3Y -> DAG 3 rules targeted an absent book and broke eng <-> org S3Y resolution."
+  ],
+  "remove": [
+    "S3Y 1:1-29",
+    "S3Y 1:30-31",
+    "S3Y 1:33",
+    "S3Y 1:32",
+    "S3Y 1:34-35",
+    "S3Y 1:37",
+    "S3Y 1:36",
+    "S3Y 1:38-68"
+  ],
+  "add": []
+}

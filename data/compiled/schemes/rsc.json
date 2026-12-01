@@ -10,7 +10,7 @@
       "license": "CC-BY-SA-4.0"
     },
     {
-      "name": "Linkaverse patch (psalm-dedup-and-splits.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings and types 2 explicit Psalm split/merge rules in rsc.json",
+      "name": "Linkaverse patch (psalm-dedup-and-splits.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings, removes colliding verse-0 boundary rules PSA 115:0 and PSA 147:0 (matching lxx/psalm-heading-dedup.json), and types 2 explicit Psalm split/merge rules in rsc.json",
       "license": "CC-BY-4.0"
     }
   ],
@@ -2293,12 +2293,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 115:0",
-      "target": "PSA 116:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 115:1-10",
       "target": "PSA 116:10-19",
       "kind": "parallel_range",
@@ -2488,12 +2482,6 @@
       "source": "PSA 146:0-11",
       "target": "PSA 147:0-11",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 147:0",
-      "target": "PSA 147:12",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {

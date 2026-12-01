@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "psalm-and-daniel-fixes",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, ethiopian_custom Uneven ranges, Target out of bounds, and Duplicate source references).",
+    "Mirrors data/patches/lxx/psalm-heading-dedup.json (PSA 9:22, 113:9, 147:0), data/patches/lxx/daniel-dedup.json (DAG 5 max 30), and data/patches/vul/deuterocanon-and-jonah-fixes.json (DAG 13 -> SUS 1:1-63, DAG 14 -> BEL 1:1-42)."
+  ],
+  "remove": [
+    "PSA 9:22",
+    "PSA 113:9",
+    "PSA 147:0",
+    "DAG 5:1-31",
+    "DAG 13:1-63",
+    "DAG 14:1-42"
+  ],
+  "add": [
+    {
+      "source": "DAG 5:1-30",
+      "target": "DAN 5:1-30",
+      "kind": "cross_book",
+      "note": "Trims out-of-bounds verse 31 from upstream DAG 5:1-31 -> DAN 5:1-31 (org DAN 5 max is 30, matching lxx/daniel-dedup.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 13:1-63",
+      "target": "SUS 1:1-63",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'SUS 1:63' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 14:1-42",
+      "target": "BEL 1:1-42",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'BEL 1:42' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    }
+  ]
+}

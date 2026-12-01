@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "psalm-heading-dedup",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, rso Duplicate source references).",
+    "STEPBible TVTMS (CC BY 4.0) and data/patches/lxx/psalm-heading-dedup.json / data/patches/rsc/psalm-dedup-and-splits.json: removes five colliding Psalm heading/boundary duplicates (PSA 9:22, 86:2, 113:9, 115:0, 147:0)."
+  ],
+  "remove": [
+    "PSA 9:22",
+    "PSA 86:2",
+    "PSA 113:9",
+    "PSA 115:0",
+    "PSA 147:0"
+  ],
+  "add": []
+}

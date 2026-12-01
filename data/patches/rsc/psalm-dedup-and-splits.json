@@ -4,7 +4,7 @@
   "topic": "psalm-dedup-and-splits",
   "tier": "tier_3_scholar_reviewed",
   "sources": [
-    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings and types 2 explicit Psalm split/merge rules in rsc.json"
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings, removes colliding verse-0 boundary rules PSA 115:0 and PSA 147:0 (matching lxx/psalm-heading-dedup.json), and types 2 explicit Psalm split/merge rules in rsc.json"
   ],
   "remove": [
     "PSA 9:22",
@@ -13,7 +13,9 @@
     "PSA 89:2-6",
     "PSA 89:6",
     "PSA 113:9",
-    "PSA 141:0"
+    "PSA 115:0",
+    "PSA 141:0",
+    "PSA 147:0"
   ],
   "add": [
     {

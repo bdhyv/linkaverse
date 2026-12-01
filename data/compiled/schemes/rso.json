@@ -20,6 +20,22 @@
     {
       "name": "Linkaverse patch (2es-apocalypse-alias.json): Source bounds and the separate Greek Esther coordinate model are audited in docs/audits/rso-source-bounds.md.",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (dan-3-s3y-target.json): Copenhagen Alliance standard-mappings/rso.json and org.json, audited in docs/audits/copenhagen-alliance-audit.md (rso Target out of bounds: DAN 3:24-90 -> DAG 3:24-90, org has no DAG).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (dan-3-s3y-target.json): Copenhagen Alliance standard-mappings/vul.json and conformance/v1/s3y-root.json: embedded 67-verse Song of the Three Young Men (DAN 3:24-90) maps to standalone org S3Y 1:1-67.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, rso Duplicate source references).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0) and data/patches/lxx/psalm-heading-dedup.json / data/patches/rsc/psalm-dedup-and-splits.json: removes five colliding Psalm heading/boundary duplicates (PSA 9:22, 86:2, 113:9, 115:0, 147:0).",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1935,12 +1951,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 9:22",
-      "target": "PSA 10:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 9:22-39",
       "target": "PSA 10:1-18",
       "kind": "parallel_range",
@@ -2409,12 +2419,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 86:2",
-      "target": "PSA 87:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 86:2-7",
       "target": "PSA 87:2-7",
       "kind": "parallel_range",
@@ -2595,12 +2599,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 113:9",
-      "target": "PSA 115:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 113:9-26",
       "target": "PSA 115:1-18",
       "kind": "parallel_range",
@@ -2615,12 +2613,6 @@
     {
       "source": "PSA 114:8",
       "target": "PSA 116:9",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 115:0",
-      "target": "PSA 116:10",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -2820,12 +2812,6 @@
       "source": "PSA 146:0-11",
       "target": "PSA 147:0-11",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 147:0",
-      "target": "PSA 147:12",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3107,12 +3093,6 @@
     {
       "source": "2ES 14:1-48",
       "target": "EZA 12:1-48",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAN 3:24-90",
-      "target": "DAG 3:24-90",
       "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3793,6 +3773,13 @@
       "target": "ESG 10:3l",
       "kind": "partial",
       "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAN 3:24-90",
+      "target": "S3Y 1:1-67",
+      "kind": "cross_book",
+      "note": "Replaces absent org target DAG 3:24-90 with standalone org S3Y 1:1-67 (67 verses, matching vul DAN 3:24-90 -> S3Y 1:1-67).",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-audit"
     }
   ]
 }

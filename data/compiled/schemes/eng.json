@@ -20,6 +20,14 @@
     {
       "name": "Linkaverse patch (psalm-two-verse-superscriptions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Hebrew Psa.51:1-2, 52:1-2, 54:1-2, 60:1-2 -> Title",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (s3y-root-target.json): Copenhagen Alliance standard-mappings/eng.json and org.json, audited in docs/audits/copenhagen-alliance-audit.md (org and eng Target out of bounds sections).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (s3y-root-target.json): Matches data/patches/org/s3y-root.json: org has S3Y (1:1-67) and no DAG book, so eng S3Y -> DAG 3 rules targeted an absent book and broke eng <-> org S3Y resolution.",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -3181,54 +3189,6 @@
       "source": "ESG 10:14",
       "target": "ESG 10:3l",
       "kind": "partial",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:1-29",
-      "target": "DAG 3:24-52",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:30-31",
-      "target": "DAG 3:52-53",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:33",
-      "target": "DAG 3:54",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:32",
-      "target": "DAG 3:55",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:34-35",
-      "target": "DAG 3:56-57",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:37",
-      "target": "DAG 3:58",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:36",
-      "target": "DAG 3:59",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "S3Y 1:38-68",
-      "target": "DAG 3:60-90",
-      "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {

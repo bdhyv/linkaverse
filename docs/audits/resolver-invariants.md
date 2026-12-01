@@ -30,10 +30,10 @@ The scan on catalog revision `6871b26` exposed a missing NT-only canon check in 
 
 The three engines agree on the following outstanding findings. Counts describe failed checks and can overlap at the same coordinate.
 
-| Invariant | Failed checks | Example |
-|---|---:|---|
-| Round trip | 572 | English `ESG 5:12` goes to Original `ESG 5:2` and returns as English `ESG 5:11`. |
-| Target order | 194 | Original `ESG 1:21-23` returns English `ESG 1:38-39` followed by `ESG 1:23`. |
-| Declared one-to-one pair | 133 | English `S3Y 1:1` has a declared destination of Original `DAG 3:24`, but resolution returns no target. |
+| Invariant | Initial (`6871b26`) | After scheme patches | Example |
+|---|---:|---:|---|
+| Declared one-to-one pair | 133 | 0 | Resolved by patching `eng` `S3Y` root targets and `rso` `DAN 3:24-90 -> S3Y 1:1-67`. |
+| Round trip | 572 | 535 | English `ESG 5:12` goes to Original `ESG 5:2` and returns as English `ESG 5:11`. |
+| Target order | 194 | 197 | Original `ESG 1:21-23` returns English `ESG 1:38-39` followed by `ESG 1:23` (+3 canonical `rso` `DAN 3` -> `S3Y`/`DAN` book-order crossings). |
 
-These cases need investigation of mapping overlap, source bounds, target canon and intentional transpositions. Preserve the ordering of the underlying witnesses when assessing a reported reversal. Each mapping change requires its own provenance.
+Remaining cases need investigation of mapping overlap, source bounds, target canon and intentional transpositions. Preserve the ordering of the underlying witnesses when assessing a reported reversal. Each mapping change requires its own provenance.
