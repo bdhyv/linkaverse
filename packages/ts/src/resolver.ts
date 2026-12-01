@@ -1,0 +1,567 @@
+/** Multi-hop Bible versification resolver (zero external dependencies). */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  NT_27_BOOKS,
+  PROTESTANT_66_BOOKS,
+  type FallbackAnchor,
+  type Hop,
+  type MappingKind,
+  type MappingRule,
+  type Omission,
+  type ResolutionResult,
+  type ResolutionStatus,
+  type Scheme,
+  type TranslationProfile,
+  type VersePoint,
+  type VerseSpan,
+} from "./model.ts";
+import {
+  basePointKey,
+  coalescePoints,
+  expandSpanPoints,
+  formatPoint,
+  formatSpan,
+  parseSpan,
+  pointKey,
+} from "./ref.ts";
+
+interface EdgeEntry {
+  readonly points: readonly VersePoint[];
+  readonly kind: string;
+  readonly note?: string;
+}
+
+class NodeIndex {
+  readonly nodeId: string;
+  readonly parentId: string | null;
+  readonly maxVerses: Readonly<Record<string, readonly number[]>>;
+  readonly profile: TranslationProfile | null;
+  readonly forward = new Map<string, EdgeEntry>();
+  readonly inverse = new Map<string, EdgeEntry>();
+  readonly forwardParts = new Map<string, EdgeEntry[]>();
+  readonly inverseParts = new Map<string, EdgeEntry[]>();
+
+  constructor(
+    nodeId: string,
+    parentId: string | null,
+    maxVerses: Readonly<Record<string, readonly number[]>>,
+    rules: readonly MappingRule[],
+    profile: TranslationProfile | null = null,
+  ) {
+    this.nodeId = nodeId;
+    this.parentId = parentId;
+    this.maxVerses = maxVerses;
+    this.profile = profile;
+    for (const rule of rules) {
+      this.indexRule(rule);
+    }
+  }
+
+  private indexRule(rule: MappingRule): void {
+    let srcPts: VersePoint[];
+    let dstPts: VersePoint[];
+    try {
+      srcPts = expandSpanPoints(rule.source, this.maxVerses);
+      dstPts = expandSpanPoints(rule.target, this.maxVerses);
+    } catch {
+      return;
+    }
+
+    if (srcPts.length === dstPts.length) {
+      for (let i = 0; i < srcPts.length; i += 1) {
+        const s = srcPts[i];
+        const d = dstPts[i];
+        let kind: string = rule.kind;
+        if (kind === "parallel_range" || kind === "cross_book") {
+          kind = "renumbered";
+        }
+        const sk = pointKey(s);
+        const dk = pointKey(d);
+        if (!this.forward.has(sk)) {
+          this.forward.set(sk, { points: [d], kind, note: rule.note });
+        }
+        if (!this.inverse.has(dk)) {
+          this.inverse.set(dk, { points: [s], kind, note: rule.note });
+        }
+        if (s.part !== undefined) {
+          const bk = basePointKey(s);
+          const list = this.forwardParts.get(bk) ?? [];
+          list.push({ points: [d], kind: "partial", note: rule.note });
+          this.forwardParts.set(bk, list);
+        }
+        if (d.part !== undefined) {
+          const bk = basePointKey(d);
+          const list = this.inverseParts.get(bk) ?? [];
+          list.push({ points: [s], kind: "partial", note: rule.note });
+          this.inverseParts.set(bk, list);
+        }
+      }
+    } else if (srcPts.length === 1 && dstPts.length > 1) {
+      const s = srcPts[0];
+      this.forward.set(pointKey(s), { points: dstPts, kind: "split", note: rule.note });
+      for (const d of dstPts) {
+        const dk = pointKey(d);
+        if (!this.inverse.has(dk)) {
+          this.inverse.set(dk, { points: [s], kind: "merged", note: rule.note });
+        }
+      }
+    } else if (srcPts.length > 1 && dstPts.length === 1) {
+      const d = dstPts[0];
+      for (const s of srcPts) {
+        const sk = pointKey(s);
+        if (!this.forward.has(sk)) {
+          this.forward.set(sk, { points: [d], kind: "merged", note: rule.note });
+        }
+      }
+      this.inverse.set(pointKey(d), { points: srcPts, kind: "split", note: rule.note });
+    }
+  }
+}
+
+function defaultRepoRoot(): string {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  return path.resolve(here, "..", "..", "..");
+}
+
+interface RawSchemeJson {
+  id: string;
+  name: string;
+  basedOn?: string | null;
+  maxVerses: Record<string, number[]>;
+  mappings?: Array<{
+    source: string;
+    target: string;
+    kind: MappingKind;
+    note?: string;
+    provenance?: string;
+  }>;
+}
+
+interface RawProfileJson {
+  id: string;
+  abbreviation: string;
+  language: string;
+  baseScheme: string;
+  canon: { type: string; books?: string[] };
+  maxVerseOverrides?: Record<string, Record<string, number>>;
+  omissions?: Array<{
+    ref: string;
+    reason: Omission["reason"];
+    inFootnote?: boolean;
+    fallbackAnchor?: string;
+    note?: string;
+  }>;
+  bridges?: string[];
+  mappingOverrides?: Array<{
+    source: string;
+    target: string;
+    kind: MappingKind;
+    note?: string;
+  }>;
+}
+
+export class LinkaverseEngine {
+  readonly schemes: ReadonlyMap<string, Scheme>;
+  readonly profiles: ReadonlyMap<string, TranslationProfile>;
+  private readonly nodes = new Map<string, NodeIndex>();
+
+  constructor(
+    schemes: ReadonlyMap<string, Scheme>,
+    profiles: ReadonlyMap<string, TranslationProfile>,
+  ) {
+    this.schemes = schemes;
+    this.profiles = profiles;
+
+    for (const [sid, scheme] of schemes) {
+      this.nodes.set(sid, new NodeIndex(sid, scheme.basedOn, scheme.maxVerses, scheme.mappings));
+    }
+
+    for (const [pid, profile] of profiles) {
+      const base = schemes.get(profile.baseScheme);
+      if (!base) {
+        throw new Error(`Profile ${pid} references unknown baseScheme ${profile.baseScheme}`);
+      }
+      const mergedMax: Record<string, number[]> = {};
+      for (const [book, chaps] of Object.entries(base.maxVerses)) {
+        mergedMax[book] = [...chaps];
+      }
+      for (const [book, overrides] of Object.entries(profile.maxVerseOverrides)) {
+        if (book in mergedMax) {
+          for (const [chStr, mv] of Object.entries(overrides)) {
+            const ch = Number(chStr);
+            if (ch >= 1 && ch <= mergedMax[book].length) {
+              mergedMax[book][ch - 1] = mv;
+            }
+          }
+        }
+      }
+      this.nodes.set(
+        pid,
+        new NodeIndex(pid, profile.baseScheme, mergedMax, profile.mappingOverrides, profile),
+      );
+    }
+  }
+
+  static fromDirectories(schemesDir?: string, profilesDir?: string): LinkaverseEngine {
+    const root = defaultRepoRoot();
+    const sDir = schemesDir ?? path.join(root, "data", "compiled", "schemes");
+    const pDir = profilesDir ?? path.join(root, "registry", "profiles");
+
+    const schemes = new Map<string, Scheme>();
+    for (const name of fs.readdirSync(sDir).sort()) {
+      if (!name.endsWith(".json")) continue;
+      const raw = JSON.parse(fs.readFileSync(path.join(sDir, name), "utf-8")) as RawSchemeJson;
+      const rules: MappingRule[] = [];
+      for (const r of raw.mappings ?? []) {
+        try {
+          rules.push({
+            source: parseSpan(r.source),
+            target: parseSpan(r.target),
+            kind: r.kind,
+            note: r.note,
+            provenance: r.provenance,
+          });
+        } catch {
+          continue;
+        }
+      }
+      schemes.set(raw.id, {
+        id: raw.id,
+        name: raw.name,
+        basedOn: raw.basedOn ?? null,
+        maxVerses: raw.maxVerses,
+        mappings: rules,
+      });
+    }
+
+    const profiles = new Map<string, TranslationProfile>();
+    if (fs.existsSync(pDir)) {
+      for (const name of fs.readdirSync(pDir).sort()) {
+        if (!name.endsWith(".json")) continue;
+        const raw = JSON.parse(fs.readFileSync(path.join(pDir, name), "utf-8")) as RawProfileJson;
+        let canonBooks: ReadonlySet<string> | null = null;
+        if (raw.canon.books) {
+          canonBooks = new Set(raw.canon.books);
+        } else if (raw.canon.type === "protestant_66") {
+          canonBooks = PROTESTANT_66_BOOKS;
+        } else if (raw.canon.type === "nt_only") {
+          canonBooks = NT_27_BOOKS;
+        }
+
+        const omissions = new Map<string, Omission>();
+        for (const o of raw.omissions ?? []) {
+          omissions.set(o.ref, {
+            ref: o.ref,
+            reason: o.reason,
+            inFootnote: Boolean(o.inFootnote),
+            fallbackAnchor: o.fallbackAnchor,
+            note: o.note,
+          });
+        }
+
+        const bridges = (raw.bridges ?? []).map((b) => parseSpan(b));
+        const mappingOverrides: MappingRule[] = (raw.mappingOverrides ?? []).map((r) => ({
+          source: parseSpan(r.source),
+          target: parseSpan(r.target),
+          kind: r.kind,
+          note: r.note,
+        }));
+        const maxVerseOverrides: Record<string, Record<number, number>> = {};
+        for (const [book, chMap] of Object.entries(raw.maxVerseOverrides ?? {})) {
+          maxVerseOverrides[book] = {};
+          for (const [ch, mv] of Object.entries(chMap)) {
+            maxVerseOverrides[book][Number(ch)] = Number(mv);
+          }
+        }
+
+        profiles.set(raw.id, {
+          id: raw.id,
+          abbreviation: raw.abbreviation,
+          language: raw.language,
+          baseScheme: raw.baseScheme,
+          canonType: raw.canon.type,
+          canonBooks,
+          maxVerseOverrides,
+          omissions,
+          bridges,
+          mappingOverrides,
+        });
+      }
+    }
+
+    return new LinkaverseEngine(schemes, profiles);
+  }
+
+  availableIds(): string[] {
+    return [...this.nodes.keys()].sort();
+  }
+
+  private ancestors(nodeId: string): string[] {
+    const chain: string[] = [];
+    const seen = new Set<string>();
+    let cur: string | null = nodeId;
+    while (cur !== null) {
+      if (seen.has(cur)) {
+        throw new Error(`Cycle detected in scheme hierarchy at ${cur}`);
+      }
+      const node = this.nodes.get(cur);
+      if (!node) {
+        throw new Error(`Unknown scheme or profile: ${cur}`);
+      }
+      seen.add(cur);
+      chain.push(cur);
+      cur = node.parentId;
+    }
+    return chain;
+  }
+
+  private findPath(sourceId: string, targetId: string): { up: string[]; down: string[] } {
+    const srcChain = this.ancestors(sourceId);
+    const dstChain = this.ancestors(targetId);
+    const dstSet = new Set(dstChain);
+    const lca = srcChain.find((n) => dstSet.has(n));
+    if (!lca) {
+      throw new Error(`No shared ancestor between ${sourceId} and ${targetId}`);
+    }
+    const up = srcChain.slice(0, srcChain.indexOf(lca));
+    const down = dstChain.slice(0, dstChain.indexOf(lca)).reverse();
+    return { up, down };
+  }
+
+  private bookInNode(nodeId: string, book: string): boolean {
+    const node = this.nodes.get(nodeId);
+    if (!node) return false;
+    if (node.profile && node.profile.canonBooks !== null) {
+      return node.profile.canonBooks.has(book);
+    }
+    return book in node.maxVerses;
+  }
+
+  resolve(sourceRef: string, sourceId: string, targetId: string): ResolutionResult {
+    const srcNode = this.nodes.get(sourceId);
+    if (!srcNode) throw new Error(`Unknown source scheme/profile: ${sourceId}`);
+    const targetNode = this.nodes.get(targetId);
+    if (!targetNode) throw new Error(`Unknown target scheme/profile: ${targetId}`);
+
+    const srcSpan = parseSpan(sourceRef);
+    const normSrc = formatSpan(srcSpan);
+    const points = expandSpanPoints(srcSpan, srcNode.maxVerses);
+
+    if (sourceId === targetId) {
+      return {
+        source: sourceId,
+        sourceRef: normSrc,
+        target: targetId,
+        status: "exact",
+        targets: [normSrc],
+        hops: [],
+      };
+    }
+
+    const { up, down } = this.findPath(sourceId, targetId);
+    let currentPoints: VersePoint[] = [...points];
+    const hops: Hop[] = [];
+    const notes: string[] = [];
+    const observedKinds = new Set<string>();
+
+    // Upward hops: child -> parent
+    for (const nodeId of up) {
+      const node = this.nodes.get(nodeId)!;
+      const nextPoints: VersePoint[] = [];
+      for (const pt of currentPoints) {
+        const entry = node.forward.get(pointKey(pt));
+        if (entry) {
+          nextPoints.push(...entry.points);
+          observedKinds.add(entry.kind);
+          if (entry.note) notes.push(entry.note);
+        } else if (pt.part === undefined && node.forwardParts.has(basePointKey(pt))) {
+          for (const partEntry of node.forwardParts.get(basePointKey(pt))!) {
+            nextPoints.push(...partEntry.points);
+            observedKinds.add(partEntry.kind);
+            if (partEntry.note) notes.push(partEntry.note);
+          }
+        } else {
+          nextPoints.push(pt);
+        }
+      }
+      currentPoints = nextPoints;
+      if (node.parentId !== null) {
+        const hopSpans = coalescePoints(currentPoints);
+        hops.push({
+          from: nodeId,
+          to: node.parentId,
+          ref: hopSpans.map(formatSpan).join(", "),
+        });
+      }
+    }
+
+    // Downward hops: parent -> child
+    for (const nodeId of down) {
+      const node = this.nodes.get(nodeId)!;
+      const nextPoints: VersePoint[] = [];
+      for (const pt of currentPoints) {
+        const entry = node.inverse.get(pointKey(pt));
+        if (entry) {
+          nextPoints.push(...entry.points);
+          observedKinds.add(entry.kind);
+          if (entry.note) notes.push(entry.note);
+        } else if (pt.part === undefined && node.inverseParts.has(basePointKey(pt))) {
+          for (const partEntry of node.inverseParts.get(basePointKey(pt))!) {
+            nextPoints.push(...partEntry.points);
+            observedKinds.add(partEntry.kind);
+            if (partEntry.note) notes.push(partEntry.note);
+          }
+        } else {
+          nextPoints.push(pt);
+        }
+      }
+      currentPoints = nextPoints;
+      if (node.parentId !== null) {
+        const hopSpans = coalescePoints(currentPoints);
+        hops.push({
+          from: node.parentId,
+          to: nodeId,
+          ref: hopSpans.map(formatSpan).join(", "),
+        });
+      }
+    }
+
+    // Target canon check
+    if (currentPoints.every((pt) => !this.bookInNode(targetId, pt.book))) {
+      return {
+        source: sourceId,
+        sourceRef: normSrc,
+        target: targetId,
+        status: "absent_canon",
+        targets: [],
+        hops,
+        note: `Book ${currentPoints[0].book} is not present in ${targetId}.`,
+      };
+    }
+
+    // Target profile omissions and bridges
+    if (targetNode.profile !== null) {
+      const prof = targetNode.profile;
+      const omittedMatches: Omission[] = [];
+      for (const pt of currentPoints) {
+        const om = prof.omissions.get(formatPoint(pt));
+        if (om) omittedMatches.push(om);
+      }
+      if (omittedMatches.length > 0 && omittedMatches.length === currentPoints.length) {
+        const om = omittedMatches[0];
+        const fallback: FallbackAnchor | undefined = om.fallbackAnchor
+          ? {
+              ref: om.fallbackAnchor,
+              kind: "surrounding_context",
+              inFootnote: om.inFootnote,
+            }
+          : undefined;
+        const status: ResolutionStatus =
+          om.reason === "textual_variant" ? "absent_textual_variant" : "absent_canon";
+        return {
+          source: sourceId,
+          sourceRef: normSrc,
+          target: targetId,
+          status,
+          targets: [],
+          fallback,
+          hops,
+          note: om.note,
+        };
+      }
+
+      if (prof.bridges.length > 0) {
+        const bridgedSpans: VerseSpan[] = [];
+        const seenBridges = new Set<string>();
+        for (const pt of currentPoints) {
+          const matched = prof.bridges.find(
+            (br) =>
+              br.book === pt.book &&
+              br.startChapter === pt.chapter &&
+              br.endChapter === pt.chapter &&
+              br.startVerse <= pt.verse &&
+              pt.verse <= br.endVerse,
+          );
+          if (matched) {
+            observedKinds.add("merged");
+            const key = formatSpan(matched);
+            if (!seenBridges.has(key)) {
+              seenBridges.add(key);
+              bridgedSpans.push(matched);
+            }
+          } else {
+            bridgedSpans.push({
+              book: pt.book,
+              startChapter: pt.chapter,
+              startVerse: pt.verse,
+              endChapter: pt.chapter,
+              endVerse: pt.verse,
+              startPart: pt.part,
+              endPart: pt.part,
+            });
+          }
+        }
+        if (observedKinds.has("merged")) {
+          return {
+            source: sourceId,
+            sourceRef: normSrc,
+            target: targetId,
+            status: "merged",
+            targets: bridgedSpans.map(formatSpan),
+            hops,
+            note: notes[0],
+          };
+        }
+      }
+    }
+
+    const targetSpans = coalescePoints(currentPoints);
+    if (targetSpans.length === 0) {
+      return {
+        source: sourceId,
+        sourceRef: normSrc,
+        target: targetId,
+        status: "unmapped",
+        targets: [],
+        hops,
+      };
+    }
+
+    const uniqueTargetKeys = new Set(currentPoints.map(pointKey));
+    const formattedTargets = targetSpans.map(formatSpan);
+
+    let status: ResolutionStatus;
+    if (
+      observedKinds.has("partial") ||
+      targetSpans.some((s) => s.startPart !== undefined || s.endPart !== undefined)
+    ) {
+      status = "partial";
+    } else if (points.length === 1 && uniqueTargetKeys.size > 1) {
+      status = "split";
+    } else if (points.length > 1 && uniqueTargetKeys.size < points.length) {
+      status = "merged";
+    } else if (observedKinds.has("split")) {
+      status = "split";
+    } else if (observedKinds.has("merged")) {
+      status = "merged";
+    } else if (formattedTargets.length === 1 && formattedTargets[0] === normSrc) {
+      status = "exact";
+    } else {
+      status = "renumbered";
+    }
+
+    return {
+      source: sourceId,
+      sourceRef: normSrc,
+      target: targetId,
+      status,
+      targets: formattedTargets,
+      hops,
+      note: notes[0],
+    };
+  }
+}
