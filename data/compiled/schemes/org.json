@@ -8,6 +8,14 @@
       "name": "Copenhagen Alliance standard-mappings/org.json",
       "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/org.json",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "name": "Linkaverse patch (s3y-root.json): Copenhagen Alliance standard-mappings/org.json, checked 2026-12-01. maxVerses defines S3Y 1:1-67 and has no DAG book. All eight mappedVerses target DAG 3. See docs/audits/copenhagen-alliance-audit.md, org section.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (s3y-root.json): Linkaverse root representation: org has no parent coordinate space. These rows have no valid destination in the root. Child schemes retain their edition-specific mappings.",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {

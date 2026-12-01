@@ -29,6 +29,8 @@ Every scheme defines:
 - `partialVerses`: Verses divided into sub-verse parts.
 - `excludedVerses`: Verses absent from the scheme itself.
 
+The root uses standalone `S3Y 1:1-67` for the Song of the Three. Its book table has no `DAG` entry. Editions with the addition inside Daniel map into the root through their own scheme. Compilation requires an explicit disposition for upstream root rows that imply an outgoing edge. The raw audit retains all eight rows for comparison. [Root patch](../data/patches/org/s3y-root.json)
+
 ### Layer 2: Translation profiles (`spec/schemas/translation-profile.schema.json`)
 
 Real Bibles diverge from the seven schemes. A translation profile describes one specific edition (for example, `niv-2011`, `esv-2016`, `kjv-1769`, `syno-1876`, `rvr60`, `lut-2017`) using **only structural metadata** and **zero copyrighted text**:

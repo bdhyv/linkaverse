@@ -1,0 +1,34 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "s3y-root",
+  "cases": [
+    {
+      "id": "s3y-root.dag.3.54",
+      "category": "canon_deuterocanon",
+      "description": "Compiled vul rule projects the embedded addition into standalone org S3Y.",
+      "source": "vul",
+      "sourceRef": "DAG 3:54",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:33"
+        ]
+      }
+    },
+    {
+      "id": "s3y-root.dan.3.90",
+      "category": "canon_deuterocanon",
+      "description": "Compiled vul rule projects the embedded addition into standalone org S3Y.",
+      "source": "vul",
+      "sourceRef": "DAN 3:90",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:67"
+        ]
+      }
+    }
+  ]
+}
