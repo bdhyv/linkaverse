@@ -1,0 +1,187 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "psalms",
+  "description": "Psalm numbering shifts (9-10 merge, 114-115 merge, 116 split, 147 split), superscriptions, and sub-verse splits across org, eng, lxx, vul, rso, and rsc.",
+  "cases": [
+    {
+      "id": "psa.9.1.eng-to-lxx",
+      "category": "psalm_superscription",
+      "description": "Psalm 9 superscription shifts verse 1 in eng to verse 2 in lxx.",
+      "source": "eng",
+      "sourceRef": "PSA 9:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:2"] }
+    },
+    {
+      "id": "psa.10.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "LXX merges Hebrew Psalms 9 and 10, placing eng Psalm 10:1 at lxx Psalm 9:22.",
+      "source": "eng",
+      "sourceRef": "PSA 10:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+    },
+    {
+      "id": "psa.10.1.eng-to-rso",
+      "category": "psalm_numbering",
+      "description": "Russian Synodal Orthodox merges Psalms 9 and 10 like LXX.",
+      "source": "eng",
+      "sourceRef": "PSA 10:1",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+    },
+    {
+      "id": "psa.10.1.eng-to-rsc",
+      "category": "psalm_numbering",
+      "description": "Russian Synodal Canonical merges Psalms 9 and 10 after dedup patch.",
+      "source": "eng",
+      "sourceRef": "PSA 10:1",
+      "target": "rsc",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+    },
+    {
+      "id": "psa.11.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "From Psalm 11 onward, LXX/Vulgate/Synodal Psalm numbers are offset by -1.",
+      "source": "eng",
+      "sourceRef": "PSA 11:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 10:1"] }
+    },
+    {
+      "id": "psa.13.5.eng-to-org",
+      "category": "subverse",
+      "description": "English Psalm 13:5 maps to first half of Hebrew (org) 13:6.",
+      "source": "eng",
+      "sourceRef": "PSA 13:5",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 13:6a"] }
+    },
+    {
+      "id": "psa.13.6.eng-to-org",
+      "category": "subverse",
+      "description": "English Psalm 13:6 maps to second half of Hebrew (org) 13:6.",
+      "source": "eng",
+      "sourceRef": "PSA 13:6",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 13:6b"] }
+    },
+    {
+      "id": "psa.52.0.eng-to-org",
+      "category": "split_merge",
+      "description": "Psalm 52 two-verse superscription maps eng 52:0 to org 52:1-2.",
+      "source": "eng",
+      "sourceRef": "PSA 52:0",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 52:1-2"] }
+    },
+    {
+      "id": "psa.54.0.eng-to-org",
+      "category": "split_merge",
+      "description": "Psalm 54 two-verse superscription maps eng 54:0 to org 54:1-2.",
+      "source": "eng",
+      "sourceRef": "PSA 54:0",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 54:1-2"] }
+    },
+    {
+      "id": "psa.60.0.eng-to-org",
+      "category": "split_merge",
+      "description": "Psalm 60 two-verse superscription maps eng 60:0 to org 60:1-2.",
+      "source": "eng",
+      "sourceRef": "PSA 60:0",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 60:1-2"] }
+    },
+    {
+      "id": "psa.114.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Psalm 114 in eng begins merged Psalm 113 in LXX.",
+      "source": "eng",
+      "sourceRef": "PSA 114:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 113:1"] }
+    },
+    {
+      "id": "psa.115.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Psalm 115 in eng continues merged Psalm 113 at verse 9 in LXX.",
+      "source": "eng",
+      "sourceRef": "PSA 115:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 113:9"] }
+    },
+    {
+      "id": "psa.115.1.eng-to-rsc",
+      "category": "psalm_numbering",
+      "description": "Psalm 115:1 in eng maps to 113:9 in rsc after dedup patch.",
+      "source": "eng",
+      "sourceRef": "PSA 115:1",
+      "target": "rsc",
+      "expected": { "status": "renumbered", "targets": ["PSA 113:9"] }
+    },
+    {
+      "id": "psa.116.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "LXX splits Hebrew Psalm 116 into LXX 114 (vv. 1-9) and LXX 115 (vv. 10-19).",
+      "source": "eng",
+      "sourceRef": "PSA 116:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 114:1"] }
+    },
+    {
+      "id": "psa.116.10.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Second half of eng Psalm 116 starts LXX Psalm 115.",
+      "source": "eng",
+      "sourceRef": "PSA 116:10",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 115:0"] }
+    },
+    {
+      "id": "psa.147.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "LXX splits Hebrew Psalm 147 into LXX 146 (vv. 1-11) and LXX 147 (vv. 12-20).",
+      "source": "eng",
+      "sourceRef": "PSA 147:1",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 146:1"] }
+    },
+    {
+      "id": "psa.147.12.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Psalm 147:12 in eng begins LXX Psalm 147.",
+      "source": "eng",
+      "sourceRef": "PSA 147:12",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:0"] }
+    },
+    {
+      "id": "psa.148.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "After Psalm 147 splits, Psalms 148-150 realign identically across traditions.",
+      "source": "eng",
+      "sourceRef": "PSA 148:1",
+      "target": "lxx",
+      "expected": { "status": "exact", "targets": ["PSA 148:1"] }
+    },
+    {
+      "id": "psa.150.6.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Final verse of the Psalter aligns across eng and lxx.",
+      "source": "eng",
+      "sourceRef": "PSA 150:6",
+      "target": "lxx",
+      "expected": { "status": "exact", "targets": ["PSA 150:6"] }
+    },
+    {
+      "id": "psa.23.1.yvp-niv-to-yvp-nrt",
+      "category": "psalm_numbering",
+      "description": "Cross-translation profile resolution: NIV (eng) Psalm 23:1 to Russian NRT (rsc) Psalm 22:1.",
+      "source": "yvp-111-niv11",
+      "sourceRef": "PSA 23:1",
+      "target": "yvp-143-nrt",
+      "expected": { "status": "renumbered", "targets": ["PSA 22:1"] }
+    }
+  ]
+}

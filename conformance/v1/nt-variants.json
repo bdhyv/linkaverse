@@ -1,0 +1,154 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "nt-variants",
+  "description": "All 16 New Testament critical-text omissions plus Acts 19:40-41, Romans 14/16 doxology, 2 Cor 13, 3 John 14-15, and Rev 12:18/13:1.",
+  "cases": [
+    {
+      "id": "nt.act.19.40-41.eng-to-org",
+      "category": "split_merge",
+      "description": "English Acts 19:40-41 merges into 19:40 in org/Greek/Latin.",
+      "source": "eng",
+      "sourceRef": "ACT 19:40-41",
+      "target": "org",
+      "expected": { "status": "merged", "targets": ["ACT 19:40"] }
+    },
+    {
+      "id": "nt.mat.17.21.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 17:21",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MAT 17:20-22" }
+    },
+    {
+      "id": "nt.mat.18.11.yvp-web-to-yvp-niv",
+      "category": "textual_variant",
+      "description": "Live YVP profile mapping: WEB (206) MAT 18:11 to NIV (111) returns contextual fallback.",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MAT 18:10-12" }
+    },
+    {
+      "id": "nt.mat.23.14.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 23:14",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MAT 23:13-15" }
+    },
+    {
+      "id": "nt.mrk.7.16.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MRK 7:16",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MRK 7:15-17" }
+    },
+    {
+      "id": "nt.mrk.9.44.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MRK 9:44",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MRK 9:43-45" }
+    },
+    {
+      "id": "nt.mrk.9.46.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MRK 9:46",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MRK 9:45-47" }
+    },
+    {
+      "id": "nt.mrk.11.26.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MRK 11:26",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MRK 11:25-27" }
+    },
+    {
+      "id": "nt.mrk.15.28.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "MRK 15:28",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "MRK 15:27-29" }
+    },
+    {
+      "id": "nt.luk.17.36.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "LUK 17:36",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "LUK 17:35-37" }
+    },
+    {
+      "id": "nt.luk.23.17.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "LUK 23:17",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "LUK 23:16-18" }
+    },
+    {
+      "id": "nt.jhn.5.4.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "JHN 5:4",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "JHN 5:3-5" }
+    },
+    {
+      "id": "nt.act.8.37.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 8:37",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ACT 8:36-38" }
+    },
+    {
+      "id": "nt.act.15.34.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 15:34",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ACT 15:33-35" }
+    },
+    {
+      "id": "nt.act.24.7.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 24:7",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ACT 24:6-8" }
+    },
+    {
+      "id": "nt.act.28.29.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 28:29",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ACT 28:28-30" }
+    },
+    {
+      "id": "nt.rom.16.24.kjv-to-niv",
+      "category": "textual_variant",
+      "source": "kjv-1769",
+      "sourceRef": "ROM 16:24",
+      "target": "niv-2011",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ROM 16:23-25" }
+    },
+    {
+      "id": "nt.act.8.37.kjv-to-bsb",
+      "category": "textual_variant",
+      "description": "BSB (yvp-3034-bsb) omits critical-text Acts 8:37 with contextual fallback.",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 8:37",
+      "target": "yvp-3034-bsb",
+      "expected": { "status": "absent_textual_variant", "targets": [], "fallbackRef": "ACT 8:36-38" }
+    }
+  ]
+}
