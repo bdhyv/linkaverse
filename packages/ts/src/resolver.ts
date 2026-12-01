@@ -200,13 +200,12 @@ export class LinkaverseEngine {
         mergedMax[book] = [...chaps];
       }
       for (const [book, overrides] of Object.entries(profile.maxVerseOverrides)) {
-        if (book in mergedMax) {
-          for (const [chStr, mv] of Object.entries(overrides)) {
-            const ch = Number(chStr);
-            if (ch >= 1 && ch <= mergedMax[book].length) {
-              mergedMax[book][ch - 1] = mv;
-            }
-          }
+        const chapters = (mergedMax[book] ??= []);
+        for (const [chStr, mv] of Object.entries(overrides)) {
+          const ch = Number(chStr);
+          if (!Number.isSafeInteger(ch) || ch < 1) continue;
+          while (chapters.length < ch) chapters.push(0);
+          chapters[ch - 1] = mv;
         }
       }
       this.nodes.set(

@@ -240,11 +240,12 @@ export class LinkaverseBundleEngine {
       const mergedMax = {};
       for (const [book, chaps] of Object.entries(base.maxVerses)) mergedMax[book] = [...chaps];
       for (const [book, ov] of Object.entries(raw.mvo || {})) {
-        if (book in mergedMax) {
-          for (const [ch, mv] of Object.entries(ov)) {
-            const idx = Number(ch) - 1;
-            if (idx >= 0 && idx < mergedMax[book].length) mergedMax[book][idx] = Number(mv);
-          }
+        const chapters = (mergedMax[book] ??= []);
+        for (const [chStr, mv] of Object.entries(ov)) {
+          const ch = Number(chStr);
+          if (!Number.isSafeInteger(ch) || ch < 1) continue;
+          while (chapters.length < ch) chapters.push(0);
+          chapters[ch - 1] = Number(mv);
         }
       }
       let canonBooks = null;

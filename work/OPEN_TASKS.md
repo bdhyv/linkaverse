@@ -39,7 +39,7 @@ Remember: **zero copyrighted Scripture text.** Commit structural metadata only (
 - [x] **B5 (`syno-1876`):** [Russian Synodal 1876, 66-book edition](../docs/audits/syno-1876-profile.md), with checks for Romans and Psalm numbering.
 - [ ] **B6 (`lut-1912`):** German Luther 1912 (public domain) hybrid structural profile (verify against TVTMS German/Luther notes).
 - [x] **B7 (`rvr-1909`):** Spanish Reina-Valera 1909 structural profile from the [versioned USX release](../docs/audits/rvr-1909-profile.md).
-- [ ] **B8 (`lsg-1910`):** French Louis Segond 1910 (public domain) structural profile.
+- [x] **B8 (`lsg-1910`):** [Louis Segond 1910](../docs/audits/lsg-1910-profile.md), verified against Platform 93 and the eBible USFM.
 
 ## Track C: Conformance suite expansion (`conformance/v1/`)
 

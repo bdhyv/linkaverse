@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lsg-1910",
+  "abbreviation": "LSG",
+  "name": "Bible Segond 1910",
+  "language": "fr",
+  "externalIds": {
+    "youversion": 93
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "5": 26,
+      "6": 81,
+      "12": 40
+    },
+    "1KI": {
+      "4": 34,
+      "5": 18
+    },
+    "1SA": {
+      "20": 43,
+      "21": 15
+    },
+    "2CH": {
+      "1": 17,
+      "2": 18
+    },
+    "2KI": {
+      "11": 21,
+      "12": 21
+    },
+    "2SA": {
+      "18": 33,
+      "19": 43
+    },
+    "DAN": {
+      "3": 30,
+      "4": 37,
+      "5": 31,
+      "6": 28
+    },
+    "DEU": {
+      "12": 32,
+      "13": 18,
+      "22": 30,
+      "23": 25,
+      "28": 68,
+      "29": 29
+    },
+    "ECC": {
+      "11": 8,
+      "12": 16
+    },
+    "EXO": {
+      "21": 36,
+      "22": 31
+    },
+    "GEN": {
+      "31": 55,
+      "32": 32
+    },
+    "HOS": {
+      "13": 16,
+      "14": 9
+    },
+    "JER": {
+      "8": 22,
+      "9": 26
+    },
+    "JOB": {
+      "34": 36,
+      "38": 38,
+      "39": 38,
+      "40": 28,
+      "41": 25
+    },
+    "JOL": {
+      "2": 32,
+      "3": 21,
+      "4": 0
+    },
+    "MAL": {
+      "3": 18,
+      "4": 6
+    },
+    "MRK": {
+      "9": 51,
+      "10": 53
+    },
+    "NEH": {
+      "3": 32,
+      "4": 23,
+      "7": 73,
+      "9": 38,
+      "10": 39
+    },
+    "NUM": {
+      "16": 50,
+      "17": 13,
+      "25": 18
+    },
+    "ZEC": {
+      "1": 21,
+      "2": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "ECC 12:1-2",
+      "target": "ECC 11:9-10",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG moves org/eng ECC 11:9-10 to ECC 12:1-2."
+    },
+    {
+      "source": "ECC 12:3-16",
+      "target": "ECC 12:1-14",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG ECC 12:3-16 shifts +2 relative to org/eng ECC 12:1-14."
+    },
+    {
+      "source": "GEN 31:55",
+      "target": "GEN 32:1",
+      "kind": "renumber",
+      "note": "Verified against live YVP chapter blocks: LSG follows English chapter boundary at GEN 31:55 (org GEN 32:1)."
+    },
+    {
+      "source": "GEN 32:1-32",
+      "target": "GEN 32:2-33",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG GEN 32:1-32 shifts +1 relative to org GEN 32:2-33."
+    },
+    {
+      "source": "JOB 39:1-3",
+      "target": "JOB 38:39-41",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG opens Job 39 with org/eng JOB 38:39-41."
+    },
+    {
+      "source": "JOB 39:34-38",
+      "target": "JOB 40:1-5",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG closes Job 39 with org/eng JOB 40:1-5."
+    },
+    {
+      "source": "JOB 39:4-33",
+      "target": "JOB 39:1-30",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG JOB 39:4-33 aligns with org/eng JOB 39:1-30."
+    },
+    {
+      "source": "JOB 40:1-19",
+      "target": "JOB 40:6-24",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG JOB 40:1-19 aligns with org/eng JOB 40:6-24."
+    },
+    {
+      "source": "JOB 40:20-27",
+      "target": "JOB 40:25-32",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG JOB 40:20-27 aligns with org JOB 40:25-32 (eng JOB 41:1-8)."
+    },
+    {
+      "source": "JOB 40:28",
+      "target": "JOB 41:1",
+      "kind": "renumber",
+      "note": "Verified against live YVP chapter blocks: LSG JOB 40:28 aligns with org JOB 41:1 (eng JOB 41:9)."
+    },
+    {
+      "source": "JOB 41:1-25",
+      "target": "JOB 41:2-26",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG JOB 41:1-25 aligns with org JOB 41:2-26 (eng JOB 41:10-34)."
+    },
+    {
+      "source": "MAL 4:1-6",
+      "target": "MAL 3:19-24",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG follows English 4-chapter Malachi boundary (MAL 4:1-6 = org MAL 3:19-24)."
+    },
+    {
+      "source": "MRK 10:52",
+      "target": "MRK 10:52a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 10:52 across 10:52 and 10:53."
+    },
+    {
+      "source": "MRK 10:53",
+      "target": "MRK 10:52b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 10:53 is the second half of org MRK 10:52."
+    },
+    {
+      "source": "MRK 9:43",
+      "target": "MRK 9:43a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:43 across 9:43 and 9:44 while omitting the TR verse 44."
+    },
+    {
+      "source": "MRK 9:44",
+      "target": "MRK 9:43b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:44 is the second half of org MRK 9:43 (not the omitted TR variant)."
+    },
+    {
+      "source": "MRK 9:45",
+      "target": "MRK 9:45a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:45 across 9:45 and 9:46 while omitting the TR verse 46."
+    },
+    {
+      "source": "MRK 9:46",
+      "target": "MRK 9:45b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:46 is the second half of org MRK 9:45 (not the omitted TR variant)."
+    },
+    {
+      "source": "MRK 9:50",
+      "target": "MRK 9:50a",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG splits org MRK 9:50 across 9:50 and 9:51."
+    },
+    {
+      "source": "MRK 9:51",
+      "target": "MRK 9:50b",
+      "kind": "partial",
+      "note": "Verified against live YVP chapter blocks: LSG MRK 9:51 is the second half of org MRK 9:50."
+    },
+    {
+      "source": "NEH 10:1-39",
+      "target": "NEH 10:2-40",
+      "kind": "parallel_range",
+      "note": "Verified against live YVP chapter blocks: LSG NEH 10:1-39 aligns with org NEH 10:2-40 (eng NEH 10:1-39)."
+    },
+    {
+      "source": "NEH 9:38",
+      "target": "NEH 10:1",
+      "kind": "renumber",
+      "note": "Verified against live YVP chapter blocks: LSG NEH 9:38 aligns with org NEH 10:1 (eng NEH 9:38)."
+    }
+  ],
+  "fingerprint": "sha256:f431f93a43b3d9b748b036cad8c1d458b378aeec743e85e731dc0de88f75efca",
+  "editionYear": 1910
+}
