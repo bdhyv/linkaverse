@@ -1,18 +1,18 @@
 # YVP profile benchmark
 
-Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 67,497 of 280,510 probes.
+Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 67,567 of 280,564 probes.
 
 | Probe | Tested | Changed |
 |---|---:|---:|
-| range | 63,597 | 32,801 |
-| point | 216,913 | 34,696 |
-| bridge | 44,815 | 44,815 |
-| chapterMaximum | 219,576 | 6,563 |
+| range | 63,609 | 32,820 |
+| point | 216,955 | 34,747 |
+| bridge | 44,836 | 44,836 |
+| chapterMaximum | 219,562 | 6,565 |
 | chapterShiftMapping | 4,549 | 4,549 |
-| mapping | 19,705 | 19,705 |
+| mapping | 19,754 | 19,754 |
 | omission | 1,586 | 1,586 |
 
-The edition-aware arm caught 793 recorded omissions. 18,450 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.
+The edition-aware arm caught 793 recorded omissions. 18,462 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.
 
 Each probe is unique per edition, direction and reference. Trigger rows overlap. Both arms use the edition’s base as the reference system. Each probe compares base-only resolution with a single profile hop in the relevant direction. The corpus contains every recorded bridge, omission, mapping and chapter-count difference, their component points and ranges around their boundaries. Changes measure resolver behavior against checked-in structure. Text alignment requires independent witness verification.
 

@@ -117,7 +117,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": []
         },
         {
@@ -634,7 +634,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         },
         {
@@ -733,7 +733,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": []
         },
         {
@@ -799,7 +799,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": []
         },
         {
@@ -832,7 +832,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 12,
           "sampleOverrides": []
         },
         {
@@ -920,7 +920,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         },
         {
@@ -953,7 +953,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 10,
           "sampleOverrides": []
         },
         {
@@ -1019,7 +1019,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": []
         },
         {
@@ -1283,7 +1283,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 10,
           "sampleOverrides": []
         },
         {
@@ -1473,7 +1473,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -1577,7 +1577,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -1629,7 +1629,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 14,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -1668,7 +1668,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -1941,7 +1941,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -2215,7 +2215,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 7,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -2241,7 +2241,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -2267,7 +2267,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -2397,7 +2397,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -2436,7 +2436,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -2449,7 +2449,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -3228,7 +3228,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CO 5=12"
           ]
@@ -3358,7 +3358,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 11,
           "sampleOverrides": [
             "1CO 5=12"
           ]
@@ -3397,7 +3397,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 7,
           "sampleOverrides": [
             "1CO 5=12"
           ]
@@ -4149,7 +4149,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13"
@@ -4284,7 +4284,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         },
         {
@@ -4416,7 +4416,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         }
       ]
@@ -4483,7 +4483,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         },
         {
@@ -5272,7 +5272,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 9,
           "sampleOverrides": [
             "2CO 13=13",
             "REV 12=17"
@@ -5841,7 +5841,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13",
@@ -6011,7 +6011,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16"
@@ -6381,7 +6381,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": [
             "MRK 16=22"
           ]
@@ -6488,7 +6488,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": []
         },
         {
@@ -6499,7 +6499,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": []
         },
         {
@@ -6630,7 +6630,7 @@
           "baseScheme": "org",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12"
           ]
@@ -6782,7 +6782,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "HEB 6=19"
           ]
@@ -6866,7 +6866,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -7001,7 +7001,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         },
         {
@@ -7534,7 +7534,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "2TH 2=16",
             "3JN 1=14",
@@ -7777,7 +7777,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "2CO 13=13",
             "JUD 1=24"
@@ -7869,7 +7869,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 13,
-          "omissionCount": 0,
+          "omissionCount": 6,
           "sampleOverrides": [
             "1CO 5=12",
             "1TI 6=20",
@@ -9027,7 +9027,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 11,
           "sampleOverrides": [
             "ROM 8=38"
           ]
@@ -9864,7 +9864,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "3JN 1=14",
             "REV 12=17",
@@ -9880,7 +9880,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "3JN 1=14",
             "REV 12=17",
@@ -10270,7 +10270,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": []
         }
       ]
@@ -11671,7 +11671,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -12573,7 +12573,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -12834,7 +12834,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 14,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "1CO 3=21",
             "1CO 5=12",
@@ -12904,7 +12904,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 7,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16",
@@ -13074,7 +13074,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 7,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13",
@@ -13106,7 +13106,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13"
@@ -14057,7 +14057,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 13,
-          "omissionCount": 0,
+          "omissionCount": 7,
           "sampleOverrides": [
             "1CO 5=12",
             "1TH 2=19",
@@ -14987,7 +14987,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1TH 1=9",
             "LUK 11=53"
@@ -15088,7 +15088,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16",
@@ -15153,7 +15153,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 111,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "PSA 1=0",
             "PSA 3=0",
@@ -15460,7 +15460,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 12,
-          "omissionCount": 0,
+          "omissionCount": 6,
           "sampleOverrides": [
             "1CO 5=12",
             "1TI 5=22",
@@ -16061,7 +16061,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": []
         }
       ]
@@ -16158,7 +16158,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 7,
-          "omissionCount": 0,
+          "omissionCount": 12,
           "sampleOverrides": [
             "GEN 17=26",
             "GEN 20=17",
@@ -16301,7 +16301,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 11,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "2TH 2=16",
             "2TI 2=25",
@@ -16413,7 +16413,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 9,
           "sampleOverrides": [
             "1CO 5=12",
             "EPH 2=21",
@@ -16514,7 +16514,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 5,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13",
@@ -16867,7 +16867,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 66,
-          "omissionCount": 0,
+          "omissionCount": 9,
           "sampleOverrides": [
             "ACT 20=37",
             "EXO 2=15",
@@ -16967,7 +16967,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 45,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CO 5=12",
             "1SA 22=0",
@@ -17413,7 +17413,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "1CO 10=32",
             "HEB 6=19",
@@ -17518,7 +17518,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1JN 4=20",
             "2CO 13=13",
@@ -17594,7 +17594,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 23,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12",
             "1CO 16=23",
@@ -17764,7 +17764,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "GEN 20=17",
             "GEN 36=40"
@@ -17856,7 +17856,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16",
@@ -18516,7 +18516,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": [
             "1CO 5=12",
             "MAT 7=28",
@@ -18969,7 +18969,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 24,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 3=17",
@@ -19544,7 +19544,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 11,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": [
             "2TH 2=16",
             "EXO 21=0",
@@ -19770,7 +19770,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "2CO 13=13"
           ]
@@ -20929,7 +20929,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 103,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "ACT 1=11",
             "GEN 1=0",
@@ -21399,7 +21399,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13",
@@ -21520,7 +21520,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": []
         }
       ]
@@ -21852,7 +21852,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12",
             "1CO 6=19",
@@ -22010,7 +22010,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 88,
-          "omissionCount": 0,
+          "omissionCount": 12,
           "sampleOverrides": [
             "1SA 2=26",
             "1SA 4=18",
@@ -22194,7 +22194,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 10,
           "sampleOverrides": [
             "2CO 13=13",
             "2TH 2=16",
@@ -22867,7 +22867,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -23271,7 +23271,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "REV 12=17",
             "ROM 14=26",
@@ -23534,7 +23534,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 14,
           "sampleOverrides": [
             "1CO 5=12",
             "HEB 6=19",
@@ -24351,7 +24351,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 639,
-          "omissionCount": 0,
+          "omissionCount": 12,
           "sampleOverrides": [
             "1CO 1=31",
             "1CO 2=16",
@@ -24495,7 +24495,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "3JN 1=14",
             "ACT 27=43",
@@ -24546,7 +24546,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 5,
           "sampleOverrides": []
         }
       ]
@@ -24599,7 +24599,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 6,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16",
@@ -24847,7 +24847,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 17,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "1CO 5=12",
             "1TH 1=9",
@@ -24956,7 +24956,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "JUD 1=24",
             "MRK 5=42",
@@ -25045,7 +25045,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": []
         }
       ]
@@ -25163,7 +25163,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 8,
           "sampleOverrides": [
             "1CO 5=12",
             "2CO 13=13",
@@ -25395,7 +25395,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "2CO 13=13",
             "REV 12=17"
@@ -25575,7 +25575,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 10,
           "sampleOverrides": []
         }
       ]
@@ -25802,7 +25802,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "ROM 8=38"
           ]
@@ -26199,7 +26199,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": []
         }
       ]
@@ -26633,7 +26633,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 5,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "2CO 13=13",
             "ACT 2=46",
@@ -26754,7 +26754,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": []
         }
       ]
@@ -27369,7 +27369,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "1CO 2=15"
           ]
@@ -27398,7 +27398,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 6,
           "sampleOverrides": [
             "ACT 23=48",
             "JHN 7=52",
@@ -29789,7 +29789,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 9,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "3JN 1=14",
             "ACT 7=57",
@@ -31249,7 +31249,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CO 5=12",
             "REV 12=17",
@@ -31921,12 +31921,12 @@
     },
     {
       "clusterId": "cluster-767",
-      "fingerprint": "sha256:17d9139940e4ed2e4a9b26fc494bc0430ce21b317a1683928f49674f1d7c762b",
+      "fingerprint": "sha256:79bb18500af25a3d82c97886fb9335d0ee8fe8f5cf8612f7e7c5121de36037b5",
       "representative": "yvp-83-jcb",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "protestant_66",
-      "overrideCount": 100,
+      "overrideCount": 99,
       "sampleOverrides": [
         "1CH 1=51",
         "1CH 6=80",
@@ -31945,7 +31945,7 @@
           "language": "ja",
           "baseScheme": "eng",
           "canonType": "protestant_66",
-          "overrideCount": 100,
+          "overrideCount": 99,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=51",
@@ -32121,7 +32121,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 27,
-          "omissionCount": 0,
+          "omissionCount": 3,
           "sampleOverrides": [
             "1CO 1=30",
             "1CO 3=21",
@@ -32822,7 +32822,7 @@
           "baseScheme": "eng",
           "canonType": "nt_only",
           "overrideCount": 3,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "3JN 1=14",
             "ACT 4=36",
@@ -34935,7 +34935,7 @@
           "baseScheme": "org",
           "canonType": "nt_only",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CO 5=12",
             "2TH 2=16"
@@ -36171,12 +36171,12 @@
     },
     {
       "clusterId": "cluster-895",
-      "fingerprint": "sha256:8a747f8163d80845119fd4a537aeb040b3d4acae6b7b0c42554579de773d8cf8",
+      "fingerprint": "sha256:cc7513a6f64ac5100b2216e0e7a99f6342679e41c8c0cdf3dca57c0c2eeaf51f",
       "representative": "yvp-75-htb",
       "memberCount": 1,
       "baseScheme": "org",
       "canonType": "protestant_66",
-      "overrideCount": 124,
+      "overrideCount": 123,
       "sampleOverrides": [
         "1CH 1=51",
         "1CH 4=42",
@@ -36195,7 +36195,7 @@
           "language": "nl",
           "baseScheme": "org",
           "canonType": "protestant_66",
-          "overrideCount": 124,
+          "overrideCount": 123,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=51",
