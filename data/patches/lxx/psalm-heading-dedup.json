@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "psalm-heading-dedup",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md)",
+    "STEPBible TVTMS (CC BY 4.0): removes four verse-0 heading rules that collide with verse-1 boundaries of Psalms 10, 115, 116, and 147"
+  ],
+  "remove": [
+    "PSA 9:22",
+    "PSA 113:9",
+    "PSA 115:0",
+    "PSA 147:0"
+  ],
+  "add": []
+}

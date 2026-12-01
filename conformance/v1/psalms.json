@@ -132,11 +132,11 @@
     {
       "id": "psa.116.10.eng-to-lxx",
       "category": "psalm_numbering",
-      "description": "Second half of eng Psalm 116 starts LXX Psalm 115.",
+      "description": "Second half of eng Psalm 116 starts LXX Psalm 115 at verse 1.",
       "source": "eng",
       "sourceRef": "PSA 116:10",
       "target": "lxx",
-      "expected": { "status": "renumbered", "targets": ["PSA 115:0"] }
+      "expected": { "status": "renumbered", "targets": ["PSA 115:1"] }
     },
     {
       "id": "psa.147.1.eng-to-lxx",
@@ -150,11 +150,11 @@
     {
       "id": "psa.147.12.eng-to-lxx",
       "category": "psalm_numbering",
-      "description": "Psalm 147:12 in eng begins LXX Psalm 147.",
+      "description": "Psalm 147:12 in eng begins LXX Psalm 147 at verse 1.",
       "source": "eng",
       "sourceRef": "PSA 147:12",
       "target": "lxx",
-      "expected": { "status": "renumbered", "targets": ["PSA 147:0"] }
+      "expected": { "status": "renumbered", "targets": ["PSA 147:1"] }
     },
     {
       "id": "psa.148.1.eng-to-lxx",

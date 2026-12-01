@@ -393,6 +393,12 @@ class LinkaverseEngine:
                     hops=tuple(hops),
                     note=om.note,
                 )
+            if omitted_matches:
+                omitted_refs = {om.ref for om in omitted_matches}
+                current_points = [pt for pt in current_points if pt.format() not in omitted_refs]
+                observed_kinds.add("partial")
+                if omitted_matches[0].note:
+                    notes.append(omitted_matches[0].note)
 
             # Bridges
             if prof.bridges:

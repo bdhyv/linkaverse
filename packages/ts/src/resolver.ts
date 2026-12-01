@@ -473,6 +473,14 @@ export class LinkaverseEngine {
           note: om.note,
         };
       }
+      if (omittedMatches.length > 0) {
+        const omittedRefs = new Set(omittedMatches.map((om) => om.ref));
+        currentPoints = currentPoints.filter((pt) => !omittedRefs.has(formatPoint(pt)));
+        observedKinds.add("partial");
+        if (omittedMatches[0].note) {
+          notes.push(omittedMatches[0].note);
+        }
+      }
 
       if (prof.bridges.length > 0) {
         const bridgedSpans: VerseSpan[] = [];

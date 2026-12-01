@@ -12,6 +12,14 @@
     {
       "name": "Linkaverse patch (daniel-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): removes conflicting DAG 4:1-2 and out-of-bounds duplicate DAG 5:1-31 (maxVerses for DAG 5 and DAN 5 are both 30)",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0): removes four verse-0 heading rules that collide with verse-1 boundaries of Psalms 10, 115, 116, and 147",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -2030,12 +2038,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 9:22",
-      "target": "PSA 10:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 9:22-39",
       "target": "PSA 10:1-18",
       "kind": "parallel_range",
@@ -2666,12 +2668,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 113:9",
-      "target": "PSA 115:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 113:9-26",
       "target": "PSA 115:1-18",
       "kind": "parallel_range",
@@ -2681,12 +2677,6 @@
       "source": "PSA 114:0-9",
       "target": "PSA 116:0-9",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 115:0",
-      "target": "PSA 116:10",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -2879,12 +2869,6 @@
       "source": "PSA 146:0-11",
       "target": "PSA 147:0-11",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 147:0",
-      "target": "PSA 147:12",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {

@@ -1,0 +1,259 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "ranges-and-bridges",
+  "description": "Cross-chapter ranges, full Psalm range merges and splits, partial-omission ranges, and multi-hop profile-to-profile spans.",
+  "cases": [
+    {
+      "id": "range.mal.3-18-4-6.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Cross-chapter Malachi 3:18-4:6 in English coalesces into a single chapter span in Hebrew.",
+      "source": "eng",
+      "sourceRef": "MAL 3:18-4:6",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["MAL 3:18-24"] }
+    },
+    {
+      "id": "range.mal.3-18-24.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Single-chapter Malachi 3:18-24 in Hebrew splits across Malachi 3 and 4 in English.",
+      "source": "org",
+      "sourceRef": "MAL 3:18-24",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["MAL 3:18", "MAL 4:1-6"] }
+    },
+    {
+      "id": "range.gen.31-55-32-2.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Genesis 31:55-32:2 in English coalesces to Genesis 32:1-3 in Hebrew.",
+      "source": "eng",
+      "sourceRef": "GEN 31:55-32:2",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["GEN 32:1-3"] }
+    },
+    {
+      "id": "range.gen.32-1-3.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Genesis 32:1-3 in Hebrew expands across the chapter break into Genesis 31:55 and 32:1-2 in English.",
+      "source": "org",
+      "sourceRef": "GEN 32:1-3",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["GEN 31:55", "GEN 32:1-2"] }
+    },
+    {
+      "id": "range.jol.2-28-32.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Joel 2:28-32 in English maps to Joel 3:1-5 in Hebrew.",
+      "source": "eng",
+      "sourceRef": "JOL 2:28-32",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["JOL 3:1-5"] }
+    },
+    {
+      "id": "range.jol.3-1-5.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Joel 3:1-5 in Hebrew maps back to Joel 2:28-32 in English.",
+      "source": "org",
+      "sourceRef": "JOL 3:1-5",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOL 2:28-32"] }
+    },
+    {
+      "id": "range.dan.3-30-4-3.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Daniel 3:30-4:3 in English maps to Daniel 3:30-33 in Aramaic/Hebrew.",
+      "source": "eng",
+      "sourceRef": "DAN 3:30-4:3",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["DAN 3:30-33"] }
+    },
+    {
+      "id": "range.dan.3-30-33.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Daniel 3:30-33 in Hebrew splits into Daniel 3:30 and 4:1-3 in English.",
+      "source": "org",
+      "sourceRef": "DAN 3:30-33",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["DAN 3:30", "DAN 4:1-3"] }
+    },
+    {
+      "id": "range.jon.1-17-2-1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Jonah 1:17-2:1 in English coalesces into Jonah 2:1-2 in Hebrew.",
+      "source": "eng",
+      "sourceRef": "JON 1:17-2:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["JON 2:1-2"] }
+    },
+    {
+      "id": "range.jon.2-1-2.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Jonah 2:1-2 in Hebrew splits across Jonah 1:17 and 2:1 in English.",
+      "source": "org",
+      "sourceRef": "JON 2:1-2",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JON 1:17", "JON 2:1"] }
+    },
+    {
+      "id": "range.hos.1-10-2-1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Hosea 1:10-2:1 in English maps to Hosea 2:1-3 in Hebrew.",
+      "source": "eng",
+      "sourceRef": "HOS 1:10-2:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["HOS 2:1-3"] }
+    },
+    {
+      "id": "range.hos.2-1-3.org-to-eng",
+      "category": "chapter_boundary",
+      "description": "Hosea 2:1-3 in Hebrew splits into Hosea 1:10-11 and 2:1 in English.",
+      "source": "org",
+      "sourceRef": "HOS 2:1-3",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["HOS 1:10-11", "HOS 2:1"] }
+    },
+    {
+      "id": "range.psa.9-1-20.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 9:1-20 maps to LXX Psalm 9:2-21.",
+      "source": "eng",
+      "sourceRef": "PSA 9:1-20",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:2-21"] }
+    },
+    {
+      "id": "range.psa.10-1-18.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 10:1-18 merges into the second half of LXX Psalm 9 (9:22-39).",
+      "source": "eng",
+      "sourceRef": "PSA 10:1-18",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 9:22-39"] }
+    },
+    {
+      "id": "range.psa.9-22-39.lxx-to-eng",
+      "category": "psalm_numbering",
+      "description": "LXX Psalm 9:22-39 round-trips cleanly back to English Psalm 10:1-18 without verse-0 collision.",
+      "source": "lxx",
+      "sourceRef": "PSA 9:22-39",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["PSA 10:1-18"] }
+    },
+    {
+      "id": "range.psa.9-22-39.vul-to-eng",
+      "category": "psalm_numbering",
+      "description": "Vulgate Psalm 9:22-39 round-trips cleanly back to English Psalm 10:1-18.",
+      "source": "vul",
+      "sourceRef": "PSA 9:22-39",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["PSA 10:1-18"] }
+    },
+    {
+      "id": "range.psa.114-1-8.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 114:1-8 maps to LXX Psalm 113:1-8.",
+      "source": "eng",
+      "sourceRef": "PSA 114:1-8",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 113:1-8"] }
+    },
+    {
+      "id": "range.psa.115-1-18.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 115:1-18 maps cleanly to LXX Psalm 113:9-26.",
+      "source": "eng",
+      "sourceRef": "PSA 115:1-18",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 113:9-26"] }
+    },
+    {
+      "id": "range.psa.113-9-26.lxx-to-eng",
+      "category": "psalm_numbering",
+      "description": "LXX Psalm 113:9-26 round-trips cleanly back to English Psalm 115:1-18.",
+      "source": "lxx",
+      "sourceRef": "PSA 113:9-26",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["PSA 115:1-18"] }
+    },
+    {
+      "id": "range.psa.116-10-19.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 116:10-19 maps cleanly to LXX Psalm 115:1-10 without verse-0 collision.",
+      "source": "eng",
+      "sourceRef": "PSA 116:10-19",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 115:1-10"] }
+    },
+    {
+      "id": "range.psa.147-12-20.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "English Psalm 147:12-20 maps cleanly to LXX Psalm 147:1-9 without verse-0 collision.",
+      "source": "eng",
+      "sourceRef": "PSA 147:12-20",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:1-9"] }
+    },
+    {
+      "id": "range.partial-omission.mat.17-20-22.kjv-to-niv",
+      "category": "textual_variant",
+      "description": "A KJV range enclosing an omitted critical-text verse (MAT 17:21) resolves partially in NIV with the omitted verse excluded.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 17:20-22",
+      "target": "niv-2011",
+      "expected": { "status": "partial", "targets": ["MAT 17:20", "MAT 17:22"] }
+    },
+    {
+      "id": "range.partial-omission.jhn.5-3-5.kjv-to-niv",
+      "category": "textual_variant",
+      "description": "KJV John 5:3-5 resolves partially in NIV because verse 4 is omitted from body text.",
+      "source": "kjv-1769",
+      "sourceRef": "JHN 5:3-5",
+      "target": "niv-2011",
+      "expected": { "status": "partial", "targets": ["JHN 5:3", "JHN 5:5"] }
+    },
+    {
+      "id": "range.partial-omission.act.8-36-38.kjv-to-niv",
+      "category": "textual_variant",
+      "description": "KJV Acts 8:36-38 resolves partially in NIV because verse 37 is omitted from body text.",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 8:36-38",
+      "target": "niv-2011",
+      "expected": { "status": "partial", "targets": ["ACT 8:36", "ACT 8:38"] }
+    },
+    {
+      "id": "range.multihop.psa.23-1-6.kjv-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Multi-hop range from KJV profile through eng and org to LXX maps Psalm 23:1-6 to Psalm 22:1-6.",
+      "source": "kjv-1769",
+      "sourceRef": "PSA 23:1-6",
+      "target": "lxx",
+      "expected": { "status": "renumbered", "targets": ["PSA 22:1-6"] }
+    },
+    {
+      "id": "range.multihop.psa.23-1-6.niv-to-vul",
+      "category": "psalm_numbering",
+      "description": "Multi-hop range from NIV profile to Vulgate maps Psalm 23:1-6 to Psalm 22:1-6.",
+      "source": "niv-2011",
+      "sourceRef": "PSA 23:1-6",
+      "target": "vul",
+      "expected": { "status": "renumbered", "targets": ["PSA 22:1-6"] }
+    },
+    {
+      "id": "range.multihop.psa.23-1-6.yvp-niv-to-yvp-nrt",
+      "category": "psalm_numbering",
+      "description": "Profile-to-profile resolution across live YouVersion Platform profiles (NIV11 to Russian NRT) shifts Psalm 23:1-6 to Psalm 22:1-6.",
+      "source": "yvp-111-niv11",
+      "sourceRef": "PSA 23:1-6",
+      "target": "yvp-143-nrt",
+      "expected": { "status": "renumbered", "targets": ["PSA 22:1-6"] }
+    },
+    {
+      "id": "range.multihop.mal.4-1-6.yvp-niv-to-yvp-nrt",
+      "category": "chapter_boundary",
+      "description": "Profile-to-profile resolution from English NIV11 to Russian NRT maps Malachi 4:1-6 cleanly.",
+      "source": "yvp-111-niv11",
+      "sourceRef": "MAL 4:1-6",
+      "target": "yvp-143-nrt",
+      "expected": { "status": "exact", "targets": ["MAL 4:1-6"] }
+    }
+  ]
+}
