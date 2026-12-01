@@ -17,6 +17,8 @@ Set `YVP_APP_KEY` in your environment (free at https://platform.youversion.com) 
 - [x] **Y5 (Long-tail Wycliffe / TWFTW / Seed Company / Pioneer fingerprint sweep):** Extracted all **1,475 / 1,479** accessible indexed YouVersion Platform Bibles across the entire catalog (4 unextractable: `15:Bible21` and `76:HPB` return HTTP 403; `24:HD` and `3621:bho` return 0 indexed books), clustered into 908 distinct SHA-256 fingerprints (`docs/audits/yvp-fingerprint-clusters.md`), and live-probed critical-text NT omissions and in-chapter NT verse bridges across **100% of all 1,438 NT-bearing profiles** ([full-Bible audit](../docs/audits/yvp-full-bible-omissions.md) + [NT-only/partial-NT audit](../docs/audits/yvp-nt-catalog-omissions.md): 752 newly verified omissions + 8,119 newly verified NT verse bridges).
 - [x] **Y6 (Batch runner & fingerprint clusterer):** Built `tools/yvp/batch_extract.py` and `tools/yvp/cluster_fingerprints.py` (strictly validated deterministic JSON worklist by default, plus `--markdown-out` / `--json-out` audit reports), extracted 123 YVP profiles into 71 distinct SHA-256 structural clusters (`docs/audits/yvp-fingerprint-clusters.md`).
 
+[Five additional Y1–Y4 chapter checks](../docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md) cover Dutch and Japanese Deuteronomy 34, Japanese Ecclesiastes 1, and CPDV Psalms 15 and 92.
+
 ## Track A: Curated upstream patches (`data/patches/`)
 
 Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audit.md` as your source of truth. One topic per patch file, with citations and provenance tier. After adding a patch, run `python3 tools/compile_schemes.py` and add matching test vectors to `conformance/v1/`.

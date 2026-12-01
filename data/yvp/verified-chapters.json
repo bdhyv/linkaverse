@@ -9,6 +9,20 @@
   {
     "profile": "yvp-42-cpdv",
     "book": "PSA",
+    "chapter": 15,
+    "chapterSignature": "1853fe347880f04b12f5d24c9524e5e4e046175a95b596a250e288c601dd785a",
+    "evidence": "docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md"
+  },
+  {
+    "profile": "yvp-42-cpdv",
+    "book": "PSA",
+    "chapter": 92,
+    "chapterSignature": "422cee9776bc6bfaacf4a86193df9b2485b921fa40f81ff6670985a0cfafdf7f",
+    "evidence": "docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md"
+  },
+  {
+    "profile": "yvp-42-cpdv",
+    "book": "PSA",
     "chapter": 125,
     "chapterSignature": "75969ecf32da08b86ea521e7b49db2cfa25c3d13a02ffeeb2179909bc2798c1f",
     "evidence": "docs/audits/yvp-ezekiel-isaiah-psalm125.md"
@@ -19,6 +33,13 @@
     "chapter": 29,
     "chapterSignature": "d77a792e84dcb4a4bfc2a4f165b70a2ee4312212543c9054018480274d38cec7",
     "evidence": "docs/audits/yvp-42-sirach-29.md"
+  },
+  {
+    "profile": "yvp-75-htb",
+    "book": "DEU",
+    "chapter": 34,
+    "chapterSignature": "377af1169f96242342769fd0b8e75117d8947f9689f1e35752861ed5d30411f7",
+    "evidence": "docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md"
   },
   {
     "profile": "yvp-75-htb",
@@ -47,6 +68,20 @@
     "chapter": 147,
     "chapterSignature": "9cca83f75af77809776ff02da10672020e7521aeb04a8bad31eccc54bb947b2f",
     "evidence": "docs/audits/yvp-823-psalm-147.md"
+  },
+  {
+    "profile": "yvp-83-jcb",
+    "book": "DEU",
+    "chapter": 34,
+    "chapterSignature": "b5f393101fc96fbd1423264bde36b151a3e3774cbf4dd350187e58b3259829ad",
+    "evidence": "docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md"
+  },
+  {
+    "profile": "yvp-83-jcb",
+    "book": "ECC",
+    "chapter": 1,
+    "chapterSignature": "2885f99afc460720b12916cd7293cfa983b65e6240492f8b169da7a7e12ea7bc",
+    "evidence": "docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md"
   },
   {
     "profile": "yvp-83-jcb",
