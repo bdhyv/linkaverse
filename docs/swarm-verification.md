@@ -1,0 +1,96 @@
+# Swarm verification architecture
+
+This document defines how Linkaverse uses coordinated LLM agents to verify and discover verse-to-verse mappings across Bible translations without hallucination, copyright violations, or merge chaos.
+
+## Why swarming works here, and where naive swarming fails
+
+Historical versification tables went unvalidated for decades because manual review does not scale. There are roughly 31,102 verses per Bible, around 40 documented historical traditions, and over a thousand open-licensed translations in hundreds of languages.
+
+Comparing two actual verses of text side-by-side to determine whether verse `X` in Translation A covers the same clauses as verse `Y` in Anchor B is a cross-lingual semantic alignment task that modern LLMs perform accurately.
+
+Naive brute-force swarming still fails in four predictable ways:
+
+1. **Wasted work.** Over 90% of chapters in most Bibles have identical verse counts and zero known divergence history. Running LLMs over all 31,102 verses per translation burns tokens on trivial chapters.
+2. **Hallucination from memory.** Asking an LLM "what is Psalm 51:1 in Russian Synodal?" without supplying the texts produces plausible wrong answers.
+3. **Copyright exposure.** Sending copyrighted Bible texts to external LLM APIs violates publisher agreements.
+4. **Silent corruption.** A single unverified model run can drop a verse, invent a verse number, or misclassify a subtle clause split.
+
+Linkaverse solves all four with a **deterministic-filter, text-grounded, dual-consensus** pipeline.
+
+## Pipeline overview
+
+```
+Open-licensed Bible (USFM / USX / plain verse table)
+    |
+    v
+[1. Deterministic Pre-Filter]  (zero LLM cost)
+    - Compare chapter maxVerses against org, eng, lxx, vul, rso, rsc
+    - Identify verse bridges (\v 1-2), skipped verse numbers, and verse 0 titles
+    - Flag chapters where counts differ OR chapter is in the ~150 known divergence zones
+    |
+    +--> Clean chapters (~85-95%): accept via mechanical structure match (tier_0_mechanical)
+    |
+    v
+[2. Text-Grounded Swarm Workers]  (only flagged chapters, ~50-200 chapters per Bible)
+    - Input: full chapter text of Target + full chapter text of Anchor (org/BHS/SBLGNT or aligned gateway text)
+    - Worker A (Model Family 1) produces structured alignment JSON with text-boundary quotes
+    - Worker B (Model Family 2, blind to A) produces structured alignment JSON independently
+    |
+    v
+[3. Deterministic Adjudicator]  (zero LLM cost)
+    - Verify schema, bounds, full chapter coverage (no dropped verses), monotonicity checks
+    - Compare Worker A vs Worker B vs upstream .vrs / TVTMS
+    |
+    +--> Full agreement + invariants pass --> emit verified mapping (tier_1_llm_verified)
+    |
+    v
+[4. Escalation / Dispute Queue]
+    - Disagreements (sub-verse splits, LXX Jeremiah reorderings, dynamic-equivalence bridges)
+    - Run Judge Agent with original-language lexical evidence (Macula / TAHOT / BSB tables)
+    - If still unresolved, write atomic dispute file to data/disputes/ for human scholarly review
+```
+
+## Step 1: Deterministic pre-filter
+
+Before calling any LLM, a deterministic script inspects the target Bible's structure:
+
+- **Exact-match fast path.** If a chapter's verse count matches the candidate base scheme, has no bridged or missing verse numbers, and is not in the known divergence zone list (chapters where two traditions have the *same* verse count but shifted internal boundaries, such as certain Psalms or Exodus 20 / Deuteronomy 5), mark it `tier_0_mechanical` without LLM calls.
+- **Flagged chapters.** Queue a chapter for swarm verification if any of the following hold:
+  - Its max verse count differs from `org` or its candidate base scheme.
+  - It contains skipped verse numbers (potential critical-text omissions) or bridged markers (`\v 1-2`).
+  - It falls in the curated list of ~150 historically divergent chapters (Psalms 3-147, Exodus 8/20/22/36-39, Lev 5-6, Num 16-17/25/29-30, Deut 5/12/22-23/28-29, 1 Sam 20-21/23-24, 1 Kgs 4-5/22, 2 Kgs 11-12, 1 Chr 5-6/12, 2 Chr 1-2/13-14, Neh 3-4/7/9-10, Job 40-41, Isa 8-9/63-64, Jer 8-9/25-51, Ezek 20-21, Dan 3-6, Hos 1-2/11-14, Joel 2-4, Jon 1-2, Mic 4-5, Nah 1-2, Zech 1-2, Mal 3-4, 2 Cor 13, 3 John 1, Rev 12-13, the 16 NT critical-text verses, and Deuterocanon).
+
+For a typical 66-book Bible, this shrinks verification from 1,189 chapters (~31,102 verses) to roughly 100 to 200 chapters (~2,500 to 4,500 verses). At current API pricing, dual-model verification of an entire translation costs a few dollars or less.
+
+## Step 2: Text-grounded worker contract
+
+Every worker receives **only** the chapter text from the target open-licensed translation and the corresponding anchor text (plus adjacent boundary chapters when a chapter boundary shift is possible, such as Malachi 3-4 or Joel 2-4).
+
+Workers must:
+1. Map every verse in the target chapter to its exact counterpart(s) in the anchor (`exact`, `renumbered`, `split`, `merge`, `partial`, `absent_textual_variant`, `absent_canon`).
+2. Cite the opening and closing anchor words (short non-redistributed snippet used only in local verification logs, never committed to the repo) that justify any non-1:1 boundary.
+3. Explicitly report any verse present in one text and missing from the other, rather than stretching an adjacent verse to hide the gap.
+
+## Step 3: Deterministic adjudicator
+
+A Python validator checks every worker output before anything enters `data/` or `registry/`:
+
+- **Coverage invariant.** Every verse number present in the target chapter appears on the source side of the alignment; every verse number in the anchor chapter is either mapped or explicitly classified as omitted/moved to an adjacent chapter.
+- **Bounds invariant.** Zero invented chapter or verse numbers outside the actual input texts.
+- **Consensus check.** Worker A and Worker B must agree on both target coordinates and relation kinds. Any mismatch routes that chapter to the dispute queue instead of silently picking a winner.
+- **Upstream diff.** Compare the consensus alignment against Copenhagen Alliance `.json` and STEPBible TVTMS. Confirmations boost confidence; disagreements produce an explicit patch candidate or dispute record.
+
+## Legal and copyright boundary
+
+Swarm text verification runs **exclusively** on public-domain and openly licensed corpora, including:
+
+- **Original-language anchors:** Open Scriptures Hebrew Bible (OSHB / WLC, CC BY 4.0), SBLGNT / OpenGNT, Rahlfs/Swete Septuagint open texts, Clementine Vulgate (PD).
+- **Open-licensed modern and historical translations:** Berean Standard Bible (BSB, CC0/PD), World English Bible (WEB, PD), KJV (PD), ASV (PD), Russian Synodal 1876 (PD), Reina-Valera 1909 (PD), Luther 1912 (PD), Louis Segond 1910 (PD), Chinese Union Version (PD), and the 1,000+ open-licensed USFM/text Bibles cataloged by eBible.org / BibleNLP under explicit open licenses.
+
+**For copyrighted modern translations:** Do not run LLM text verification against copyrighted text. Generate their `TranslationProfile` files using the deterministic structural sniffer (chapter/verse counts, skipped verse numbers, and bridged verse markers only) or accept publisher-submitted profiles containing zero Scripture text.
+
+## What swarming solves first
+
+1. **Repairing the seven standard schemes.** Use open-licensed anchor texts (BHS/WLC, LXX, Vulgate, Russian Synodal 1876, KJV, WEB) to resolve every defect found in `docs/audits/copenhagen-alliance-audit.md` with text-grounded proof.
+2. **Validating TVTMS vs Copenhagen Alliance disagreements.** Where the two open standards disagree, run dual-model verification against open original-language and historical texts to adjudicate cleanly.
+3. **Scaling to 1,000+ open-licensed translations.** Automatically generate and verify `TranslationProfile` JSON files across hundreds of languages from eBible.org, surfacing real-world hybrid versifications that no scholar has ever cataloged by hand.

@@ -22,10 +22,11 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants
 - [ ] Ship Python reference package (`linkaverse`) and CLI (`linkaverse map`, `linkaverse diff`, `linkaverse audit`)
 
-## Phase 3: Versification sniffer and open translation profile registry
+## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
 - [ ] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON
-- [ ] Generate initial open translation profiles from public-domain and CC-licensed corpora (eBible.org, Open Scriptures, Berean Standard Bible, World English Bible, KJV, ASV, Vulgate, LXX, Russian Synodal)
-- [ ] Curate copyright-free structural profiles for major modern editions (NIV, ESV, NLT, CSB, NRSV, Reina-Valera, Luther, Louis Segond) using only verse counts, omissions, and bridges
+- [ ] Build the swarm verification harness (`tools/swarm/`) per `docs/swarm-verification.md` (deterministic pre-filter, text-grounded dual-model worker contract, deterministic adjudicator, and dispute queue)
+- [ ] Generate and verify initial open translation profiles from public-domain and CC-licensed corpora (eBible.org, Open Scriptures, Berean Standard Bible, World English Bible, KJV, ASV, Vulgate, LXX, Russian Synodal)
+- [ ] Curate copyright-free structural profiles for major modern editions (NIV, ESV, NLT, CSB, NRSV, Reina-Valera, Luther, Louis Segond) using only verse counts, omissions, and bridges (never LLM text ingestion on copyrighted editions)
 - [ ] Automate profile validation and fingerprint indexing in CI
 
 ## Phase 4: Multi-language SDKs
