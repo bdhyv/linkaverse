@@ -127,10 +127,13 @@ class LinkaverseEngine:
             base = schemes[profile.base_scheme]
             merged_max = {b: list(chaps) for b, chaps in base.max_verses.items()}
             for book, overrides in profile.max_verse_overrides.items():
-                if book in merged_max:
-                    for ch, mv in overrides.items():
-                        if 1 <= ch <= len(merged_max[book]):
-                            merged_max[book][ch - 1] = mv
+                chapters = merged_max.setdefault(book, [])
+                for ch, mv in overrides.items():
+                    if ch < 1:
+                        continue
+                    if ch > len(chapters):
+                        chapters.extend([0] * (ch - len(chapters)))
+                    chapters[ch - 1] = mv
             self._nodes[pid] = _NodeIndex(
                 node_id=pid,
                 parent_id=profile.base_scheme,
@@ -387,11 +390,10 @@ class LinkaverseEngine:
                     if om.fallback_anchor
                     else None
                 )
-                status = (
-                    "absent_textual_variant"
-                    if om.reason == "textual_variant"
-                    else "absent_canon"
-                )
+                status = {
+                    "editorial": "unmapped",
+                    "textual_variant": "absent_textual_variant",
+                }.get(om.reason, "absent_canon")
                 return ResolutionResult(
                     source=source_id,
                     source_ref=norm_src,
