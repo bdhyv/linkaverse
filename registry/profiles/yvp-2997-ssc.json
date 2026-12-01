@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2997-ssc",
+  "abbreviation": "ssc",
+  "name": "Simbiti New Testament",
+  "language": "ssc",
+  "externalIds": {
+    "youversion": 2997
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:88e895c0d801c63333646477ebad4006d0e96c512a3b354a72e93f145805f529"
+}

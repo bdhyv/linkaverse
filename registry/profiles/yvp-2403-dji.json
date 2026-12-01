@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2403-dji",
+  "abbreviation": "dji",
+  "name": "Djinang Portions",
+  "language": "dji",
+  "externalIds": {
+    "youversion": 2403
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "1JN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "5": 31,
+      "7": 25,
+      "15": 19,
+      "17": 26,
+      "31": 11
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2509a12144e8fbdd24d5e6f84adf31505463fd9c341002213c280e6ef18a8251"
+}

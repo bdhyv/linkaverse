@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2253-wg",
+  "abbreviation": "WG",
+  "name": "New Testament",
+  "language": "kqe",
+  "externalIds": {
+    "youversion": 2253
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "MAT": {
+      "28": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:304d68e0f99c0da5d08225f39542f7e8ea52f4a66d4b42b8cd98032e2b4abcb9"
+}

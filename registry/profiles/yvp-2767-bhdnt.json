@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2767-bhdnt",
+  "abbreviation": "BHDNT",
+  "name": "Bhadrawahi Bible",
+  "language": "bhd",
+  "externalIds": {
+    "youversion": 2767
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "10": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:83348d15c2ba81456406f61eac9e9c99f8cd2f84389266694497d393ced27545"
+}

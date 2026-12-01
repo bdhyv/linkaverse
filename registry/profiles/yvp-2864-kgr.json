@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2864-kgr",
+  "abbreviation": "KGR",
+  "name": "New Testament in the Abun language Papua",
+  "language": "kgr",
+  "externalIds": {
+    "youversion": 2864
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "4": 36
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ce74d8b9c300e6cc0db8d5e0115d75de4178664fa77a6d610a9858ffc60282bf"
+}

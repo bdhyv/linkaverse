@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2494-katcha",
+  "abbreviation": "Katcha",
+  "name": "Katcha NT",
+  "language": "xtc",
+  "externalIds": {
+    "youversion": 2494
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "RUT",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5e4011327174e9fad3fc38eba267f39385e094d34e02e4ef7733746c7a6d0c05"
+}

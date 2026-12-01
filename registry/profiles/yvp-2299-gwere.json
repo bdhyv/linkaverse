@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2299-gwere",
+  "abbreviation": "Gwere",
+  "name": "Lugwere Bible",
+  "language": "gwr",
+  "externalIds": {
+    "youversion": 2299
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "GEN",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "1SA",
+      "2SA",
+      "EST",
+      "PSA",
+      "PRO",
+      "JON",
+      "RUT",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "ACT",
+      "HEB",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4ff2ca45590020fe3f94493f1115e25c4693cac6d5def118c6bc21f8789a7df6"
+}

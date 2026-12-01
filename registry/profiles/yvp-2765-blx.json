@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2765-blx",
+  "abbreviation": "blx",
+  "name": "Aytan Mag-Indi New Testament",
+  "language": "blx",
+  "externalIds": {
+    "youversion": 2765
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JAS": {
+      "5": 19
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ebeb0fa7083e80f54b238666d569b8a64a5fadcb6efdf6c1e2c965c4d73e63a2"
+}

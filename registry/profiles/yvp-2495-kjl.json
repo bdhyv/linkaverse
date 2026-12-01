@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2495-kjl",
+  "abbreviation": "kjl",
+  "name": "The New Testament",
+  "language": "kjl",
+  "externalIds": {
+    "youversion": 2495
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7ca2021cc35d75b3780f745336f4d72c1fafc7694787c2f83647742b56181e7b"
+}

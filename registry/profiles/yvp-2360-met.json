@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2360-met",
+  "abbreviation": "met",
+  "name": "Mato New Testament",
+  "language": "met",
+  "externalIds": {
+    "youversion": 2360
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "11": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1309bfb0e277431be72d055b6e60e6c397bec1ad499fc666c3b096325e890b9d"
+}

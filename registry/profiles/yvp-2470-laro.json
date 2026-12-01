@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2470-laro",
+  "abbreviation": "Laro",
+  "name": "Laro NT & OT Books",
+  "language": "lro",
+  "externalIds": {
+    "youversion": 2470
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JHN",
+      "ACT",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "1JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f0f8e80e3b6915feed150c75bfd1b2ac7ce4b31dadc26d1d62a11a2f679efc97"
+}

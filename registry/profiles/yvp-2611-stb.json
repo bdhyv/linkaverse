@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2611-stb",
+  "abbreviation": "stb",
+  "name": "Subanen, Northern",
+  "language": "stb",
+  "externalIds": {
+    "youversion": 2611
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:41e312d03b0e37b13a70ef630d1edab13e357705f71ee968d81dfe9c9e84a9f2"
+}

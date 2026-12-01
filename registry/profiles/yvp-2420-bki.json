@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2420-bki",
+  "abbreviation": "bki",
+  "name": "BAKI New Testament",
+  "language": "bki",
+  "externalIds": {
+    "youversion": 2420
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "11": 27
+    },
+    "COL": {
+      "2": 22
+    },
+    "ROM": {
+      "4": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:99ea338cd7adcfc219846d147f729327632242f51735d05425dbced4eeb4813a"
+}

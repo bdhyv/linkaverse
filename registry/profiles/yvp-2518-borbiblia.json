@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2518-borbiblia",
+  "abbreviation": "borBiblia",
+  "name": "Borôro New Testament",
+  "language": "bor",
+  "externalIds": {
+    "youversion": 2518
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 21,
+      "5": 12
+    },
+    "1JN": {
+      "1": 9
+    },
+    "2CO": {
+      "6": 17
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "2": 21
+    },
+    "GAL": {
+      "4": 28
+    },
+    "HEB": {
+      "5": 13,
+      "6": 18
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52,
+      "11": 56,
+      "14": 30
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "2": 51,
+      "8": 55,
+      "19": 47
+    },
+    "MAT": {
+      "6": 32,
+      "11": 29
+    },
+    "MRK": {
+      "2": 27,
+      "3": 33
+    },
+    "PHP": {
+      "1": 29
+    },
+    "REV": {
+      "2": 26,
+      "3": 21,
+      "7": 16,
+      "13": 16,
+      "14": 19,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "13": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:19918274aebe07821f9c7a2cc6c15d5b4e80f5a04352948ea6d8d69e6d774e8e"
+}

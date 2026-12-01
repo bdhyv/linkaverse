@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2990-sev",
+  "abbreviation": "sev",
+  "name": "Sénoufo, Nyarafolo",
+  "language": "sev",
+  "externalIds": {
+    "youversion": 2990
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "NUM": {
+      "25": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e6f75dbcbb974abb77171ff95936cfa7d798d35ce05c3faa58b0fb81cb20201c"
+}

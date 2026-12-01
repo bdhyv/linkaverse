@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2398-ayz",
+  "abbreviation": "ayz",
+  "name": "Mai Brat NT",
+  "language": "ayz",
+  "externalIds": {
+    "youversion": 2398
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "EPH": {
+      "1": 22
+    },
+    "HEB": {
+      "6": 19
+    },
+    "LUK": {
+      "11": 53,
+      "14": 34
+    },
+    "MAT": {
+      "7": 28
+    },
+    "ROM": {
+      "7": 26,
+      "11": 34
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9b72ace66d1b1d4ba8032dc15b3169159cc3bdf6dedfd9ce6895b88cc348598d"
+}
