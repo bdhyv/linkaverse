@@ -29,6 +29,13 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "REV 13:1",
+      "target": "REV 12:18-13:1",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    }
+  ],
   "fingerprint": "sha256:3aed0a7743f210e0d016ebb436f58a2a575349c564165c5f0998543603d29d0e"
 }

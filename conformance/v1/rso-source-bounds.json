@@ -1,0 +1,56 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "rso-source-bounds",
+  "cases": [
+    {
+      "id": "rso-source-bounds.printed-range",
+      "category": "range_mapping",
+      "source": "rso",
+      "sourceRef": "2ES 7:36-70",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2ES 7:106-140"
+        ]
+      }
+    },
+    {
+      "id": "rso-source-bounds.printed-range-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "2ES 7:106-140",
+      "target": "rso",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2ES 7:36-70"
+        ]
+      }
+    },
+    {
+      "id": "rso-source-bounds.alias-stop",
+      "category": "canon_deuterocanon",
+      "source": "org",
+      "sourceRef": "EZA 5:36",
+      "target": "rso",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "rso-source-bounds.alias-before-boundary",
+      "category": "canon_deuterocanon",
+      "source": "org",
+      "sourceRef": "EZA 5:35",
+      "target": "rso",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2ES 7:35"
+        ]
+      }
+    }
+  ]
+}

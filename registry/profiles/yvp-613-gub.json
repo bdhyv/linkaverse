@@ -90,7 +90,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "1CO 5:12-13",
+    "2CO 13:13-14"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:110c8e08dba62b3c21fd58c3b1948d739cd7719e6514e87399c9865efa9ccf91"
 }

@@ -22,10 +22,25 @@ from typing import Any
 
 API_BASE = "https://api.youversion.com"
 
-VERSE_SPLIT_RE = re.compile(r'<span\s+class="yv-v"\s+v="([^"]+)">')
+VERSE_SPAN_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
+ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
+ATTR_EV_RE = re.compile(r'\bev="([^"]+)"')
 TAG_RE = re.compile(r"<[^>]+>")
 LABEL_SPAN_RE = re.compile(r'<span\s+class="yv-vlbl">[^<]*</span>')
 NOTE_SPAN_RE = re.compile(r'<span\s+class="yv-n"[^>]*>.*?</span>', re.DOTALL)
+
+
+def _format_span_label(span_tag: str) -> str:
+    m_v = ATTR_V_RE.search(span_tag)
+    if not m_v:
+        return ""
+    v = m_v.group(1).strip()
+    m_ev = ATTR_EV_RE.search(span_tag)
+    if m_ev:
+        ev = m_ev.group(1).strip()
+        if ev and ev != v and "-" not in v:
+            return f"{v}-{ev}"
+    return v
 
 
 def fetch_passage_html(bible_id: int, usfm: str, app_key: str) -> dict[str, Any]:
@@ -42,18 +57,27 @@ def fetch_passage_html(bible_id: int, usfm: str, app_key: str) -> dict[str, Any]
 
 
 def extract_verse_blocks(passage_html: str, book: str, chapter: int) -> list[dict[str, str]]:
-    """Parse YVP passage HTML into clean ordered {ref, text} verse blocks."""
+    """Parse YVP passage HTML into clean ordered {ref, text} verse blocks.
+
+    Handles both single-verse spans (<span class="yv-v" v="12">) and bridged
+    verse spans (<span class="yv-v" ev="13" v="12">).
+    """
     cleaned = NOTE_SPAN_RE.sub("", passage_html)
-    parts = VERSE_SPLIT_RE.split(cleaned)
+    matches = list(VERSE_SPAN_RE.finditer(cleaned))
     verses: list[dict[str, str]] = []
-    # parts[0] is preamble/heading (e.g. Psalm superscription before verse 1)
-    preamble = re.sub(r"\s+", " ", html_lib.unescape(TAG_RE.sub(" ", parts[0]))).strip()
+    # Preamble before the first verse span (e.g. Psalm superscription)
+    preamble_raw = cleaned[: matches[0].start()] if matches else cleaned
+    preamble = re.sub(r"\s+", " ", html_lib.unescape(TAG_RE.sub(" ", preamble_raw))).strip()
     if book == "PSA" and preamble:
         verses.append({"ref": f"{book} {chapter}:0", "text": preamble})
 
-    for i in range(1, len(parts), 2):
-        vnum = parts[i].strip()
-        chunk = LABEL_SPAN_RE.sub("", parts[i + 1]) if i + 1 < len(parts) else ""
+    for idx, match in enumerate(matches):
+        vnum = _format_span_label(match.group(0))
+        if not vnum:
+            continue
+        start = match.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(cleaned)
+        chunk = LABEL_SPAN_RE.sub("", cleaned[start:end])
         text = re.sub(r"\s+", " ", html_lib.unescape(TAG_RE.sub(" ", chunk))).strip()
         verses.append({"ref": f"{book} {chapter}:{vnum}", "text": text})
     return verses
