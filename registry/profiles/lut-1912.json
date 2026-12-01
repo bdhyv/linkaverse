@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lut-1912",
+  "abbreviation": "LUT1912",
+  "name": "Lutherbibel 1912 (Toledot German numbering)",
+  "language": "de",
+  "editionYear": 1912,
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "NUM": {
+      "25": 18
+    },
+    "2KI": {
+      "15": 39
+    },
+    "NEH": {
+      "7": 73
+    },
+    "PSA": {
+      "13": 7
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "NUM 26:1",
+      "target": "NUM 25:19-26:1",
+      "kind": "split",
+      "note": "Numbers 26:1 contains both parts in the Toledot edition. TVTMS Hebrew, Num.25:19; 26:1, and the eng subverse patch delimit the two Original coordinates."
+    },
+    {
+      "source": "NEH 7:69-73",
+      "target": "NEH 7:68-72",
+      "kind": "parallel_range",
+      "note": "TVTMS Neh.7:68-7:73, English KJV and Hebrew columns. The Toledot edition follows the longer numbering for this range."
+    },
+    {
+      "source": "PSA 13:6",
+      "target": "PSA 13:6a",
+      "kind": "partial",
+      "note": "TVTMS Luther, Psa.13:6, Hebrew column. The edition meets the Psalm 13 Luther diagnostic."
+    },
+    {
+      "source": "PSA 13:7",
+      "target": "PSA 13:6b",
+      "kind": "partial",
+      "note": "TVTMS Luther, Psa.13:7, Hebrew column. The edition meets the Psalm 13 Luther diagnostic."
+    }
+  ],
+  "fingerprint": "sha256:53b8253ce84c6c0039ec91d9e52e7a771fcd6949c46f9227221269a3fead4fd7"
+}

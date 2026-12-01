@@ -170,7 +170,16 @@
     }
   },
   "omissions": [],
-  "bridges": [],
-  "mappingOverrides": [],
+  "bridges": [
+    "1CO 5:12-13"
+  ],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14",
+      "target": "3JN 1:14-15",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
+    }
+  ],
   "fingerprint": "sha256:1817f4ab46ed4d416ca997f4ed897564d13dab99dfac6111e327c7db011d0c33"
 }

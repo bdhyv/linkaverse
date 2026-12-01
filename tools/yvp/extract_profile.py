@@ -68,8 +68,50 @@ CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
     ("ROM", 16): [24],
 }
 
-SPAN_V_RE = re.compile(r'<span\s+class="yv-v"\s+v="([^"]+)">')
+SPAN_V_TAG_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
+ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
+ATTR_EV_RE = re.compile(r'\bev="([^"]+)"')
 SPAN_VLBL_RE = re.compile(r'<span\s+class="yv-vlbl">([^<]+)</span>')
+
+
+def parse_yv_verse_markers(html: str) -> tuple[set[int], list[str]]:
+    """Return (covered_verse_numbers, bridge_specs) from YVP passage HTML.
+
+    Supports single-verse spans (<span class="yv-v" v="12">), ev/v bridged spans
+    (<span class="yv-v" ev="13" v="12">), and hyphenated spans (v="12-13").
+    Discards all text immediately.
+    """
+    covered: set[int] = set()
+    bridges: list[str] = []
+    for tag in SPAN_V_TAG_RE.findall(html):
+        m_v = ATTR_V_RE.search(tag)
+        if not m_v:
+            continue
+        v_raw = m_v.group(1).strip()
+        m_ev = ATTR_EV_RE.search(tag)
+        if m_ev:
+            ev_raw = m_ev.group(1).strip()
+            if v_raw.isdigit() and ev_raw.isdigit():
+                start, end = int(v_raw), int(ev_raw)
+                if end > start:
+                    br = f"{start}-{end}"
+                    if br not in bridges:
+                        bridges.append(br)
+                    covered.update(range(start, end + 1))
+                    continue
+        if "-" in v_raw:
+            parts = v_raw.split("-", 1)
+            if parts[0].isdigit() and parts[1].isdigit():
+                start, end = int(parts[0]), int(parts[1])
+                if end > start:
+                    br = f"{start}-{end}"
+                    if br not in bridges:
+                        bridges.append(br)
+                    covered.update(range(start, end + 1))
+                    continue
+        if v_raw.isdigit():
+            covered.add(int(v_raw))
+    return covered, bridges
 
 
 def _load_prefilter():
@@ -203,22 +245,21 @@ def probe_critical_text_omissions(
         except urllib.error.HTTPError:
             continue
         html = payload.get("content", "")
-        v_attrs = set(SPAN_V_RE.findall(html))
+        covered_verses, ch_bridges = parse_yv_verse_markers(html)
         vlbls = SPAN_VLBL_RE.findall(html)
         bracketed = {
             int(lbl.strip("[]"))
             for lbl in vlbls
             if lbl.startswith("[") and lbl.endswith("]") and lbl.strip("[]").isdigit()
         }
-        for attr in v_attrs:
-            if "-" in attr and all(p.isdigit() for p in attr.split("-", 1)):
-                br = f"{book} {ch}:{attr}"
-                if br not in bridges:
-                    bridges.append(br)
+        for br_span in ch_bridges:
+            br = f"{book} {ch}:{br_span}"
+            if br not in bridges:
+                bridges.append(br)
 
         for v in suspect_verses:
             in_footnote = v in bracketed
-            absent = str(v) not in v_attrs or in_footnote
+            absent = v not in covered_verses or in_footnote
             if absent:
                 omissions.append(
                     {

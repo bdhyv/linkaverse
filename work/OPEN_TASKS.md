@@ -37,7 +37,7 @@ Remember: **zero copyrighted Scripture text.** Commit structural metadata only (
 - [x] **B3 (`bsb`):** Berean Standard Bible structural profile verified against the [publisher translation table](../docs/audits/bsb-profile.md).
 - [x] **B4 (`web`):** [World English Bible Classic](../docs/audits/web-profile.md), American English with the Apocrypha.
 - [x] **B5 (`syno-1876`):** [Russian Synodal 1876, 66-book edition](../docs/audits/syno-1876-profile.md), with checks for Romans and Psalm numbering.
-- [ ] **B6 (`lut-1912`):** German Luther 1912 (public domain) hybrid structural profile (verify against TVTMS German/Luther notes).
+- [x] **B6 (`lut-1912`):** [Luther 1912, German-numbered edition](../docs/audits/lut-1912-profile.md), verified against the Toledot XML and the STEPBible diagnostics.
 - [x] **B7 (`rvr-1909`):** Spanish Reina-Valera 1909 structural profile from the [versioned USX release](../docs/audits/rvr-1909-profile.md).
 - [x] **B8 (`lsg-1910`):** [Louis Segond 1910](../docs/audits/lsg-1910-profile.md), verified against Platform 93 and the eBible USFM.
 

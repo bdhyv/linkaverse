@@ -1,0 +1,139 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-verified-boundaries",
+  "description": "Live HTML-marker verified NT/rsc boundary shifts and USFM verse bridges across extracted YouVersion Platform profiles.",
+  "cases": [
+    {
+      "id": "yvp.csbs-2co-13-12-to-eng",
+      "category": "chapter_boundary",
+      "description": "Chinese CSBS uses 13-verse 2CO 13 (plain v=13); CSBS 2CO 13:12 splits across eng 2CO 13:12-13.",
+      "source": "yvp-43-csbs",
+      "sourceRef": "2CO 13:12",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "yvp.csbs-2co-13-12-to-org",
+      "category": "chapter_boundary",
+      "description": "Chinese CSBS 2CO 13:12 resolves through eng back to org 2CO 13:12.",
+      "source": "yvp-43-csbs",
+      "sourceRef": "2CO 13:12",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12"]
+      }
+    },
+    {
+      "id": "yvp.csbs-2co-13-13-to-eng",
+      "category": "chapter_boundary",
+      "description": "Chinese CSBS 2CO 13:13 renumbers to eng 2CO 13:14.",
+      "source": "yvp-43-csbs",
+      "sourceRef": "2CO 13:13",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "yvp.fuv-2co-13-14-bridge",
+      "category": "verse_bridge",
+      "description": "Fulfulde (1159:fuv) has 2CO 13=13 in /index due to a terminal 2CO 13:13-14 verse bridge.",
+      "source": "eng",
+      "sourceRef": "2CO 13:14",
+      "target": "yvp-1159-fuv",
+      "expected": {
+        "status": "merged",
+        "targets": ["2CO 13:13-14"]
+      }
+    },
+    {
+      "id": "yvp.mca-rev-12-18-bridge",
+      "category": "verse_bridge",
+      "description": "Maka (1108:mca) has REV 12=17 in /index due to a terminal REV 12:17-18 verse bridge rather than moving 12:18 into 13:1.",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-1108-mca",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "yvp.nvi-s-rev-12-18-shift",
+      "category": "chapter_boundary",
+      "description": "Spanish NVI-S (2664) ends REV 12 at plain v=17 and merges org REV 12:18 into REV 13:1.",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-2664-nvi-s",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp.asv-3jn-1-15-merged",
+      "category": "chapter_boundary",
+      "description": "ASV (12) ends 3JN 1 at plain v=14, merging org/eng 3JN 1:14-15.",
+      "source": "org",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "merged",
+        "targets": ["3JN 1:14"]
+      }
+    },
+    {
+      "id": "yvp.asv-rev-13-1-split",
+      "category": "chapter_boundary",
+      "description": "ASV (12) REV 13:1 splits across org REV 12:18-13:1.",
+      "source": "yvp-12-asv",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp.cars-rom-doxology-to-eng",
+      "category": "chapter_boundary",
+      "description": "Russian CARS (385, baseScheme rsc) places the Romans doxology at ROM 16:25-27, aligning with eng ROM 16:25-27 across rsc -> org -> eng.",
+      "source": "yvp-385-cars",
+      "sourceRef": "ROM 16:25-27",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "yvp.syno-to-cars-rom-doxology",
+      "category": "chapter_boundary",
+      "description": "Russian Synodal 1876 ROM 14:24-26 maps cleanly to Russian CARS ROM 16:25-27.",
+      "source": "syno-1876",
+      "sourceRef": "ROM 14:24-26",
+      "target": "yvp-385-cars",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "yvp.cars-1co-5-13-bridge",
+      "category": "verse_bridge",
+      "description": "Russian CARS (385) bridges 1CO 5:12-13.",
+      "source": "eng",
+      "sourceRef": "1CO 5:13",
+      "target": "yvp-385-cars",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CO 5:12-13"]
+      }
+    }
+  ]
+}
