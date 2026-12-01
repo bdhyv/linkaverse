@@ -8,9 +8,10 @@ Build an audited, open-source versification graph, copyright-free translation pr
 
 ## Non-negotiable rules
 
-1. **Zero copyrighted Scripture text.** Never commit copyrighted Bible text into this repo, tests, fixtures, or audit logs. Never feed copyrighted Bible text into an LLM without explicit permission from the copyright holder.
-   - Text-grounded LLM verification may run **only** on public-domain or open-licensed texts (for example, eBible.org CC-BY / CC-BY-SA / PD releases, BSB, WEB, KJV, ASV, OSHB/WLC, SBLGNT, Rahlfs LXX, Clementine Vulgate, Russian Synodal 1876, Reina-Valera 1909, Luther 1912, Louis Segond 1910).
-   - For copyrighted editions (for example, NIV, ESV, NLT, CSB), commit **structural metadata only** (chapter max verse counts, omission coordinates, verse bridges, and scheme-delta overrides).
+1. **Zero Scripture text committed to this repo.** Never commit Bible text into this repository (not in profiles, patches, tests, fixtures, or audit logs). Committed files store structural metadata only: book lists, chapter max verse counts, omission coordinates, verse bridges, mapping rules, and provenance notes.
+   - **LLM verse-block comparison policy.** YouVersion has clearance to use LLMs to compare blocks of verses across YouVersion Platform translations (`https://api.youversion.com/v1/bibles/...`) to derive and verify structural versification mappings. The goal is structural alignment only, never model training, text scraping/redistribution, or generating end-user commentary. Keep fetched verse blocks strictly inside the gitignored `.cache/` directory and discard them after producing the verified structural diff.
+   - Open-licensed corpora (eBible.org, BSB, WEB, KJV, ASV, OSHB/WLC, SBLGNT, Rahlfs LXX, Clementine Vulgate, Russian Synodal 1876, Luther 1912, Reina-Valera 1909, Louis Segond 1910) are also supported for local comparison.
+   - Never hardcode a `YVP_APP_KEY` in the repo; read it from the environment.
 2. **Never trust model memory for verse numbers.** LLMs hallucinate verse offsets when asked from memory. Every text-based mapping claim must come from inspecting actual aligned source and target chapter text from an open corpus, or from citing a verifiable upstream standard (Copenhagen Alliance, Paratext `.vrs`, STEPBible TVTMS, Macula/TAHOT).
 3. **Every mapping carries provenance and a confidence tier.** Do not silently overwrite upstream data. Put fixes in structured patch files with source citations and a verification tier:
    - `tier_0_mechanical`: Proven from structure plus unanimous upstream agreement.
@@ -38,7 +39,8 @@ Never combine unrelated translation profiles or unrelated scheme patches into a 
 
 ## High-value tasks agents can pick up now
 
-See [`work/OPEN_TASKS.md`](work/OPEN_TASKS.md) for the live checklist of atomic, parallel-safe tasks across four tracks:
+See [`work/OPEN_TASKS.md`](work/OPEN_TASKS.md) for the live checklist of atomic, parallel-safe tasks across five tracks:
+- **Track Y (priority):** YouVersion Platform catalog swarm across all 1,479 Bibles (`data/yvp/catalog.json`, `tools/yvp/`, `registry/profiles/`).
 - **Track A:** Curated upstream scheme patches (`data/patches/`).
 - **Track B:** Copyright-free translation profiles (`registry/profiles/`).
 - **Track C:** Conformance suite expansion (`conformance/v1/`).

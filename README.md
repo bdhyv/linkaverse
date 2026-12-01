@@ -23,11 +23,12 @@ Most Bible software assumes every translation fits one of seven `.vrs` files, or
 
 ## What already works today
 
+- **Live YouVersion Platform catalog (`data/yvp/catalog.json`):** 1,479 Platform Bibles across 1,259 languages indexed and ready for sharded swarming, plus `tools/yvp/` (`fetch_catalog.py`, `extract_profile.py`, `fetch_chapter_pair.py`).
 - **Upstream auditors:** `tools/audit_upstream.py` (Copenhagen Alliance) and `tools/audit_tvtms.py` (STEPBible TVTMS cross-audit), zero external dependencies.
 - **Curated patch layer and compiler:** `data/patches/` + `tools/compile_schemes.py` producing offline-ready compiled schemes under `data/compiled/schemes/`.
-- **Reference Python resolver and CLI (`packages/python/linkaverse/`):** Multi-hop resolution across all 7 schemes and copyright-free translation profiles (`kjv-1769`, `niv-2011`), passing 18/18 vectors in `conformance/v1/`.
-- **Deterministic swarm pipeline tools (`tools/swarm/`):** Chapter pre-filter (`prefilter.py`) and dual-worker consensus adjudicator (`adjudicate.py`) ready for open-corpus text-grounded verification.
-- **Single-command gatekeeper and CI:** `python3 tools/validate_repo.py` validates JSON, enforces the zero-Scripture-text rule, runs unit tests, and checks the full conformance suite.
+- **Reference Python resolver and CLI (`packages/python/linkaverse/`):** Multi-hop resolution across all 7 schemes and 10 translation profiles (`kjv-1769`, `niv-2011`, plus live-extracted YVP profiles including `yvp-111-niv11`, `yvp-3034-bsb`, `yvp-206-engwebus`, `yvp-42-cpdv`, `yvp-128-nvi-s`, `yvp-51-delut`, `yvp-93-lsg`, `yvp-143-nrt`), passing 18/18 vectors in `conformance/v1/`.
+- **Deterministic swarm pipeline tools (`tools/swarm/`):** Chapter pre-filter (`prefilter.py`) and dual-worker consensus adjudicator (`adjudicate.py`) ready for text-grounded verse-block comparison.
+- **Single-command gatekeeper and CI:** `python3 tools/validate_repo.py` validates JSON, enforces the zero-Scripture-text rule on committed files, runs unit tests, and checks the full conformance suite.
 
 ## Quick start
 
@@ -39,12 +40,14 @@ python3 tools/validate_repo.py
 PYTHONPATH=packages/python python3 -m linkaverse map "PSA 22:31" --from eng --to lxx --json
 PYTHONPATH=packages/python python3 -m linkaverse map "MAT 18:11" --from kjv-1769 --to niv-2011 --json
 
-# 3. Recompile schemes after adding a patch under data/patches/
-python3 tools/compile_schemes.py
+# 3. Extract a structural profile + swarm task packet for any YouVersion Platform Bible
+YVP_APP_KEY=... python3 tools/yvp/extract_profile.py --bible-id 93 --probe-omissions
 
-# 4. Run upstream audits
-python3 tools/audit_upstream.py --markdown-out docs/audits/copenhagen-alliance-audit.md
-python3 tools/audit_tvtms.py --markdown-out docs/audits/tvtms-cross-audit.md
+# 4. Fetch a transient chapter comparison pair into .cache/ for LLM alignment
+YVP_APP_KEY=... python3 tools/yvp/fetch_chapter_pair.py --target-id 93 --anchor-id 3034 --book PSA --chapters 51 --out .cache/swarm/pairs/yvp-93-PSA-51.json
+
+# 5. Recompile schemes after adding a patch under data/patches/
+python3 tools/compile_schemes.py
 ```
 
 ## Repository layout

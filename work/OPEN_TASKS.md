@@ -4,6 +4,19 @@ Pick one atomic task below. Each task touches isolated files so multiple contrib
 
 Run `python3 tools/validate_repo.py` before opening a pull request or pushing.
 
+## Track Y (Priority): YouVersion Platform catalog swarm (1,479 Bibles)
+
+The full public catalog of **1,479 YouVersion Platform Bibles across 1,259 languages** is checked into `data/yvp/catalog.json`. Every Bible can be profiled into `registry/profiles/yvp-<id>-<abbr>.json` (structural metadata only, zero Scripture text) using `tools/yvp/extract_profile.py`, and its flagged divergent chapters verified via dual-agent verse-block comparison (`tools/yvp/fetch_chapter_pair.py` + `tools/swarm/adjudicate.py`).
+
+Set `YVP_APP_KEY` in your environment (free at https://platform.youversion.com) and claim one sharded batch below:
+
+- [ ] **Y1 (English & major European Biblica/PD editions):** Verify `maxVerseOverrides` and flagged divergent chapters for `en` (20 Bibles), `es` (8), `de` (7), `fr` (6), `ru` (5), `pl` (5), `pt` (4), `sv` (4).
+- [ ] **Y2 (Biblica 68-Bible catalog):** Extract structural profiles for all 68 Biblica Bibles in `data/yvp/catalog.json`, cluster identical fingerprints, and run dual-agent verification on every unique non-`eng` divergence pattern.
+- [ ] **Y3 (Major Asian & Middle Eastern languages):** Extract and verify `ar`, `zh`, `ko`, `ja`, `hi`, `sa` editions in `data/yvp/catalog.json`.
+- [ ] **Y4 (Deuterocanon & Orthodox/Vulgate editions):** Filter `data/yvp/catalog.json` for Bibles with `bookCount > 66` (e.g., `42:CPDV`, `206:WEBUS`, `45:CSLAV`), extract profiles, and verify deuterocanon chapter/verse shifts (`DAG`, `ESG`, `BAR`, `TOB`, `SIR`, `PSA`).
+- [ ] **Y5 (Long-tail Wycliffe / TWFTW / Seed Company / Pioneer fingerprint sweep):** Run `tools/yvp/extract_profile.py` (1 `/index` call per Bible, respecting rate limits) across ID shards (`1-1000`, `1001-2000`, `2001-3000`, `3001-5000`), group Bibles by identical SHA-256 structural fingerprint, and run LLM chapter-block verification once per distinct fingerprint cluster!
+- [ ] **Y6 (Batch runner & fingerprint clusterer `tools/yvp/cluster_fingerprints.py`):** Build a script that groups all extracted `registry/profiles/yvp-*.json` by `fingerprint` so swarm workers verify each unique structural pattern once instead of repeating identical work across hundreds of Bibles.
+
 ## Track A: Curated upstream patches (`data/patches/`)
 
 Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audit.md` as your source of truth. One topic per patch file, with citations and provenance tier. After adding a patch, run `python3 tools/compile_schemes.py` and add matching test vectors to `conformance/v1/`.

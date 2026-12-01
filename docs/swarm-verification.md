@@ -80,14 +80,37 @@ A Python validator checks every worker output before anything enters `data/` or 
 - **Consensus check.** Worker A and Worker B must agree on both target coordinates and relation kinds. Any mismatch routes that chapter to the dispute queue instead of silently picking a winner.
 - **Upstream diff.** Compare the consensus alignment against Copenhagen Alliance `.json` and STEPBible TVTMS. Confirmations boost confidence; disagreements produce an explicit patch candidate or dispute record.
 
-## Legal and copyright boundary
+## Data access and usage boundary
 
-Swarm text verification runs **exclusively** on public-domain and openly licensed corpora, including:
+YouVersion has clearance to use LLMs to compare blocks of verses across YouVersion Platform Bibles for structural versification alignment. The boundary is simple and strict:
+
+- **Allowed:** Fetching chapter/verse blocks transiently into `.cache/` via the YouVersion Platform API (`tools/yvp/fetch_chapter_pair.py` with `YVP_APP_KEY`) or open-licensed corpora, comparing blocks between translations with LLMs to verify or discover verse mappings, and committing the resulting **text-free** structural profiles, patches, and conformance vectors.
+- **Not allowed:** Training models on Bible text, scraping or redistributing Bible text, generating authoritative end-user commentary, or committing any Scripture text into git. `tools/validate_repo.py` fails CI if any committed JSON contains text fields (`text`, `verseText`, `content`, `usfm`, `usx`, `html`).
+
+### Running against YouVersion Platform Bibles
+
+The public YouVersion Platform catalog (1,479 Bibles across 1,259 languages) is indexed in `data/yvp/catalog.json`. To process a Bible:
+
+```bash
+# 1. Extract structural profile + flag divergent chapters (1 API call, or 16 with --probe-omissions)
+YVP_APP_KEY=... python3 tools/yvp/extract_profile.py --bible-id 111 --probe-omissions
+
+# 2. Fetch a local side-by-side chapter block pair into .cache/ (never committed)
+YVP_APP_KEY=... python3 tools/yvp/fetch_chapter_pair.py \
+  --target-id 51 --anchor-id 3034 --book PSA --chapters 51 \
+  --out .cache/swarm/pairs/yvp-51-PSA-51.json
+
+# 3. After two independent worker agents align the pair, adjudicate deterministically
+python3 tools/swarm/adjudicate.py \
+  --worker-a .cache/swarm/runs/worker_a.json \
+  --worker-b .cache/swarm/runs/worker_b.json \
+  --manifest .cache/swarm/runs/manifest.json
+```
+
+### Open-licensed reference anchors
 
 - **Original-language anchors:** Open Scriptures Hebrew Bible (OSHB / WLC, CC BY 4.0), SBLGNT / OpenGNT, Rahlfs/Swete Septuagint open texts, Clementine Vulgate (PD).
-- **Open-licensed modern and historical translations:** Berean Standard Bible (BSB, CC0/PD), World English Bible (WEB, PD), KJV (PD), ASV (PD), Russian Synodal 1876 (PD), Reina-Valera 1909 (PD), Luther 1912 (PD), Louis Segond 1910 (PD), Chinese Union Version (PD), and the 1,000+ open-licensed USFM/text Bibles cataloged by eBible.org / BibleNLP under explicit open licenses.
-
-**For copyrighted modern translations:** Do not run LLM text verification against copyrighted text. Generate their `TranslationProfile` files using the deterministic structural sniffer (chapter/verse counts, skipped verse numbers, and bridged verse markers only) or accept publisher-submitted profiles containing zero Scripture text.
+- **Platform & open anchors:** Berean Standard Bible (`yvp-3034-bsb`, CC0/PD), World English Bible (`yvp-206-engwebus`, PD), Catholic Public Domain Version (`yvp-42-cpdv`, PD), Luther 1912 (`yvp-51-delut`), Louis Segond 1910 (`yvp-93-lsg`), plus the 1,479 Bibles in YouVersion Platform and 1,000+ open Bibles on eBible.org.
 
 ## What swarming solves first
 
