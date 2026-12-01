@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { LinkaverseBundleEngine } from "../../../web/engine.js";
 import {
   LinkaverseEngine,
   formatLinkUri,
@@ -114,4 +115,26 @@ test("linkaverse v1 URI and JSON request codec matches spec/link-format.md", () 
     assert.throws(() => parseLinkUri(bad), `Expected rejection for ${bad}`);
   }
   assert.throws(() => parseLinkObject({ version: 1, source: "eng", sourceRef: "JHN 3:16", target: null }));
+});
+
+test("packed browser bundle + web/engine.js passes all 122 v1 conformance vectors", () => {
+  const bundle = JSON.parse(fs.readFileSync(path.join(repoRoot, "web", "bundle.json"), "utf-8"));
+  const webEngine = new LinkaverseBundleEngine(bundle);
+  const suiteDir = path.join(repoRoot, "conformance", "v1");
+  const files = fs.readdirSync(suiteDir).filter((f) => f.endsWith(".json")).sort();
+  let total = 0;
+  for (const file of files) {
+    const suite = JSON.parse(fs.readFileSync(path.join(suiteDir, file), "utf-8")) as ConformanceSuite;
+    for (const vec of suite.cases) {
+      total += 1;
+      const res = webEngine.resolve(vec.sourceRef, vec.source, vec.target);
+      assert.equal(res.status, vec.expected.status, `[web::${file}::${vec.id}] status mismatch`);
+      assert.deepEqual(res.targets, vec.expected.targets, `[web::${file}::${vec.id}] targets mismatch`);
+      if (vec.expected.fallback) {
+        assert.ok(res.fallback, `[web::${file}::${vec.id}] expected fallback`);
+        assert.equal(res.fallback.ref, vec.expected.fallback.ref);
+      }
+    }
+  }
+  assert.ok(total >= 120, `Expected at least 120 vectors in web bundle check, ran ${total}`);
 });

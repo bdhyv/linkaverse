@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linkaverse Atlas — Bible Versification Explorer</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #171f27;
+      --surface-2: #1f2a35;
+      --border: #2c3a47;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+      --purple: #bc8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; color: var(--muted); }
+    .pill b { color: var(--text); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .result-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; }
+    .badge.exact { background: rgba(63,185,80,0.18); color: var(--green); }
+    .badge.renumbered { background: rgba(88,166,255,0.18); color: var(--accent); }
+    .badge.split, .badge.merged, .badge.partial { background: rgba(210,153,34,0.2); color: var(--amber); }
+    .badge.absent_textual_variant, .badge.absent_canon, .badge.unmapped { background: rgba(248,81,73,0.18); color: var(--red); }
+    .target-big { font-size: 1.55rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .hops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; font-size: 0.86rem; }
+    .hop { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .arrow { color: var(--muted); }
+    .note { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .fallback { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.35); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 0.9rem; }
+    .codebox {
+      background: #0b0f14; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; overflow-x: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; color: var(--purple); }
+    .err { color: var(--red); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Linkaverse Atlas</h1>
+        <div class="sub">Zero-dependency browser explorer over compiled Bible versification schemes and structural profiles (zero Scripture text).</div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="ref">Verse reference or <code>linkaverse:v1/...</code> URI</label>
+          <input id="ref" value="MRK 9:44" placeholder="e.g. PSA 23:1, MAL 3:18-4:6, linkaverse:v1/..." />
+        </div>
+        <div>
+          <label for="src">Source scheme or Bible</label>
+          <select id="src"></select>
+        </div>
+        <div>
+          <label for="dst">Target scheme or Bible</label>
+          <select id="dst"></select>
+        </div>
+      </div>
+
+      <div class="presets">
+        <button class="btn" data-ref="MRK 9:44" data-src="yvp-93-lsg" data-dst="yvp-111-niv11">LSG Mark 9:44 &rarr; NIV11</button>
+        <button class="btn" data-ref="MAT 18:11" data-src="kjv-1769" data-dst="niv-2011">KJV Matt 18:11 &rarr; NIV</button>
+        <button class="btn" data-ref="REV 13:1" data-src="yvp-111-niv11" data-dst="org">NIV11 Rev 13:1 &rarr; Hebrew/Greek</button>
+        <button class="btn" data-ref="PSA 23:1-6" data-src="yvp-111-niv11" data-dst="yvp-143-nrt">NIV11 Ps 23:1-6 &rarr; Russian NRT</button>
+        <button class="btn" data-ref="MAL 3:18-4:6" data-src="eng" data-dst="org">English Mal 3:18-4:6 &rarr; Hebrew</button>
+        <button class="btn" data-ref="TOB 1:1" data-src="vul" data-dst="niv-2011">Vulgate Tobit 1:1 &rarr; NIV</button>
+        <button class="btn" data-ref="PSA 51:3" data-src="yvp-93-lsg" data-dst="yvp-111-niv11">LSG Ps 51:3 &rarr; NIV11</button>
+      </div>
+    </section>
+
+    <section class="card" id="output"></section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:1.1rem;">Profile registry explorer</h2>
+        <input id="filter" placeholder="Filter by ID, abbr, language, base scheme..." style="max-width:320px;" />
+      </div>
+      <div style="overflow-x:auto; max-height:420px; overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Profile ID</th>
+              <th>Abbr</th>
+              <th>Language</th>
+              <th>Base</th>
+              <th>Overrides</th>
+              <th>Omissions</th>
+              <th>Verified Rules</th>
+            </tr>
+          </thead>
+          <tbody id="profiles-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { LinkaverseBundleEngine, formatLinkUri, parseLinkUri } from "./engine.js";
+
+    const res = await fetch("./bundle.json");
+    const bundle = await res.json();
+    const engine = new LinkaverseBundleEngine(bundle);
+
+    const schemeIds = Object.keys(bundle.schemes).sort();
+    const profileIds = Object.keys(bundle.profiles).sort();
+
+    document.getElementById("stats").innerHTML = `
+      <span class="pill"><b>${schemeIds.length}</b> standard schemes</span>
+      <span class="pill"><b>${profileIds.length}</b> Bible profiles</span>
+      <span class="pill"><b>0</b> bytes of Scripture text</span>
+    `;
+
+    function populateSelect(el, defaultVal) {
+      const optSch = document.createElement("optgroup");
+      optSch.label = "Standard schemes";
+      for (const sid of schemeIds) {
+        const o = document.createElement("option");
+        o.value = sid;
+        o.textContent = `${sid} — ${bundle.schemes[sid].name}`;
+        optSch.appendChild(o);
+      }
+      const optProf = document.createElement("optgroup");
+      optProf.label = "Translation profiles";
+      for (const pid of profileIds) {
+        const p = bundle.profiles[pid];
+        const o = document.createElement("option");
+        o.value = pid;
+        o.textContent = `${pid} (${p.abbr}, ${p.lang}) — ${p.name}`;
+        optProf.appendChild(o);
+      }
+      el.appendChild(optSch);
+      el.appendChild(optProf);
+      el.value = defaultVal;
+    }
+
+    const refInput = document.getElementById("ref");
+    const srcSelect = document.getElementById("src");
+    const dstSelect = document.getElementById("dst");
+    const outEl = document.getElementById("output");
+
+    populateSelect(srcSelect, "yvp-93-lsg");
+    populateSelect(dstSelect, "yvp-111-niv11");
+
+    function renderResolution() {
+      let rawRef = refInput.value.trim();
+      let src = srcSelect.value;
+      let dst = dstSelect.value;
+      try {
+        if (rawRef.toLowerCase().startsWith("linkaverse:")) {
+          const parsed = parseLinkUri(rawRef);
+          rawRef = parsed.sourceRef;
+          src = parsed.source;
+          if (parsed.target) dst = parsed.target;
+          if (engine.nodes.has(src)) srcSelect.value = src;
+          if (engine.nodes.has(dst)) dstSelect.value = dst;
+        }
+        const r = engine.resolve(rawRef, src, dst);
+        const uri = formatLinkUri(src, r.sourceRef, dst);
+        const targetText = r.targets.length ? r.targets.join(", ") : "(absent in target)";
+        const hopsHtml = r.hops.length
+          ? `<div class="hops"><span class="hop">${r.source}: ${r.sourceRef}</span>` +
+            r.hops.map((h) => `<span class="arrow">&rarr;</span><span class="hop">${h.to}: ${h.ref}</span>`).join("") +
+            `</div>`
+          : "";
+        const fbHtml = r.fallback
+          ? `<div class="fallback"><b>Fallback context:</b> <code>${r.fallback.ref}</code> (${r.fallback.kind}${r.fallback.inFootnote ? ", text noted in footnote" : ""})</div>`
+          : "";
+        const noteHtml = r.note ? `<div class="note">${r.note}</div>` : "";
+        outEl.innerHTML = `
+          <div class="result-head">
+            <span class="badge ${r.status}">${r.status}</span>
+            <span class="target-big">${targetText}</span>
+          </div>
+          ${hopsHtml}
+          ${fbHtml}
+          ${noteHtml}
+          <div style="margin-top:14px;">
+            <label>Portable Linkaverse v1 URI</label>
+            <div class="codebox"><span>${uri}</span><button class="btn" id="copy-uri">Copy</button></div>
+          </div>
+        `;
+        document.getElementById("copy-uri")?.addEventListener("click", () => {
+          navigator.clipboard?.writeText(uri);
+        });
+      } catch (err) {
+        outEl.innerHTML = `<div class="err">${err.message}</div>`;
+      }
+    }
+
+    refInput.addEventListener("input", renderResolution);
+    srcSelect.addEventListener("change", renderResolution);
+    dstSelect.addEventListener("change", renderResolution);
+
+    for (const btn of document.querySelectorAll(".presets .btn")) {
+      btn.addEventListener("click", () => {
+        refInput.value = btn.dataset.ref;
+        srcSelect.value = btn.dataset.src;
+        dstSelect.value = btn.dataset.dst;
+        renderResolution();
+      });
+    }
+
+    const tbody = document.getElementById("profiles-body");
+    const filterInput = document.getElementById("filter");
+    function renderTable() {
+      const q = filterInput.value.trim().toLowerCase();
+      const rows = profileIds
+        .map((id) => bundle.profiles[id])
+        .filter((p) => !q || `${p.id} ${p.abbr} ${p.name} ${p.lang} ${p.base}`.toLowerCase().includes(q))
+        .map((p) => {
+          const ovCount = Object.values(p.mvo || {}).reduce((acc, m) => acc + Object.keys(m).length, 0);
+          return `<tr>
+            <td><code>${p.id}</code></td>
+            <td>${p.abbr}</td>
+            <td>${p.lang}</td>
+            <td><code>${p.base}</code></td>
+            <td>${ovCount}</td>
+            <td>${(p.om || []).length}</td>
+            <td>${(p.mo || []).length}</td>
+          </tr>`;
+        })
+        .join("");
+      tbody.innerHTML = rows;
+    }
+    filterInput.addEventListener("input", renderTable);
+
+    renderResolution();
+    renderTable();
+  </script>
+</body>
+</html>

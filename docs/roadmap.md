@@ -35,9 +35,9 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [x] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, Node 22+ native TS) passing 100% of `conformance/v1/` (82/82 vectors)
 - [ ] Rust crate (`linkaverse`, with WASM target) passing 100% of `conformance/v1/`
 - [ ] Swift package and Kotlin/JVM library for native mobile apps passing 100% of `conformance/v1/`
-- [ ] Compact packed data bundle (<50 KB gzipped) for client-side SDKs
+- [x] Compact packed data bundle (<50 KB gzipped) for client-side SDKs (`tools/build_bundle.py` -> `web/bundle.json`, 32.1 KB gzipped for 7 schemes + 154 profiles)
 
 ## Phase 5: Alignment-backed verification and interactive explorer
 - [ ] Cross-verify contested mappings and sub-verse boundaries against open word/verse alignment corpora (Macula Hebrew/Greek, BSB translation tables, Clear-Bible Alignments, TAHOT)
-- [ ] Build static web explorer ("Linkaverse Atlas"): paste any reference, map between any two schemes or translations, inspect hops, view book-level divergence heatmaps, and test custom `.vrs`/USFM uploads in the browser
+- [x] Build static web explorer ("Linkaverse Atlas", `web/index.html` + `web/engine.js`): paste any reference or `linkaverse:v1` URI, map between any two schemes or profiles, inspect multi-hop traces, copy deep links, and filter all loaded profiles (100% conformant with `conformance/v1/`)
 - [ ] Publish community contribution workflow for submitting new translation profiles and resolving scholarly edge cases
