@@ -26,11 +26,13 @@
       color: var(--text);
       line-height: 1.5;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
     header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
     h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
     h2 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
-    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; max-width: 680px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; max-width: 720px; }
     .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
@@ -41,7 +43,7 @@
     .pill[data-tip] { cursor: help; }
     .pill[data-tip]:hover { border-color: var(--accent); }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
-    .intro-text { color: var(--muted); font-size: 0.92rem; margin: 6px 0 16px; max-width: 920px; }
+    .intro-text { color: var(--muted); font-size: 0.92rem; margin: 6px 0 16px; max-width: 940px; }
     .intro-text b { color: var(--text); font-weight: 600; }
     .examples-grid {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
@@ -59,14 +61,48 @@
     }
     .example-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(88,166,255,0.35); }
     .ex-title { font-size: 0.84rem; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .ex-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--accent); }
+    .ex-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.77rem; color: var(--accent); }
     .ex-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
-    .grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .field-row { display: flex; flex-direction: column; gap: 6px; }
+    .bible-input-row {
+      display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap;
+    }
+    .bible-id-input {
+      width: 150px; flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+    .bible-meta {
+      flex: 1 1 320px; min-height: 42px;
+      background: #121921; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px 14px; font-size: 0.88rem;
+    }
+    .bible-meta.missing { border-color: rgba(248,81,73,0.45); color: var(--red); }
+    .bible-meta-main { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .bible-abbr { font-weight: 700; color: var(--text); }
+    .bible-name { color: var(--text); }
+    .bible-lang {
+      font-size: 0.75rem; color: var(--muted); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px;
+    }
+    .bible-schema {
+      font-size: 0.8rem; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .bible-schema strong { color: var(--text); font-weight: 600; }
+    .key-bar {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .key-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .key-controls input { flex: 1 1 280px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+    .key-hint { font-size: 0.79rem; color: var(--muted); }
     label {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--muted); margin-bottom: 6px;
+      color: var(--muted);
     }
     .info-dot {
       display: inline-flex; align-items: center; justify-content: center;
@@ -88,6 +124,7 @@
       border-radius: 8px; padding: 6px 11px; font-size: 0.82rem; cursor: pointer;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-xs { padding: 3px 7px; font-size: 0.74rem; border-radius: 6px; }
     .result-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .badge {
       padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.82rem;
@@ -109,10 +146,36 @@
       padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.84rem; overflow-x: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .verse-compare {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .verse-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px;
+    }
+    @media (max-width: 760px) { .verse-grid { grid-template-columns: 1fr; } }
+    .verse-pane {
+      background: #121921; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .verse-pane-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .verse-pane-head strong { color: var(--text); font-size: 0.86rem; }
+    .verse-ref-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+    .verse-body { font-size: 0.94rem; line-height: 1.62; color: var(--text); white-space: pre-wrap; }
+    .verse-chunk-label { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 4px; }
+    .verse-status { font-size: 0.84rem; color: var(--muted); font-style: italic; }
+    .verse-err { font-size: 0.84rem; color: var(--red); }
+    .verse-cta {
+      margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+      background: #121921; border: 1px dashed var(--border);
+      font-size: 0.84rem; color: var(--muted);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th {
-      color: var(--muted); font-weight: 600; font-size: 0.78rem;
+      color: var(--muted); font-weight: 600; font-size: 0.76rem;
       text-transform: uppercase; letter-spacing: 0.04em;
       position: sticky; top: 0; background: var(--surface); z-index: 2;
     }
@@ -137,7 +200,11 @@
     <header>
       <div>
         <h1>Linkaverse Atlas</h1>
-        <div class="sub">Translate any Bible verse or verse range from one translation to another, directly in your browser.</div>
+        <div class="sub">
+          Translate any Bible verse or verse range between
+          <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">YouVersion Platform</a>
+          Bible IDs directly in your browser.
+        </div>
       </div>
       <div class="stats" id="stats"></div>
     </header>
@@ -146,61 +213,87 @@
       <h2>Why verse numbers do not always match</h2>
       <p class="intro-text">
         The same biblical passage often has different chapter and verse numbers across translations. Hebrew, Greek, Latin, Russian, and English traditions count Psalm titles differently, place chapter breaks in different spots, omit certain verses from modern critical-text editions, or combine verses into bridges.
-        <b>Linkaverse</b> maps any verse or verse range between standard versification schemes and 1,485 translation profiles using structural metadata alone (zero Scripture text). Hover any <span class="info-dot" tabindex="0" data-tip="Hover or focus any ? icon, status badge, stat pill, or column header for a plain-English explanation.">?</span> for details, or click a simple example below:
+        <b>Linkaverse</b> maps verse references across 1,475 indexed
+        <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">YouVersion Platform</a>
+        Bible IDs and 7 standard versification schemes using structural metadata alone (zero Scripture text in this bundle). Optionally add your own YouVersion Platform App Key below to fetch and compare live verse text side by side. Hover any <span class="info-dot" tabindex="0" data-tip="Hover or focus any ? icon, status badge, stat pill, or column header for a plain-English explanation.">?</span> for details, or click a simple example:
       </p>
       <div class="examples-grid">
-        <button class="example-card" data-ref="PSA 23:1-6" data-src="yvp-111-niv11" data-dst="syno-1876">
+        <button class="example-card" data-ref="PSA 23:1-6" data-src="111" data-dst="143">
           <div class="ex-title"><span>1. Psalm chapter shift</span><span class="ex-ref">PSA 23:1-6 &rarr; 22:1-6</span></div>
-          <div class="ex-desc">Hebrew/English Psalm 23 is numbered Psalm 22 in Russian Synodal, Vulgate, and Septuagint Bibles because Psalms 9 and 10 are combined.</div>
+          <div class="ex-desc">NIV11 (111) Psalm 23 is numbered Psalm 22 in New Russian Translation (143) because the Russian tradition combines Psalms 9 and 10.</div>
         </button>
-        <button class="example-card" data-ref="MAT 18:11" data-src="kjv-1769" data-dst="niv-2011">
+        <button class="example-card" data-ref="MAT 18:11" data-src="206" data-dst="111">
           <div class="ex-title"><span>2. Missing verse</span><span class="ex-ref">MAT 18:11 &rarr; fallback</span></div>
-          <div class="ex-desc">Present in KJV, omitted from the main text of NIV. Instead of a broken link, Linkaverse flags the omission and returns a safe fallback range.</div>
+          <div class="ex-desc">Present in World English Bible (206), omitted from NIV11 (111) main text. Linkaverse flags the omission and supplies fallback range MAT 18:10-12.</div>
         </button>
-        <button class="example-card" data-ref="MAL 3:18-4:6" data-src="eng" data-dst="org">
+        <button class="example-card" data-ref="MAL 3:18-4:6" data-src="111" data-dst="130">
           <div class="ex-title"><span>3. Cross-chapter range</span><span class="ex-ref">MAL 3:18-4:6 &rarr; 3:18-24</span></div>
-          <div class="ex-desc">English Bibles have 4 chapters in Malachi; Hebrew keeps those final 6 verses at the end of chapter 3.</div>
+          <div class="ex-desc">NIV11 (111) puts the closing verses of Malachi in chapter 4; Orthodox Jewish Bible (130) keeps them at the end of chapter 3.</div>
         </button>
-        <button class="example-card" data-ref="REV 12:17" data-src="esv-2016" data-dst="yvp-111-niv11">
-          <div class="ex-title"><span>4. Verse split</span><span class="ex-ref">REV 12:17 &rarr; 12:17, 13:1</span></div>
-          <div class="ex-desc">ESV folds the closing line of chapter 12 into 12:17, while NIV moves it to the start of 13:1, splitting one verse across two chapters.</div>
+        <button class="example-card" data-ref="RUT 4:22" data-src="12" data-dst="75">
+          <div class="ex-title"><span>4. Verse bridge</span><span class="ex-ref">RUT 4:22 &rarr; 4:18-22</span></div>
+          <div class="ex-desc">ASV (12) numbers Ruth 4:22 on its own; Dutch Het Boek (75) prints verses 18-22 as one combined bridge.</div>
         </button>
       </div>
     </section>
 
     <section class="card">
-      <div class="grid">
-        <div>
+      <div class="form-stack">
+        <div class="field-row">
           <label for="ref">
-            Verse reference or <code>linkaverse:v1/...</code> URI
-            <span class="info-dot" tabindex="0" data-tip="Enter a USFM 3-letter book code plus chapter and verse (for example PSA 23:1-6, MAT 18:11, MAL 3:18-4:6, or 3JN 1:14b), or paste a portable linkaverse:v1/... URI to auto-fill source, reference, and target.">?</span>
+            Verse Ref
+            <span class="info-dot" tabindex="0" data-tip="Enter a USFM 3-letter book code plus chapter and verse (for example PSA 23:1-6, MAT 18:11, MAL 3:18-4:6, or 3JN 1:14b), or paste a portable linkaverse:v1/... URI to auto-fill.">?</span>
           </label>
-          <input id="ref" value="PSA 23:1-6" placeholder="e.g. PSA 23:1-6, MAL 3:18-4:6, linkaverse:v1/..." />
+          <input id="ref" value="PSA 23:1-6" placeholder="e.g. PSA 23:1-6, MAT 18:11, MAL 3:18-4:6, or linkaverse:v1/..." />
         </div>
-        <div>
-          <label for="src">
-            Source scheme or Bible
-            <span class="info-dot" tabindex="0" data-tip="The versification scheme or Bible translation your input verse reference comes from. Standard schemes (org, eng, lxx, vul, rso, rsc, ethiopian_custom) sit at the top; 1,485 individual Bible profiles follow below.">?</span>
+
+        <div class="field-row">
+          <label for="src-id">
+            Source Bible (YouVersion Bible ID)
+            <span class="info-dot" tabindex="0" data-tip="Enter a numeric YouVersion Platform Bible ID (for example 111 for NIV11, 206 for WEB, 93 for Louis Segond, 143 for NRT). The Bible name and base versification scheme appear on the right.">?</span>
           </label>
-          <select id="src"></select>
+          <div class="bible-input-row">
+            <input id="src-id" class="bible-id-input" type="number" inputmode="numeric" min="1" step="1" value="111" placeholder="e.g. 111" />
+            <div class="bible-meta" id="src-meta"></div>
+          </div>
         </div>
-        <div>
-          <label for="dst">
-            Target scheme or Bible
-            <span class="info-dot" tabindex="0" data-tip="The versification scheme or Bible translation you want to translate the reference into. You can also click any row in the Profile Registry table below to pick it as the target.">?</span>
+
+        <div class="field-row">
+          <label for="dst-id">
+            Dest Bible (YouVersion Bible ID)
+            <span class="info-dot" tabindex="0" data-tip="Enter the numeric YouVersion Platform Bible ID you want to translate the verse reference into. You can also click any row in the Profile Registry table below to pick a Bible ID.">?</span>
           </label>
-          <select id="dst"></select>
+          <div class="bible-input-row">
+            <input id="dst-id" class="bible-id-input" type="number" inputmode="numeric" min="1" step="1" value="143" placeholder="e.g. 143" />
+            <div class="bible-meta" id="dst-meta"></div>
+          </div>
         </div>
       </div>
 
       <div class="presets-row">
         <span class="presets-label">More edge cases:</span>
-        <button class="btn" data-ref="PSA 51:1" data-src="yvp-111-niv11" data-dst="yvp-93-lsg" data-tip="French Louis Segond counts the two-verse Hebrew Psalm 51 superscription as verses 1-2, shifting English 51:1 to 51:3.">NIV11 Ps 51:1 &rarr; LSG</button>
-        <button class="btn" data-ref="2CO 13:13" data-src="nrsv-1989" data-dst="kjv-1769" data-tip="NRSV follows Greek 13-verse numbering in 2 Corinthians 13, while KJV uses 14 verses.">NRSV 2 Cor 13:13 &rarr; KJV</button>
-        <button class="btn" data-ref="1KI 4:21" data-src="yvp-1111-skb" data-dst="org" data-tip="Swedish SKB is a hybrid profile: Hebrew Psalm numbering paired with English 1 Kings chapter boundaries.">Swedish SKB 1 Kgs 4:21 &rarr; Hebrew</button>
-        <button class="btn" data-ref="ACT 8:37" data-src="kjv-1769" data-dst="yvp-111-niv11" data-tip="Acts 8:37 is present in KJV but omitted from NIV11 main text (returns fallback ACT 8:36-38).">KJV Acts 8:37 &rarr; NIV11</button>
-        <button class="btn" data-ref="TOB 1:1" data-src="vul" data-dst="niv-2011" data-tip="Tobit is in the Catholic Vulgate canon but absent from the 66-book Protestant canon (returns absent_canon).">Vulgate Tobit 1:1 &rarr; NIV</button>
-        <button class="btn" id="swap-btn" data-tip="Flip Source and Target to test the reverse round-trip mapping.">&harr; Swap source/target</button>
+        <button class="btn" data-ref="PSA 51:1" data-src="111" data-dst="93" data-tip="French Louis Segond (93) counts the two-verse Hebrew Psalm 51 superscription as verses 1-2, shifting NIV11 (111) 51:1 to 51:3.">NIV11 (111) Ps 51:1 &rarr; LSG (93)</button>
+        <button class="btn" data-ref="SIR 29:16" data-src="42" data-dst="823" data-tip="Catholic Public Domain Version (42) Sirach 29:16 splits across Vulgata latina (823) Sirach 29:16-17.">CPDV (42) Sir 29:16 &rarr; VULG (823)</button>
+        <button class="btn" data-ref="MAT 17:20-22" data-src="206" data-dst="2571" data-tip="Range combining a critical-text omission (MAT 17:21) and a printed bridge (MAT 17:22-23) in Alyawarr (2571), returning partial status.">WEB (206) Matt 17:20-22 &rarr; ALY (2571)</button>
+        <button class="btn" data-ref="1KI 4:21" data-src="1111" data-dst="130" data-tip="Swedish SKB (1111) is a hybrid profile: Hebrew Psalm numbering paired with English 1 Kings chapter breaks, so 4:21 maps to 5:1 in Orthodox Jewish Bible (130).">SKB (1111) 1 Kgs 4:21 &rarr; TOJB2011 (130)</button>
+        <button class="btn" data-ref="ACT 8:37" data-src="93" data-dst="111" data-tip="Acts 8:37 is present in Louis Segond (93) but omitted from NIV11 (111) main text, returning fallback ACT 8:36-38.">LSG (93) Acts 8:37 &rarr; NIV11 (111)</button>
+        <button class="btn" data-ref="TOB 1:1" data-src="823" data-dst="111" data-tip="Tobit is in Vulgata latina (823) but absent from the 66-book Protestant canon of NIV11 (111), returning absent_canon.">VULG (823) Tobit 1:1 &rarr; NIV11 (111)</button>
+        <button class="btn" id="swap-btn" data-tip="Flip Source Bible and Dest Bible to test the reverse round-trip mapping.">&harr; Swap source/dest</button>
+      </div>
+
+      <div class="key-bar">
+        <label for="yvp-key">
+          YouVersion Platform App Key (optional, for live verse text)
+          <span class="info-dot" tabindex="0" data-tip="Optional: enter an App Key from platform.youversion.com to fetch live source and destination verse text directly from api.youversion.com in your browser. Your key is stored only in browser localStorage and never sent anywhere else.">?</span>
+        </label>
+        <div class="key-controls">
+          <input id="yvp-key" type="password" autocomplete="off" spellcheck="false" placeholder="Optional: paste your YouVersion Platform App Key to preview live verse text" />
+          <button class="btn" id="toggle-key" type="button">Show</button>
+          <button class="btn" id="clear-key" type="button">Clear</button>
+        </div>
+        <div class="key-hint">
+          Get a free App Key at <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">platform.youversion.com</a>. Requests go straight from your browser to <code>api.youversion.com</code>; available Bibles depend on your app's accepted licenses.
+        </div>
       </div>
     </section>
 
@@ -209,24 +302,26 @@
     <section class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <h2 style="display:inline-flex; align-items:center; gap:6px;">
-          Profile registry explorer
-          <span class="info-dot" tabindex="0" data-tip="Browse all loaded translation profiles. Click any row to load that Bible as your Target translation and scroll back to the resolver.">?</span>
-          <span style="font-weight:400; color:var(--muted); font-size:0.84rem;">(click any row to set as target)</span>
+          YouVersion Platform Bible registry
+          <span class="info-dot" tabindex="0" data-tip="Browse all indexed YouVersion Platform Bible IDs. Click any row (or Src / Dest) to load that Bible ID into the resolver above.">?</span>
+          <span style="font-weight:400; color:var(--muted); font-size:0.84rem;">(click any row to set Dest Bible)</span>
         </h2>
-        <input id="filter" placeholder="Filter by ID, abbr, language, base scheme..." style="max-width:320px;" />
+        <input id="filter" placeholder="Filter by Bible ID, abbr, name, language, scheme..." style="max-width:340px;" />
       </div>
       <div style="overflow-x:auto; max-height:420px; overflow-y:auto;">
         <table>
           <thead>
             <tr>
-              <th><span class="th-inner">Profile ID <span class="info-dot" tabindex="0" data-tip="Unique Linkaverse identifier. Curated reference profiles use edition slugs (e.g. esv-2016, kjv-1769); YouVersion Platform profiles use yvp-<id>-<abbr>.">?</span></span></th>
-              <th><span class="th-inner">Abbr <span class="info-dot" tabindex="0" data-tip="Short Bible abbreviation (such as NIV11, ESV, LSG, SKB, SYNO).">?</span></span></th>
-              <th><span class="th-inner">Language <span class="info-dot" tabindex="0" data-tip="BCP-47 / ISO language tag for the translation.">?</span></span></th>
-              <th><span class="th-inner">Base <span class="info-dot" tabindex="0" data-tip="Closest standard versification scheme (org, eng, lxx, vul, rso, rsc, or ethiopian_custom) that this profile inherits before applying per-Bible overrides.">?</span></span></th>
-              <th><span class="th-inner">Overrides <span class="info-dot" tabindex="0" data-tip="Number of chapters where this Bible's maximum verse count differs from its base scheme.">?</span></span></th>
-              <th><span class="th-inner">Omissions <span class="info-dot" tabindex="0" data-tip="Verified verses omitted from this Bible's main text (usually modern critical-text verses moved to footnotes, such as MAT 18:11 or ACT 8:37).">?</span></span></th>
-              <th><span class="th-inner">Bridges <span class="info-dot" tabindex="0" data-tip="Verified verse bridges where the translation combines two or more consecutive verse numbers into a single block (for example 1CO 5:12-13).">?</span></span></th>
-              <th><span class="th-inner">Verified Rules <span class="info-dot" tabindex="0" data-tip="Per-Bible mappingOverrides verified against live chapter structure or STEPBible TVTMS to fix divergences from the profile's base scheme.">?</span></span></th>
+              <th><span class="th-inner">YVP ID <span class="info-dot" tabindex="0" data-tip="Numeric YouVersion Platform Bible ID (used in api.youversion.com/v1/bibles/{id} and bible.com/versions/{id}).">?</span></span></th>
+              <th><span class="th-inner">Abbr <span class="info-dot" tabindex="0" data-tip="Short Bible abbreviation (such as NIV11, NRT, LSG, SKB, HTB, VULG).">?</span></span></th>
+              <th><span class="th-inner">Bible Name <span class="info-dot" tabindex="0" data-tip="Translation title from the YouVersion Platform catalog.">?</span></span></th>
+              <th><span class="th-inner">Lang <span class="info-dot" tabindex="0" data-tip="BCP-47 / ISO language tag for the translation.">?</span></span></th>
+              <th><span class="th-inner">Scheme <span class="info-dot" tabindex="0" data-tip="Base versification scheme (org, eng, lxx, vul, rso, rsc, or ethiopian_custom) inherited before per-Bible overrides.">?</span></span></th>
+              <th><span class="th-inner">Overrides <span class="info-dot" tabindex="0" data-tip="Chapters where this Bible's maximum verse count differs from its base scheme.">?</span></span></th>
+              <th><span class="th-inner">Omissions <span class="info-dot" tabindex="0" data-tip="Verified verses omitted from this Bible's main text (usually critical-text verses moved to footnotes).">?</span></span></th>
+              <th><span class="th-inner">Bridges <span class="info-dot" tabindex="0" data-tip="Verified verse bridges where consecutive verse numbers are combined into a single block.">?</span></span></th>
+              <th><span class="th-inner">Rules <span class="info-dot" tabindex="0" data-tip="Per-Bible verified mappingOverrides for hybrid OT/NT boundaries, splits, and merges.">?</span></span></th>
+              <th>Set</th>
             </tr>
           </thead>
           <tbody id="profiles-body"></tbody>
@@ -238,18 +333,30 @@
   <div id="tooltip" role="tooltip" aria-hidden="true"></div>
 
   <script type="module">
-    import { LinkaverseBundleEngine, formatLinkUri, parseLinkUri } from "./engine.js";
+    import { LinkaverseBundleEngine, formatLinkUri, parseLinkUri, parseSpan } from "./engine.js";
+
+    const API_BASE = "https://api.youversion.com";
+    const KEY_STORAGE = "linkaverse_yvp_app_key";
 
     const STATUS_TIPS = {
       exact: "Exact match: the same book, chapter, and verse numbers point to the same passage in both translations.",
       renumbered: "Renumbered: the passage exists intact in the target translation, but at a shifted chapter or verse number (for example a Psalm superscription offset or chapter-boundary shift).",
       split: "Split: one verse in the source translation spans multiple verses (or crosses a chapter break) in the target translation.",
-      merged: "Merged: multiple source verses (or a source verse) combine into a single verse number in the target translation.",
-      partial: "Partial (sub-verse): the reference maps to only part of a verse (for example 3JN 1:14a or 3JN 1:14b).",
+      merged: "Merged: multiple source verses (or a source verse) combine into a single verse number or printed bridge in the target translation.",
+      partial: "Partial: the reference maps to only part of a verse (sub-verse) or a range where at least one verse is omitted while surrounding verses map.",
       absent_textual_variant: "Absent (textual variant): this verse is omitted from the target translation's main text (often noted in a footnote). Use the fallback anchor to show surrounding context.",
       absent_canon: "Absent (canon): this book is not part of the target Bible's canon (for example a Deuterocanonical book mapped into a 66-book Protestant Bible).",
       unmapped: "Unmapped: no verified mapping exists between these coordinates in the loaded rules.",
     };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
 
     // Global floating tooltip (avoids clipping inside overflow tables or viewport edges)
     const tipEl = document.getElementById("tooltip");
@@ -305,55 +412,98 @@
 
     const schemeIds = Object.keys(bundle.schemes).sort();
     const profileIds = Object.keys(bundle.profiles).sort();
+
+    // Index profiles by numeric YouVersion Bible ID, preferring canonical yvp-* entries over curated aliases
+    const yvpById = new Map();
+    for (const pid of profileIds) {
+      const p = bundle.profiles[pid];
+      const rawId = p.ext?.youversion;
+      if (rawId == null) continue;
+      const numId = Number(rawId);
+      if (!Number.isInteger(numId) || numId <= 0) continue;
+      if (!yvpById.has(numId) || pid.startsWith("yvp-")) {
+        yvpById.set(numId, p);
+      }
+    }
+    const yvpProfiles = Array.from(yvpById.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([yvpId, p]) => ({ yvpId, profile: p }));
+
     const totalRules = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].mo || []).length, 0);
     const totalOmissions = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].om || []).length, 0);
     const totalBridges = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].br || []).length, 0);
 
     document.getElementById("stats").innerHTML = `
-      <span class="pill" tabindex="0" data-tip="Canonical historical versification systems (org, eng, lxx, vul, rso, rsc, ethiopian_custom) audited against STEPBible TVTMS and compiled with cited patches."><b>${schemeIds.length}</b> standard schemes</span>
-      <span class="pill" tabindex="0" data-tip="Individual Bible translation profiles (curated reference editions plus extracted YouVersion Platform catalog entries), each inheriting a base scheme plus per-Bible overrides."><b>${profileIds.length.toLocaleString()}</b> Bible profiles</span>
+      <span class="pill" tabindex="0" data-tip="Indexed YouVersion Platform Bible IDs with structural versification profiles ready for numeric lookup."><b>${yvpProfiles.length.toLocaleString()}</b> YouVersion Bibles</span>
+      <span class="pill" tabindex="0" data-tip="Canonical historical versification systems (org, eng, lxx, vul, rso, rsc, ethiopian_custom) audited against STEPBible TVTMS."><b>${schemeIds.length}</b> standard schemes</span>
       <span class="pill" tabindex="0" data-tip="Per-Bible mappingOverrides verified against live chapter structure or TVTMS for hybrid OT/NT boundaries, splits, and merges."><b>${totalRules.toLocaleString()}</b> verified rules</span>
-      <span class="pill" tabindex="0" data-tip="Critical-text verse omissions (such as MAT 18:11, MRK 9:44, ACT 8:37) verified across full-Bible and NT profiles so links degrade gracefully instead of 404ing."><b>${totalOmissions.toLocaleString()}</b> omissions</span>
-      <span class="pill" tabindex="0" data-tip="In-chapter verse bridges (such as 1CO 5:12-13) detected from HTML structural markers so bridged verses are never mistaken for missing verses."><b>${totalBridges.toLocaleString()}</b> bridges</span>
-      <span class="pill" tabindex="0" data-tip="Linkaverse stores only structural coordinates (chapter lengths, overrides, bridges, omissions). Zero copyrighted or public-domain Bible text is included in this bundle."><b>0</b> bytes of Scripture text</span>
+      <span class="pill" tabindex="0" data-tip="Critical-text verse omissions (such as MAT 18:11, MRK 9:44, ACT 8:37) verified across full-Bible and NT profiles so links degrade gracefully."><b>${totalOmissions.toLocaleString()}</b> omissions</span>
+      <span class="pill" tabindex="0" data-tip="In-chapter verse bridges (such as RUT 4:18-22) detected from HTML structural markers so bridged verses are never mistaken for missing verses."><b>${totalBridges.toLocaleString()}</b> bridges</span>
+      <span class="pill" tabindex="0" data-tip="Linkaverse stores only structural coordinates. Zero Scripture text is stored in this bundle; live verse text is fetched directly from YouVersion Platform only when you supply an App Key."><b>0</b> bytes of stored Scripture</span>
     `;
 
-    function populateSelect(el, defaultVal) {
-      const optSch = document.createElement("optgroup");
-      optSch.label = "Standard schemes";
-      for (const sid of schemeIds) {
-        const o = document.createElement("option");
-        o.value = sid;
-        o.textContent = `${sid} — ${bundle.schemes[sid].name}`;
-        optSch.appendChild(o);
-      }
-      const optProf = document.createElement("optgroup");
-      optProf.label = "Translation profiles";
-      for (const pid of profileIds) {
-        const p = bundle.profiles[pid];
-        const o = document.createElement("option");
-        o.value = pid;
-        o.textContent = `${pid} (${p.abbr}, ${p.lang}) — ${p.name}`;
-        optProf.appendChild(o);
-      }
-      el.appendChild(optSch);
-      el.appendChild(optProf);
-      el.value = defaultVal;
-    }
-
     const refInput = document.getElementById("ref");
-    const srcSelect = document.getElementById("src");
-    const dstSelect = document.getElementById("dst");
+    const srcInput = document.getElementById("src-id");
+    const dstInput = document.getElementById("dst-id");
+    const srcMetaEl = document.getElementById("src-meta");
+    const dstMetaEl = document.getElementById("dst-meta");
+    const keyInput = document.getElementById("yvp-key");
+    const toggleKeyBtn = document.getElementById("toggle-key");
+    const clearKeyBtn = document.getElementById("clear-key");
     const outEl = document.getElementById("output");
     const exampleCards = Array.from(document.querySelectorAll(".example-card"));
 
-    populateSelect(srcSelect, "yvp-111-niv11");
-    populateSelect(dstSelect, "syno-1876");
+    // Restore optional user-supplied App Key from browser localStorage
+    try {
+      const savedKey = localStorage.getItem(KEY_STORAGE);
+      if (savedKey) keyInput.value = savedKey;
+    } catch (_) { /* ignore storage errors */ }
+
+    function parseYvpId(val) {
+      const s = String(val ?? "").trim();
+      if (!/^\d+$/.test(s)) return null;
+      const n = Number.parseInt(s, 10);
+      return Number.isSafeInteger(n) && n > 0 ? n : null;
+    }
+
+    function lookupBible(rawVal) {
+      const id = parseYvpId(rawVal);
+      if (id === null) return { id: null, profile: null, scheme: null };
+      const profile = yvpById.get(id) || null;
+      const scheme = profile ? bundle.schemes[profile.base] || null : null;
+      return { id, profile, scheme };
+    }
+
+    function renderBibleMeta(metaEl, info, roleLabel) {
+      if (info.id === null) {
+        metaEl.classList.add("missing");
+        metaEl.innerHTML = `<span>Enter a numeric YouVersion Platform Bible ID for ${escapeHtml(roleLabel)} (e.g. <code>111</code>).</span>`;
+        return;
+      }
+      if (!info.profile) {
+        metaEl.classList.add("missing");
+        metaEl.innerHTML = `<span>Bible ID <code>${info.id}</code> is not in the loaded registry (${yvpProfiles.length.toLocaleString()} indexed YouVersion Platform Bibles). Pick an ID from the table below.</span>`;
+        return;
+      }
+      metaEl.classList.remove("missing");
+      const p = info.profile;
+      const schemeName = info.scheme?.name || p.base;
+      metaEl.innerHTML = `
+        <span class="bible-meta-main">
+          <span class="bible-abbr">${escapeHtml(p.abbr)}</span>
+          <span class="bible-name">${escapeHtml(p.name)}</span>
+          <span class="bible-lang">${escapeHtml(p.lang)}</span>
+        </span>
+        <span class="bible-schema" tabindex="0" data-tip="Base versification scheme inherited by this Bible before applying its per-Bible overrides.">
+          Scheme: <code>${escapeHtml(p.base)}</code> <strong>${escapeHtml(schemeName)}</strong>
+        </span>
+      `;
+    }
 
     function syncActiveExample() {
       const curRef = refInput.value.trim().toUpperCase();
-      const curSrc = srcSelect.value;
-      const curDst = dstSelect.value;
+      const curSrc = srcInput.value.trim();
+      const curDst = dstInput.value.trim();
       for (const card of exampleCards) {
         const match =
           card.dataset.ref.toUpperCase() === curRef &&
@@ -363,21 +513,240 @@
       }
     }
 
+    // Convert a Linkaverse span string (including cross-chapter spans) into YVP /passages/{usfm} IDs
+    function spanToYvpUsfms(spanStr, profileId) {
+      const s = parseSpan(spanStr);
+      const node = engine.nodes.get(profileId);
+      const chMax = (ch) => node?.maxVerses?.[s.book]?.[ch - 1] ?? 0;
+
+      if (s.startChapter === s.endChapter) {
+        if (s.startVerse === 0 && s.endVerse === 0) {
+          return { usfms: [], note: "Verse 0 (superscription/title) is not separately addressable via /passages." };
+        }
+        const v1 = Math.max(1, s.startVerse);
+        const v2 = Math.max(v1, s.endVerse);
+        const usfm = v1 === v2 ? `${s.book}.${s.startChapter}.${v1}` : `${s.book}.${s.startChapter}.${v1}-${v2}`;
+        const subNote = s.startPart || s.endPart ? `Showing full verse text containing sub-verse ${spanStr}.` : null;
+        return { usfms: [usfm], note: subNote };
+      }
+
+      const usfms = [];
+      for (let ch = s.startChapter; ch <= s.endChapter; ch++) {
+        const v1 = ch === s.startChapter ? Math.max(1, s.startVerse) : 1;
+        const v2 = ch === s.endChapter ? s.endVerse : (chMax(ch) || v1);
+        if (v2 <= 0) continue;
+        usfms.push(v1 === v2 ? `${s.book}.${ch}.${v1}` : `${s.book}.${ch}.${v1}-${v2}`);
+      }
+      return { usfms, note: null };
+    }
+
+    const passageCache = new Map();
+    let fetchTimer = null;
+    let fetchSeq = 0;
+
+    async function fetchSinglePassage(bibleId, usfm, appKey, signal) {
+      const cacheKey = `${appKey.slice(-8)}:${bibleId}:${usfm}`;
+      if (passageCache.has(cacheKey)) {
+        return passageCache.get(cacheKey);
+      }
+      const url = `${API_BASE}/v1/bibles/${encodeURIComponent(bibleId)}/passages/${encodeURIComponent(usfm)}?format=text`;
+      const resp = await fetch(url, {
+        headers: {
+          "X-YVP-App-Key": appKey,
+          "Accept": "application/json",
+        },
+        signal,
+      });
+      if (!resp.ok) {
+        let detail = "";
+        try {
+          const errJson = await resp.json();
+          detail = errJson?.message || errJson?.fault?.faultstring || "";
+        } catch (_) { /* ignore non-JSON errors */ }
+        if (resp.status === 401 || resp.status === 403) {
+          throw new Error(`HTTP ${resp.status}: App Key rejected or Bible ${bibleId} is not licensed for this App Key.`);
+        }
+        if (resp.status === 404) {
+          throw new Error(`HTTP 404: Passage ${usfm} was not returned for Bible ${bibleId}.${detail ? ` (${detail})` : ""}`);
+        }
+        if (resp.status === 429) {
+          throw new Error("HTTP 429: Rate limit reached on this App Key. Try again shortly.");
+        }
+        throw new Error(`HTTP ${resp.status}${detail ? `: ${detail}` : ""}`);
+      }
+      const data = await resp.json();
+      const result = {
+        id: data.id || usfm,
+        reference: data.reference || usfm,
+        content: (data.content || "").trim(),
+      };
+      passageCache.set(cacheKey, result);
+      return result;
+    }
+
+    async function fetchSpansText(bibleId, profileId, spans, appKey, signal) {
+      const chunks = [];
+      const notes = [];
+      for (const spanStr of spans) {
+        const { usfms, note } = spanToYvpUsfms(spanStr, profileId);
+        if (note) notes.push(note);
+        for (const usfm of usfms) {
+          const item = await fetchSinglePassage(bibleId, usfm, appKey, signal);
+          chunks.push(item);
+        }
+      }
+      return { chunks, notes };
+    }
+
+    function renderPaneChunks(bodyEl, resObj) {
+      if (!resObj.chunks.length) {
+        bodyEl.innerHTML = `<div class="verse-status">${escapeHtml(resObj.notes.join(" ") || "No text returned.")}</div>`;
+        return;
+      }
+      const parts = resObj.chunks.map((c) => {
+        const header = resObj.chunks.length > 1
+          ? `<div class="verse-chunk-label">${escapeHtml(c.reference)}</div>`
+          : "";
+        return `${header}<div class="verse-body">${escapeHtml(c.content)}</div>`;
+      });
+      const noteHtml = resObj.notes.length
+        ? `<div class="verse-status" style="margin-top:6px;">${escapeHtml(resObj.notes.join(" "))}</div>`
+        : "";
+      bodyEl.innerHTML = parts.join("") + noteHtml;
+    }
+
+    let activeAbort = null;
+
+    function scheduleVerseFetch(srcInfo, dstInfo, resolution) {
+      if (fetchTimer) clearTimeout(fetchTimer);
+      if (activeAbort) {
+        activeAbort.abort();
+        activeAbort = null;
+      }
+
+      const appKey = keyInput.value.trim();
+      const container = document.getElementById("verse-compare-slot");
+      if (!container) return;
+
+      if (!appKey) {
+        container.innerHTML = `
+          <div class="verse-cta">
+            Want to inspect the actual verse text side by side? Paste an optional
+            <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">YouVersion Platform</a>
+            App Key above to fetch live passages from <code>api.youversion.com</code>.
+          </div>
+        `;
+        return;
+      }
+
+      const srcLabel = `${srcInfo.profile.abbr} (${srcInfo.id})`;
+      const dstLabel = `${dstInfo.profile.abbr} (${dstInfo.id})`;
+      const dstSpans = resolution.targets.length
+        ? resolution.targets
+        : (resolution.fallback ? [resolution.fallback.ref] : []);
+      const dstRefBadge = resolution.targets.length
+        ? resolution.targets.join(", ")
+        : (resolution.fallback ? `Fallback: ${resolution.fallback.ref}` : "(absent)");
+
+      container.innerHTML = `
+        <div class="verse-compare">
+          <label>
+            Live verse text (via YouVersion Platform API)
+            <span class="info-dot" tabindex="0" data-tip="Fetched live in your browser from api.youversion.com/v1/bibles/{id}/passages/{usfm}?format=text using your supplied App Key.">?</span>
+          </label>
+          <div class="verse-grid">
+            <div class="verse-pane">
+              <div class="verse-pane-head">
+                <strong>Source: ${escapeHtml(srcLabel)}</strong>
+                <span class="verse-ref-tag">${escapeHtml(resolution.sourceRef)}</span>
+              </div>
+              <div id="src-verse-body"><div class="verse-status">Loading passage...</div></div>
+            </div>
+            <div class="verse-pane">
+              <div class="verse-pane-head">
+                <strong>Dest: ${escapeHtml(dstLabel)}</strong>
+                <span class="verse-ref-tag">${escapeHtml(dstRefBadge)}</span>
+              </div>
+              <div id="dst-verse-body"><div class="verse-status">${dstSpans.length ? "Loading passage..." : "Not present in this Bible."}</div></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const seq = ++fetchSeq;
+      fetchTimer = setTimeout(async () => {
+        const controller = new AbortController();
+        activeAbort = controller;
+        const srcBody = document.getElementById("src-verse-body");
+        const dstBody = document.getElementById("dst-verse-body");
+
+        const srcPromise = fetchSpansText(srcInfo.id, srcInfo.profile.id, [resolution.sourceRef], appKey, controller.signal)
+          .then((data) => {
+            if (seq !== fetchSeq || !srcBody) return;
+            renderPaneChunks(srcBody, data);
+          })
+          .catch((err) => {
+            if (err.name === "AbortError" || seq !== fetchSeq || !srcBody) return;
+            srcBody.innerHTML = `<div class="verse-err">${escapeHtml(err.message)}</div>`;
+          });
+
+        const dstPromise = dstSpans.length
+          ? fetchSpansText(dstInfo.id, dstInfo.profile.id, dstSpans, appKey, controller.signal)
+              .then((data) => {
+                if (seq !== fetchSeq || !dstBody) return;
+                if (!resolution.targets.length && resolution.fallback) {
+                  data.notes.unshift(`Requested verse is omitted from main text; showing fallback context ${resolution.fallback.ref}.`);
+                }
+                renderPaneChunks(dstBody, data);
+              })
+              .catch((err) => {
+                if (err.name === "AbortError" || seq !== fetchSeq || !dstBody) return;
+                dstBody.innerHTML = `<div class="verse-err">${escapeHtml(err.message)}</div>`;
+              })
+          : Promise.resolve();
+
+        await Promise.all([srcPromise, dstPromise]);
+      }, 260);
+    }
+
     function renderResolution() {
       let rawRef = refInput.value.trim();
-      let src = srcSelect.value;
-      let dst = dstSelect.value;
-      try {
-        if (rawRef.toLowerCase().startsWith("linkaverse:")) {
+
+      // Support pasting a linkaverse:v1/... URI into Verse Ref
+      if (rawRef.toLowerCase().startsWith("linkaverse:")) {
+        try {
           const parsed = parseLinkUri(rawRef);
           rawRef = parsed.sourceRef;
-          src = parsed.source;
-          if (parsed.target) dst = parsed.target;
-          if (engine.nodes.has(src)) srcSelect.value = src;
-          if (engine.nodes.has(dst)) dstSelect.value = dst;
+          const srcProf = bundle.profiles[parsed.source];
+          if (srcProf?.ext?.youversion != null) {
+            srcInput.value = String(srcProf.ext.youversion);
+          }
+          if (parsed.target) {
+            const dstProf = bundle.profiles[parsed.target];
+            if (dstProf?.ext?.youversion != null) {
+              dstInput.value = String(dstProf.ext.youversion);
+            }
+          }
+        } catch (err) {
+          outEl.innerHTML = `<div class="err">${escapeHtml(err.message)}</div>`;
+          return;
         }
-        const r = engine.resolve(rawRef, src, dst);
-        const uri = formatLinkUri(src, r.sourceRef, dst);
+      }
+
+      const srcInfo = lookupBible(srcInput.value);
+      const dstInfo = lookupBible(dstInput.value);
+      renderBibleMeta(srcMetaEl, srcInfo, "Source Bible");
+      renderBibleMeta(dstMetaEl, dstInfo, "Dest Bible");
+      syncActiveExample();
+
+      if (!srcInfo.profile || !dstInfo.profile) {
+        outEl.innerHTML = `<div class="err">Enter valid indexed YouVersion Platform Bible IDs for both Source Bible and Dest Bible to resolve.</div>`;
+        return;
+      }
+
+      try {
+        const r = engine.resolve(rawRef, srcInfo.profile.id, dstInfo.profile.id);
+        const uri = formatLinkUri(srcInfo.profile.id, r.sourceRef, dstInfo.profile.id);
         const targetText = r.targets.length ? r.targets.join(", ") : "(absent in target)";
         const statusTip = STATUS_TIPS[r.status] || "Resolution status returned by LinkaverseEngine.";
         const hopsHtml = r.hops.length
@@ -386,29 +755,30 @@
                 Multi-hop route
                 <span class="info-dot" tabindex="0" data-tip="Linkaverse routes between any two Bibles through their closest shared ancestor in the versification hierarchy (typically profile -> base scheme -> org hub -> target base scheme -> target profile), avoiding N^2 pairwise tables.">?</span>
               </label>
-              <div class="hops"><span class="hop">${r.source}: ${r.sourceRef}</span>` +
-              r.hops.map((h) => `<span class="arrow">&rarr;</span><span class="hop">${h.to}: ${h.ref}</span>`).join("") +
+              <div class="hops"><span class="hop">${escapeHtml(r.source)}: ${escapeHtml(r.sourceRef)}</span>` +
+              r.hops.map((h) => `<span class="arrow">&rarr;</span><span class="hop">${escapeHtml(h.to)}: ${escapeHtml(h.ref)}</span>`).join("") +
               `</div>
             </div>`
           : "";
         const fbHtml = r.fallback
-          ? `<div class="fallback" tabindex="0" data-tip="When a verse is omitted in the target Bible, Linkaverse supplies the surrounding anchor range so apps can navigate readers to the right spot instead of showing an error."><b>Fallback context:</b> <code>${r.fallback.ref}</code> (${r.fallback.kind}${r.fallback.inFootnote ? ", text noted in footnote" : ""})</div>`
+          ? `<div class="fallback" tabindex="0" data-tip="When a verse is omitted in the target Bible, Linkaverse supplies the surrounding anchor range so apps can navigate readers to the right spot instead of showing an error."><b>Fallback context:</b> <code>${escapeHtml(r.fallback.ref)}</code> (${escapeHtml(r.fallback.kind)}${r.fallback.inFootnote ? ", text noted in footnote" : ""})</div>`
           : "";
-        const noteHtml = r.note ? `<div class="note">${r.note}</div>` : "";
+        const noteHtml = r.note ? `<div class="note">${escapeHtml(r.note)}</div>` : "";
         outEl.innerHTML = `
           <div class="result-head">
-            <span class="badge ${r.status}" tabindex="0" data-tip="${statusTip}">${r.status} <span class="info-dot" style="border-color:currentColor; color:inherit; background:transparent;">?</span></span>
-            <span class="target-big">${targetText}</span>
+            <span class="badge ${escapeHtml(r.status)}" tabindex="0" data-tip="${escapeHtml(statusTip)}">${escapeHtml(r.status)} <span class="info-dot" style="border-color:currentColor; color:inherit; background:transparent;">?</span></span>
+            <span class="target-big">${escapeHtml(targetText)}</span>
           </div>
           ${hopsHtml}
           ${fbHtml}
           ${noteHtml}
+          <div id="verse-compare-slot"></div>
           <div style="margin-top:14px;">
             <label>
               Portable Linkaverse v1 URI
-              <span class="info-dot" tabindex="0" data-tip="Canonical deep-link format (spec/link-format.md) capturing the source Bible, normalized verse range, and optional target Bible. Paste any linkaverse:v1/... URI into the input box above to decode it.">?</span>
+              <span class="info-dot" tabindex="0" data-tip="Canonical deep-link format (spec/link-format.md) capturing the source Bible, normalized verse range, and optional target Bible. Paste any linkaverse:v1/... URI into Verse Ref above to decode it.">?</span>
             </label>
-            <div class="codebox"><span>${uri}</span><button class="btn" id="copy-uri">Copy</button></div>
+            <div class="codebox"><span>${escapeHtml(uri)}</span><button class="btn" id="copy-uri" type="button">Copy</button></div>
           </div>
         `;
         const copyBtn = document.getElementById("copy-uri");
@@ -417,28 +787,48 @@
           copyBtn.textContent = "Copied!";
           setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
         });
+        scheduleVerseFetch(srcInfo, dstInfo, r);
       } catch (err) {
-        outEl.innerHTML = `<div class="err">${err.message}</div>`;
+        outEl.innerHTML = `<div class="err">${escapeHtml(err.message)}</div>`;
       }
-      syncActiveExample();
     }
 
     refInput.addEventListener("input", renderResolution);
-    srcSelect.addEventListener("change", renderResolution);
-    dstSelect.addEventListener("change", renderResolution);
+    srcInput.addEventListener("input", renderResolution);
+    dstInput.addEventListener("input", renderResolution);
+
+    keyInput.addEventListener("input", () => {
+      const val = keyInput.value.trim();
+      try {
+        if (val) localStorage.setItem(KEY_STORAGE, val);
+        else localStorage.removeItem(KEY_STORAGE);
+      } catch (_) { /* ignore */ }
+      renderResolution();
+    });
+    toggleKeyBtn.addEventListener("click", () => {
+      const showing = keyInput.type === "text";
+      keyInput.type = showing ? "password" : "text";
+      toggleKeyBtn.textContent = showing ? "Show" : "Hide";
+    });
+    clearKeyBtn.addEventListener("click", () => {
+      keyInput.value = "";
+      try { localStorage.removeItem(KEY_STORAGE); } catch (_) { /* ignore */ }
+      passageCache.clear();
+      renderResolution();
+    });
 
     for (const el of document.querySelectorAll("[data-ref][data-src][data-dst]")) {
       el.addEventListener("click", () => {
         refInput.value = el.dataset.ref;
-        srcSelect.value = el.dataset.src;
-        dstSelect.value = el.dataset.dst;
+        srcInput.value = el.dataset.src;
+        dstInput.value = el.dataset.dst;
         renderResolution();
       });
     }
     document.getElementById("swap-btn")?.addEventListener("click", () => {
-      const tmp = srcSelect.value;
-      srcSelect.value = dstSelect.value;
-      dstSelect.value = tmp;
+      const tmp = srcInput.value;
+      srcInput.value = dstInput.value;
+      dstInput.value = tmp;
       renderResolution();
     });
 
@@ -446,29 +836,47 @@
     const filterInput = document.getElementById("filter");
     function renderTable() {
       const q = filterInput.value.trim().toLowerCase();
-      const rows = profileIds
-        .map((id) => bundle.profiles[id])
-        .filter((p) => !q || `${p.id} ${p.abbr} ${p.name} ${p.lang} ${p.base}`.toLowerCase().includes(q))
-        .map((p) => {
+      const rows = yvpProfiles
+        .filter(({ yvpId, profile: p }) => {
+          if (!q) return true;
+          const schemeName = bundle.schemes[p.base]?.name || "";
+          return `${yvpId} ${p.id} ${p.abbr} ${p.name} ${p.lang} ${p.base} ${schemeName}`.toLowerCase().includes(q);
+        })
+        .map(({ yvpId, profile: p }) => {
           const ovCount = Object.values(p.mvo || {}).reduce((acc, m) => acc + Object.keys(m).length, 0);
-          return `<tr data-pid="${p.id}" style="cursor:pointer;">
-            <td><code>${p.id}</code></td>
-            <td>${p.abbr}</td>
-            <td>${p.lang}</td>
-            <td><code>${p.base}</code></td>
+          const schemeName = bundle.schemes[p.base]?.name || p.base;
+          return `<tr data-yvp-id="${yvpId}" style="cursor:pointer;">
+            <td><code>${yvpId}</code></td>
+            <td><b>${escapeHtml(p.abbr)}</b></td>
+            <td>${escapeHtml(p.name)}</td>
+            <td>${escapeHtml(p.lang)}</td>
+            <td title="${escapeHtml(schemeName)}"><code>${escapeHtml(p.base)}</code></td>
             <td>${ovCount}</td>
             <td>${(p.om || []).length}</td>
             <td>${(p.br || []).length}</td>
             <td>${(p.mo || []).length}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-xs" type="button" data-pick-role="src" data-yvp-id="${yvpId}">Src</button>
+              <button class="btn btn-xs" type="button" data-pick-role="dst" data-yvp-id="${yvpId}">Dest</button>
+            </td>
           </tr>`;
         })
         .join("");
-      tbody.innerHTML = rows;
+      tbody.innerHTML = rows || `<tr><td colspan="10" style="color:var(--muted);">No matching YouVersion Platform Bible IDs.</td></tr>`;
     }
     tbody.addEventListener("click", (ev) => {
-      const row = ev.target.closest("tr[data-pid]");
+      const pickBtn = ev.target.closest("button[data-pick-role]");
+      if (pickBtn) {
+        const id = pickBtn.dataset.yvpId;
+        if (pickBtn.dataset.pickRole === "src") srcInput.value = id;
+        else dstInput.value = id;
+        renderResolution();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const row = ev.target.closest("tr[data-yvp-id]");
       if (!row) return;
-      dstSelect.value = row.dataset.pid;
+      dstInput.value = row.dataset.yvpId;
       renderResolution();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
