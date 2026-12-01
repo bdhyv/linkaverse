@@ -15,7 +15,7 @@ Set `YVP_APP_KEY` in your environment (free at https://platform.youversion.com) 
 - [ ] **Y3 (Major Asian & Middle Eastern languages):** Extract and verify `ar`, `zh`, `ko`, `ja`, `hi`, `sa` editions in `data/yvp/catalog.json`.
 - [ ] **Y4 (Deuterocanon & Orthodox/Vulgate editions):** Filter `data/yvp/catalog.json` for Bibles with `bookCount > 66` (e.g., `42:CPDV`, `206:WEBUS`, `45:CSLAV`), extract profiles, and verify deuterocanon chapter/verse shifts (`DAG`, `ESG`, `BAR`, `TOB`, `SIR`, `PSA`).
 - [ ] **Y5 (Long-tail Wycliffe / TWFTW / Seed Company / Pioneer fingerprint sweep):** Run `tools/yvp/extract_profile.py` (1 `/index` call per Bible, respecting rate limits) across ID shards (`1-1000`, `1001-2000`, `2001-3000`, `3001-5000`), group Bibles by identical SHA-256 structural fingerprint, and run LLM chapter-block verification once per distinct fingerprint cluster!
-- [ ] **Y6 (Batch runner & fingerprint clusterer `tools/yvp/cluster_fingerprints.py`):** Build a script that groups all extracted `registry/profiles/yvp-*.json` by `fingerprint` so swarm workers verify each unique structural pattern once instead of repeating identical work across hundreds of Bibles.
+- [x] **Y6 (Fingerprint clusterer):** Run `python3 tools/yvp/cluster_fingerprints.py` to print a deterministic JSON worklist covering all extracted YVP profiles. Each cluster lists a representative and all profile IDs with the same chapter-count fingerprint.
 
 ## Track A: Curated upstream patches (`data/patches/`)
 
