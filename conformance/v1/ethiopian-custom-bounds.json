@@ -1,0 +1,35 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "ethiopian-custom-bounds",
+  "cases": [
+    {
+      "id": "ethiopian-custom.sparse-exodus-37",
+      "description": "Chapter maxima from the Original base with the VRS chapter overrides. Exodus 21:16 and 21:17 are explicitly transposed in the Ethiopian VRS.",
+      "source": "ethiopian_custom",
+      "sourceRef": "EXO 37:21-38:2",
+      "target": "ethiopian_custom",
+      "category": "range_mapping",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "EXO 37:21-38:2"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.inherited-exodus-21",
+      "description": "Chapter maxima from the Original base with the VRS chapter overrides. Exodus 21:16 and 21:17 are explicitly transposed in the Ethiopian VRS.",
+      "source": "ethiopian_custom",
+      "sourceRef": "EXO 21:16-17",
+      "target": "org",
+      "category": "range_mapping",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:17",
+          "EXO 21:16"
+        ]
+      }
+    }
+  ]
+}
