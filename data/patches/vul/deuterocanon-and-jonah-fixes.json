@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "deuterocanon-and-jonah-fixes",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Copenhagen Alliance eng.json cross-check (DAG 13/14 -> SUS/BEL)",
+    "STEPBible TVTMS (CC BY 4.0) Expanded table: Hebrew+Latin+Greek Jon.2:1 -> Eng-KJV Jon.1:17"
+  ],
+  "remove": [
+    "DAG 3:52-23",
+    "DAG 13:1-63",
+    "DAG 14:1-42",
+    "JON 1:17"
+  ],
+  "add": [
+    {
+      "source": "DAG 3:52-53",
+      "target": "S3Y 1:30-31",
+      "kind": "cross_book",
+      "note": "Fixes reversed-range typo 'DAG 3:52-23' in upstream vul.json.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 13:1-63",
+      "target": "SUS 1:1-63",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'SUS 1:63' in upstream vul.json (matches eng.json DAG 13:1-63 -> SUS 1:1-63).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 14:1-42",
+      "target": "BEL 1:1-42",
+      "kind": "cross_book",
+      "note": "Fixes truncated target 'BEL 1:42' in upstream vul.json (matches eng.json DAG 14:1-42 -> BEL 1:1-42).",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "eng",
+  "topic": "psalm-two-verse-superscriptions",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "STEPBible TVTMS (CC BY 4.0) Expanded table: Hebrew Psa.51:1-2, 52:1-2, 54:1-2, 60:1-2 -> Title"
+  ],
+  "remove": [
+    "PSA 51:0",
+    "PSA 52:0",
+    "PSA 54:0",
+    "PSA 60:0"
+  ],
+  "add": [
+    {
+      "source": "PSA 51:0",
+      "target": "PSA 51:1-2",
+      "kind": "split",
+      "note": "English unnumbered Psalm 51 superscription corresponds to Hebrew (org) verses 51:1-2.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 52:0",
+      "target": "PSA 52:1-2",
+      "kind": "split",
+      "note": "English unnumbered Psalm 52 superscription corresponds to Hebrew (org) verses 52:1-2.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 54:0",
+      "target": "PSA 54:1-2",
+      "kind": "split",
+      "note": "English unnumbered Psalm 54 superscription corresponds to Hebrew (org) verses 54:1-2.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 60:0",
+      "target": "PSA 60:1-2",
+      "kind": "split",
+      "note": "English unnumbered Psalm 60 superscription corresponds to Hebrew (org) verses 60:1-2.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    }
+  ]
+}

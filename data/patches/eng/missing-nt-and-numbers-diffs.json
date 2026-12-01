@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "eng",
+  "topic": "missing-nt-and-numbers-diffs",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "STEPBible TVTMS (CC BY 4.0) Expanded table: 2Co.13:12-14, Act.19:40-41, Num.25:19-26:1"
+  ],
+  "remove": [],
+  "add": [
+    {
+      "source": "2CO 13:12-13",
+      "target": "2CO 13:12",
+      "kind": "merge",
+      "note": "English 2 Corinthians 13:12-13 merges into 13:12 in org/NRSV (Greek+NRSV).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "2CO 13:14",
+      "target": "2CO 13:13",
+      "kind": "renumber",
+      "note": "English 2 Corinthians 13:14 corresponds to 13:13 in org/NRSV.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "ACT 19:40-41",
+      "target": "ACT 19:40",
+      "kind": "merge",
+      "note": "English Acts 19:40-41 merges into 19:40 in org/Greek/Latin.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "First clause of English Numbers 26:1 is Numbers 25:19 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of English Numbers 26:1 is Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    }
+  ]
+}

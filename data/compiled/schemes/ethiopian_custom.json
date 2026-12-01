@@ -1,0 +1,1820 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ethiopian_custom",
+  "name": "Ethiopian Orthodox Custom",
+  "basedOn": "org",
+  "sources": [
+    {
+      "name": "Copenhagen Alliance standard-mappings/ethiopian_custom.json",
+      "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/ethiopian_custom.json",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "maxVerses": {
+    "EXO": [
+      21,
+      27,
+      23
+    ],
+    "NUM": [
+      26,
+      18
+    ],
+    "JOS": [
+      29,
+      42,
+      32
+    ],
+    "1SA": [
+      54,
+      29
+    ],
+    "1KI": [
+      19,
+      36,
+      50
+    ],
+    "2CH": [
+      38
+    ],
+    "NEH": [
+      32,
+      23,
+      38,
+      39
+    ],
+    "PSA": [
+      8,
+      8,
+      12,
+      10,
+      17,
+      9,
+      38,
+      7,
+      8,
+      6,
+      10,
+      5,
+      11,
+      15,
+      50,
+      14,
+      9,
+      13,
+      31,
+      6,
+      10,
+      22,
+      12,
+      14,
+      9,
+      11,
+      12,
+      24,
+      11,
+      22,
+      28,
+      12,
+      40,
+      22,
+      13,
+      17,
+      13,
+      11,
+      5,
+      26,
+      17,
+      11,
+      9,
+      14,
+      20,
+      23,
+      19,
+      9,
+      6,
+      23,
+      13,
+      11,
+      11,
+      17,
+      12,
+      8,
+      12,
+      11,
+      10,
+      13,
+      20,
+      7,
+      35,
+      5,
+      24,
+      19,
+      28,
+      23,
+      10,
+      12,
+      20,
+      72,
+      13,
+      19,
+      16,
+      8,
+      18,
+      12,
+      17,
+      7,
+      18,
+      52,
+      17,
+      16,
+      15,
+      5,
+      23,
+      11,
+      13,
+      12,
+      9,
+      5,
+      8,
+      28,
+      22,
+      35,
+      45,
+      48,
+      43,
+      13,
+      31,
+      7,
+      10,
+      9,
+      26,
+      9,
+      10,
+      6,
+      29,
+      176,
+      7,
+      8,
+      9,
+      4,
+      8,
+      5,
+      6,
+      5,
+      6,
+      8,
+      3,
+      18,
+      3,
+      21,
+      25,
+      9,
+      8,
+      24,
+      13,
+      10,
+      7,
+      12,
+      15,
+      21,
+      10,
+      11,
+      9,
+      7
+    ],
+    "ISA": [
+      21,
+      11
+    ],
+    "JER": [
+      20,
+      28,
+      46,
+      64,
+      7,
+      33,
+      44,
+      38,
+      24,
+      17,
+      24,
+      40,
+      44,
+      13,
+      22,
+      19,
+      32,
+      21,
+      28,
+      18,
+      16,
+      18,
+      22,
+      13,
+      35
+    ],
+    "DAN": [
+      97,
+      37
+    ],
+    "ESG": [
+      22,
+      15,
+      17,
+      14,
+      17,
+      3,
+      1
+    ],
+    "WIS": [
+      16,
+      24,
+      19,
+      20,
+      23,
+      25,
+      30,
+      21,
+      18,
+      21,
+      26,
+      27,
+      19,
+      31,
+      19,
+      29,
+      20,
+      25,
+      22
+    ],
+    "SIR": [
+      30,
+      18,
+      31,
+      31,
+      15,
+      37,
+      36,
+      19,
+      18,
+      31,
+      34,
+      18,
+      26,
+      27,
+      20,
+      30,
+      32,
+      33,
+      30,
+      31,
+      28,
+      27,
+      27,
+      34,
+      26,
+      29,
+      30,
+      26,
+      28,
+      25,
+      31,
+      24,
+      33,
+      26,
+      24,
+      27,
+      31,
+      34,
+      35,
+      30,
+      27,
+      25,
+      33,
+      23,
+      26,
+      20,
+      25,
+      25,
+      16,
+      29,
+      30
+    ],
+    "BAR": [
+      22,
+      35,
+      38,
+      37,
+      9
+    ],
+    "LJE": [
+      72
+    ],
+    "S3Y": [
+      37
+    ],
+    "SUS": [
+      63
+    ],
+    "BEL": [
+      42
+    ],
+    "1ES": [
+      55,
+      26,
+      24,
+      63,
+      71,
+      33,
+      15,
+      92,
+      55
+    ],
+    "MAN": [
+      15
+    ],
+    "PS2": [
+      7
+    ],
+    "DAG": [
+      21,
+      49,
+      97,
+      37,
+      31,
+      28,
+      28,
+      27,
+      27,
+      21,
+      45,
+      13,
+      64,
+      42
+    ],
+    "JUB": [
+      26,
+      17,
+      19,
+      24,
+      36,
+      34,
+      37,
+      40,
+      27,
+      48,
+      39,
+      56,
+      34,
+      55,
+      20,
+      28,
+      30,
+      31,
+      59,
+      66,
+      30,
+      38,
+      59,
+      30,
+      50,
+      48,
+      37,
+      38,
+      27,
+      29,
+      31,
+      24,
+      30,
+      20
+    ],
+    "ENO": [
+      28,
+      42,
+      30,
+      88,
+      40,
+      42,
+      39,
+      46,
+      42,
+      16,
+      19,
+      40,
+      34,
+      35,
+      45,
+      41,
+      69,
+      42,
+      29,
+      53,
+      57,
+      14,
+      26,
+      16,
+      30,
+      37,
+      21,
+      34,
+      28,
+      23,
+      29,
+      82,
+      59,
+      49,
+      36,
+      30,
+      34,
+      36,
+      24,
+      40,
+      22,
+      16
+    ],
+    "1MQ": [
+      28,
+      28,
+      38,
+      37,
+      39,
+      38,
+      33,
+      35,
+      10,
+      8,
+      8,
+      44,
+      27,
+      23,
+      20,
+      9,
+      8,
+      12,
+      17,
+      4,
+      31,
+      11,
+      7,
+      22,
+      18,
+      5,
+      20,
+      49,
+      17,
+      16,
+      7,
+      4,
+      11,
+      18,
+      8,
+      46
+    ],
+    "3MQ": [
+      24,
+      23,
+      11,
+      36,
+      16,
+      16,
+      5,
+      12,
+      36,
+      29
+    ],
+    "REP": [
+      28,
+      28,
+      27,
+      28,
+      27,
+      22
+    ],
+    "4BA": [
+      30,
+      29,
+      30,
+      32,
+      62
+    ],
+    "EZA": [
+      36,
+      52,
+      56,
+      59,
+      140,
+      63,
+      47,
+      59,
+      46,
+      51,
+      58,
+      48
+    ]
+  },
+  "mappings": [
+    {
+      "source": "EXO 21:16",
+      "target": "EXO 21:17",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "EXO 21:17",
+      "target": "EXO 21:16",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 1:1-22",
+      "target": "EST 1:1-22",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 2:1-23",
+      "target": "EST 2:1-23",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 3:1-15",
+      "target": "EST 3:1-15",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 4:1-17",
+      "target": "EST 4:1-17",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 5:1-14",
+      "target": "EST 5:1-14",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 6:1-14",
+      "target": "EST 6:1-14",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 7:1-10",
+      "target": "EST 7:1-10",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 8:1-17",
+      "target": "EST 8:1-17",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 9:1-32",
+      "target": "EST 9:1-32",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "ESG 10:1-3",
+      "target": "EST 10:1-3",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 9:22",
+      "target": "PSA 10:0",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 9:22-39",
+      "target": "PSA 10:1-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 10:0-7",
+      "target": "PSA 11:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 11:0-9",
+      "target": "PSA 12:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 12:0-6",
+      "target": "PSA 13:0-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 13:0-7",
+      "target": "PSA 14:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 14:0-5",
+      "target": "PSA 15:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 15:0-11",
+      "target": "PSA 16:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 16:0-15",
+      "target": "PSA 17:0-15",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 17:0-51",
+      "target": "PSA 18:0-51",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 18:0-15",
+      "target": "PSA 19:0-15",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 19:0-10",
+      "target": "PSA 20:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 20:0-14",
+      "target": "PSA 21:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 21:0-32",
+      "target": "PSA 22:0-32",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 22:0-6",
+      "target": "PSA 23:0-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 23:0-10",
+      "target": "PSA 24:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 24:0-22",
+      "target": "PSA 25:0-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 25:0-12",
+      "target": "PSA 26:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 26:0-14",
+      "target": "PSA 27:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 27:0-9",
+      "target": "PSA 28:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 28:0-11",
+      "target": "PSA 29:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 29:0-13",
+      "target": "PSA 30:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 30:0-25",
+      "target": "PSA 31:0-25",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 31:0-11",
+      "target": "PSA 32:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 32:0-22",
+      "target": "PSA 33:0-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 33:0-23",
+      "target": "PSA 34:0-23",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 34:0-28",
+      "target": "PSA 35:0-28",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 35:0-13",
+      "target": "PSA 36:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 36:0-40",
+      "target": "PSA 37:0-40",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 37:0-23",
+      "target": "PSA 38:0-23",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 38:0-14",
+      "target": "PSA 39:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 39:0-18",
+      "target": "PSA 40:0-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 40:0-14",
+      "target": "PSA 41:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 41:0-12",
+      "target": "PSA 42:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 42:0-5",
+      "target": "PSA 43:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 43:0-27",
+      "target": "PSA 44:0-27",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 44:0-18",
+      "target": "PSA 45:0-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 45:0-12",
+      "target": "PSA 46:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 46:0-10",
+      "target": "PSA 47:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 47:0-15",
+      "target": "PSA 48:0-15",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 48:0-21",
+      "target": "PSA 49:0-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 49:0-23",
+      "target": "PSA 50:0-23",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 50:0-21",
+      "target": "PSA 51:0-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 51:0-11",
+      "target": "PSA 52:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 52:0-7",
+      "target": "PSA 53:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 53:0-9",
+      "target": "PSA 54:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 54:0-24",
+      "target": "PSA 55:0-24",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 55:0-14",
+      "target": "PSA 56:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 56:0-12",
+      "target": "PSA 57:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 57:0-12",
+      "target": "PSA 58:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 58:0-18",
+      "target": "PSA 59:0-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 59:0-14",
+      "target": "PSA 60:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 60:0-9",
+      "target": "PSA 61:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 61:0-13",
+      "target": "PSA 62:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 62:0-12",
+      "target": "PSA 63:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 63:0-11",
+      "target": "PSA 64:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 64:0-14",
+      "target": "PSA 65:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 65:0-20",
+      "target": "PSA 66:0-20",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 66:0-8",
+      "target": "PSA 67:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 67:0-36",
+      "target": "PSA 68:0-36",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 68:0-37",
+      "target": "PSA 69:0-37",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 69:0-6",
+      "target": "PSA 70:0-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 70:0-24",
+      "target": "PSA 71:0-24",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 71:0-20",
+      "target": "PSA 72:0-20",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 72:0-28",
+      "target": "PSA 73:0-28",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 73:0-23",
+      "target": "PSA 74:0-23",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 74:0-11",
+      "target": "PSA 75:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 75:0-13",
+      "target": "PSA 76:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 76:0-21",
+      "target": "PSA 77:0-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 77:0-72",
+      "target": "PSA 78:0-72",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 78:0-13",
+      "target": "PSA 79:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 79:0-20",
+      "target": "PSA 80:0-20",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 80:0-17",
+      "target": "PSA 81:0-17",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 81:0-8",
+      "target": "PSA 82:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 82:0-19",
+      "target": "PSA 83:0-19",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 83:0-13",
+      "target": "PSA 84:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 84:0-14",
+      "target": "PSA 85:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 85:0-17",
+      "target": "PSA 86:0-17",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 86:0-7",
+      "target": "PSA 87:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 87:0-19",
+      "target": "PSA 88:0-19",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 88:0-53",
+      "target": "PSA 89:0-53",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 89:0-17",
+      "target": "PSA 90:0-17",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 90:0-16",
+      "target": "PSA 91:0-16",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 91:0-16",
+      "target": "PSA 92:0-16",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 92:0-5",
+      "target": "PSA 93:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 93:0-23",
+      "target": "PSA 94:0-23",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 94:0-11",
+      "target": "PSA 95:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 95:0-13",
+      "target": "PSA 96:0-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 96:0-12",
+      "target": "PSA 97:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 97:0-9",
+      "target": "PSA 98:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 98:0-9",
+      "target": "PSA 99:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 99:0-5",
+      "target": "PSA 100:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 100:0-8",
+      "target": "PSA 101:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 101:0-29",
+      "target": "PSA 102:0-29",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 102:0-22",
+      "target": "PSA 103:0-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 103:0-35",
+      "target": "PSA 104:0-35",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 104:0-45",
+      "target": "PSA 105:0-45",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 105:0-48",
+      "target": "PSA 106:0-48",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 106:0-43",
+      "target": "PSA 107:0-43",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 107:0-14",
+      "target": "PSA 108:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 108:0-31",
+      "target": "PSA 109:0-31",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 109:0-7",
+      "target": "PSA 110:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 110:0-10",
+      "target": "PSA 111:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 111:0-10",
+      "target": "PSA 112:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 112:0-9",
+      "target": "PSA 113:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 113:0-8",
+      "target": "PSA 114:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 113:9",
+      "target": "PSA 115:0",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 113:9-26",
+      "target": "PSA 115:1-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 114:0-9",
+      "target": "PSA 116:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 115:0",
+      "target": "PSA 116:10",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 116:0-2",
+      "target": "PSA 117:0-2",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 117:0-29",
+      "target": "PSA 118:0-29",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 118:0-176",
+      "target": "PSA 119:0-176",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 119:0-7",
+      "target": "PSA 120:0-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 120:0-8",
+      "target": "PSA 121:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 121:0-9",
+      "target": "PSA 122:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 122:0-4",
+      "target": "PSA 123:0-4",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 123:0-8",
+      "target": "PSA 124:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 124:0-5",
+      "target": "PSA 125:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 125:0-6",
+      "target": "PSA 126:0-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 126:0-5",
+      "target": "PSA 127:0-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 127:0-6",
+      "target": "PSA 128:0-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 128:0-8",
+      "target": "PSA 129:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 129:0-8",
+      "target": "PSA 130:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 130:0-3",
+      "target": "PSA 131:0-3",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 131:0-18",
+      "target": "PSA 132:0-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 132:0-3",
+      "target": "PSA 133:0-3",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 133:0-3",
+      "target": "PSA 134:0-3",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 134:0-21",
+      "target": "PSA 135:0-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 135:0-26",
+      "target": "PSA 136:0-26",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 136:0-9",
+      "target": "PSA 137:0-9",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 137:0-8",
+      "target": "PSA 138:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 138:0-24",
+      "target": "PSA 139:0-24",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 139:0-14",
+      "target": "PSA 140:0-14",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 140:0-10",
+      "target": "PSA 141:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 141:0-8",
+      "target": "PSA 142:0-8",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 142:0-12",
+      "target": "PSA 143:0-12",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 143:0-15",
+      "target": "PSA 144:0-15",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 144:0-21",
+      "target": "PSA 145:0-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 145:0-10",
+      "target": "PSA 146:0-10",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 146:0-11",
+      "target": "PSA 147:0-11",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 147:0",
+      "target": "PSA 147:12",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 147:1-9",
+      "target": "PSA 147:12-20",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 151:0-7",
+      "target": "PS2 1:0-7",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 25:14-19",
+      "target": "JER 49:34-39",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 25:20",
+      "target": "JER 49:34",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 26:1-28",
+      "target": "JER 46:1-28",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 27:1-46",
+      "target": "JER 50:1-46",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 28:1-64",
+      "target": "JER 51:1-64",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 29:1-7",
+      "target": "JER 47:1-7",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 30:1-16",
+      "target": "JER 49:7-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 30:17-22",
+      "target": "JER 49:1-6",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 30:23-28",
+      "target": "JER 49:28-33",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 30:29-33",
+      "target": "JER 49:23-27",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 31:1-44",
+      "target": "JER 48:1-44",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 32:13",
+      "target": "JER 25:13",
+      "kind": "renumber",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 32:15-38",
+      "target": "JER 25:15-38",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 33:1-24",
+      "target": "JER 26:1-24",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 34:1-22",
+      "target": "JER 27:1-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 35:1-17",
+      "target": "JER 28:1-17",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 36:1-32",
+      "target": "JER 29:1-32",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 37:1-24",
+      "target": "JER 30:1-24",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 38:1-40",
+      "target": "JER 31:1-40",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 39:1-44",
+      "target": "JER 32:1-44",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 40:1-13",
+      "target": "JER 33:1-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 41:1-22",
+      "target": "JER 34:1-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 42:1-19",
+      "target": "JER 35:1-19",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 43:1-32",
+      "target": "JER 36:1-32",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 44:1-21",
+      "target": "JER 37:1-21",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 45:1-28",
+      "target": "JER 38:1-28",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 46:1-3",
+      "target": "JER 39:1-3",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 46:14-18",
+      "target": "JER 39:14-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 47:1-16",
+      "target": "JER 40:1-16",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 48:1-18",
+      "target": "JER 41:1-18",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 49:1-22",
+      "target": "JER 42:1-22",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 50:1-13",
+      "target": "JER 43:1-13",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 51:1-30",
+      "target": "JER 44:1-30",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "JER 51:31-35",
+      "target": "JER 45:1-5",
+      "kind": "parallel_range",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 1:1-21",
+      "target": "DAN 1:1-21",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 2:1-49",
+      "target": "DAN 2:1-49",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:91-97",
+      "target": "DAN 3:24-30",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 4:1-3",
+      "target": "DAN 3:31-33",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 4:4-37",
+      "target": "DAN 4:1-34",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 5:1-31",
+      "target": "DAN 5:1-31",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 6:1-28",
+      "target": "DAN 6:1-28",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 7:1-28",
+      "target": "DAN 7:1-28",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 8:1-27",
+      "target": "DAN 8:1-27",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 9:1-27",
+      "target": "DAN 9:1-27",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 10:1-21",
+      "target": "DAN 10:1-21",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 12:1-13",
+      "target": "DAN 12:1-13",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:24-53",
+      "target": "S3Y 1:1-31",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:54",
+      "target": "S3Y 1:33",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:55",
+      "target": "S3Y 1:32",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:56-57",
+      "target": "S3Y 1:34-35",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:58",
+      "target": "S3Y 1:37",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:59",
+      "target": "S3Y 1:36",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 3:60-90",
+      "target": "S3Y 1:38-68",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 13:1-63",
+      "target": "SUS 1:63",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "DAG 14:1-42",
+      "target": "BEL 1:42",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "REP 1:1-28",
+      "target": "PRO 25:1-28",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "REP 2:1-28",
+      "target": "PRO 26:1-28",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "REP 3:1-27",
+      "target": "PRO 27:1-27",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "REP 4:1-28",
+      "target": "PRO 28:1-28",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "REP 6:1-22",
+      "target": "PRO 30:1-22",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "2CH 33:26-38",
+      "target": "MAN 1:1-15",
+      "kind": "cross_book",
+      "provenance": "tier_0_upstream:copenhagen-alliance"
+    }
+  ]
+}
