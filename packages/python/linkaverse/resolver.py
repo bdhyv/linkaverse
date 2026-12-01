@@ -387,11 +387,10 @@ class LinkaverseEngine:
                     if om.fallback_anchor
                     else None
                 )
-                status = (
-                    "absent_textual_variant"
-                    if om.reason == "textual_variant"
-                    else "absent_canon"
-                )
+                status = {
+                    "editorial": "unmapped",
+                    "textual_variant": "absent_textual_variant",
+                }.get(om.reason, "absent_canon")
                 return ResolutionResult(
                     source=source_id,
                     source_ref=norm_src,

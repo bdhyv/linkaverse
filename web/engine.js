@@ -376,7 +376,8 @@ export class LinkaverseBundleEngine {
         const om = omitted[0];
         return {
           source: sourceId, sourceRef: normSrc, target: targetId,
-          status: om.reason === "textual_variant" ? "absent_textual_variant" : "absent_canon",
+          status: om.reason === "editorial" ? "unmapped" :
+          om.reason === "textual_variant" ? "absent_textual_variant" : "absent_canon",
           targets: [],
           fallback: om.fallbackAnchor
             ? { ref: om.fallbackAnchor, kind: "surrounding_context", inFootnote: Boolean(om.inFootnote) }
