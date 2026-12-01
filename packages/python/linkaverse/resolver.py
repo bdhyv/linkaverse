@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .model import (
+    NT_27_BOOKS,
     PROTESTANT_66_BOOKS,
     FallbackAnchor,
     Hop,
@@ -192,6 +193,8 @@ class LinkaverseEngine:
                     canon_books = frozenset(canon_obj["books"])
                 elif canon_type == "protestant_66":
                     canon_books = PROTESTANT_66_BOOKS
+                elif canon_type == "nt_only":
+                    canon_books = NT_27_BOOKS
 
                 omissions = {
                     o["ref"]: Omission(

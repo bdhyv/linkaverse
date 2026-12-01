@@ -1,0 +1,23 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "nt-only-canon",
+  "description": "The yvp-1000-med profile explicitly declares an NT-only canon.",
+  "cases": [
+    {
+      "id": "canon.med.genesis",
+      "category": "canon_deuterocanon",
+      "source": "org",
+      "sourceRef": "GEN 1:1",
+      "target": "yvp-1000-med",
+      "expected": { "status": "absent_canon", "targets": [] }
+    },
+    {
+      "id": "canon.med.john",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JHN 3:16-17",
+      "target": "yvp-1000-med",
+      "expected": { "status": "exact", "targets": ["JHN 3:16-17"] }
+    }
+  ]
+}

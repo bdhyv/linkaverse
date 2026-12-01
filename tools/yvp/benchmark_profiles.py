@@ -20,6 +20,11 @@ def maximum(table, book, chapter):
 
 
 def probes(profile, base, edition):
+    return edge_probes(profile.omissions, profile.bridges, profile.mapping_overrides,
+                       profile.max_verse_overrides, base, edition)
+
+
+def edge_probes(omissions, bridges, mappings, overrides, base, edition):
     """Return unique (direction, reference) inputs and their overlapping structural triggers."""
     entries = defaultdict(set)
 
@@ -43,11 +48,11 @@ def probes(profile, base, edition):
             window = VerseSpan(book, start.chapter, start.verse, end.chapter, end.verse)
             entries[direction, window.format()].update(reason)
 
-    for ref in profile.omissions:
+    for ref in omissions:
         add("toProfile", parse_span(ref), {"omission"}, base)
-    for span in profile.bridges:
+    for span in bridges:
         add("toProfile", span, {"bridge"}, base)
-    for rule in profile.mapping_overrides:
+    for rule in mappings:
         triggers = {"mapping"}
         if rule.source.book == rule.target.book and (
             rule.source.start_chapter != rule.target.start_chapter or
@@ -56,7 +61,7 @@ def probes(profile, base, edition):
             triggers.add("chapterShiftMapping")
         add("fromProfile", rule.source, triggers, edition)
         add("toProfile", rule.target, triggers, base)
-    for book, changes in profile.max_verse_overrides.items():
+    for book, changes in overrides.items():
         for ch, observed in changes.items():
             old = maximum(base, book, ch)
             if old == observed:
