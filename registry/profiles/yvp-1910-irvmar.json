@@ -13,7 +13,15 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:14-15",
+    "MRK 15:27-28",
+    "MRK 7:16-17",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "MRK 9:47-48",
+    "ROM 16:24-25"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:9163486d3a6aa558ce69d07e5b389df7360cb7d7cdcd818924bf0a4bbb538e4c"
 }

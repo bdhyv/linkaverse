@@ -134,6 +134,62 @@
         "status": "merged",
         "targets": ["1CO 5:12-13"]
       }
+    },
+    {
+      "id": "yvp.nasb2020-act-15-34-omitted",
+      "category": "textual_variant",
+      "description": "NASB2020 (2692) omits ACT 15:34 between present markers 33 and 35.",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 15:34",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 15:33-35",
+          "inFootnote": false
+        }
+      }
+    },
+    {
+      "id": "yvp.hfa-luk-23-51-bridge",
+      "category": "verse_bridge",
+      "description": "German Hoffnung fuer alle (73:Hfa) bridges LUK 23:50-52.",
+      "source": "eng",
+      "sourceRef": "LUK 23:51",
+      "target": "yvp-73-hfa",
+      "expected": {
+        "status": "merged",
+        "targets": ["LUK 23:50-52"]
+      }
+    },
+    {
+      "id": "yvp.nvic-rom-16-25-bridge",
+      "category": "verse_bridge",
+      "description": "Spanish Castilian NVIC (1637) bridges ROM 16:25-26.",
+      "source": "eng",
+      "sourceRef": "ROM 16:25",
+      "target": "yvp-1637-nvic",
+      "expected": {
+        "status": "merged",
+        "targets": ["ROM 16:25-26"]
+      }
+    },
+    {
+      "id": "yvp.bds-jhn-5-4-omitted",
+      "category": "textual_variant",
+      "description": "French Bible du Semeur (21:BDS) omits JHN 5:4 between present markers 3 and 5.",
+      "source": "kjv-1769",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-21-bds",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "JHN 5:3-5",
+          "inFootnote": false
+        }
+      }
     }
   ]
 }

@@ -2631,7 +2631,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 8,
           "sampleOverrides": []
         },
         {
@@ -3006,7 +3006,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -3123,7 +3123,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 13,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -3201,7 +3201,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -3910,7 +3910,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 2,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "3JN 1=14",
             "REV 12=17"
@@ -5171,7 +5171,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 0,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": []
         },
         {
@@ -8730,7 +8730,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": [
             "1CH 10=13",
             "1CH 29=29",
@@ -8746,7 +8746,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1CH 10=13",
             "1CH 29=29",
@@ -8973,7 +8973,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 9,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "2CO 13=13",
             "EZK 20=44",
@@ -8993,7 +8993,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 9,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "2CO 13=13",
             "EZK 20=44",
@@ -17926,7 +17926,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 18,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1SA 23=28",
             "2CO 13=13",
@@ -18142,7 +18142,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 13,
-          "omissionCount": 0,
+          "omissionCount": 2,
           "sampleOverrides": [
             "1CH 11=26",
             "2CH 5=13",
@@ -19307,7 +19307,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 16,
-          "omissionCount": 0,
+          "omissionCount": 8,
           "sampleOverrides": [
             "1CH 11=26",
             "1CH 25=9",
@@ -20291,7 +20291,7 @@
           "baseScheme": "eng",
           "canonType": "custom",
           "overrideCount": 45,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1MA 10=88",
             "2MA 10=37",
@@ -31767,7 +31767,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 4,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "3JN 1=14",
             "JDG 10=36",
@@ -33456,7 +33456,7 @@
           "baseScheme": "eng",
           "canonType": "protestant_66",
           "overrideCount": 40,
-          "omissionCount": 0,
+          "omissionCount": 14,
           "sampleOverrides": [
             "1CH 6=66",
             "1CH 27=33",
@@ -34970,7 +34970,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 15,
-          "omissionCount": 0,
+          "omissionCount": 1,
           "sampleOverrides": [
             "1KI 4=34",
             "1KI 5=18",
@@ -35004,7 +35004,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 8,
           "sampleOverrides": [
             "1CH 25=10"
           ]
@@ -35122,7 +35122,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 1,
-          "omissionCount": 0,
+          "omissionCount": 4,
           "sampleOverrides": [
             "NUM 25=18"
           ]
@@ -35955,7 +35955,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 51,
-          "omissionCount": 0,
+          "omissionCount": 12,
           "sampleOverrides": [
             "1CH 6=65",
             "1CH 11=26",
@@ -36156,7 +36156,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 29,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "1CH 25=9",
             "1CO 5=12",
@@ -36237,7 +36237,7 @@
           "baseScheme": "org",
           "canonType": "protestant_66",
           "overrideCount": 73,
-          "omissionCount": 0,
+          "omissionCount": 15,
           "sampleOverrides": [
             "1CH 5=26",
             "1CH 6=81",
