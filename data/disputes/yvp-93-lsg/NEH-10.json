@@ -1,0 +1,62 @@
+{
+  "profile": "yvp-93-lsg",
+  "anchor": "yvp-130-tojb2011",
+  "checkedOn": "2026-12-01",
+  "decision": "dispute",
+  "packetId": "84ae2d9a38e05c4552f578a9bfa9902aaa407e78f8b464b199d42913131dabf5",
+  "flag": {
+    "book": "NEH",
+    "chapter": 10,
+    "targetMax": 39,
+    "baseMax": 40,
+    "reasons": [
+      "verse_count_diff(target=39,base=40)",
+      "known_divergence_zone"
+    ]
+  },
+  "targetCount": 39,
+  "anchorCount": 40,
+  "tier": null,
+  "disputeCount": 2,
+  "disputes": [
+    {
+      "source": "NEH 10:1",
+      "workerA": {
+        "targets": [
+          "NEH 10:2"
+        ],
+        "kind": "partial"
+      },
+      "workerB": {
+        "targets": [
+          "NEH 10:2"
+        ],
+        "kind": "partial"
+      }
+    },
+    {
+      "source": "NEH 10:2",
+      "workerA": {
+        "targets": [
+          "NEH 10:2",
+          "NEH 10:3"
+        ],
+        "kind": "split"
+      },
+      "workerB": {
+        "targets": [
+          "NEH 10:2",
+          "NEH 10:3"
+        ],
+        "kind": "split"
+      }
+    }
+  ],
+  "judgeReview": {
+    "disputedSource": "NEH 10:1-2",
+    "destination": "NEH 10:2-3",
+    "recommendedKind": "partial",
+    "formulaOrigin": "unresolved",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  }
+}
