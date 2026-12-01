@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "daniel-dedup",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): removes conflicting DAG 4:1-2 and out-of-bounds duplicate DAG 5:1-31 (maxVerses for DAG 5 and DAN 5 are both 30)"
+  ],
+  "remove": [
+    "DAG 4:1-2",
+    "DAG 5:1-31"
+  ],
+  "add": []
+}
