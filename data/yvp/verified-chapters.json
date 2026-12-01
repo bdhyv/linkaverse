@@ -8,6 +8,13 @@
   },
   {
     "profile": "yvp-131-ost",
+    "book": "1KI",
+    "chapter": 5,
+    "chapterSignature": "5232cc22b4f4684629d0a84890710ba69b2bfa072c9c3442201ea9c8d9cce226",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
     "book": "2SA",
     "chapter": 19,
     "chapterSignature": "05b7bc06c2463179c36d73b326887a8c498bb467bfff0d2ca78867f0bb4de589",
@@ -22,10 +29,52 @@
   },
   {
     "profile": "yvp-131-ost",
+    "book": "DAN",
+    "chapter": 6,
+    "chapterSignature": "d166b04299a2de3b5e18d2c2a53bf3991ddee5a747815dea551839d41e092008",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "DEU",
+    "chapter": 29,
+    "chapterSignature": "3b97cac93a48dcde2d3adb5b24dbf1dddfba50a1b62784b0f19778331f2dddbb",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "EXO",
+    "chapter": 8,
+    "chapterSignature": "6e4a138cc230307d6c91abf28eea787d7937dd5e98c96a8184999a43f5104e39",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "EXO",
+    "chapter": 22,
+    "chapterSignature": "592afe6915de971615caecf23228726925768116ac7ce713255d90fff0239d1f",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "JER",
+    "chapter": 9,
+    "chapterSignature": "ad1f785ce075249af6743764ea97c0c764413a5d226c9b8e7e78117e9c8e3409",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
     "book": "NEH",
     "chapter": 10,
     "chapterSignature": "846ee1627aadf6ac704d4d9231a09c127b37b2b96ec36592d1ed875b072eb03c",
     "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "NUM",
+    "chapter": 17,
+    "chapterSignature": "8d183f4d5343d9d8afd6d185216a58f9f1953c45e77e1e5df111a72191eb1639",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
   },
   {
     "profile": "yvp-42-cpdv",
@@ -127,6 +176,13 @@
   },
   {
     "profile": "yvp-93-lsg",
+    "book": "1KI",
+    "chapter": 5,
+    "chapterSignature": "5232cc22b4f4684629d0a84890710ba69b2bfa072c9c3442201ea9c8d9cce226",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
     "book": "2SA",
     "chapter": 19,
     "chapterSignature": "05b7bc06c2463179c36d73b326887a8c498bb467bfff0d2ca78867f0bb4de589",
@@ -138,6 +194,41 @@
     "chapter": 4,
     "chapterSignature": "c1fbbeaf7f15fb69fae58e21aa21cf993bab6e33d0dfb715d1f7cae104c8be8d",
     "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "DAN",
+    "chapter": 6,
+    "chapterSignature": "d166b04299a2de3b5e18d2c2a53bf3991ddee5a747815dea551839d41e092008",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "DEU",
+    "chapter": 23,
+    "chapterSignature": "1778fb0b8cedb3cf0f9a829bc2050bb16943f12e766b1f0c3014cf87523b9e50",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "EXO",
+    "chapter": 22,
+    "chapterSignature": "592afe6915de971615caecf23228726925768116ac7ce713255d90fff0239d1f",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "GEN",
+    "chapter": 32,
+    "chapterSignature": "99b8055e189a0d96fa608551c76577c23853f77e11c35ccceb93947e5ea44b80",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "JER",
+    "chapter": 9,
+    "chapterSignature": "ad1f785ce075249af6743764ea97c0c764413a5d226c9b8e7e78117e9c8e3409",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
   },
   {
     "profile": "yvp-93-lsg",
