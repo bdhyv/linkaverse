@@ -435,10 +435,34 @@
       "note": "Live HTML-marker verified OT hybrid boundary (NUM 16-17): exact contiguous verse counts match eng with zero bridges."
     },
     {
-      "source": "NUM 17:1-13",
-      "target": "NUM 17:16-28",
+      "source": "NUM 17:1",
+      "target": "NUM 17:16",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus with every adjacent and boundary check verified, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG, 2026-12-01. Louis Segond begins verse 3 with the instruction to write each name on its rod, which ends Original 17:17. See docs/audits/yvp-french-ot-renumbering-2.md."
+    },
+    {
+      "source": "NUM 17:2",
+      "target": "NUM 17:17a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus with every adjacent and boundary check verified, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG, 2026-12-01. Louis Segond begins verse 3 with the instruction to write each name on its rod, which ends Original 17:17. See docs/audits/yvp-french-ot-renumbering-2.md."
+    },
+    {
+      "source": "NUM 17:3a",
+      "target": "NUM 17:17b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus with every adjacent and boundary check verified, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG, 2026-12-01. Louis Segond begins verse 3 with the instruction to write each name on its rod, which ends Original 17:17. See docs/audits/yvp-french-ot-renumbering-2.md."
+    },
+    {
+      "source": "NUM 17:3b",
+      "target": "NUM 17:18",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus with every adjacent and boundary check verified, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG, 2026-12-01. Louis Segond begins verse 3 with the instruction to write each name on its rod, which ends Original 17:17. See docs/audits/yvp-french-ot-renumbering-2.md."
+    },
+    {
+      "source": "NUM 17:4-13",
+      "target": "NUM 17:19-28",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (NUM 16-17): exact contiguous verse counts match eng with zero bridges."
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus with every adjacent and boundary check verified, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG, 2026-12-01. Louis Segond begins verse 3 with the instruction to write each name on its rod, which ends Original 17:17. See docs/audits/yvp-french-ot-renumbering-2.md."
     },
     {
       "source": "NUM 26:1a",

@@ -20,6 +20,22 @@ The other five chapters divide a clause differently from the Original verse brea
 
 [Louis Segond 1910](https://www.bible.com/versions/93) · [Ostervald](https://www.bible.com/versions/131) · [Orthodox Jewish Bible](https://www.bible.com/versions/130)
 
+## Louis Segond Numbers 17
+
+Both workers agreed on every row, and every adjacent and boundary check was verified. Louis Segond begins verse 3 with the instruction to write each leader's name on his rod. In the Original numbering that instruction closes verse 17. Ostervald keeps it at the end of its verse 2, matching the Original break. eBible's `fraLSG` begins verse 3 at the same place as Platform 93.
+
+The `NUM 17:1-13 -> NUM 17:16-28` rule in `yvp-93-lsg` became five rules, following the Nehemiah 10 pattern from the first batch:
+
+| Louis Segond | Original | Kind |
+|---|---|---|
+| 17:1 | 17:16 | renumber |
+| 17:2 | 17:17a | partial |
+| 17:3a | 17:17b | partial |
+| 17:3b | 17:18 | partial |
+| 17:4–13 | 17:19–28 | parallel range |
+
+Links continue through the English Standard numbering, so Louis Segond 17:2 resolves to English 17:2a and 17:3 to English 17:2b and 17:3.
+
 ## Verification evidence
 
 The packet digest covers the witness texts, structure flag, edition IDs and rubric. Confidence ranges cover every row of the chapter. Rows that either worker scored below 90 are listed after the table.

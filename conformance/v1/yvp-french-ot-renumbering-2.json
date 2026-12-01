@@ -696,6 +696,140 @@
           "EXO 7:26-29"
         ]
       }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-first",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:16"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-second",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:17a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-third",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:3",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:17b",
+          "NUM 17:18"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-fourth",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:4",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:19"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-last",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:13",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:28"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-17-reverse",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "NUM 17:17",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:2",
+          "NUM 17:3a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-18-reverse",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "NUM 17:18",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:3b"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-second-to-eng",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:2",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:2a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-third-to-eng",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NUM 17:3",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:2b",
+          "NUM 17:3"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-2.lsg.num-17-ost-second",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "NUM 17:2",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:2",
+          "NUM 17:3a"
+        ]
+      }
     }
   ]
 }

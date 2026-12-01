@@ -236,5 +236,12 @@
     "chapter": 10,
     "chapterSignature": "f93b80afb2dc0806b5e2acf0734971033467bfdf80cf560eb8de229958e13b2f",
     "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "NUM",
+    "chapter": 17,
+    "chapterSignature": "a1de84670fe6df70ba54cdb101f3b575f7fb69106cb4833bd3885e0c14fefceb",
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
   }
 ]
