@@ -39,7 +39,7 @@ class PilotTest(unittest.TestCase):
     def test_independent_adapters_receive_same_packet_and_return_only_coordinates(self):
         script = (
             "#!/usr/bin/env python3\nimport json, sys\np = json.load(sys.stdin)\n"
-            "row = dict(source=p['targetVerses'][0]['ref'], kind='split', "
+            "row = dict(source=p['targetVerses'][0]['ref'], kind='split', confidence=86, adjacentCheck='verified', boundaryCheck='verified', "
             "targets=[v['ref'] for v in p['anchorVerses']])\n"
             "print(json.dumps(dict(packetId=p['packetId'], alignments=[row])))\n"
         )
@@ -52,6 +52,7 @@ class PilotTest(unittest.TestCase):
         run = self.run_cli("--workers", *programs)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(json.loads(run.stdout)["verifiedCount"], 1)
+        self.assertEqual(json.loads(run.stdout)["reviewChecks"][0]["workerB"]["confidence"], 86)
         self.assertNotIn("private marker", run.stdout)
 
     def test_dispute_and_stale_reply(self):
@@ -61,7 +62,8 @@ class PilotTest(unittest.TestCase):
         packet = json.loads(out.read_text())
         for name, number in (("a", 1), ("b", 2)):
             self.put(name, {"packetId": packet["packetId"], "alignments": [
-                {"source": "GEN 1:1-2", "targets": [f"GEN 1:{number}"], "kind": "partial"}]})
+                {"source": "GEN 1:1-2", "targets": [f"GEN 1:{number}"], "kind": "partial",
+                 "confidence": 75, "adjacentCheck": "verified", "boundaryCheck": "verified"}]})
         run = self.run_cli("--responses", self.work / "a", self.work / "b")
         self.assertEqual(run.returncode, 2)
         self.assertEqual(json.loads(run.stdout)["decision"], "dispute")
@@ -94,6 +96,37 @@ class PilotTest(unittest.TestCase):
         run = self.run_cli("--responses", self.work / "a", self.work / "b")
         self.assertEqual(run.returncode, 1)
         self.assertIn("Repeated anchor", run.stderr)
+
+    def test_rubric_can_route_equal_mappings_to_review(self):
+        out = self.work / "packet"
+        self.assertEqual(self.run_cli("--prepare", out).returncode, 0)
+        packet = json.loads(out.read_text())
+        row = {"source": "GEN 1:1-2", "targets": ["GEN 1:1", "GEN 1:2"], "kind": "split",
+               "confidence": 80, "adjacentCheck": "verified", "boundaryCheck": "insufficient_context",
+               "explanation": "private marker"}
+        for name in ("a", "b"):
+            self.put(name, {"packetId": packet["packetId"], "alignments": [row]})
+        run = self.run_cli("--responses", self.work / "a", self.work / "b")
+        self.assertEqual(run.returncode, 2, run.stderr)
+        result = json.loads(run.stdout)
+        self.assertEqual(result["disputes"][0]["source"], row["source"])
+        self.assertEqual(result["reviewChecks"][0]["workerA"]["boundaryCheck"], "insufficient_context")
+        self.assertNotIn("private marker", run.stdout)
+        row["confidence"] = True
+        self.put("b", {"packetId": packet["packetId"], "alignments": [row]})
+        self.assertEqual(self.run_cli("--responses", self.work / "a", self.work / "b").returncode, 1)
+
+    def test_legacy_packet_replays_without_rubric(self):
+        out = self.work / "packet"
+        self.assertEqual(self.run_cli("--legacy-packet", "--prepare", out).returncode, 0)
+        packet = json.loads(out.read_text())
+        self.assertNotIn("rubric", packet)
+        for name in ("a", "b"):
+            self.put(name, {"packetId": packet["packetId"], "alignments": [
+                {"source": "GEN 1:1-2", "targets": ["GEN 1:1", "GEN 1:2"], "kind": "split"}]})
+        run = self.run_cli("--legacy-packet", "--responses", self.work / "a", self.work / "b")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertNotIn("rubricVersion", run.stdout)
 
     def test_unflagged_chapter_skips_workers(self):
         self.pair["targetVerses"] = self.pair["anchorVerses"]
