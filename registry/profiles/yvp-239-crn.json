@@ -53,7 +53,16 @@
     }
   },
   "omissions": [],
-  "bridges": [],
-  "mappingOverrides": [],
+  "bridges": [
+    "1CO 5:12-13"
+  ],
+  "mappingOverrides": [
+    {
+      "source": "REV 13:1",
+      "target": "REV 12:18-13:1",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    }
+  ],
   "fingerprint": "sha256:ac09520dcb8541aa1dae5e91d230fe6014058a4b05d1110b76ea028ebb6df411"
 }

@@ -20,7 +20,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "REV 12:17-18"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:f29b24f2375358edbc6dd2c5736c0b5c11ac4a86d06e5743cfeb3cd3cf0046a8"
 }

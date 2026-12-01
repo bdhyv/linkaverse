@@ -19,6 +19,13 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "ROM 16:25-27",
+      "target": "ROM 14:24-26",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified: ROM 14 ends at v=23 and ROM 16 has vv. 25-27 (doxology at ROM 16:25-27 vs rsc ROM 14:24-26)."
+    }
+  ],
   "fingerprint": "sha256:bb55d6811cc4f1c3dd66839f93082f77151caf2e8c9804c62eda9389c4c8448c"
 }
