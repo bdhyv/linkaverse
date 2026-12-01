@@ -2,6 +2,8 @@
 
 Generated on 2026-12-01 by `tools/yvp/cluster_fingerprints.py` across **123** extracted YouVersion Platform profiles.
 
+> Note: A shared fingerprint covers per-chapter verse maxima. Edition-specific omissions, verse bridges, and verse alignments still require their own evidence.
+
 ## Summary
 
 - Extracted YVP profiles: **123**

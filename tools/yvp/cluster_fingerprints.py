@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Cluster extracted YouVersion Platform TranslationProfiles by structural fingerprint.
+"""Group extracted YVP profiles by chapter-count fingerprint.
 
-Groups all registry/profiles/yvp-*.json files that share an identical chapter/verse
-count SHA-256 fingerprint so swarm verification runs once per unique structural
-pattern rather than repeating work across hundreds of identical Bibles.
+By default, prints a deterministic JSON worklist to stdout where the first
+profile ID in lexical order represents each cluster. The fingerprint from
+extract_profile.py covers per-chapter verse maxima; omissions, bridges, and
+verse alignments still need edition-specific evidence.
+
+Pass --markdown-out and/or --json-out to also emit a rich structural audit
+report and full cluster metadata.
 
 Zero external dependencies (Python 3.9+ stdlib only).
 """
@@ -12,24 +16,56 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
+import re
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+PROFILES_DIR = REPO_ROOT / "registry/profiles"
+FINGERPRINT_RE = re.compile(r"sha256:[0-9a-f]{64}")
 
 
-def cluster_profiles(profiles_dir: Path) -> dict[str, Any]:
+def _load_validated_profiles(directory: Path) -> list[tuple[Path, dict[str, Any]]]:
+    if not directory.is_dir():
+        raise ValueError(f"{directory}: expected a profiles directory")
+
+    loaded: list[tuple[Path, dict[str, Any]]] = []
+    for path in sorted(directory.glob("yvp-*.json")):
+        try:
+            profile = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise ValueError(f"{path}: {exc}") from exc
+        if not isinstance(profile, dict) or profile.get("id") != path.stem:
+            raise ValueError(f"{path}: profile id must match the filename")
+        fingerprint = profile.get("fingerprint")
+        if not isinstance(fingerprint, str) or not FINGERPRINT_RE.fullmatch(fingerprint):
+            raise ValueError(f"{path}: expected a SHA-256 fingerprint from extract_profile.py")
+        loaded.append((path, profile))
+    return loaded
+
+
+def cluster_profiles(directory: Path) -> list[dict[str, Any]]:
+    """Return a deterministic worklist sorted by fingerprint with lexical representatives."""
+    groups: dict[str, list[str]] = {}
+    for path, profile in _load_validated_profiles(directory):
+        groups.setdefault(profile["fingerprint"], []).append(path.stem)
+
+    return [
+        {"fingerprint": fingerprint, "representative": members[0], "profiles": members}
+        for fingerprint, members in sorted(groups.items())
+    ]
+
+
+def build_detailed_report(directory: Path) -> dict[str, Any]:
+    """Build a detailed cluster report with base-scheme breakdown and sample overrides."""
     clusters: dict[str, list[dict[str, Any]]] = defaultdict(list)
     base_scheme_counts: Counter[str] = Counter()
-    total_profiles = 0
+    loaded = _load_validated_profiles(directory)
 
-    for path in sorted(profiles_dir.glob("yvp-*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        total_profiles += 1
-        fp = data.get("fingerprint") or "missing"
+    for _path, data in loaded:
+        fp = data["fingerprint"]
         base_scheme_counts[data.get("baseScheme", "unknown")] += 1
         overrides = data.get("maxVerseOverrides", {})
         override_count = sum(len(ch_map) for ch_map in overrides.values())
@@ -63,6 +99,7 @@ def cluster_profiles(profiles_dir: Path) -> dict[str, Any]:
             {
                 "clusterId": f"cluster-{idx:03d}",
                 "fingerprint": fp,
+                "representative": rep["id"],
                 "memberCount": len(members),
                 "baseScheme": rep["baseScheme"],
                 "canonType": rep["canonType"],
@@ -72,6 +109,7 @@ def cluster_profiles(profiles_dir: Path) -> dict[str, Any]:
             }
         )
 
+    total_profiles = len(loaded)
     return {
         "generatedDate": date.today().isoformat(),
         "totalProfiles": total_profiles,
@@ -89,6 +127,11 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines.append(
         f"Generated on {report['generatedDate']} by `tools/yvp/cluster_fingerprints.py` "
         f"across **{report['totalProfiles']}** extracted YouVersion Platform profiles."
+    )
+    lines.append("")
+    lines.append(
+        "> Note: A shared fingerprint covers per-chapter verse maxima. "
+        "Edition-specific omissions, verse bridges, and verse alignments still require their own evidence."
     )
     lines.append("")
     lines.append("## Summary")
@@ -125,30 +168,36 @@ def render_markdown(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--profiles-dir",
         type=Path,
-        default=REPO_ROOT / "registry/profiles",
+        default=PROFILES_DIR,
+        help="directory of extracted profiles (default: registry/profiles)",
     )
     parser.add_argument("--markdown-out", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args(argv)
 
-    report = cluster_profiles(args.profiles_dir)
-    md = render_markdown(report)
-    if args.markdown_out:
-        args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown_out.write_text(md, encoding="utf-8")
-    else:
-        sys.stdout.write(md)
-
-    if args.json_out:
-        args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        args.json_out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0
+    try:
+        if args.markdown_out or args.json_out:
+            report = build_detailed_report(args.profiles_dir)
+            if args.markdown_out:
+                args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
+                args.markdown_out.write_text(render_markdown(report), encoding="utf-8")
+            if args.json_out:
+                args.json_out.parent.mkdir(parents=True, exist_ok=True)
+                args.json_out.write_text(
+                    json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+        else:
+            clusters = cluster_profiles(args.profiles_dir)
+            print(json.dumps(clusters, indent=2))
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"{parser.prog}: {exc}\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
