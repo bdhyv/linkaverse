@@ -1,0 +1,163 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "cross-tradition-roundtrips",
+  "description": "Cross-tradition multi-hop round-trip and canon-boundary conformance vectors spanning Protestant, Catholic, Orthodox, French, German, Russian, and Spanish profiles.",
+  "cases": [
+    {
+      "id": "cross.lut1912-to-lsg1910-mal-4-1",
+      "category": "chapter_boundary",
+      "description": "Luther 1912 MAL 3:19 aligns with Louis Segond 1910 MAL 4:1 across org.",
+      "source": "lut-1912",
+      "sourceRef": "MAL 3:19",
+      "target": "lsg-1910",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 4:1"]
+      }
+    },
+    {
+      "id": "cross.lsg1910-to-esv-psa-51-1",
+      "category": "psalm_numbering",
+      "description": "Louis Segond 1910 PSA 51:3 (after two-verse superscription 51:1-2) maps to ESV PSA 51:1.",
+      "source": "lsg-1910",
+      "sourceRef": "PSA 51:3",
+      "target": "esv-2016",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 51:1"]
+      }
+    },
+    {
+      "id": "cross.syno1876-to-esv-psa-22-1",
+      "category": "psalm_numbering",
+      "description": "Russian Synodal 1876 Psalm 22:1 maps to ESV Psalm 23:1 via rsc -> org -> eng.",
+      "source": "syno-1876",
+      "sourceRef": "PSA 22:1",
+      "target": "esv-2016",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 23:1"]
+      }
+    },
+    {
+      "id": "cross.syno1876-to-nrsv-rom-doxology",
+      "category": "chapter_boundary",
+      "description": "Russian Synodal 1876 ROM 14:24-26 maps to NRSV ROM 16:25-27.",
+      "source": "syno-1876",
+      "sourceRef": "ROM 14:24-26",
+      "target": "nrsv-1989",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "cross.rvr1909-to-lsg1910-jol-2-28",
+      "category": "chapter_boundary",
+      "description": "Reina-Valera 1909 JOL 2:28 maps to Louis Segond 1910 JOL 3:1.",
+      "source": "rvr-1909",
+      "sourceRef": "JOL 2:28",
+      "target": "lsg-1910",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOL 3:1"]
+      }
+    },
+    {
+      "id": "cross.web-to-esv-tob-absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit 1:1 in 81-book WEB Classic resolves to absent_canon in 66-book ESV 2016.",
+      "source": "web",
+      "sourceRef": "TOB 1:1",
+      "target": "esv-2016",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "cross.vul-to-lxx-psa-114-1",
+      "category": "psalm_numbering",
+      "description": "Vulgate Psalm 114:1 aligns with LXX Psalm 114:1 across org Psalm 116:1.",
+      "source": "vul",
+      "sourceRef": "PSA 114:1",
+      "target": "lxx",
+      "expected": {
+        "status": "exact",
+        "targets": ["PSA 114:1"]
+      }
+    },
+    {
+      "id": "cross.lxx-to-eng-psa-115-1",
+      "category": "psalm_numbering",
+      "description": "LXX Psalm 115:1 maps to English Psalm 116:10 (second half of split Psalm 116).",
+      "source": "lxx",
+      "sourceRef": "PSA 115:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 116:10"]
+      }
+    },
+    {
+      "id": "cross.vul-to-org-jon-2-1",
+      "category": "chapter_boundary",
+      "description": "Vulgate JON 2:1 aligns with English JON 2:1 and renumbers to org JON 2:2.",
+      "source": "vul",
+      "sourceRef": "JON 2:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JON 2:2"]
+      }
+    },
+    {
+      "id": "cross.lxx-to-eng-jon-2-1",
+      "category": "chapter_boundary",
+      "description": "LXX JON 2:1 (matching org JON 2:1) maps to English JON 1:17.",
+      "source": "lxx",
+      "sourceRef": "JON 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JON 1:17"]
+      }
+    },
+    {
+      "id": "cross.eng-to-rso-exo-20-13",
+      "category": "round_trip",
+      "description": "English EXO 20:13 resolves identically to rso EXO 20:13 through org.",
+      "source": "eng",
+      "sourceRef": "EXO 20:13",
+      "target": "rso",
+      "expected": {
+        "status": "exact",
+        "targets": ["EXO 20:13"]
+      }
+    },
+    {
+      "id": "cross.lut1912-to-nrsv-hos-14-1",
+      "category": "chapter_boundary",
+      "description": "Luther 1912 HOS 14:1 (org numbering) maps to NRSV HOS 13:16.",
+      "source": "lut-1912",
+      "sourceRef": "HOS 14:1",
+      "target": "nrsv-1989",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["HOS 13:16"]
+      }
+    },
+    {
+      "id": "cross.niv11-to-esv-rev-13-1",
+      "category": "chapter_boundary",
+      "description": "YVP NIV11 REV 13:1 (contains org 12:18-13:1) splits across ESV REV 12:17 and REV 13:1.",
+      "source": "yvp-111-niv11",
+      "sourceRef": "REV 13:1",
+      "target": "esv-2016",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17", "REV 13:1"]
+      }
+    }
+  ]
+}

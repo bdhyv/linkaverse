@@ -1,0 +1,159 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "esv-and-nrsv",
+  "description": "Conformance checks for ESV 2016 and NRSV 1989 NT boundaries, three-way Revelation 12:17-13:1 contrast (NRSV vs NIV vs ESV), and critical-text omissions.",
+  "cases": [
+    {
+      "id": "esv.rev-12-18-maps-to-12-17",
+      "category": "chapter_boundary",
+      "description": "org/NRSV REV 12:18 maps to ESV REV 12:17 (appended at end of v.17 rather than 13:1).",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "esv-2016",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "esv.rev-13-1-exact-with-org",
+      "category": "chapter_boundary",
+      "description": "ESV REV 13:1 aligns cleanly with org REV 13:1 without absorbing REV 12:18.",
+      "source": "esv-2016",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "esv.rev-12-17-to-org-splits",
+      "category": "chapter_boundary",
+      "description": "ESV REV 12:17 splits into org REV 12:17-18.",
+      "source": "esv-2016",
+      "sourceRef": "REV 12:17",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "esv.rev-12-17-to-niv11-cross-chapter",
+      "category": "chapter_boundary",
+      "description": "ESV REV 12:17 maps across both REV 12:17 and REV 13:1 in YVP NIV11 because NIV11 places 12:18 in 13:1.",
+      "source": "esv-2016",
+      "sourceRef": "REV 12:17",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17", "REV 13:1"]
+      }
+    },
+    {
+      "id": "esv.mat-18-11-omitted-with-footnote",
+      "category": "textual_variant",
+      "description": "KJV MAT 18:11 resolves to absent_textual_variant with footnote fallback in ESV 2016.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 18:11",
+      "target": "esv-2016",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "MAT 18:10-12",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "esv.3jn-1-15-exact",
+      "category": "chapter_boundary",
+      "description": "ESV retains 3JN 1:15 matching eng and org.",
+      "source": "esv-2016",
+      "sourceRef": "3JN 1:15",
+      "target": "nrsv-1989",
+      "expected": {
+        "status": "exact",
+        "targets": ["3JN 1:15"]
+      }
+    },
+    {
+      "id": "nrsv.2co-13-12-to-esv-splits",
+      "category": "chapter_boundary",
+      "description": "NRSV 2CO 13:12 splits into ESV 2CO 13:12-13.",
+      "source": "nrsv-1989",
+      "sourceRef": "2CO 13:12",
+      "target": "esv-2016",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "nrsv.2co-13-13-to-esv-renumbered",
+      "category": "chapter_boundary",
+      "description": "NRSV 2CO 13:13 maps to ESV 2CO 13:14.",
+      "source": "nrsv-1989",
+      "sourceRef": "2CO 13:13",
+      "target": "esv-2016",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "nrsv.2co-13-13-matches-org",
+      "category": "round_trip",
+      "description": "org 2CO 13:13 resolves to NRSV 2CO 13:13 through the eng hub.",
+      "source": "org",
+      "sourceRef": "2CO 13:13",
+      "target": "nrsv-1989",
+      "expected": {
+        "status": "exact",
+        "targets": ["2CO 13:13"]
+      }
+    },
+    {
+      "id": "nrsv.rev-12-18-exact-with-org",
+      "category": "chapter_boundary",
+      "description": "NRSV REV 12:18 aligns 1:1 with org REV 12:18.",
+      "source": "nrsv-1989",
+      "sourceRef": "REV 12:18",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 12:18"]
+      }
+    },
+    {
+      "id": "nrsv.act-8-37-omitted-with-footnote",
+      "category": "textual_variant",
+      "description": "KJV ACT 8:37 resolves to absent_textual_variant with footnote fallback in NRSV 1989.",
+      "source": "kjv-1769",
+      "sourceRef": "ACT 8:37",
+      "target": "nrsv-1989",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 8:36-38",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "nrsv.to-kjv-3jn-1-15-partial",
+      "category": "subverse",
+      "description": "NRSV 3JN 1:15 resolves to the second half of KJV 3JN 1:14 (3JN 1:14b).",
+      "source": "nrsv-1989",
+      "sourceRef": "3JN 1:15",
+      "target": "kjv-1769",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    }
+  ]
+}

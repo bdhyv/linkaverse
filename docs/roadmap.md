@@ -22,7 +22,7 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [x] Implement multi-hop resolver with typed `ResolutionResult` output (`packages/python/linkaverse/resolver.py`)
 - [x] Ship zero-dependency Python reference package and CLI (`packages/python/linkaverse/`) passing `conformance/v1/` vectors
 - [x] Add repository gatekeeper (`tools/validate_repo.py`) and GitHub Actions CI (`.github/workflows/ci.yml`)
-- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (164 vectors passing across Python, TypeScript, and packed browser runtime; see `work/OPEN_TASKS.md` Track C)
+- [x] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (**206 vectors** passing across Python, TypeScript, and packed browser runtime; see `work/OPEN_TASKS.md` Track C)
 
 ## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
 - [x] Ship deterministic swarm pre-filter (`tools/swarm/prefilter.py`) and dual-worker consensus adjudicator (`tools/swarm/adjudicate.py`)

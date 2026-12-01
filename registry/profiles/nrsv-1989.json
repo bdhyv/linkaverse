@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nrsv-1989",
+  "abbreviation": "NRSV",
+  "name": "New Revised Standard Version (1989 Protestant 66-book structural profile)",
+  "language": "en",
+  "editionYear": 1989,
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [
+    { "ref": "MAT 17:21", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MAT 17:20-22", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MAT 18:11", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MAT 18:10-12", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MAT 23:14", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MAT 23:13-15", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MRK 7:16", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MRK 7:15-17", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MRK 9:44", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MRK 9:43-45", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MRK 9:46", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MRK 9:45-47", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MRK 11:26", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MRK 11:25-27", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "MRK 15:28", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "MRK 15:27-29", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "LUK 17:36", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "LUK 17:35-37", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "LUK 23:17", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "LUK 23:16-18", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "JHN 5:4", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "JHN 5:3-5", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "ACT 8:37", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "ACT 8:36-38", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "ACT 15:34", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "ACT 15:33-35", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "ACT 24:7", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "ACT 24:6-8", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "ACT 28:29", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "ACT 28:28-30", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." },
+    { "ref": "ROM 16:24", "reason": "textual_variant", "inFootnote": true, "fallbackAnchor": "ROM 16:23-25", "note": "Omitted in critical Greek text (NA/UBS); carried in footnote." }
+  ],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "2CO 13:12",
+      "target": "2CO 13:12-13",
+      "kind": "merge",
+      "note": "STEPBible TVTMS ($2Co.13:12-13, Greek+NRSV): NRSV 2CO 13:12 combines eng/KJV 2CO 13:12-13 (= org 2CO 13:12)."
+    },
+    {
+      "source": "2CO 13:13",
+      "target": "2CO 13:14",
+      "kind": "renumber",
+      "note": "STEPBible TVTMS ($2Co.13:12-13, Greek+NRSV): NRSV 2CO 13:13 corresponds to eng/KJV 2CO 13:14 (= org 2CO 13:13)."
+    }
+  ],
+  "fingerprint": "sha256:eb736260b7fae41a031f4d8637214e60a3795f0232b0df35aa07bb99b587a537"
+}
