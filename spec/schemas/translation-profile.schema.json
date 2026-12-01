@@ -32,6 +32,15 @@
       "minimum": 1400,
       "maximum": 2100
     },
+    "externalIds": {
+      "type": "object",
+      "description": "Optional public catalog identifiers (for example, YouVersion Bible ID).",
+      "properties": {
+        "youversion": { "type": "integer", "minimum": 1 },
+        "dbl": { "type": "string" }
+      },
+      "additionalProperties": { "type": ["string", "integer"] }
+    },
     "baseScheme": {
       "type": "string",
       "description": "Base canonical scheme id from which this translation inherits."

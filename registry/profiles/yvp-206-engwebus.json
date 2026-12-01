@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-206-engwebus",
+  "abbreviation": "engWEBUS",
+  "name": "World English Bible, American English Edition, without Strong's Numbers",
+  "language": "en",
+  "externalIds": {
+    "youversion": 206
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "ISA",
+      "JER",
+      "LAM",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "TOB",
+      "JDT",
+      "ESG",
+      "WIS",
+      "SIR",
+      "BAR",
+      "1MA",
+      "2MA",
+      "1ES",
+      "2ES",
+      "MAN",
+      "3MA",
+      "4MA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "4MA": {
+      "7": 25,
+      "8": 28,
+      "12": 20
+    },
+    "BAR": {
+      "1": 22
+    },
+    "ESG": {
+      "1": 22,
+      "3": 15,
+      "5": 14,
+      "8": 17,
+      "10": 14
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 25
+    },
+    "SIR": {
+      "23": 28,
+      "33": 33,
+      "41": 24
+    },
+    "TOB": {
+      "5": 22,
+      "10": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:65034d993a782d963356978ebb2f16e110bf34013838d8a2a1b42246efd6d9e5"
+}

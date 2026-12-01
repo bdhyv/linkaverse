@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-143-nrt",
+  "abbreviation": "NRT",
+  "name": "New Russian Translation 2023",
+  "language": "ru",
+  "externalIds": {
+    "youversion": 143
+  },
+  "baseScheme": "rsc",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "ROM": {
+      "14": 23,
+      "16": 27
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bb55d6811cc4f1c3dd66839f93082f77151caf2e8c9804c62eda9389c4c8448c"
+}

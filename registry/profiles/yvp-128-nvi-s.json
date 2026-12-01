@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-128-nvi-s",
+  "abbreviation": "NVI-S",
+  "name": "Nueva Versión Internacional 2025",
+  "language": "es",
+  "externalIds": {
+    "youversion": 128
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc"
+}
