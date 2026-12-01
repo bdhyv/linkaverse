@@ -227,7 +227,19 @@ def run_pilot(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    args_list = sys.argv[1:] if argv is None else argv
+    if args_list[:1] == ["chapter"]:
+        chapter = _load_tool("chapter_pilot", "tools/swarm/chapter_pilot.py")
+        return chapter.run_chapter(
+            args_list[1:],
+            _load_tool("prefilter", "tools/swarm/prefilter.py"),
+            _load_tool("adjudicate", "tools/swarm/adjudicate.py"),
+        )
+
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="For two-model verification of a verse-block packet, run: run_pilot.py chapter --help",
+    )
     src_group = parser.add_mutually_exclusive_group(required=True)
     src_group.add_argument("--source-dir", type=Path, help="Local USFM or USX directory to inspect.")
     src_group.add_argument("--structure", type=Path, help="Pre-extracted structure JSON file.")
