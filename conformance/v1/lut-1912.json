@@ -1,0 +1,72 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "lut-1912",
+  "cases": [
+    {
+      "id": "lut-1912.psalm13-first-part",
+      "category": "subverse",
+      "source": "lut-1912",
+      "sourceRef": "PSA 13:6",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 13:6a"
+        ]
+      }
+    },
+    {
+      "id": "lut-1912.psalm13-last-part",
+      "category": "subverse",
+      "source": "lut-1912",
+      "sourceRef": "PSA 13:7",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 13:6b"
+        ]
+      }
+    },
+    {
+      "id": "lut-1912.psalm13-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "PSA 13:6b",
+      "target": "lut-1912",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 13:7"
+        ]
+      }
+    },
+    {
+      "id": "lut-1912.numbers-boundary",
+      "category": "chapter_boundary",
+      "source": "lut-1912",
+      "sourceRef": "NUM 26:1",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "NUM 25:19",
+          "NUM 26:1"
+        ]
+      }
+    },
+    {
+      "id": "lut-1912.nehemiah-end",
+      "category": "chapter_boundary",
+      "source": "lut-1912",
+      "sourceRef": "NEH 7:73",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 7:72"
+        ]
+      }
+    }
+  ]
+}
