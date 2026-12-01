@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -52,6 +53,26 @@ class TestConformanceSuite(unittest.TestCase):
                 self.assertEqual(len(fwd.targets), 1)
                 back = self.engine.resolve(fwd.targets[0].format(), dst, src)
                 self.assertEqual([t.format() for t in back.targets], [parse_span(ref).format()])
+
+    def test_labeled_part_follows_whole_verse_renumbering(self) -> None:
+        # Original NEH 10:2 is English NEH 10:1, so its first part is English 10:1a.
+        profile = {
+            "id": "test-part-carry", "abbreviation": "tpc", "language": "x", "baseScheme": "org",
+            "canon": {"type": "protestant_66"},
+            "mappingOverrides": [
+                {"source": "NEH 10:1", "target": "NEH 10:2a", "kind": "partial"},
+                {"source": "NEH 10:2", "target": "NEH 10:2b", "kind": "partial"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "test-part-carry.json").write_text(json.dumps(profile), encoding="utf-8")
+            engine = LinkaverseEngine.from_directories(profiles_dir=Path(tmp))
+        for ref, expected in [("NEH 10:1", ["NEH 10:1a"]), ("NEH 10:2", ["NEH 10:1b"])]:
+            with self.subTest(ref=ref):
+                res = engine.resolve(ref, "test-part-carry", "eng")
+                self.assertEqual([t.format() for t in res.targets], expected)
+        back = engine.resolve("NEH 10:1b", "eng", "test-part-carry")
+        self.assertEqual([t.format() for t in back.targets], ["NEH 10:2"])
 
     def test_parse_span_validation(self) -> None:
         with self.assertRaises(ValueError):

@@ -7,6 +7,27 @@
     "evidence": "docs/audits/yvp-131-first-corinthians-3.md"
   },
   {
+    "profile": "yvp-131-ost",
+    "book": "2SA",
+    "chapter": 19,
+    "chapterSignature": "05b7bc06c2463179c36d73b326887a8c498bb467bfff0d2ca78867f0bb4de589",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "DAN",
+    "chapter": 4,
+    "chapterSignature": "c1fbbeaf7f15fb69fae58e21aa21cf993bab6e33d0dfb715d1f7cae104c8be8d",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "NEH",
+    "chapter": 10,
+    "chapterSignature": "846ee1627aadf6ac704d4d9231a09c127b37b2b96ec36592d1ed875b072eb03c",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
     "profile": "yvp-42-cpdv",
     "book": "PSA",
     "chapter": 15,
@@ -103,5 +124,26 @@
     "chapter": 4,
     "chapterSignature": "5b0247ff71f5d4139353ccb09c5ebeea39107cc107fde3b08ed1bc72e94c8e52",
     "evidence": "docs/audits/yvp-ruth-4-bridges.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "2SA",
+    "chapter": 19,
+    "chapterSignature": "05b7bc06c2463179c36d73b326887a8c498bb467bfff0d2ca78867f0bb4de589",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "DAN",
+    "chapter": 4,
+    "chapterSignature": "c1fbbeaf7f15fb69fae58e21aa21cf993bab6e33d0dfb715d1f7cae104c8be8d",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "NEH",
+    "chapter": 10,
+    "chapterSignature": "f93b80afb2dc0806b5e2acf0734971033467bfdf80cf560eb8de229958e13b2f",
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
   }
 ]
