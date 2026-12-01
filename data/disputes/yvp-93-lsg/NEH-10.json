@@ -2,7 +2,8 @@
   "profile": "yvp-93-lsg",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
+  "decision": "resolved",
+  "adjudicatorDecision": "dispute",
   "packetId": "84ae2d9a38e05c4552f578a9bfa9902aaa407e78f8b464b199d42913131dabf5",
   "flag": {
     "book": "NEH",
@@ -52,11 +53,41 @@
       }
     }
   ],
-  "judgeReview": {
-    "disputedSource": "NEH 10:1-2",
-    "destination": "NEH 10:2-3",
-    "recommendedKind": "partial",
-    "formulaOrigin": "unresolved",
+  "resolution": {
+    "resolvedOn": "2026-12-01",
+    "rules": [
+      {
+        "source": "NEH 10:1",
+        "target": "NEH 10:2a",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:2a",
+        "target": "NEH 10:2b",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:2b",
+        "target": "NEH 10:3",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:3-39",
+        "target": "NEH 10:4-40",
+        "kind": "parallel_range"
+      }
+    ],
+    "profiles": [
+      "yvp-93-lsg",
+      "lsg-1910"
+    ],
+    "witnesses": [
+      "yvp-93-lsg",
+      "ebible-fraLSG",
+      "yvp-131-ost",
+      "yvp-130-tojb2011",
+      "yvp-12-asv"
+    ],
     "evidence": "docs/audits/yvp-french-ot-renumbering.md"
   }
 }

@@ -1,7 +1,7 @@
 {
   "suiteVersion": "1.0.0",
   "name": "yvp-french-ot-renumbering",
-  "description": "Louis Segond 1910 (yvp-93-lsg) and Ostervald (yvp-131-ost) English-numbered OT chapters confirmed by two-worker consensus against the Hebrew-numbered Orthodox Jewish Bible (yvp-130-tojb2011). See docs/audits/yvp-french-ot-renumbering.md.",
+  "description": "Louis Segond 1910 (yvp-93-lsg) and Ostervald (yvp-131-ost) English-numbered OT chapters confirmed by two-worker consensus against the Hebrew-numbered Orthodox Jewish Bible (yvp-130-tojb2011). Louis Segond Nehemiah 10 divides Original 10:2 across its first two verses. See docs/audits/yvp-french-ot-renumbering.md.",
   "cases": [
     {
       "id": "yvp-french-ot.lsg.2sa-19-first",
@@ -275,6 +275,141 @@
         "status": "renumbered",
         "targets": [
           "NEH 10:39"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-first",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:2a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-second",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:2b",
+          "NEH 10:3"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-third",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:3",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 10:4"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-last",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:39",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 10:40"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-2-reverse",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "NEH 10:2",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:1",
+          "NEH 10:2a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-3-reverse",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "NEH 10:3",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:2b"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-first-to-eng",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:1",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:1a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-second-to-eng",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 10:2",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:1b",
+          "NEH 10:2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.neh-10-ost-first",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "NEH 10:1",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:1",
+          "NEH 10:2a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg-1910.neh-10-second",
+      "category": "subverse",
+      "source": "lsg-1910",
+      "sourceRef": "NEH 10:2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NEH 10:2b",
+          "NEH 10:3"
         ]
       }
     }

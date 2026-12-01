@@ -1,15 +1,15 @@
 # YVP profile benchmark
 
-Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 67,588 of 280,578 probes.
+Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 67,594 of 280,584 probes.
 
 | Probe | Tested | Changed |
 |---|---:|---:|
-| range | 63,617 | 32,831 |
-| point | 216,961 | 34,757 |
+| range | 63,621 | 32,835 |
+| point | 216,963 | 34,759 |
 | bridge | 44,851 | 44,851 |
 | chapterMaximum | 219,556 | 6,566 |
 | chapterShiftMapping | 4,549 | 4,549 |
-| mapping | 19,761 | 19,761 |
+| mapping | 19,767 | 19,767 |
 | omission | 1,586 | 1,586 |
 
 The edition-aware arm caught 793 recorded omissions. 18,468 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.

@@ -232,10 +232,28 @@
       "note": "Verified against live YVP chapter blocks: LSG MRK 9:51 is the second half of org MRK 9:50."
     },
     {
-      "source": "NEH 10:1-39",
-      "target": "NEH 10:2-40",
+      "source": "NEH 10:1",
+      "target": "NEH 10:2a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: eBible fraLSG and Platform 93 (Louis Segond 1910) against Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+    },
+    {
+      "source": "NEH 10:2a",
+      "target": "NEH 10:2b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: eBible fraLSG and Platform 93 (Louis Segond 1910) against Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+    },
+    {
+      "source": "NEH 10:2b",
+      "target": "NEH 10:3",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: eBible fraLSG and Platform 93 (Louis Segond 1910) against Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+    },
+    {
+      "source": "NEH 10:3-39",
+      "target": "NEH 10:4-40",
       "kind": "parallel_range",
-      "note": "Verified against live YVP chapter blocks: LSG NEH 10:1-39 aligns with org NEH 10:2-40 (eng NEH 10:1-39)."
+      "note": "tier_1_llm_verified: eBible fraLSG and Platform 93 (Louis Segond 1910) against Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
     },
     {
       "source": "NEH 9:38",
