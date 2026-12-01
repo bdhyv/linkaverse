@@ -26,7 +26,7 @@ Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audi
 - [ ] **A3 (`rso` out-of-bounds audit):** Audit the 73 source-out-of-bounds rules in `rso` (`docs/audits/copenhagen-alliance-audit.md`) against Russian Synodal 1876 (public domain) and author `data/patches/rso/`.
 - [x] **A4 (`rsc` uneven ranges & duplicates):** Fixed duplicate source mappings and typed Psalm splits in `data/patches/rsc/psalm-dedup-and-splits.json`.
 - [x] **A5 (`org` `S3Y -> DAG` self-reference):** Decide and document how `org.json` should represent `S3Y` vs `DAG` (since `DAG` is absent from `org.maxVerses`) and clean up the 8 target-out-of-bounds entries.
-- [ ] **A6 (`ethiopian_custom` cleanup):** Audit the 119 source-out-of-bounds rules and 4 uneven ranges in `ethiopian_custom`.
+- [x] **A6 (`ethiopian_custom` audit):** [Reviewed all 119 source-bound findings and four unequal ranges](../docs/audits/ethiopian-custom-source-bounds.md). Restored five source chapter tables. Further alignment work remains for the documented conflicts.
 
 ## Track B: Copyright-free translation profiles (`registry/profiles/`)
 

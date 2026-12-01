@@ -101,6 +101,12 @@ def compile_scheme(
             patch = json.loads(patch_file.read_text(encoding="utf-8"))
             if patch.get("scheme") != scheme_id:
                 raise ValueError(f"Patch {patch_file} scheme mismatch: {patch.get('scheme')}")
+            for book, counts in patch.get("replaceMaxVerses", {}).items():
+                if book not in max_verses or not isinstance(counts, list) or not counts:
+                    raise ValueError(f"{patch_file}: expected chapter maxima for an existing book")
+                if any(type(n) is not int or n < 1 for n in counts):
+                    raise ValueError(f"{patch_file}: invalid chapter maximum for {book}")
+                max_verses[book] = counts
             remove_keys.update(patch.get("remove", []))
             added_rules.extend(patch.get("add", []))
             for src_note in patch.get("sources", []):
