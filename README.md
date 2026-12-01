@@ -21,14 +21,25 @@ A Bible reference like `PSA 22:31` or `MAT 18:11` is not a universal coordinate.
 
 Most Bible software assumes every translation fits one of seven `.vrs` files, or hardcodes English numbering and returns 404s when a user switches languages. Even the standard upstream mapping files carry unvalidated rules, uneven range typos, and missing New Testament differences (see [`docs/audits/copenhagen-alliance-audit.md`](docs/audits/copenhagen-alliance-audit.md) and [`docs/audits/tvtms-cross-audit.md`](docs/audits/tvtms-cross-audit.md)).
 
+## Lineage: building on the Copenhagen Alliance spec
+
+Linkaverse builds directly on the [Copenhagen Alliance versification specification](https://github.com/nida-institute/versification) (`nida-institute/versification`, co-authored by UBS, Tyndale House, YouVersion, GBI, and SIL) rather than replacing it, and cross-checks it against [STEPBible TVTMS](https://github.com/STEPBible/STEPBible-Data/tree/master/Versification). The Copenhagen Alliance repo remains the shared interchange standard for the seven textbook schemes. Linkaverse extends that foundation in five ways:
+
+- **Audited patches to the seven base schemes.** `tools/audit_upstream.py` checks every upstream rule mechanically; 15 cited patch files under `data/patches/` repair out-of-bounds coordinates, duplicate rules, dropped Psalm headings, and missing NT differences (and can be contributed back upstream).
+- **Per-Bible translation profiles, not just seven textbook schemes.** `nida-institute/versification` leaves `excludedVerses` empty and stops at the seven standard files. Linkaverse profiles 1,475 live YouVersion Platform Bibles plus 10 curated public-domain editions across 1,250+ languages, where 1,240 editions depart from their base scheme through printed verse bridges, critical-text omissions, or hybrid numbering (`docs/audits/yvp-profile-benchmark.md`).
+- **Typed, multi-hop resolution.** Beyond flat `A -> B` pairs, Linkaverse resolves ranges, cross-chapter spans, and subverse parts (`NEH 10:2a`, `PSA 93:1b-1c`), returning explicit statuses (`exact`, `renumbered`, `split`, `merged`, `partial`, `absent_textual_variant`, `absent_canon`, `unmapped`), omission fallback anchors, and portable `linkaverse:v1` URIs.
+- **Packaged zero-dependency libraries and conformance tests.** Python, TypeScript/JavaScript, and Rust resolvers (with Swift and Kotlin planned) all pass the same 349 language-agnostic conformance vectors and cross-runtime invariant checks, backed by a ~75 KB gzipped compact bundle.
+- **Verification tooling and interactive explorer.** Automated structure checks, a dual-model chapter verification workflow that never commits Scripture text, and the [Linkaverse Atlas](https://bdhyv.github.io/linkaverse/) web explorer.
+
+See [`docs/prior-art.md`](docs/prior-art.md) for the full comparison across Paratext `.vrs`, `ubsicap/versification_json`, Copenhagen Alliance, TVTMS, SWORD, and existing libraries.
+
 ## What already works today
 
-- **Live YouVersion Platform catalog (`data/yvp/catalog.json`):** 1,479 Platform Bibles across 1,259 languages indexed and ready for sharded swarming, plus `tools/yvp/` (`fetch_catalog.py`, `extract_profile.py`, `fetch_chapter_pair.py`).
-- **Upstream auditors:** `tools/audit_upstream.py` (Copenhagen Alliance) and `tools/audit_tvtms.py` (STEPBible TVTMS cross-audit), zero external dependencies.
-- **Curated patch layer and compiler:** `data/patches/` + `tools/compile_schemes.py` producing offline-ready compiled schemes under `data/compiled/schemes/`.
-- **Reference Python resolver and CLI (`packages/python/linkaverse/`):** Multi-hop resolution across all 7 schemes and 10 translation profiles (`kjv-1769`, `niv-2011`, plus live-extracted YVP profiles including `yvp-111-niv11`, `yvp-3034-bsb`, `yvp-206-engwebus`, `yvp-42-cpdv`, `yvp-128-nvi-s`, `yvp-51-delut`, `yvp-93-lsg`, `yvp-143-nrt`), passing 18/18 vectors in `conformance/v1/`.
-- **Deterministic swarm pipeline tools (`tools/swarm/`):** Chapter pre-filter (`prefilter.py`) and dual-worker consensus adjudicator (`adjudicate.py`) ready for text-grounded verse-block comparison.
-- **Single-command gatekeeper and CI:** `python3 tools/validate_repo.py` validates JSON, enforces the zero-Scripture-text rule on committed files, runs unit tests, and checks the full conformance suite.
+- **Live YouVersion Platform catalog (`data/yvp/catalog.json`) and 1,485 profiles (`registry/profiles/`):** 1,475 live Platform Bibles across 1,250+ languages plus 10 curated public-domain editions, clustered by structural fingerprint (`docs/audits/yvp-fingerprint-clusters.md`), with zero Scripture text committed.
+- **Upstream auditors and curated patch compiler:** `tools/audit_upstream.py` (Copenhagen Alliance), `tools/audit_tvtms.py` (STEPBible TVTMS), 15 cited patches under `data/patches/`, and `tools/compile_schemes.py` producing offline compiled schemes under `data/compiled/schemes/`.
+- **Zero-dependency resolvers in Python, TypeScript/JavaScript, and Rust:** `packages/python/`, `packages/ts/`, `packages/rust/`, and `web/engine.js` (over full `web/bundle.json` and ~75 KB gzipped compact v2 bundles), all passing **349/349** vectors in `conformance/v1/`.
+- **Interactive web explorer ([Linkaverse Atlas](https://bdhyv.github.io/linkaverse/)):** Test single verses, ranges, and `linkaverse:v1` URIs across all 7 schemes and 1,485 profiles in the browser, with optional client-side YouVersion Platform API verse preview.
+- **Verification and invariant pipeline (`tools/swarm/`, `tools/check_invariants.py`, `tools/validate_repo.py`):** Deterministic pre-filter, HTML bridge/omission probes, dual-worker rubric v2 chapter pilot with dispute queue, cross-runtime invariant checker, and single-command CI gatekeeper enforcing the zero-Scripture rule.
 
 ## Quick start
 
@@ -62,7 +73,9 @@ python3 tools/compile_schemes.py
 - `registry/profiles/`: Copyright-free per-Bible structural profiles (zero Scripture text).
 - `conformance/v1/`: Language-agnostic JSON test vectors.
 - `packages/python/`: Zero-dependency Python reference resolver, CLI, and test suite.
+- `packages/ts/`: Zero-dependency TypeScript / JavaScript resolver (`@linkaverse/core`).
 - [Rust crate](packages/rust/): Offline, zero-dependency resolver for the full v1 data bundle.
+- `web/`: Static Linkaverse Atlas explorer, browser engine (`engine.js`), compact bundle codec, and packed bundle (`bundle.json`).
 - `tools/`: Upstream auditors, scheme compiler, repository gatekeeper, and swarm verification tools.
 
 ## License
