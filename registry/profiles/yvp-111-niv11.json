@@ -136,7 +136,7 @@
       "source": "REV 13:1",
       "target": "REV 12:18-13:1",
       "kind": "split",
-      "note": "Verified against live YVP chapter blocks: REV 13:1 opens with the dragon standing on the seashore (org/eng REV 12:18) followed by the beast rising from the sea (org/eng REV 13:1)."
+      "note": "Verified against live YVP chapter blocks across NIV11, BSB, NBLA, NVI, and NASB2020: REV 13:1 opens with org/eng REV 12:18 followed by REV 13:1."
     }
   ],
   "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc"

@@ -344,6 +344,60 @@
       "sourceRef": "REV 13:1",
       "target": "org",
       "expected": { "status": "split", "targets": ["REV 12:18", "REV 13:1"] }
+    },
+    {
+      "id": "hybrid.nbla.rev.13-1.nbla-to-org",
+      "category": "chapter_boundary",
+      "description": "Spanish NBLA (cluster-001 member) shares the verified Revelation 13:1 -> org 12:18, 13:1 split.",
+      "source": "yvp-103-nbla",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["REV 12:18", "REV 13:1"] }
+    },
+    {
+      "id": "hybrid.lsg.ecc.12-1.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Ecclesiastes 12:1 corresponds to NIV11 Ecclesiastes 11:9 (French tradition shifts ECC 11:9-10 into chapter 12).",
+      "source": "yvp-93-lsg",
+      "sourceRef": "ECC 12:1",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "renumbered", "targets": ["ECC 11:9"] }
+    },
+    {
+      "id": "hybrid.lsg.ecc.12-3.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Ecclesiastes 12:3 ('Remember your Creator') corresponds to NIV11 Ecclesiastes 12:1.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "ECC 12:3",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "renumbered", "targets": ["ECC 12:1"] }
+    },
+    {
+      "id": "hybrid.lsg.job.39-1.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Job 39:1 corresponds to NIV11 Job 38:39.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "JOB 39:1",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "renumbered", "targets": ["JOB 38:39"] }
+    },
+    {
+      "id": "hybrid.lsg.job.41-1.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Job 41:1 corresponds to NIV11 Job 41:10 across both Hebrew and French Job 40-41 shifts.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "JOB 41:1",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "renumbered", "targets": ["JOB 41:10"] }
+    },
+    {
+      "id": "hybrid.lsg.neh.9-38.to-niv",
+      "category": "chapter_boundary",
+      "description": "French LSG Nehemiah 9:38 aligns cleanly with NIV11 Nehemiah 9:38 via org Nehemiah 10:1.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 9:38",
+      "target": "yvp-111-niv11",
+      "expected": { "status": "exact", "targets": ["NEH 9:38"] }
     }
   ]
 }
