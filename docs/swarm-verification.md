@@ -119,7 +119,7 @@ python3 tools/swarm/adjudicate.py \
 
 ### Running a chapter pilot
 
-`tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
+The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
 
 For example, fetch Vulgata latina and ASV Psalm 147 using the app key already in your environment. The example below obtains the target book’s index using the same key and the repository’s index parser. Both witnesses have consecutive markers in the selected chapter.
 
@@ -137,7 +137,7 @@ index = api_get("/v1/bibles/823/index", os.environ["YVP_APP_KEY"])
 counts, _ = parse_index_structure(index)
 Path(".cache/pilot/structure.json").write_text(json.dumps({"maxVerses": {"PSA": counts["PSA"]}}))
 PYTHON
-pilot=(python3 tools/swarm/run_pilot.py --pair .cache/pilot/pair.json
+pilot=(python3 tools/swarm/run_pilot.py chapter --pair .cache/pilot/pair.json
        --structure .cache/pilot/structure.json --base data/compiled/schemes/vul.json
        --chapter PSA.147)
 "${pilot[@]}" --prepare .cache/pilot/work.json

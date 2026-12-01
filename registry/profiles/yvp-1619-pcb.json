@@ -98,7 +98,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 28:1-2",
+    "MRK 7:6-7"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

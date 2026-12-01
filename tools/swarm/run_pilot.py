@@ -1,166 +1,305 @@
 #!/usr/bin/env python3
-"""Select a divergent chapter, compare two independent workers and emit structural evidence."""
+"""End-to-end deterministic swarm pilot runner (Track D5).
+
+Connects Linkaverse's copyright-free structural pipeline end-to-end:
+  1. Structure extraction from local USFM/USX (--source-dir) or structure JSON (--structure).
+  2. Base-scheme sniffing & draft TranslationProfile synthesis (tools/sniff.py).
+  3. Deterministic pre-filtering against the chosen base scheme (tools/swarm/prefilter.py).
+  4. Optional dual-worker chapter adjudication (tools/swarm/adjudicate.py) across
+     <BOOK>_<CH>.worker_a.json and <BOOK>_<CH>.worker_b.json files in --proposals-dir.
+  5. Idempotent application of unanimous non-identity consensus alignments into the
+     profile's mappingOverrides (tools/swarm/apply_consensus.py), with zero-text checks.
+
+Zero external dependencies (Python 3.9+ stdlib only). Never persists Scripture text.
+"""
+
+from __future__ import annotations
 
 import argparse
-import hashlib
+import importlib.util
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from typing import Any
 
-from adjudicate import VALID_KINDS, adjudicate
-from prefilter import prefilter_structure
-
-ROOT = Path(__file__).resolve().parents[2]
-PREFIX = r"[A-Z0-9]{3} [1-9][0-9]*:"
-MARKER = re.compile(rf"({PREFIX})(0|[1-9][0-9]*)(?:-([1-9][0-9]*))?")
-ANCHOR_REF = re.compile(rf"(?:{MARKER.pattern}|{PREFIX}[0-9]+[a-z]+)")
+REPO_ROOT = Path(__file__).resolve().parents[2]
+FORBIDDEN_KEYS = {"text", "verseText", "content", "scripture", "html"}
 
 
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def _load_tool(name: str, rel_path: str):
+    spec = importlib.util.spec_from_file_location(name, REPO_ROOT / rel_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def checked_verses(rows):
-    seen = {}
-    verses = []
-    for row in rows:
-        ref, text = row["ref"], row["text"]
-        marker = MARKER.fullmatch(ref) if isinstance(ref, str) else None
-        if not marker:
-            raise ValueError("Invalid chapter or verse marker")
-        prefix, first, last = marker.groups()
-        low, high = int(first), int(last or first)
-        if low <= seen.get(prefix, -1) or high < low:
-            raise ValueError("Unordered or overlapping verse markers")
-        seen[prefix] = high
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError("Empty verse block in the comparison window")
-        verses.append({"ref": ref, "text": text})
-    if not verses:
-        raise ValueError("Empty comparison window")
-    return verses
+def _assert_no_text_keys(obj: Any, path: str = "$") -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in FORBIDDEN_KEYS:
+                raise ValueError(f"Forbidden Scripture text key {k!r} at {path}")
+            _assert_no_text_keys(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _assert_no_text_keys(item, f"{path}[{idx}]")
 
 
-def prepare(pair, structure, base, book, chapter):
-    table = structure["maxVerses"].get(book, [])
-    if not 1 <= chapter <= len(table) or table[chapter - 1] <= 0:
-        raise ValueError("Chapter missing from target structure")
-    prefix = f"{book} {chapter}:"
-    target = [v for v in checked_verses(pair["targetVerses"]) if v["ref"].startswith(prefix)]
-    expected = {prefix + str(n) for n in range(1, table[chapter - 1] + 1)}
-    expected.difference_update(structure.get("skippedVerses", []))
-    for bridge in structure.get("bridges", []):
-        if bridge.startswith(prefix):
-            marker = MARKER.fullmatch(bridge)
-            if not marker or not marker[3] or not 1 <= int(marker[2]) < int(marker[3]) <= table[chapter - 1]:
-                raise ValueError("Invalid bridge in chapter structure")
-            expected.difference_update(prefix + str(n) for n in range(int(marker[2]), int(marker[3]) + 1))
-            expected.add(bridge)
-    if not target or {v["ref"] for v in target if v["ref"] != prefix + "0"} != expected:
-        raise ValueError("Target markers differ from the supplied chapter structure")
-    report = prefilter_structure(structure, base)
-    flag = next((row for row in report["flaggedChapters"]
-                 if (row["book"], row["chapter"]) == (book, chapter)), None)
-    if flag is None:
-        return {"decision": "not_flagged", "book": book, "chapter": chapter}, None
-
-    anchor = checked_verses(pair["anchorVerses"])
-    packet = {"targetVerses": target, "anchorVerses": anchor, "flag": flag,
-              "baseScheme": base["id"]}
-    for key in ("targetBibleId", "anchorBibleId"):
-        if key in pair:
-            if type(pair[key]) is not int or pair[key] <= 0:
-                raise ValueError("Expected a positive numeric Bible ID")
-            packet[key] = pair[key]
-    data = json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-    packet["packetId"] = hashlib.sha256(data).hexdigest()
-    return {"decision": "flagged", "packetId": packet["packetId"], "flag": flag,
-            "targetCount": len(target), "anchorCount": len(anchor)}, packet
-
-
-def compare(packet, answers):
-    for answer in answers:
-        if not isinstance(answer, dict) or answer.get("packetId") != packet["packetId"]:
-            raise ValueError("Worker response belongs to a different packet")
-        # Reject malformed free text before it could be echoed by the adjudicator.
-        if not isinstance(answer.get("alignments"), list):
-            raise ValueError("Missing worker alignments")
-        for row in answer["alignments"]:
-            if not isinstance(row, dict) or not isinstance(row.get("source"), str) or not MARKER.fullmatch(row["source"]):
-                raise ValueError("Invalid worker source coordinate")
-            targets = row.get("targets")
-            if not isinstance(targets, list) or not all(isinstance(t, str) and ANCHOR_REF.fullmatch(t) for t in targets):
-                raise ValueError("Invalid worker target coordinates")
-            kind = row.get("kind")
-            if not isinstance(kind, str) or kind not in VALID_KINDS:
-                raise ValueError("Invalid worker relation")
-            if len(set(targets)) != len(targets):
-                raise ValueError("Repeated anchor coordinate within one alignment")
-            if kind == "split" and len(targets) < 2:
-                raise ValueError("A split needs multiple anchor coordinates")
-            if kind in ("exact", "renumbered", "merged") and len(targets) != 1:
-                raise ValueError("Expected one anchor coordinate for this relation")
-            if kind == "exact" and targets[0] != row["source"]:
-                raise ValueError("Use renumbered for a one-to-one coordinate change")
-    return adjudicate(*answers, [v["ref"] for v in packet["targetVerses"]],
-                      [v["ref"] for v in packet["anchorVerses"]])
-
-
-def cache_path(path):
-    resolved = path.resolve()
-    if (ROOT / ".cache").resolve() not in resolved.parents:
-        raise ValueError("Files containing verse blocks must be under the repository .cache/")
-    return resolved
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", type=Path, required=True, help="Local verse-block JSON from fetch_chapter_pair.py")
-    parser.add_argument("--structure", type=Path, required=True, help="Target maxVerses and skippedVerses JSON")
-    parser.add_argument("--base", type=Path, required=True, help="Compiled base scheme JSON")
-    parser.add_argument("--chapter", required=True, help="Target USFM chapter, e.g. PSA.147")
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--prepare", type=Path, help="Write a common packet for two independent workers under .cache/")
-    mode.add_argument("--responses", type=Path, nargs=2, help="Adjudicate independent responses to the prepared packet")
-    mode.add_argument("--workers", type=Path, nargs=2, help="Two executable model adapters, JSON on stdin/stdout")
-    args = parser.parse_args(argv)
-    match = re.fullmatch(r"([A-Z0-9]{3})\.([1-9][0-9]*)", args.chapter)
-    if not match:
-        parser.error("--chapter must be BOOK.NUMBER")
-    try:
-        pair_path = cache_path(args.pair)
-        summary, packet = prepare(read(pair_path), read(args.structure), read(args.base),
-                                  match[1], int(match[2]))
-        if packet is not None and args.prepare:
-            destination = cache_path(args.prepare)
-            if destination in {pair_path, args.structure.resolve(), args.base.resolve()}:
-                raise ValueError("Choose a packet destination distinct from the inputs")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) as temp:
-                json.dump(packet, temp, ensure_ascii=False)
-            Path(temp.name).replace(destination)
-        elif packet is not None:
-            paths = args.responses or args.workers
-            if paths[0].samefile(paths[1]):
-                raise ValueError("Supply separate responses or adapters for the two workers")
-            if args.responses:
-                answers = [read(p) for p in paths]
+def _adjudication_to_consensus_rules(
+    adj: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Convert non-identity adjudicated alignments into apply_consensus rule dicts."""
+    rules: list[dict[str, Any]] = []
+    for row in adj.get("alignments", []):
+        src = row["source"]
+        targets = row.get("targets", [])
+        kind = row["kind"]
+        if kind == "exact" and targets == [src]:
+            continue
+        if kind in {"absent_textual_variant", "absent_canon"} or not targets:
+            continue
+        if len(targets) == 1:
+            target_span = targets[0]
+        else:
+            # Collapse contiguous same-book multi-verse target list into a range when possible.
+            first_book, first_cv = targets[0].split(" ", 1)
+            last_book, last_cv = targets[-1].split(" ", 1)
+            if first_book == last_book:
+                first_ch = first_cv.split(":", 1)[0]
+                last_ch, last_v = last_cv.split(":", 1)
+                if first_ch == last_ch:
+                    target_span = f"{first_book} {first_cv}-{last_v}"
+                else:
+                    target_span = f"{first_book} {first_cv}-{last_cv}"
             else:
-                answers = []
-                for path in paths:
-                    result = subprocess.run([str(path.resolve())], input=json.dumps(packet),
-                                            text=True, capture_output=True, timeout=600, check=True)
-                    answers.append(json.loads(result.stdout))
-            summary.update(compare(packet, answers))
-        print(json.dumps(summary, indent=2))
-        return 0 if summary["decision"] in ("not_flagged", "flagged", "consensus") else 2
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-        print(f"Pilot failed: {exc}", file=sys.stderr)
-        return 1
+                target_span = targets[0]
+
+        mapped_kind = {
+            "renumbered": "renumbered",
+            "merged": "merged",
+            "split": "split",
+            "partial": "partial",
+            "exact": "renumbered",
+        }.get(kind, "renumbered")
+        rules.append(
+            {
+                "source": src,
+                "target": target_span,
+                "kind": mapped_kind,
+                "note": "Dual-worker adjudicated consensus (tier_1_llm_verified).",
+            }
+        )
+    return rules
+
+
+def run_pilot(
+    *,
+    structure: dict[str, Any],
+    profile_id: str,
+    abbreviation: str,
+    language: str,
+    name: str | None = None,
+    base_scheme_override: str | None = None,
+    proposals_dir: Path | None = None,
+    schemes_dir: Path | None = None,
+    profiles_dir: Path | None = None,
+) -> dict[str, Any]:
+    _assert_no_text_keys(structure)
+
+    sniff = _load_tool("sniff", "tools/sniff.py")
+    prefilter = _load_tool("prefilter", "tools/swarm/prefilter.py")
+    adjudicate_mod = _load_tool("adjudicate", "tools/swarm/adjudicate.py")
+    apply_mod = _load_tool("apply_consensus", "tools/swarm/apply_consensus.py")
+
+    s_dir = schemes_dir or (REPO_ROOT / "data/compiled/schemes")
+    p_dir = profiles_dir or (REPO_ROOT / "registry/profiles")
+
+    analysis = sniff.sniff_structure(structure, schemes_dir=s_dir, profiles_dir=p_dir)
+    chosen_base_id = base_scheme_override or analysis["baseScheme"]
+
+    base_scheme_path = s_dir / f"{chosen_base_id}.json"
+    if not base_scheme_path.exists():
+        raise FileNotFoundError(f"Compiled base scheme not found: {base_scheme_path}")
+    base_scheme = json.loads(base_scheme_path.read_text(encoding="utf-8"))
+
+    # If the caller explicitly overrode baseScheme, recompute maxVerseOverrides relative to it.
+    if chosen_base_id != analysis["baseScheme"]:
+        base_mv = base_scheme.get("maxVerses", {})
+        recomputed: dict[str, dict[str, int]] = {}
+        for book, chaps in sorted(structure.get("maxVerses", {}).items()):
+            b_chaps = base_mv.get(book, [])
+            diffs: dict[str, int] = {}
+            for idx, mv in enumerate(chaps):
+                if idx >= len(b_chaps) or int(b_chaps[idx]) != int(mv):
+                    diffs[str(idx + 1)] = int(mv)
+            if diffs:
+                recomputed[book] = diffs
+        analysis = {**analysis, "baseScheme": chosen_base_id, "maxVerseOverrides": recomputed}
+
+    draft = sniff.build_draft_profile(
+        sniff=analysis,
+        profile_id=profile_id,
+        abbreviation=abbreviation,
+        name=name or abbreviation,
+        language=language,
+    )
+
+    prefilter_report = prefilter.prefilter_structure(structure, base_scheme)
+    flagged = prefilter_report["flaggedChapters"]
+
+    consensus_chapters: list[str] = []
+    disputed_chapters: list[dict[str, Any]] = []
+    rejected_chapters: list[dict[str, Any]] = []
+    pending_chapters: list[str] = []
+    applied_rule_count = 0
+
+    skipped_set = set(structure.get("skippedVerses", []))
+    target_max = structure.get("maxVerses", {})
+
+    for item in flagged:
+        book = item["book"]
+        ch = int(item["chapter"])
+        label = f"{book} {ch}"
+        if proposals_dir is None:
+            pending_chapters.append(label)
+            continue
+
+        wa_path = proposals_dir / f"{book}_{ch}.worker_a.json"
+        wb_path = proposals_dir / f"{book}_{ch}.worker_b.json"
+        if not wa_path.exists() or not wb_path.exists():
+            pending_chapters.append(label)
+            continue
+
+        wa = json.loads(wa_path.read_text(encoding="utf-8"))
+        wb = json.loads(wb_path.read_text(encoding="utf-8"))
+        _assert_no_text_keys(wa, str(wa_path))
+        _assert_no_text_keys(wb, str(wb_path))
+
+        ch_max = int(target_max[book][ch - 1])
+        expected_verses = [
+            f"{book} {ch}:{v}"
+            for v in range(1, ch_max + 1)
+            if f"{book} {ch}:{v}" not in skipped_set
+        ]
+        adj = adjudicate_mod.adjudicate(wa, wb, expected_verses)
+        decision = adj["decision"]
+
+        if decision == "consensus":
+            consensus_chapters.append(label)
+            rules = _adjudication_to_consensus_rules(adj)
+            if rules:
+                consensus_payload = {
+                    "status": "consensus",
+                    "mappings": rules,
+                }
+                draft, added = apply_mod.apply_consensus_to_profile(draft, consensus_payload)
+                applied_rule_count += added
+        elif decision == "dispute":
+            disputed_chapters.append({"chapter": label, **adj})
+        else:
+            rejected_chapters.append({"chapter": label, **adj})
+
+    return {
+        "profile": draft,
+        "report": {
+            "profileId": profile_id,
+            "fingerprint": analysis["fingerprint"],
+            "recommendedBaseScheme": chosen_base_id,
+            "hybridHints": analysis.get("hybridHints", []),
+            "exactClusterMatches": analysis.get("matchingProfiles", []),
+            "prefilter": {
+                "totalChapters": prefilter_report["totalChapters"],
+                "mechanicalCount": prefilter_report["mechanicalCount"],
+                "flaggedCount": prefilter_report["flaggedCount"],
+                "flaggedPercent": prefilter_report["flaggedPercent"],
+            },
+            "adjudication": {
+                "consensusChapters": consensus_chapters,
+                "disputedChapters": [d["chapter"] for d in disputed_chapters],
+                "rejectedChapters": [r["chapter"] for r in rejected_chapters],
+                "pendingChapters": pending_chapters,
+                "appliedOverrideCount": applied_rule_count,
+            },
+        },
+        "disputes": disputed_chapters,
+        "rejected": rejected_chapters,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    args_list = sys.argv[1:] if argv is None else argv
+    if args_list[:1] == ["chapter"]:
+        chapter = _load_tool("chapter_pilot", "tools/swarm/chapter_pilot.py")
+        return chapter.run_chapter(
+            args_list[1:],
+            _load_tool("prefilter", "tools/swarm/prefilter.py"),
+            _load_tool("adjudicate", "tools/swarm/adjudicate.py"),
+        )
+
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="For two-model verification of a verse-block packet, run: run_pilot.py chapter --help",
+    )
+    src_group = parser.add_mutually_exclusive_group(required=True)
+    src_group.add_argument("--source-dir", type=Path, help="Local USFM or USX directory to inspect.")
+    src_group.add_argument("--structure", type=Path, help="Pre-extracted structure JSON file.")
+    parser.add_argument("--id", required=True, dest="profile_id", help="Profile ID to generate.")
+    parser.add_argument("--abbreviation", required=True, help="Translation abbreviation.")
+    parser.add_argument("--language", required=True, help="BCP-47 language tag.")
+    parser.add_argument("--name", default=None, help="Optional display name.")
+    parser.add_argument("--base-scheme", default=None, help="Optional explicit base scheme ID.")
+    parser.add_argument(
+        "--proposals-dir",
+        type=Path,
+        default=None,
+        help="Optional directory with <BOOK>_<CH>.worker_a.json and .worker_b.json proposals.",
+    )
+    parser.add_argument("--profile-out", type=Path, default=None, help="Path to write resulting profile JSON.")
+    parser.add_argument("--report-out", type=Path, default=None, help="Path to write pilot summary JSON.")
+    parser.add_argument("--disputes-dir", type=Path, default=None, help="Optional directory for dispute packets.")
+    args = parser.parse_args(argv)
+
+    if args.source_dir is not None:
+        ext = _load_tool("extract_structure", "tools/extract_structure.py")
+        structure = ext.extract_structure(args.source_dir)
+    else:
+        structure = json.loads(args.structure.read_text(encoding="utf-8"))
+
+    outcome = run_pilot(
+        structure=structure,
+        profile_id=args.profile_id,
+        abbreviation=args.abbreviation,
+        language=args.language,
+        name=args.name,
+        base_scheme_override=args.base_scheme,
+        proposals_dir=args.proposals_dir,
+    )
+
+    if args.profile_out:
+        args.profile_out.parent.mkdir(parents=True, exist_ok=True)
+        args.profile_out.write_text(
+            json.dumps(outcome["profile"], indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+
+    if args.disputes_dir and outcome["disputes"]:
+        args.disputes_dir.mkdir(parents=True, exist_ok=True)
+        for dispute in outcome["disputes"]:
+            slug = dispute["chapter"].replace(" ", "_")
+            (args.disputes_dir / f"{slug}.dispute.json").write_text(
+                json.dumps(dispute, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+
+    rendered_report = json.dumps(outcome["report"], indent=2, ensure_ascii=False) + "\n"
+    if args.report_out:
+        args.report_out.parent.mkdir(parents=True, exist_ok=True)
+        args.report_out.write_text(rendered_report, encoding="utf-8")
+    else:
+        sys.stdout.write(rendered_report)
+
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

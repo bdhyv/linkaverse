@@ -60,7 +60,11 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "JHN 5:45-46",
+    "LUK 23:17-18",
+    "LUK 23:50-51",
+    "MRK 9:12-13"
   ],
   "mappingOverrides": [
     {

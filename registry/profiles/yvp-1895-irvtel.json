@@ -27,7 +27,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:20-21",
+    "JHN 5:3-4",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:b6d0401b0bf125e3970db3962aa6a8482f5296663a6ae21664b1598ee33464ca"
 }

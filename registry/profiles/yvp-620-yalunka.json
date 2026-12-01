@@ -13,7 +13,10 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MAT 17:20-21",
+    "MAT 18:10-11"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:492af18a7357a7112142639fef87d03ed64769fae17c77f796ea5e2327fdc521"
 }
