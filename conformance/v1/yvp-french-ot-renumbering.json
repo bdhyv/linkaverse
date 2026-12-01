@@ -1,0 +1,282 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-french-ot-renumbering",
+  "description": "Louis Segond 1910 (yvp-93-lsg) and Ostervald (yvp-131-ost) English-numbered OT chapters confirmed by two-worker consensus against the Hebrew-numbered Orthodox Jewish Bible (yvp-130-tojb2011). See docs/audits/yvp-french-ot-renumbering.md.",
+  "cases": [
+    {
+      "id": "yvp-french-ot.lsg.2sa-19-first",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "2SA 19:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.2sa-19-last",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "2SA 19:43",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.2sa-19-last-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "2SA 19:44",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:43"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-4-doxology-opening",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:31"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-4-doxology-close",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:3",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:33"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-4-dream-opening",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:4",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-4-last",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:37",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:34"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-3-31-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "DAN 3:31",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.lsg.dan-4-straddle-range",
+      "category": "range_mapping",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:2-5",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:32-33",
+          "DAN 4:1-2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.2sa-19-first",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "2SA 19:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.2sa-19-last",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "2SA 19:43",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.2sa-19-last-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "2SA 19:44",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:43"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-4-doxology-opening",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DAN 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:31"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-4-doxology-close",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DAN 4:3",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:33"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-4-dream-opening",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DAN 4:4",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-4-last",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DAN 4:37",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:34"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-3-31-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "DAN 3:31",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 4:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.dan-4-straddle-range",
+      "category": "range_mapping",
+      "source": "yvp-131-ost",
+      "sourceRef": "DAN 4:2-5",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:32-33",
+          "DAN 4:1-2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.neh-10-first",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "NEH 10:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 10:2"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.neh-10-last",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "NEH 10:39",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 10:40"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot.ost.neh-10-last-reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "NEH 10:40",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 10:39"
+        ]
+      }
+    }
+  ]
+}
