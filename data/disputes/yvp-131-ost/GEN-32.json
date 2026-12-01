@@ -1,0 +1,92 @@
+{
+  "profile": "yvp-131-ost",
+  "anchor": "yvp-130-tojb2011",
+  "checkedOn": "2026-12-01",
+  "decision": "dispute",
+  "packetId": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014",
+  "flag": {
+    "book": "GEN",
+    "chapter": 32,
+    "targetMax": 32,
+    "baseMax": 33,
+    "reasons": [
+      "verse_count_diff(target=32,base=33)",
+      "known_divergence_zone"
+    ]
+  },
+  "targetCount": 32,
+  "anchorCount": 33,
+  "tier": null,
+  "disputeCount": 2,
+  "disputes": [
+    {
+      "source": "GEN 32:7",
+      "workerA": {
+        "targets": [
+          "GEN 32:8"
+        ],
+        "kind": "renumbered"
+      },
+      "workerB": {
+        "targets": [
+          "GEN 32:8"
+        ],
+        "kind": "renumbered"
+      }
+    },
+    {
+      "source": "GEN 32:8",
+      "workerA": {
+        "targets": [
+          "GEN 32:9"
+        ],
+        "kind": "renumbered"
+      },
+      "workerB": {
+        "targets": [
+          "GEN 32:9"
+        ],
+        "kind": "renumbered"
+      }
+    }
+  ],
+  "judgeReview": {
+    "disputedSource": "GEN 32:7-8",
+    "destination": "GEN 32:8-9",
+    "recommendedKind": "partial",
+    "recommendedRules": [
+      {
+        "source": "GEN 32:1-6",
+        "target": "GEN 32:2-7",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "GEN 32:7a",
+        "target": "GEN 32:8",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:7b",
+        "target": "GEN 32:9a",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:8",
+        "target": "GEN 32:9b",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:9-32",
+        "target": "GEN 32:10-33",
+        "kind": "parallel_range"
+      }
+    ],
+    "witnesses": [
+      "yvp-131-ost",
+      "yvp-130-tojb2011",
+      "yvp-93-lsg"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md",
+    "reviewerNote": "Only the speech introduction moves. Keeping GEN 32:1-32 -> GEN 32:2-33 with a note is a defensible alternative."
+  }
+}

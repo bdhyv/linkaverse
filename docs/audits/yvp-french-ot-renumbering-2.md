@@ -36,6 +36,19 @@ The `NUM 17:1-13 -> NUM 17:16-28` rule in `yvp-93-lsg` became five rules, follow
 
 Links continue through the English Standard numbering, so Louis Segond 17:2 resolves to English 17:2a and 17:3 to English 17:2b and 17:3.
 
+## Open disputes
+
+Each record in `data/disputes/` keeps the runner's output and a recommended rule set under `judgeReview`. None of these rules has been applied. Closing a dispute needs human approval.
+
+| Edition and chapter | What differs | Worker result |
+|---|---|---|
+| Ostervald, Genesis 32 | Verse 7 ends with the two-word speech introduction that opens Original verse 9. | Both chose whole-verse coordinates. Worker A marked the boundary ambiguous. |
+| Ostervald, Deuteronomy 23 | Verse 12 runs on into the first clause of Original verse 14, and verse 13 holds the rest of 14. Louis Segond breaks where the Original does. | Both chose the same split and partial rows. Both marked the boundary ambiguous. |
+| Ostervald, Leviticus 6 | Verse 29 holds only the first clause of Original 6:22. Verse 30 begins with its second clause and continues through 6:23. | Both chose the same partial and split rows. Both marked the boundary ambiguous. |
+| Louis Segond, Deuteronomy 29 | Verse 22 ends partway into the list that opens Original verse 22, and verse 23 holds the rest. eBible `fraLSG` divides it the same way. Ostervald breaks where the Original does. | Worker A chose split and partial rows. Worker B chose whole-verse coordinates. |
+
+In Genesis 32 only a speech tag moves. A reviewer may prefer to keep the whole-verse rule there and record the difference in the note. In the other three chapters a full clause moves, and the recommended subverse rules follow the Numbers 17 pattern above. No second Ostervald witness was checked.
+
 ## Verification evidence
 
 The packet digest covers the witness texts, structure flag, edition IDs and rubric. Confidence ranges cover every row of the chapter. Rows that either worker scored below 90 are listed after the table.
