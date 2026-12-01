@@ -31,7 +31,7 @@ The `NEH 10:1-39 -> NEH 10:2-40` rule in `yvp-93-lsg` and `lsg-1910` became four
 
 ### Resolver fix
 
-No earlier profile mapped a lettered part into a chapter that the next scheme renumbers. With these rules in place, the resolver returned Original `NEH 10:2a` unchanged when it continued to English, where it should become 10:1a. All three runtimes passed a lettered point through any hop without a rule for that exact label. They now carry the label across a one-to-one whole-verse rule. Louis Segond 10:1 resolves to English 10:1a, and 10:2 to English 10:1b and 10:2. Labels that meet a split or merged verse still pass through unchanged as before. A Python unit test with a synthetic profile and the new conformance vectors cover the change in Python, TypeScript and the browser engine.
+No earlier profile mapped a lettered part into a chapter that the next scheme renumbers. With these rules in place, the resolver returned Original `NEH 10:2a` unchanged when it continued to English, where it should become 10:1a. All four runtimes (Python, TypeScript, browser, and Rust) now carry a part label across reciprocal whole-verse renumberings (`renumber` / `renumbered`) and resolve multi-hop part ranges at the translated coordinate. Louis Segond 10:1 resolves to English 10:1a, and 10:2 to English 10:1b and 10:2. Labels that meet a split, merged, or non-reciprocal verse pass through unchanged so subverse parts never collide across a merge. Unit tests and conformance vectors (`conformance/v1/yvp-french-ot-renumbering.json` and `conformance/v1/multihop-verse-parts.json`) cover all four runtimes.
 
 ## Verification evidence
 

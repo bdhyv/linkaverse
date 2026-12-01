@@ -91,6 +91,32 @@
         "status": "unmapped",
         "targets": []
       }
+    },
+    {
+      "id": "multihop.merged-verse-no-part-carry.2co13",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "2CO 13:13a",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "2CO 13:13a"
+        ]
+      }
+    },
+    {
+      "id": "multihop.merged-verse-no-part-carry.psa51",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 51:2a",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 51:2a"
+        ]
+      }
     }
   ]
 }

@@ -234,25 +234,25 @@
       "source": "NEH 10:1",
       "target": "NEH 10:2a",
       "kind": "partial",
-      "note": "tier_1_llm_verified: Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), with eBible fraLSG as a second witness, 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+      "note": "dispute_resolved: human-approved witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against Platform 131 (Ostervald), 130 (Orthodox Jewish Bible, Original numbering), and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. See data/disputes/yvp-93-lsg/NEH-10.json and docs/audits/yvp-french-ot-renumbering.md."
     },
     {
       "source": "NEH 10:2a",
       "target": "NEH 10:2b",
       "kind": "partial",
-      "note": "tier_1_llm_verified: Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), with eBible fraLSG as a second witness, 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+      "note": "dispute_resolved: human-approved witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against Platform 131 (Ostervald), 130 (Orthodox Jewish Bible, Original numbering), and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. See data/disputes/yvp-93-lsg/NEH-10.json and docs/audits/yvp-french-ot-renumbering.md."
     },
     {
       "source": "NEH 10:2b",
       "target": "NEH 10:3",
       "kind": "partial",
-      "note": "tier_1_llm_verified: Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), with eBible fraLSG as a second witness, 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+      "note": "dispute_resolved: human-approved witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against Platform 131 (Ostervald), 130 (Orthodox Jewish Bible, Original numbering), and 12 (American Standard Version), 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. See data/disputes/yvp-93-lsg/NEH-10.json and docs/audits/yvp-french-ot-renumbering.md."
     },
     {
       "source": "NEH 10:3-39",
       "target": "NEH 10:4-40",
       "kind": "parallel_range",
-      "note": "tier_1_llm_verified: Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version), with eBible fraLSG as a second witness, 2026-12-01. Louis Segond begins verse 2 with the second signatory, which ends Original verse 2. Dual-worker dispute resolved on review; see docs/audits/yvp-french-ot-renumbering.md."
+      "note": "tier_1_llm_verified: unanimous dual-worker consensus on rows 3-39 across Platform 93 (Louis Segond 1910) and 130 (Orthodox Jewish Bible, Original numbering), confirmed with eBible fraLSG and Platform 12 (American Standard Version), 2026-12-01. See docs/audits/yvp-french-ot-renumbering.md."
     },
     {
       "source": "NEH 9:38",
