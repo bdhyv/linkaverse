@@ -1,0 +1,99 @@
+{
+  "profile": "yvp-93-lsg",
+  "anchor": "yvp-130-tojb2011",
+  "checkedOn": "2026-12-01",
+  "decision": "dispute",
+  "packetId": "644917d457fc19ceada9cc16c479c22cdd82eadb1b9442ab576c289c89b27ecb",
+  "flag": {
+    "book": "DEU",
+    "chapter": 29,
+    "targetMax": 29,
+    "baseMax": 28,
+    "reasons": [
+      "verse_count_diff(target=29,base=28)",
+      "known_divergence_zone"
+    ]
+  },
+  "targetCount": 29,
+  "anchorCount": 97,
+  "tier": null,
+  "disputeCount": 2,
+  "disputes": [
+    {
+      "source": "DEU 29:22",
+      "workerA": {
+        "targets": [
+          "DEU 29:21",
+          "DEU 29:22"
+        ],
+        "kind": "split"
+      },
+      "workerB": {
+        "targets": [
+          "DEU 29:21"
+        ],
+        "kind": "renumbered"
+      }
+    },
+    {
+      "source": "DEU 29:23",
+      "workerA": {
+        "targets": [
+          "DEU 29:22"
+        ],
+        "kind": "partial"
+      },
+      "workerB": {
+        "targets": [
+          "DEU 29:22"
+        ],
+        "kind": "renumbered"
+      }
+    }
+  ],
+  "judgeReview": {
+    "disputedSource": "DEU 29:22-23",
+    "destination": "DEU 29:21-22",
+    "recommendedKind": "partial",
+    "recommendedRules": [
+      {
+        "source": "DEU 29:1",
+        "target": "DEU 28:69",
+        "kind": "renumber"
+      },
+      {
+        "source": "DEU 29:2-21",
+        "target": "DEU 29:1-20",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "DEU 29:22a",
+        "target": "DEU 29:21",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:22b",
+        "target": "DEU 29:22a",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:23",
+        "target": "DEU 29:22b",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:24-29",
+        "target": "DEU 29:23-28",
+        "kind": "parallel_range"
+      }
+    ],
+    "witnesses": [
+      "yvp-93-lsg",
+      "ebible-fraLSG",
+      "yvp-130-tojb2011",
+      "yvp-131-ost"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md",
+    "reviewerNote": "The workers disagreed on coordinates; Worker B chose whole-verse rows."
+  }
+}

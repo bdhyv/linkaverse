@@ -1,0 +1,92 @@
+{
+  "profile": "yvp-131-ost",
+  "anchor": "yvp-130-tojb2011",
+  "checkedOn": "2026-12-01",
+  "decision": "dispute",
+  "packetId": "3548883f6ba707532cc893b4c66727b44db40cc2e4e823e8c003887420402115",
+  "flag": {
+    "book": "LEV",
+    "chapter": 6,
+    "targetMax": 30,
+    "baseMax": 23,
+    "reasons": [
+      "verse_count_diff(target=30,base=23)",
+      "known_divergence_zone"
+    ]
+  },
+  "targetCount": 30,
+  "anchorCount": 49,
+  "tier": null,
+  "disputeCount": 2,
+  "disputes": [
+    {
+      "source": "LEV 6:29",
+      "workerA": {
+        "targets": [
+          "LEV 6:22"
+        ],
+        "kind": "partial"
+      },
+      "workerB": {
+        "targets": [
+          "LEV 6:22"
+        ],
+        "kind": "partial"
+      }
+    },
+    {
+      "source": "LEV 6:30",
+      "workerA": {
+        "targets": [
+          "LEV 6:22",
+          "LEV 6:23"
+        ],
+        "kind": "split"
+      },
+      "workerB": {
+        "targets": [
+          "LEV 6:22",
+          "LEV 6:23"
+        ],
+        "kind": "split"
+      }
+    }
+  ],
+  "judgeReview": {
+    "disputedSource": "LEV 6:29-30",
+    "destination": "LEV 6:22-23",
+    "recommendedKind": "partial",
+    "recommendedRules": [
+      {
+        "source": "LEV 6:1-7",
+        "target": "LEV 5:20-26",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "LEV 6:8-28",
+        "target": "LEV 6:1-21",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "LEV 6:29",
+        "target": "LEV 6:22a",
+        "kind": "partial"
+      },
+      {
+        "source": "LEV 6:30a",
+        "target": "LEV 6:22b",
+        "kind": "partial"
+      },
+      {
+        "source": "LEV 6:30b",
+        "target": "LEV 6:23",
+        "kind": "partial"
+      }
+    ],
+    "witnesses": [
+      "yvp-131-ost",
+      "yvp-130-tojb2011"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  }
+}
