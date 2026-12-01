@@ -23,7 +23,7 @@ Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audi
 
 - [x] **A1 (`lxx` duplicate Daniel rules):** Reconciled the 62 duplicate source mappings in `lxx` in `data/patches/lxx/daniel-dedup.json`.
 - [x] **A2 (`eng` OT sub-verse splits):** Added TVTMS-cited patches in `data/patches/eng/ot-subverse-splits.json` for `1CH 12:4a/b`, `1KI 22:43a/b`, `1SA 20:42a/b`, `ISA 63:19/64:1`, and `PSA 13:5-6`.
-- [ ] **A3 (`rso` out-of-bounds audit):** Audit the 73 source-out-of-bounds rules in `rso` (`docs/audits/copenhagen-alliance-audit.md`) against Russian Synodal 1876 (public domain) and author `data/patches/rso/`.
+- [x] **A3 (`rso` out-of-bounds audit):** [Audited all 73 rules](../docs/audits/rso-source-bounds.md) against the Orthodox Synodal edition and Paratext. Removed one invalid Esdras alias. The 72 generated Esther rules still need edition-specific alignment.
 - [x] **A4 (`rsc` uneven ranges & duplicates):** Fixed duplicate source mappings and typed Psalm splits in `data/patches/rsc/psalm-dedup-and-splits.json`.
 - [x] **A5 (`org` `S3Y -> DAG` self-reference):** Decide and document how `org.json` should represent `S3Y` vs `DAG` (since `DAG` is absent from `org.maxVerses`) and clean up the 8 target-out-of-bounds entries.
 - [x] **A6 (`ethiopian_custom` audit):** [Reviewed all 119 source-bound findings and four unequal ranges](../docs/audits/ethiopian-custom-source-bounds.md). Restored five source chapter tables. Further alignment work remains for the documented conflicts.
