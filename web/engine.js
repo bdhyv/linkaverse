@@ -1,5 +1,7 @@
 /** Zero-dependency ES module runtime for Linkaverse packed bundles (browser + Node). */
 
+import { decodeBundle } from "./bundle-codec.js";
+
 const PROTESTANT_66 = new Set([
   "GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA",
   "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST", "JOB", "PSA", "PRO",
@@ -226,7 +228,8 @@ class NodeIndex {
 }
 
 export class LinkaverseBundleEngine {
-  constructor(bundle) {
+  constructor(wireBundle) {
+    const bundle = decodeBundle(wireBundle);
     this.bundle = bundle;
     this.nodes = new Map();
     const schemes = bundle.schemes || {};

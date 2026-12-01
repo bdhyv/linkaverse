@@ -1,0 +1,1 @@
+../packages/ts/src/bundle-codec.js

@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -80,25 +81,107 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
     }
 
 
+# Only parallel, whole-verse ranges within a chapter have constant numeric offsets.
+WHOLE_RANGE = re.compile(r"([A-Z0-9]{3}) (\d+):(\d+)(?:-(\d+))?")
+
+
+def compact_rule(rule):
+    source = WHOLE_RANGE.fullmatch(rule["s"])
+    target = WHOLE_RANGE.fullmatch(rule["t"])
+    if source and target and rule["k"] in ("parallel_range", "cross_book", "renumber"):
+        book, chapter, start, end = source.groups()
+        other_book, other_chapter, other_start, other_end = target.groups()
+        vs, ve = int(start), int(end or start)
+        if ve - vs == int(other_end or other_start) - int(other_start):
+            # book, chapter, vs, ve, chapter offset, verse offset, relation, optional target book
+            row = [book, int(chapter), vs, ve, int(other_chapter) - int(chapter),
+                   int(other_start) - vs, rule["k"]]
+            if book != other_book:
+                row.append(other_book)
+            return row
+    return [rule["s"], rule["t"], rule["k"]]
+
+
+def compact_bundle(bundle):
+    pools = {}
+    indices = {}
+
+    def intern(field, value):
+        values = pools.setdefault(field, [])
+        keys = indices.setdefault(field, {})
+        key = json.dumps(value, separators=(",", ":"), sort_keys=True)
+        if key not in keys:
+            keys[key] = len(values)
+            values.append(value)
+        return keys[key]
+
+    def rules(rows):
+        return [intern("rules", compact_rule(rule)) for rule in rows]
+
+    schemes = {}
+    for sid, s in bundle["schemes"].items():
+        schemes[sid] = {"name": s["name"], "basedOn": s["basedOn"],
+                        "maxVerses": {b: intern("chapters", v) for b, v in s["maxVerses"].items()},
+                        "mappings": rules(s["mappings"])}
+    profiles = {}
+    for pid, p in bundle["profiles"].items():
+        row = {k: p[k] for k in ("base", "abbr", "lang")}
+        row["canon"] = intern("canons", p["canon"])
+        if p.get("ext"):
+            yvp = re.match(r"yvp-(\d+)-", pid)
+            if not yvp or p["ext"] != {"youversion": int(yvp[1])}:
+                row["ext"] = p["ext"]
+        elif pid.startswith("yvp-"):
+            row["ext"] = None
+        for field in ("br", "om", "mvo", "mo"):
+            if field not in p:
+                continue
+            value = p[field]
+            if field == "br":
+                value = [intern("bridgeRefs", ref) for ref in value]
+            elif field == "om":
+                value = [{k: v for k, v in o.items() if k != "note"} for o in value]
+            elif field == "mo":
+                value = rules(value)
+            elif field == "mvo":
+                books = {}
+                for book, changes in value.items():
+                    prior = 0
+                    deltas = []
+                    for chapter, maximum in sorted((int(ch), v) for ch, v in changes.items()):
+                        deltas.extend([chapter - prior, maximum])
+                        prior = chapter
+                    books[book] = intern("overrides", deltas)
+                value = books
+            row[field] = intern(field, value)
+        profiles[pid] = row
+    return {"bundleVersion": "2.0.0", "tables": pools, "schemes": schemes, "profiles": profiles}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--out",
         type=Path,
-        default=REPO_ROOT / "web/bundle.json",
-        help="Output path for minified bundle JSON (default: web/bundle.json)",
+        default=None,
+        help="Output path (default: web/bundle.json, or web/bundle.compact.json with --compact)",
     )
     parser.add_argument(
         "--check",
         action="store_true",
         help="Verify that --out matches the freshly built bundle without writing.",
     )
+    parser.add_argument("--compact", action="store_true", help="Build the version 2 delta-encoded resolver bundle")
     args = parser.parse_args(argv)
+    if args.out is None:
+        args.out = REPO_ROOT / "web" / ("bundle.compact.json" if args.compact else "bundle.json")
 
     bundle = build_bundle(
         REPO_ROOT / "data/compiled/schemes",
         REPO_ROOT / "registry/profiles",
     )
+    if args.compact:
+        bundle = compact_bundle(bundle)
     serialized = json.dumps(bundle, separators=(",", ":"), ensure_ascii=False) + "\n"
     raw_bytes = serialized.encode("utf-8")
     gz_bytes = gzip.compress(raw_bytes, compresslevel=9)
@@ -106,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         if not args.out.exists() or args.out.read_bytes() != raw_bytes:
             sys.stderr.write(
-                f"Bundle out of date: run `python3 tools/build_bundle.py --out {args.out}`\n"
+                f"Bundle out of date: run `python3 tools/build_bundle.py {'--compact ' if args.compact else ''}--out {args.out}`\n"
             )
             return 1
         print(

@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "web/**"
+      - "packages/ts/src/bundle-codec.js"
+      - "tools/build_bundle.py"
+      - "data/compiled/schemes/**"
+      - "registry/profiles/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -26,8 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage the browser runtime and compact SDK download
+        run: |
+          cp -RL web "$RUNNER_TEMP/linkaverse-pages"
+          python3 tools/build_bundle.py --compact --out "$RUNNER_TEMP/linkaverse-pages/bundle.compact.json"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: ${{ runner.temp }}/linkaverse-pages
       - id: deployment
         uses: actions/deploy-pages@v4

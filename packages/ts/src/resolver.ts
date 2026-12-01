@@ -1,5 +1,6 @@
 /** Multi-hop Bible versification resolver (zero external dependencies). */
 
+import { decodeBundle } from "./bundle-codec.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -227,10 +228,32 @@ export class LinkaverseEngine {
     const sDir = schemesDir ?? path.join(root, "data", "compiled", "schemes");
     const pDir = profilesDir ?? path.join(root, "registry", "profiles");
 
+    function* readDirectory<T>(dir: string): Iterable<T> {
+      for (const name of fs.readdirSync(dir).filter(name => name.endsWith(".json")).sort()) {
+        yield JSON.parse(fs.readFileSync(path.join(dir, name), "utf-8")) as T;
+      }
+    }
+    return this.fromRecords(readDirectory<RawSchemeJson>(sDir),
+      fs.existsSync(pDir) ? readDirectory<RawProfileJson>(pDir) : []);
+  }
+
+  static fromBundle(wireBundle: unknown): LinkaverseEngine {
+    const packed = decodeBundle(wireBundle);
+    const expandRule = (rule: { s: string; t: string; k: MappingKind; n?: string }) =>
+      ({ source: rule.s, target: rule.t, kind: rule.k, note: rule.n });
+    const schemes = Object.values(packed.schemes).map(s => ({
+      ...s, mappings: s.mappings.map(expandRule),
+    }));
+    const profiles = Object.values(packed.profiles).map(p => ({
+      id: p.id, abbreviation: p.abbr, language: p.lang, baseScheme: p.base, canon: p.canon,
+      omissions: p.om, bridges: p.br, maxVerseOverrides: p.mvo, mappingOverrides: p.mo?.map(expandRule),
+    }));
+    return this.fromRecords(schemes, profiles);
+  }
+
+  private static fromRecords(schemeRecords: Iterable<RawSchemeJson>, profileRecords: Iterable<RawProfileJson>): LinkaverseEngine {
     const schemes = new Map<string, Scheme>();
-    for (const name of fs.readdirSync(sDir).sort()) {
-      if (!name.endsWith(".json")) continue;
-      const raw = JSON.parse(fs.readFileSync(path.join(sDir, name), "utf-8")) as RawSchemeJson;
+    for (const raw of schemeRecords) {
       const rules: MappingRule[] = [];
       for (const r of raw.mappings ?? []) {
         try {
@@ -255,58 +278,54 @@ export class LinkaverseEngine {
     }
 
     const profiles = new Map<string, TranslationProfile>();
-    if (fs.existsSync(pDir)) {
-      for (const name of fs.readdirSync(pDir).sort()) {
-        if (!name.endsWith(".json")) continue;
-        const raw = JSON.parse(fs.readFileSync(path.join(pDir, name), "utf-8")) as RawProfileJson;
-        let canonBooks: ReadonlySet<string> | null = null;
-        if (raw.canon.books) {
-          canonBooks = new Set(raw.canon.books);
-        } else if (raw.canon.type === "protestant_66") {
-          canonBooks = PROTESTANT_66_BOOKS;
-        } else if (raw.canon.type === "nt_only") {
-          canonBooks = NT_27_BOOKS;
-        }
+    for (const raw of profileRecords) {
+      let canonBooks: ReadonlySet<string> | null = null;
+      if (raw.canon.books) {
+        canonBooks = new Set(raw.canon.books);
+      } else if (raw.canon.type === "protestant_66") {
+        canonBooks = PROTESTANT_66_BOOKS;
+      } else if (raw.canon.type === "nt_only") {
+        canonBooks = NT_27_BOOKS;
+      }
 
-        const omissions = new Map<string, Omission>();
-        for (const o of raw.omissions ?? []) {
-          omissions.set(o.ref, {
-            ref: o.ref,
-            reason: o.reason,
-            inFootnote: Boolean(o.inFootnote),
-            fallbackAnchor: o.fallbackAnchor,
-            note: o.note,
-          });
-        }
-
-        const bridges = (raw.bridges ?? []).map((b) => parseSpan(b));
-        const mappingOverrides: MappingRule[] = (raw.mappingOverrides ?? []).map((r) => ({
-          source: parseSpan(r.source),
-          target: parseSpan(r.target),
-          kind: r.kind,
-          note: r.note,
-        }));
-        const maxVerseOverrides: Record<string, Record<number, number>> = {};
-        for (const [book, chMap] of Object.entries(raw.maxVerseOverrides ?? {})) {
-          maxVerseOverrides[book] = {};
-          for (const [ch, mv] of Object.entries(chMap)) {
-            maxVerseOverrides[book][Number(ch)] = Number(mv);
-          }
-        }
-
-        profiles.set(raw.id, {
-          id: raw.id,
-          abbreviation: raw.abbreviation,
-          language: raw.language,
-          baseScheme: raw.baseScheme,
-          canonType: raw.canon.type,
-          canonBooks,
-          maxVerseOverrides,
-          omissions,
-          bridges,
-          mappingOverrides,
+      const omissions = new Map<string, Omission>();
+      for (const o of raw.omissions ?? []) {
+        omissions.set(o.ref, {
+          ref: o.ref,
+          reason: o.reason,
+          inFootnote: Boolean(o.inFootnote),
+          fallbackAnchor: o.fallbackAnchor,
+          note: o.note,
         });
       }
+
+      const bridges = (raw.bridges ?? []).map((b) => parseSpan(b));
+      const mappingOverrides: MappingRule[] = (raw.mappingOverrides ?? []).map((r) => ({
+        source: parseSpan(r.source),
+        target: parseSpan(r.target),
+        kind: r.kind,
+        note: r.note,
+      }));
+      const maxVerseOverrides: Record<string, Record<number, number>> = {};
+      for (const [book, chMap] of Object.entries(raw.maxVerseOverrides ?? {})) {
+        maxVerseOverrides[book] = {};
+        for (const [ch, mv] of Object.entries(chMap)) {
+          maxVerseOverrides[book][Number(ch)] = Number(mv);
+        }
+      }
+
+      profiles.set(raw.id, {
+        id: raw.id,
+        abbreviation: raw.abbreviation,
+        language: raw.language,
+        baseScheme: raw.baseScheme,
+        canonType: raw.canon.type,
+        canonBooks,
+        maxVerseOverrides,
+        omissions,
+        bridges,
+        mappingOverrides,
+      });
     }
 
     return new LinkaverseEngine(schemes, profiles);
