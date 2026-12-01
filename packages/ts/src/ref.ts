@@ -69,7 +69,7 @@ export function parseSpan(raw: string): VerseSpan {
   const ch2 = m.groups.ch2 ? Number.parseInt(m.groups.ch2, 10) : ch1;
   const v2 = Number.parseInt(m.groups.v2, 10);
   const p2 = m.groups.p2 || undefined;
-  if (ch2 < ch1 || (ch2 === ch1 && v2 < v1)) {
+  if (ch2 < ch1 || (ch2 === ch1 && (v2 < v1 || (v2 === v1 && p1 && p2 && p2 < p1)))) {
     throw new Error(`Reversed verse range: ${JSON.stringify(raw)}`);
   }
   return {

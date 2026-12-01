@@ -365,7 +365,7 @@ export class LinkaverseEngine {
 
     const srcSpan = parseSpan(sourceRef);
     const normSrc = formatSpan(srcSpan);
-    const points = expandSpanPoints(srcSpan, srcNode.maxVerses);
+    let points = expandSpanPoints(srcSpan, srcNode.maxVerses);
 
     if (sourceId === targetId) {
       return {
@@ -379,6 +379,26 @@ export class LinkaverseEngine {
     }
 
     const { up, down } = this.findPath(sourceId, targetId);
+    // Some editions skip section letters. Use only labels recorded on the mapping edge.
+    const { startPart, endPart } = srcSpan;
+    if (srcSpan.startChapter === srcSpan.endChapter && srcSpan.startVerse === srcSpan.endVerse &&
+        startPart && endPart && startPart !== endPart) {
+      const prefix = `${srcSpan.book} ${srcSpan.startChapter}:${srcSpan.startVerse}`;
+      const indices = [...up.map(id => this.nodes.get(id)!.forward), ...down.map(id => this.nodes.get(id)!.inverse)];
+      points = [];
+      for (const index of indices) {
+        const labels = [...index.keys()].filter(ref => ref.startsWith(prefix))
+          .map(ref => ref.slice(prefix.length)).filter(label => /^[a-z]+$/.test(label)).sort();
+        if (labels.length) {
+          points = labels.filter(label => startPart <= label && label <= endPart)
+            .map(part => ({ book: srcSpan.book, chapter: srcSpan.startChapter, verse: srcSpan.startVerse, part }));
+          break;
+        }
+      }
+      if (!points.length || points[0].part !== startPart || points[points.length - 1].part !== endPart) {
+        return { source: sourceId, sourceRef: normSrc, target: targetId, status: "unmapped", targets: [], hops: [] };
+      }
+    }
     let currentPoints: VersePoint[] = [...points];
     const hops: Hop[] = [];
     const notes: string[] = [];
@@ -502,6 +522,7 @@ export class LinkaverseEngine {
       if (prof.bridges.length > 0) {
         const bridgedSpans: VerseSpan[] = [];
         const seenBridges = new Set<string>();
+        const plain: VersePoint[] = [];
         for (const pt of currentPoints) {
           const matched = prof.bridges.find(
             (br) =>
@@ -512,30 +533,23 @@ export class LinkaverseEngine {
               pt.verse <= br.endVerse,
           );
           if (matched) {
-            observedKinds.add("merged");
             const key = formatSpan(matched);
             if (!seenBridges.has(key)) {
+              bridgedSpans.push(...coalescePoints(plain), matched);
+              plain.length = 0;
               seenBridges.add(key);
-              bridgedSpans.push(matched);
             }
           } else {
-            bridgedSpans.push({
-              book: pt.book,
-              startChapter: pt.chapter,
-              startVerse: pt.verse,
-              endChapter: pt.chapter,
-              endVerse: pt.verse,
-              startPart: pt.part,
-              endPart: pt.part,
-            });
+            plain.push(pt);
           }
         }
-        if (observedKinds.has("merged")) {
+        if (seenBridges.size > 0) {
+          bridgedSpans.push(...coalescePoints(plain));
           return {
             source: sourceId,
             sourceRef: normSrc,
             target: targetId,
-            status: "merged",
+            status: observedKinds.has("partial") ? "partial" : "merged",
             targets: bridgedSpans.map(formatSpan),
             hops,
             note: notes[0],

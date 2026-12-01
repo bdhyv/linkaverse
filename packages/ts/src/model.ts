@@ -60,7 +60,7 @@ export interface Scheme {
 
 export interface Omission {
   readonly ref: string;
-  readonly reason: "textual_variant" | "canon_omission" | "translator_omission";
+  readonly reason: "textual_variant" | "editorial" | "untranslated" | "canon" | "canon_omission" | "translator_omission";
   readonly inFootnote: boolean;
   readonly fallbackAnchor?: string;
   readonly note?: string;

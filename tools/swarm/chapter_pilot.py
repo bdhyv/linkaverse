@@ -16,6 +16,24 @@ MARKER = re.compile(rf"({PREFIX})(0|[1-9][0-9]*)(?:-([1-9][0-9]*))?")
 ANCHOR_REF = re.compile(rf"(?:{MARKER.pattern}|{PREFIX}[0-9]+[a-z]+)")
 
 
+RUBRIC = {
+    "version": 2,
+    "instructions": [
+        "Privately translate non-English blocks into English before comparing meaning. "
+        "Never return translations, quotations, explanations or verse text.",
+        "For each source marker compare the anchor candidate with its immediate same-chapter "
+        "neighbors. Check for a one-verse offset even when the printed numbers match.",
+        "Verify both ends of every alignment, including printed bridges and split or merged "
+        "blocks. Inspect the preceding and following context where available. Keep targets "
+        "in reading order. Mark insufficient context if a necessary boundary is outside the packet.",
+        "Return source, targets, kind, integer confidence (0–100), adjacentCheck and boundaryCheck "
+        "for every row. Use verified, ambiguous or insufficient_context for each check. "
+        "Confidence measures your own certainty and cannot establish agreement.",
+    ],
+}
+CHECK_RESULTS = {"verified", "ambiguous", "insufficient_context"}
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -41,7 +59,7 @@ def checked_verses(rows):
     return verses
 
 
-def prepare(pair, structure, base, book, chapter, prefilter):
+def prepare(pair, structure, base, book, chapter, prefilter, legacy=False):
     table = structure["maxVerses"].get(book, [])
     if not 1 <= chapter <= len(table) or table[chapter - 1] <= 0:
         raise ValueError("Chapter missing from target structure")
@@ -67,6 +85,8 @@ def prepare(pair, structure, base, book, chapter, prefilter):
     anchor = checked_verses(pair["anchorVerses"])
     packet = {"targetVerses": target, "anchorVerses": anchor, "flag": flag,
               "baseScheme": base["id"]}
+    if not legacy:
+        packet["rubric"] = RUBRIC
     for key in ("targetBibleId", "anchorBibleId"):
         if key in pair:
             if type(pair[key]) is not int or pair[key] <= 0:
@@ -79,6 +99,8 @@ def prepare(pair, structure, base, book, chapter, prefilter):
 
 
 def compare(packet, answers, adjudicator):
+    anchors = [v["ref"] for v in packet["anchorVerses"]]
+    anchor_order = {ref: i for i, ref in enumerate(anchors)}
     for answer in answers:
         if not isinstance(answer, dict) or answer.get("packetId") != packet["packetId"]:
             raise ValueError("Worker response belongs to a different packet")
@@ -102,8 +124,42 @@ def compare(packet, answers, adjudicator):
                 raise ValueError("Expected one anchor coordinate for this relation")
             if kind == "exact" and targets[0] != row["source"]:
                 raise ValueError("Use renumbered for a one-to-one coordinate change")
-    return adjudicator.adjudicate(*answers, [v["ref"] for v in packet["targetVerses"]],
-                      [v["ref"] for v in packet["anchorVerses"]])
+            if "rubric" in packet:
+                positions = [(anchor_order.get(ref.rstrip("abcdefghijklmnopqrstuvwxyz"), -1),
+                              ref[len(ref.rstrip("abcdefghijklmnopqrstuvwxyz")):]) for ref in targets]
+                if positions != sorted(positions):
+                    raise ValueError("Worker range targets must follow anchor reading order")
+                confidence = row.get("confidence")
+                if type(confidence) is not int or not 0 <= confidence <= 100:
+                    raise ValueError("Worker confidence must be an integer from 0 to 100")
+                for key in ("adjacentCheck", "boundaryCheck"):
+                    if row.get(key) not in CHECK_RESULTS:
+                        raise ValueError(f"Invalid worker {key}")
+
+    sources = [v["ref"] for v in packet["targetVerses"]]
+    result = adjudicator.adjudicate(*answers, sources, anchors)
+    if "rubric" not in packet or result["decision"] == "rejected_invalid_output":
+        return result
+
+    # Copy only validated coordinates, controlled check outcomes and scores into evidence.
+    worker_rows = [{r["source"]: r for r in a["alignments"]} for a in answers]
+    disputes = {d["source"]: d for d in result.get("disputes", [])}
+    evidence = []
+    for ref in sources:
+        rows = [worker[ref] for worker in worker_rows]
+        checks = [{k: row[k] for k in ("confidence", "adjacentCheck", "boundaryCheck")} for row in rows]
+        evidence.append({"source": ref, "workerA": checks[0], "workerB": checks[1]})
+        if any(c[key] != "verified" for c in checks for key in ("adjacentCheck", "boundaryCheck")):
+            disputes[ref] = {
+                "source": ref,
+                "workerA": {k: rows[0][k] for k in ("targets", "kind")},
+                "workerB": {k: rows[1][k] for k in ("targets", "kind")},
+            }
+    if disputes:
+        result = {"decision": "dispute", "tier": None, "disputeCount": len(disputes),
+                  "disputes": [disputes[ref] for ref in sources if ref in disputes]}
+    result.update(rubricVersion=RUBRIC["version"], reviewChecks=evidence)
+    return result
 
 
 def cache_path(path):
@@ -119,6 +175,8 @@ def run_chapter(argv, prefilter, adjudicator):
     parser.add_argument("--structure", type=Path, required=True, help="Target maxVerses and skippedVerses JSON")
     parser.add_argument("--base", type=Path, required=True, help="Compiled base scheme JSON")
     parser.add_argument("--chapter", required=True, help="Target USFM chapter, e.g. PSA.147")
+    parser.add_argument("--legacy-packet", action="store_true",
+                        help="Replay a packet prepared before rubric v2 using its original digest")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--prepare", type=Path, help="Write a common packet for two independent workers under .cache/")
     mode.add_argument("--responses", type=Path, nargs=2, help="Adjudicate independent responses to the prepared packet")
@@ -130,7 +188,7 @@ def run_chapter(argv, prefilter, adjudicator):
     try:
         pair_path = cache_path(args.pair)
         summary, packet = prepare(read(pair_path), read(args.structure), read(args.base),
-                                  match[1], int(match[2]), prefilter)
+                                  match[1], int(match[2]), prefilter, args.legacy_packet)
         if packet is not None and args.prepare:
             destination = cache_path(args.prepare)
             if destination in {pair_path, args.structure.resolve(), args.base.resolve()}:
