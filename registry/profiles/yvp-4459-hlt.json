@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4459-hlt",
+  "abbreviation": "HLT",
+  "name": "Hindi Literal Text",
+  "language": "hi",
+  "externalIds": {
+    "youversion": 4459
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "TIT",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1d6e916008b741bd203bbb99dd72c59b9dd358c9eaf7c64dae1a2787cc801e2b"
+}
