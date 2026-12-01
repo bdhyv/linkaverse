@@ -117,6 +117,42 @@ python3 tools/swarm/adjudicate.py \
   --manifest .cache/swarm/runs/manifest.json
 ```
 
+### Running a chapter pilot
+
+`tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
+
+For example, fetch Vulgata latina and ASV Psalm 147 using the app key already in your environment. The example below obtains the target book’s index using the same key and the repository’s index parser. Both witnesses have consecutive markers in the selected chapter.
+
+```bash
+mkdir -p .cache/pilot
+python3 tools/yvp/fetch_chapter_pair.py --target-id 823 --anchor-id 12 \
+  --book PSA --chapters 147 --out .cache/pilot/pair.json
+PYTHONPATH=tools/yvp python3 - <<'PYTHON'
+import json
+import os
+from pathlib import Path
+from extract_profile import api_get, parse_index_structure
+
+index = api_get("/v1/bibles/823/index", os.environ["YVP_APP_KEY"])
+counts, _ = parse_index_structure(index)
+Path(".cache/pilot/structure.json").write_text(json.dumps({"maxVerses": {"PSA": counts["PSA"]}}))
+PYTHON
+pilot=(python3 tools/swarm/run_pilot.py --pair .cache/pilot/pair.json
+       --structure .cache/pilot/structure.json --base data/compiled/schemes/vul.json
+       --chapter PSA.147)
+"${pilot[@]}" --prepare .cache/pilot/work.json
+```
+
+The runner checks the target markers against the structure and uses the existing prefilter to decide whether the chapter needs review. Give the prepared packet independently to two models. Ask each to cover every `targetVerses` marker once, treating it as a source row, and align it to coordinates from `anchorVerses`. Each response must contain the supplied `packetId` and an `alignments` array in the adjudicator’s format. A changed witness or comparison window invalidates old responses.
+
+```bash
+"${pilot[@]}" --responses .cache/pilot/worker-a.json .cache/pilot/worker-b.json
+```
+
+For an unattended run, pass `--workers /path/to/model-a /path/to/model-b` in place of `--prepare` or `--responses`. Each executable receives the same JSON packet on standard input and writes one JSON response to standard output. Configure each adapter for its intended model. The runner prints a structural decision. Exit code 0 means consensus, a prepared packet, or an unflagged chapter. Code 2 means a disagreement or a rejected alignment, and code 1 means input or execution failed. Review the anchor-to-base numbering before applying any agreed rule to a profile. Discard local verse blocks after verification.
+
+On 2026-12-01, two independent models compared all nine Latin markers with the 20-marker ASV window. The prefilter flagged a chapter maximum of 9 against 20 in the Vulgate base. The adjudicator returned `tier_1_llm_verified` consensus on nine one-to-one mappings from Latin 147:1–9 to ASV 147:12–20. The packet ID was `704847a016f4153fc8516d98b39b29aee7911d4b193ddabf9e646991ac91d91e`. [Latin edition](https://www.bible.com/versions/823) · [ASV edition](https://www.bible.com/versions/12)
+
 ### Open-licensed reference anchors
 
 - **Original-language anchors:** Open Scriptures Hebrew Bible (OSHB / WLC, CC BY 4.0), SBLGNT / OpenGNT, Rahlfs/Swete Septuagint open texts, Clementine Vulgate (PD).
