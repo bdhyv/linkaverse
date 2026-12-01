@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-823-vulg",
+  "abbreviation": "VULG",
+  "name": "Vulgata latina",
+  "language": "la",
+  "externalIds": {
+    "youversion": 823
+  },
+  "baseScheme": "vul",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "TOB",
+      "JDT",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "WIS",
+      "SIR",
+      "ISA",
+      "JER",
+      "LAM",
+      "BAR",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "1MA",
+      "2MA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "1": 23
+    },
+    "3JN": {
+      "1": 14
+    },
+    "DAN": {
+      "14": 42
+    },
+    "EST": {
+      "1": 22,
+      "2": 23,
+      "3": 15,
+      "4": 17,
+      "5": 14,
+      "6": 14,
+      "7": 10,
+      "8": 17,
+      "9": 32,
+      "10": 13,
+      "11": 12,
+      "12": 6,
+      "13": 18,
+      "14": 19,
+      "15": 19,
+      "16": 24
+    },
+    "GEN": {
+      "5": 31
+    },
+    "JHN": {
+      "11": 56
+    },
+    "PSA": {
+      "115": 10,
+      "147": 9
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:26c034fa634ba241d172bf3c602580cb67524c23c8faa936b9dc8e2ce7dee08f"
+}

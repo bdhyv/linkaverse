@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1849-tpt",
+  "abbreviation": "TPT",
+  "name": "The Passion Translation (In Review)",
+  "language": "en",
+  "externalIds": {
+    "youversion": 1849
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "JOS",
+      "JDG",
+      "RUT",
+      "PSA",
+      "PRO",
+      "SNG",
+      "ISA",
+      "JER",
+      "LAM",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "3": 17
+    },
+    "ACT": {
+      "4": 36,
+      "8": 39
+    },
+    "COL": {
+      "1": 28
+    },
+    "GEN": {
+      "44": 33
+    },
+    "HOS": {
+      "11": 11
+    },
+    "ISA": {
+      "19": 23
+    },
+    "JER": {
+      "34": 21,
+      "41": 17
+    },
+    "JOL": {
+      "3": 20
+    },
+    "JOS": {
+      "12": 9,
+      "18": 25,
+      "19": 49
+    },
+    "LUK": {
+      "3": 23,
+      "8": 55,
+      "11": 53
+    },
+    "PRO": {
+      "24": 33,
+      "27": 25
+    },
+    "PSA": {
+      "12": 7,
+      "78": 71,
+      "94": 22,
+      "115": 17,
+      "123": 3
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bf0f24bce3deabfae55935aca0e4ad82cc16c98a30b07f21b46cbd01eac7d3bb"
+}

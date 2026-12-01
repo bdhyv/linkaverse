@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-166-sven",
+  "abbreviation": "SVEN",
+  "name": "Svenska 1917",
+  "language": "sv",
+  "externalIds": {
+    "youversion": 166
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "23": 28
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2KI": {
+      "21": 25
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "19": 40
+    },
+    "DAN": {
+      "4": 34
+    },
+    "ECC": {
+      "5": 19,
+      "6": 11
+    },
+    "HAG": {
+      "1": 14
+    },
+    "HOS": {
+      "13": 15
+    },
+    "JOB": {
+      "38": 38,
+      "41": 25
+    },
+    "JON": {
+      "1": 16
+    },
+    "LUK": {
+      "17": 36
+    },
+    "NUM": {
+      "12": 15,
+      "29": 39
+    },
+    "REV": {
+      "12": 17
+    },
+    "SNG": {
+      "6": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3cfab483928ca2068a41ae00a4f23ed8c60dca1ec9e8a18234bb86a2bfbd328a"
+}

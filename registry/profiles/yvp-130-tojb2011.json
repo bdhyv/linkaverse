@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-130-tojb2011",
+  "abbreviation": "TOJB2011",
+  "name": "The Orthodox Jewish Bible",
+  "language": "en",
+  "externalIds": {
+    "youversion": 130
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 14
+    },
+    "ACT": {
+      "19": 41
+    },
+    "DEU": {
+      "5": 30
+    },
+    "EXO": {
+      "20": 23
+    },
+    "JER": {
+      "30": 25,
+      "31": 39
+    },
+    "JOB": {
+      "2": 14,
+      "3": 25
+    },
+    "JOS": {
+      "21": 43
+    },
+    "NEH": {
+      "7": 73
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ba51c82facdd56d7ce5332bc540f856f85fde18059664005533cb16c6a12433b"
+}

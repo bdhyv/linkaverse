@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1392-ccbt",
+  "abbreviation": "CCBT",
+  "name": "Chinese Contemporary Bible 2023 (Traditional)",
+  "language": "zh-Hant-TW",
+  "externalIds": {
+    "youversion": 1392
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "DEU": {
+      "13": 17
+    },
+    "JUD": {
+      "1": 24
+    },
+    "PSA": {
+      "116": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:15a5478d2fdef3787edcdc64ab79abf91e03eefb8ebcc0b0fe0ccb5d22ad1e73"
+}

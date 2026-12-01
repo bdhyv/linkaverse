@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3365-spapddpt",
+  "abbreviation": "spaPdDpt",
+  "name": "Spanish Bible, Palabla de Dios para ti",
+  "language": "es",
+  "externalIds": {
+    "youversion": 3365
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "MRK": {
+      "16": 9
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:563a01cb81715ce82d2ce9de4733a40e7abff94c0e5dbc55159aef7aa0686094"
+}

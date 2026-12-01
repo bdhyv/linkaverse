@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-45-cslav",
+  "abbreviation": "CSLAV",
+  "name": "Библия на церковнославянском языке",
+  "language": "ru",
+  "externalIds": {
+    "youversion": 45
+  },
+  "baseScheme": "rso",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:40bf4a9dba7cc7f058238bcd633d163a15920e8d0caf8a4e666ec05e67470722"
+}

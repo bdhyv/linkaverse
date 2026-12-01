@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rsc",
+  "topic": "psalm-dedup-and-splits",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings and types 2 explicit Psalm split/merge rules in rsc.json"
+  ],
+  "remove": [
+    "PSA 9:22",
+    "PSA 86:2",
+    "PSA 89:0-1",
+    "PSA 89:2-6",
+    "PSA 89:6",
+    "PSA 113:9",
+    "PSA 141:0"
+  ],
+  "add": [
+    {
+      "source": "PSA 89:0-1",
+      "target": "PSA 90:0",
+      "kind": "merge",
+      "note": "Russian Synodal Psalm 89:0-1 corresponds to Hebrew (org) Psalm 90 title.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:2-5",
+      "target": "PSA 90:1-4",
+      "kind": "parallel_range",
+      "note": "Parallel body verses before the 89:6 split.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:6",
+      "target": "PSA 90:5-6",
+      "kind": "split",
+      "note": "Russian Synodal Psalm 89:6 covers Hebrew (org) Psalm 90:5-6.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 141:0",
+      "target": "PSA 142:0-1",
+      "kind": "split",
+      "note": "Russian Synodal Psalm 141 title corresponds to Hebrew (org) Psalm 142:0-1.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    }
+  ]
+}

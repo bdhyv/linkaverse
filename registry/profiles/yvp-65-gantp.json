@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-65-gantp",
+  "abbreviation": "GANTP",
+  "name": "Albrecht NT und Psalmen",
+  "language": "de",
+  "externalIds": {
+    "youversion": 65
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "PSA"
+    ]
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "7": 57,
+      "19": 40
+    },
+    "EPH": {
+      "3": 20
+    },
+    "GAL": {
+      "6": 17
+    },
+    "LUK": {
+      "15": 31
+    },
+    "MAT": {
+      "16": 27
+    },
+    "PSA": {
+      "72": 19
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7df9ba94fd586a8796965690df5edc4d2d950cefdf3d8041748e011bad106eae"
+}

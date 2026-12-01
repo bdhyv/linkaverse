@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1614-hcb",
+  "abbreviation": "HCB",
+  "name": "Hausa Contemporary Bible 2020",
+  "language": "ha",
+  "externalIds": {
+    "youversion": 1614
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc"
+}

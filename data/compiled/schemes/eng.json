@@ -14,6 +14,10 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (ot-subverse-splits.json): STEPBible TVTMS (CC BY 4.0) Expanded table cross-audit (docs/audits/tvtms-cross-audit.md): 1SA 20:42, 1KI 22:43, 1CH 12:4, PSA 13:5-6, ISA 63:19-64:1",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-two-verse-superscriptions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Hebrew Psa.51:1-2, 52:1-2, 54:1-2, 60:1-2 -> Title",
       "license": "CC-BY-4.0"
     }
@@ -1794,12 +1798,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1SA 20:42",
-      "target": "1SA 21:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1SA 21:1-15",
       "target": "1SA 21:2-16",
       "kind": "parallel_range",
@@ -1842,12 +1840,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1KI 22:43-53",
-      "target": "1KI 22:44-54",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "2KI 11:21",
       "target": "2KI 12:1",
       "kind": "renumber",
@@ -1868,12 +1860,6 @@
     {
       "source": "1CH 6:16-81",
       "target": "1CH 6:1-66",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1CH 12:4-40",
-      "target": "1CH 12:5-41",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1988,12 +1974,6 @@
     {
       "source": "PSA 12:0-8",
       "target": "PSA 12:1-9",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 13:0-5",
-      "target": "PSA 13:1-6",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3284,6 +3264,97 @@
       "target": "NUM 26:1",
       "kind": "partial",
       "note": "Second clause of English Numbers 26:1 is Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1SA 20:42a",
+      "target": "1SA 20:42",
+      "kind": "partial",
+      "note": "First part of English 1 Samuel 20:42 is 20:42 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1SA 20:42b",
+      "target": "1SA 21:1",
+      "kind": "partial",
+      "note": "Closing sentence of English 1 Samuel 20:42 is 21:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1KI 22:43a",
+      "target": "1KI 22:43",
+      "kind": "partial",
+      "note": "First part of English 1 Kings 22:43 is 22:43 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1KI 22:43b",
+      "target": "1KI 22:44",
+      "kind": "partial",
+      "note": "Second part of English 1 Kings 22:43 is 22:44 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1KI 22:44-53",
+      "target": "1KI 22:45-54",
+      "kind": "parallel_range",
+      "note": "Remaining verses of 1 Kings 22 shift by +1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1CH 12:4a",
+      "target": "1CH 12:4",
+      "kind": "partial",
+      "note": "First part of English 1 Chronicles 12:4 is 12:4 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1CH 12:4b",
+      "target": "1CH 12:5",
+      "kind": "partial",
+      "note": "Second part of English 1 Chronicles 12:4 is 12:5 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "1CH 12:5-40",
+      "target": "1CH 12:6-41",
+      "kind": "parallel_range",
+      "note": "Remaining verses of 1 Chronicles 12 shift by +1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 13:0-4",
+      "target": "PSA 13:1-5",
+      "kind": "parallel_range",
+      "note": "Psalm 13 title and verses 1-4 shift by +1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 13:5",
+      "target": "PSA 13:6a",
+      "kind": "partial",
+      "note": "English Psalm 13:5 corresponds to the first half of Hebrew (org) 13:6.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "PSA 13:6",
+      "target": "PSA 13:6b",
+      "kind": "partial",
+      "note": "English Psalm 13:6 corresponds to the second half of Hebrew (org) 13:6.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "English Isaiah 63:19 corresponds to the first part of Hebrew (org) 63:19.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "English Isaiah 64:1 corresponds to the second part of Hebrew (org) 63:19.",
       "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
     },
     {

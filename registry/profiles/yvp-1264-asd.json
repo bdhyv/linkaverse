@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1264-asd",
+  "abbreviation": "ASD",
+  "name": "Tagalog Contemporary Bible",
+  "language": "fil",
+  "externalIds": {
+    "youversion": 1264
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "4": 21
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "AMO": {
+      "7": 16
+    },
+    "LEV": {
+      "9": 23,
+      "12": 7,
+      "14": 54,
+      "19": 36
+    },
+    "PSA": {
+      "67": 6
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2db897590796920f5f3025ab5d4754bdb95685ba2e8abe33b471a9202af0af2a"
+}

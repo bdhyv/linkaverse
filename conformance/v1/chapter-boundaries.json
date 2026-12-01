@@ -1,0 +1,241 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "chapter-boundaries",
+  "description": "Major Old Testament chapter-boundary shifts, OT sub-verse splits, and Vulgate deuterocanon fixes.",
+  "cases": [
+    {
+      "id": "gen.31.55.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Genesis 31:55 in eng begins chapter 32 (32:1) in Hebrew (org).",
+      "source": "eng",
+      "sourceRef": "GEN 31:55",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["GEN 32:1"] }
+    },
+    {
+      "id": "exo.8.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Exodus 8:1-4 in eng belongs to the end of chapter 7 (7:26-29) in org.",
+      "source": "eng",
+      "sourceRef": "EXO 8:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["EXO 7:26"] }
+    },
+    {
+      "id": "exo.8.5.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Exodus 8:5 in eng starts chapter 8 (8:1) in org.",
+      "source": "eng",
+      "sourceRef": "EXO 8:5",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["EXO 8:1"] }
+    },
+    {
+      "id": "lev.6.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Leviticus 6:1-7 in eng belongs to chapter 5 (5:20-26) in org.",
+      "source": "eng",
+      "sourceRef": "LEV 6:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["LEV 5:20"] }
+    },
+    {
+      "id": "num.16.36.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Numbers 16:36 in eng starts chapter 17 (17:1) in org.",
+      "source": "eng",
+      "sourceRef": "NUM 16:36",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["NUM 17:1"] }
+    },
+    {
+      "id": "num.26.1a.eng-to-org",
+      "category": "subverse",
+      "description": "Opening clause of English Numbers 26:1 is Numbers 25:19 in org.",
+      "source": "eng",
+      "sourceRef": "NUM 26:1a",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NUM 25:19"] }
+    },
+    {
+      "id": "num.26.1b.eng-to-org",
+      "category": "subverse",
+      "description": "Second clause of English Numbers 26:1 is Numbers 26:1 in org.",
+      "source": "eng",
+      "sourceRef": "NUM 26:1b",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NUM 26:1"] }
+    },
+    {
+      "id": "num.29.40.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Numbers 29:40 in eng starts chapter 30 (30:1) in org.",
+      "source": "eng",
+      "sourceRef": "NUM 29:40",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["NUM 30:1"] }
+    },
+    {
+      "id": "1sa.20.42a.eng-to-org",
+      "category": "subverse",
+      "description": "First part of 1 Samuel 20:42 in eng maps to 20:42 in org.",
+      "source": "eng",
+      "sourceRef": "1SA 20:42a",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1SA 20:42"] }
+    },
+    {
+      "id": "1sa.20.42b.eng-to-org",
+      "category": "subverse",
+      "description": "Closing sentence of 1 Samuel 20:42 in eng starts chapter 21 (21:1) in org.",
+      "source": "eng",
+      "sourceRef": "1SA 20:42b",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1SA 21:1"] }
+    },
+    {
+      "id": "1ki.4.21.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "1 Kings 4:21 in eng starts chapter 5 (5:1) in org.",
+      "source": "eng",
+      "sourceRef": "1KI 4:21",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["1KI 5:1"] }
+    },
+    {
+      "id": "1ki.22.43b.eng-to-org",
+      "category": "subverse",
+      "description": "Second half of English 1 Kings 22:43 is 22:44 in org.",
+      "source": "eng",
+      "sourceRef": "1KI 22:43b",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1KI 22:44"] }
+    },
+    {
+      "id": "1ch.12.4b.eng-to-org",
+      "category": "subverse",
+      "description": "Second half of English 1 Chronicles 12:4 is 12:5 in org.",
+      "source": "eng",
+      "sourceRef": "1CH 12:4b",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1CH 12:5"] }
+    },
+    {
+      "id": "neh.4.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Nehemiah 4:1-6 in eng belongs to chapter 3 (3:33-38) in org.",
+      "source": "eng",
+      "sourceRef": "NEH 4:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["NEH 3:33"] }
+    },
+    {
+      "id": "isa.9.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Isaiah 9:1 in eng is Isaiah 8:23 in org.",
+      "source": "eng",
+      "sourceRef": "ISA 9:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["ISA 8:23"] }
+    },
+    {
+      "id": "isa.63.19.eng-to-org",
+      "category": "subverse",
+      "description": "Isaiah 63:19 in eng is the first part of Isaiah 63:19 in org.",
+      "source": "eng",
+      "sourceRef": "ISA 63:19",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 63:19a"] }
+    },
+    {
+      "id": "isa.64.1.eng-to-org",
+      "category": "subverse",
+      "description": "Isaiah 64:1 in eng is the second part of Isaiah 63:19 in org.",
+      "source": "eng",
+      "sourceRef": "ISA 64:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 63:19b"] }
+    },
+    {
+      "id": "dan.4.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Daniel 4:1-3 in eng is Daniel 3:31-33 in org.",
+      "source": "eng",
+      "sourceRef": "DAN 4:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["DAN 3:31"] }
+    },
+    {
+      "id": "hos.1.10.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Hosea 1:10-11 in eng starts chapter 2 (2:1-2) in org.",
+      "source": "eng",
+      "sourceRef": "HOS 1:10",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["HOS 2:1"] }
+    },
+    {
+      "id": "hos.11.12.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Hosea 11:12 in eng starts chapter 12 (12:1) in org.",
+      "source": "eng",
+      "sourceRef": "HOS 11:12",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["HOS 12:1"] }
+    },
+    {
+      "id": "jol.3.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Joel chapter 3 in eng is Joel chapter 4 in org.",
+      "source": "eng",
+      "sourceRef": "JOL 3:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["JOL 4:1"] }
+    },
+    {
+      "id": "jon.1.17.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Jonah 1:17 in eng is Jonah 2:1 in org.",
+      "source": "eng",
+      "sourceRef": "JON 1:17",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["JON 2:1"] }
+    },
+    {
+      "id": "jon.1.17.eng-to-vul",
+      "category": "chapter_boundary",
+      "description": "Jonah 1:17 in eng is Jonah 2:1 in Vulgate after removing upstream vul.json bug.",
+      "source": "eng",
+      "sourceRef": "JON 1:17",
+      "target": "vul",
+      "expected": { "status": "renumbered", "targets": ["JON 2:1"] }
+    },
+    {
+      "id": "mic.5.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Micah 5:1 in eng is Micah 4:14 in org.",
+      "source": "eng",
+      "sourceRef": "MIC 5:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["MIC 4:14"] }
+    },
+    {
+      "id": "zec.1.18.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Zechariah 1:18 in eng starts chapter 2 (2:1) in org.",
+      "source": "eng",
+      "sourceRef": "ZEC 1:18",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["ZEC 2:1"] }
+    },
+    {
+      "id": "dag.14.1-42.vul-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Greek Daniel chapter 14 maps to Bel and the Dragon chapter 1 across all 42 verses.",
+      "source": "vul",
+      "sourceRef": "DAG 14:1-42",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["BEL 1:1-42"] }
+    }
+  ]
+}

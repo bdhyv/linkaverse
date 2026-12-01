@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1969-nstl",
+  "abbreviation": "NSTL",
+  "name": "New Serbian Translation Latin 2017",
+  "language": "sr",
+  "externalIds": {
+    "youversion": 1969
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "EZK": {
+      "20": 44,
+      "21": 37
+    },
+    "JOB": {
+      "38": 38,
+      "39": 38,
+      "40": 28,
+      "41": 25
+    },
+    "JON": {
+      "1": 16,
+      "2": 11
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:755c9058dbf58a15169b678cb9ebb50e5d9f477990eb2ee46dda60120b409c37"
+}

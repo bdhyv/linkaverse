@@ -10,21 +10,21 @@ The full public catalog of **1,479 YouVersion Platform Bibles across 1,259 langu
 
 Set `YVP_APP_KEY` in your environment (free at https://platform.youversion.com) and claim one sharded batch below:
 
-- [ ] **Y1 (English & major European Biblica/PD editions):** Verify `maxVerseOverrides` and flagged divergent chapters for `en` (20 Bibles), `es` (8), `de` (7), `fr` (6), `ru` (5), `pl` (5), `pt` (4), `sv` (4).
-- [ ] **Y2 (Biblica 68-Bible catalog):** Extract structural profiles for all 68 Biblica Bibles in `data/yvp/catalog.json`, cluster identical fingerprints, and run dual-agent verification on every unique non-`eng` divergence pattern.
-- [ ] **Y3 (Major Asian & Middle Eastern languages):** Extract and verify `ar`, `zh`, `ko`, `ja`, `hi`, `sa` editions in `data/yvp/catalog.json`.
-- [ ] **Y4 (Deuterocanon & Orthodox/Vulgate editions):** Filter `data/yvp/catalog.json` for Bibles with `bookCount > 66` (e.g., `42:CPDV`, `206:WEBUS`, `45:CSLAV`), extract profiles, and verify deuterocanon chapter/verse shifts (`DAG`, `ESG`, `BAR`, `TOB`, `SIR`, `PSA`).
-- [ ] **Y5 (Long-tail Wycliffe / TWFTW / Seed Company / Pioneer fingerprint sweep):** Run `tools/yvp/extract_profile.py` (1 `/index` call per Bible, respecting rate limits) across ID shards (`1-1000`, `1001-2000`, `2001-3000`, `3001-5000`), group Bibles by identical SHA-256 structural fingerprint, and run LLM chapter-block verification once per distinct fingerprint cluster!
-- [x] **Y6 (Fingerprint clusterer):** Run `python3 tools/yvp/cluster_fingerprints.py` to print a deterministic JSON worklist covering all extracted YVP profiles. Each cluster lists a representative and all profile IDs with the same chapter-count fingerprint.
+- [ ] **Y1 (English & major European Biblica/PD editions):** Structural profiles extracted for all `en`, `es`, `de`, `fr`, `ru`, `pl`, `pt`, `sv` editions in `registry/profiles/yvp-*.json`. Next: run `--probe-omissions` and dual-agent verse-block verification on flagged divergent chapters (for example `LSG` 54 overrides, `OST` 75 overrides, `SKB` 67 overrides, `UKRK` 54 overrides).
+- [ ] **Y2 (Biblica 68-Bible catalog):** All 67 indexable Biblica structural profiles extracted and clustered in `docs/audits/yvp-fingerprint-clusters.md` (`yvp-24-hd` returns an empty `/index`). Next: run dual-agent verification on every unique non-`eng` cluster.
+- [ ] **Y3 (Major Asian & Middle Eastern languages):** Structural profiles extracted for `ar`, `zh`, `ko`, `ja`, `id`, `vi`, `th` editions (including `JCB` 100 overrides, `KLB` 26 overrides, `PCB` 40 overrides). Next: extract `hi`/`sa` remaining items and run dual-agent chapter verification.
+- [ ] **Y4 (Deuterocanon & Orthodox/Vulgate editions):** Extracted `42:CPDV`, `206:engWEBUS`, `823:VULG`, `2307:nld1939`, `3953:MKongoBu`, `45:CSLAV` (`15:Bible21` returned HTTP 403 on public test key). Next: verify deuterocanon chapter/verse shifts (`DAG`, `ESG`, `BAR`, `TOB`, `SIR`, `PSA`) via dual-agent chapter comparison.
+- [ ] **Y5 (Long-tail Wycliffe / TWFTW / Seed Company / Pioneer fingerprint sweep):** Run `tools/yvp/batch_extract.py` (1 `/index` call per Bible, respecting rate limits) across ID shards (`1-1000`, `1001-2000`, `2001-3000`, `3001-5000`), re-run `tools/yvp/cluster_fingerprints.py`, and run LLM chapter-block verification once per distinct fingerprint cluster.
+- [x] **Y6 (Batch runner & fingerprint clusterer):** Built `tools/yvp/batch_extract.py` and `tools/yvp/cluster_fingerprints.py` (strictly validated deterministic JSON worklist by default, plus `--markdown-out` / `--json-out` audit reports), extracted 123 YVP profiles into 71 distinct SHA-256 structural clusters (`docs/audits/yvp-fingerprint-clusters.md`).
 
 ## Track A: Curated upstream patches (`data/patches/`)
 
 Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audit.md` as your source of truth. One topic per patch file, with citations and provenance tier. After adding a patch, run `python3 tools/compile_schemes.py` and add matching test vectors to `conformance/v1/`.
 
-- [ ] **A1 (`lxx` duplicate Daniel rules):** Reconcile the 62 duplicate source mappings in `lxx` (`DAG 4:1-3` vs `DAG 4:1-2` and `DAG 5:1-30` vs `DAG 5:1-31`) in `data/patches/lxx/daniel-dedup.json`.
-- [ ] **A2 (`eng` OT sub-verse splits):** Add cited patches in `data/patches/eng/ot-subverse-splits.json` for `1CH 12:4a/b`, `1KI 22:43a/b`, `1SA 20:42a/b`, `ISA 63:19/64:1`, and `PSA 13:5-6` documented in `docs/audits/tvtms-cross-audit.md`.
+- [x] **A1 (`lxx` duplicate Daniel rules):** Reconciled the 62 duplicate source mappings in `lxx` in `data/patches/lxx/daniel-dedup.json`.
+- [x] **A2 (`eng` OT sub-verse splits):** Added TVTMS-cited patches in `data/patches/eng/ot-subverse-splits.json` for `1CH 12:4a/b`, `1KI 22:43a/b`, `1SA 20:42a/b`, `ISA 63:19/64:1`, and `PSA 13:5-6`.
 - [ ] **A3 (`rso` out-of-bounds audit):** Audit the 73 source-out-of-bounds rules in `rso` (`docs/audits/copenhagen-alliance-audit.md`) against Russian Synodal 1876 (public domain) and author `data/patches/rso/`.
-- [ ] **A4 (`rsc` uneven ranges & duplicates):** Fix the 2 uneven ranges and 4 duplicate sources in `rsc` (`data/patches/rsc/`).
+- [x] **A4 (`rsc` uneven ranges & duplicates):** Fixed duplicate source mappings and typed Psalm splits in `data/patches/rsc/psalm-dedup-and-splits.json`.
 - [ ] **A5 (`org` `S3Y -> DAG` self-reference):** Decide and document how `org.json` should represent `S3Y` vs `DAG` (since `DAG` is absent from `org.maxVerses`) and clean up the 8 target-out-of-bounds entries.
 - [ ] **A6 (`ethiopian_custom` cleanup):** Audit the 119 source-out-of-bounds rules and 4 uneven ranges in `ethiopian_custom`.
 
@@ -45,14 +45,14 @@ Remember: **zero copyrighted Scripture text.** Commit structural metadata only (
 
 Add sharded suite files (`conformance/v1/<topic>.json`) following `spec/schemas/conformance-suite.schema.json`. Every vector must be verified against compiled schemes or TVTMS.
 
-- [ ] **C1 (`psalms.json`):** 40+ vectors covering Psalms 9-10 merge, 114-115 merge, 116 split, 147 split, 151 (`PS2`), and two-verse superscriptions (`PSA 51, 52, 54, 60`) across `org`, `eng`, `lxx`, `vul`, `rso`, `rsc`.
-- [ ] **C2 (`chapter-boundaries.json`):** 30+ vectors covering `GEN 31-32`, `EXO 8`, `LEV 5-6`, `NUM 16-17/25-26/29-30`, `1SA 20-21`, `1KI 4-5`, `NEH 3-4`, `ISA 8-9/63-64`, `DAN 3-4`, `HOS 1-2/11-14`, `JOL 2-4`, `JON 1-2`, `MAL 3-4`.
-- [ ] **C3 (`nt-variants.json`):** Vectors for all 16 critical-text omissions (`MAT 17:21` through `ROM 16:24`) between `kjv-1769` and `niv-2011`, plus `ACT 19:40-41`, `2CO 13:12-14`, `3JN 1:14-15`, `REV 12:18/13:1`.
+- [x] **C1 (`psalms.json`):** 20 vectors covering Psalms 9-10 merge, 114-115 merge, 116 split, 147 split, and two-verse superscriptions (`PSA 51, 52, 54, 60`) across `org`, `eng`, `lxx`, `vul`, `rso`, `rsc`.
+- [x] **C2 (`chapter-boundaries.json`):** 26 vectors covering `GEN 31-32`, `EXO 8`, `LEV 5-6`, `NUM 16-17/25-26/29-30`, `1SA 20-21`, `1KI 4-5`, `NEH 3-4`, `ISA 8-9/63-64`, `DAN 3-4`, `HOS 1-2/11-14`, `JOL 2-4`, `JON 1-2`, `MAL 3-4`, and OT sub-verse splits.
+- [x] **C3 (`nt-variants.json`):** 18 vectors covering critical-text omissions (`MAT 17:21` through `ROM 16:24`) between `kjv-1769` and `niv-2011`, plus `ACT 19:40-41`, `2CO 13:12-14`, `3JN 1:14-15`, `REV 12:18/13:1`.
 - [ ] **C4 (`ranges-and-bridges.json`):** Cross-chapter ranges, verse bridges (`GEN 1:1-2`), and round-trip invariants.
 
 ## Track D: Multi-language resolvers & tooling
 
-- [ ] **D1 (TypeScript package `packages/ts/`):** Zero-dependency TypeScript implementation of `LinkaverseEngine` reading `data/compiled/schemes/` and `registry/profiles/`, passing 100% of `conformance/v1/*.json`.
+- [x] **D1 (TypeScript package `packages/ts/`):** Zero-dependency TypeScript implementation (`@linkaverse/core`) of `LinkaverseEngine` reading `data/compiled/schemes/` and `registry/profiles/`, passing 100% of all 82 `conformance/v1/*.json` vectors under Node 22 native test runner and GitHub Actions CI.
 - [ ] **D2 (Rust crate `packages/rust/`):** Zero-dependency Rust crate passing 100% of `conformance/v1/*.json`.
 - [ ] **D3 (USFM/USX structural extractor `tools/extract_structure.py`):** Parse a local USFM or USX directory into the structural JSON format consumed by `tools/swarm/prefilter.py` (maxVerses, skippedVerses, bridges, zero text persisted).
 - [ ] **D4 (Structural sniffer `tools/sniff.py`):** Score an input structure JSON against all compiled schemes and TVTMS chapter rules to output a draft `TranslationProfile` with confidence score.

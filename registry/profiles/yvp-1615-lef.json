@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1615-lef",
+  "abbreviation": "LEF",
+  "name": "Living Tswana New Testament 1993",
+  "language": "tn",
+  "externalIds": {
+    "youversion": 1615
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "15": 40
+    },
+    "HEB": {
+      "13": 24
+    },
+    "JHN": {
+      "2": 24,
+      "20": 30
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53,
+      "21": 37
+    },
+    "MAT": {
+      "11": 29,
+      "17": 26
+    },
+    "MRK": {
+      "12": 43,
+      "13": 35
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 23,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:77f1509ee2f1f9ad74d01cad167ce13aabc5ed7a6cec5fed55d659da60ed8b5d"
+}

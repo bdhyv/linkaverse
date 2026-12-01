@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-115-nlb",
+  "abbreviation": "NLB",
+  "name": "Norwegian Living Bible",
+  "language": "nb",
+  "externalIds": {
+    "youversion": 115
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 21,
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "4": 36
+    },
+    "HEB": {
+      "13": 24
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "2": 24
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "3": 23,
+      "21": 37
+    },
+    "MAT": {
+      "11": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:de05c9c1cb16ac2b8e683f67ecf16fafda39b6f64d46e23bec2df381b1ee94c0"
+}

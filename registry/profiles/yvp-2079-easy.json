@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2079-easy",
+  "abbreviation": "EASY",
+  "name": "EasyEnglish Bible 2024",
+  "language": "en",
+  "externalIds": {
+    "youversion": 2079
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "2CH": {
+      "35": 26
+    },
+    "DAN": {
+      "10": 20
+    },
+    "EZK": {
+      "36": 37
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e514b45e41e94d8f5679070df51fb071d33116fdcb5f9341148a22b3b93b3f1d"
+}

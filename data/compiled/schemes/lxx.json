@@ -8,6 +8,10 @@
       "name": "Copenhagen Alliance standard-mappings/lxx.json",
       "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/lxx.json",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "name": "Linkaverse patch (daniel-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): removes conflicting DAG 4:1-2 and out-of-bounds duplicate DAG 5:1-31 (maxVerses for DAG 5 and DAN 5 are both 30)",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1708,12 +1712,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 4:1-2",
-      "target": "DAN 4:4-5",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAG 5:1-30",
       "target": "DAN 5:1-30",
       "kind": "cross_book",
@@ -3108,12 +3106,6 @@
     {
       "source": "DAG 1:1-21",
       "target": "DAN 1:1-21",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 5:1-31",
-      "target": "DAN 5:1-31",
       "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },

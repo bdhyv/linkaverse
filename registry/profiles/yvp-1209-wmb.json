@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1209-wmb",
+  "abbreviation": "WMB",
+  "name": "World Messianic Bible",
+  "language": "en",
+  "externalIds": {
+    "youversion": 1209
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:237c07596fd2bcc4dde8ed9b381793b2e4b38bdcd5a8ed7ced8780b080365644"
+}

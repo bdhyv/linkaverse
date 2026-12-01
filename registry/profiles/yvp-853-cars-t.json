@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-853-cars-t",
+  "abbreviation": "CARS-T",
+  "name": "Central Asian Russian Scriptures 2023 (Tajikistani edition)",
+  "language": "ru",
+  "externalIds": {
+    "youversion": 853
+  },
+  "baseScheme": "rsc",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ROM": {
+      "14": 23,
+      "16": 27
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b639b040e342fd707fcdaba991aa6891f4f4f8fd78a8830858296f9990cf1a27"
+}

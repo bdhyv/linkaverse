@@ -8,6 +8,10 @@
       "name": "Copenhagen Alliance standard-mappings/rsc.json",
       "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/rsc.json",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-dedup-and-splits.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings and types 2 explicit Psalm split/merge rules in rsc.json",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1641,12 +1645,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 9:22",
-      "target": "PSA 10:0",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 9:22-39",
       "target": "PSA 10:1-18",
       "kind": "parallel_range",
@@ -2115,12 +2113,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 86:2",
-      "target": "PSA 87:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 86:2-7",
       "target": "PSA 87:2-7",
       "kind": "parallel_range",
@@ -2136,24 +2128,6 @@
       "source": "PSA 88:0-53",
       "target": "PSA 89:0-53",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 89:0-1",
-      "target": "PSA 90:0",
-      "kind": "merge",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 89:2-6",
-      "target": "PSA 90:1-5",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 89:6",
-      "target": "PSA 90:6",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -2304,12 +2278,6 @@
       "source": "PSA 113:0-8",
       "target": "PSA 114:0-8",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 113:9",
-      "target": "PSA 115:0",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -2484,12 +2452,6 @@
       "source": "PSA 140:0-10",
       "target": "PSA 141:0-10",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 141:0",
-      "target": "PSA 142:0-1",
-      "kind": "split",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -2719,6 +2681,34 @@
       "target": "REV 13:1",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "PSA 89:0-1",
+      "target": "PSA 90:0",
+      "kind": "merge",
+      "note": "Russian Synodal Psalm 89:0-1 corresponds to Hebrew (org) Psalm 90 title.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:2-5",
+      "target": "PSA 90:1-4",
+      "kind": "parallel_range",
+      "note": "Parallel body verses before the 89:6 split.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:6",
+      "target": "PSA 90:5-6",
+      "kind": "split",
+      "note": "Russian Synodal Psalm 89:6 covers Hebrew (org) Psalm 90:5-6.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 141:0",
+      "target": "PSA 142:0-1",
+      "kind": "split",
+      "note": "Russian Synodal Psalm 141 title corresponds to Hebrew (org) Psalm 142:0-1.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
     }
   ]
 }

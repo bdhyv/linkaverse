@@ -16,5 +16,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run repository gatekeeper and conformance suite
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python gatekeeper and conformance suite
         run: python3 tools/validate_repo.py
+
+      - name: Run TypeScript conformance suite
+        run: node --test packages/ts/tests/conformance.test.ts

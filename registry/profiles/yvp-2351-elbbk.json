@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2351-elbbk",
+  "abbreviation": "ELBBK",
+  "name": "Elberfelder Translation (Version of bibelkommentare.de)",
+  "language": "de",
+  "externalIds": {
+    "youversion": 2351
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "NUM": {
+      "25": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:17e9a5ff438db36bece4ab60c68e68dc93b54cf7f43cc3975d2a860b562c7516"
+}

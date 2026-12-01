@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2200-deutkw",
+  "abbreviation": "deutkw",
+  "name": "The Holy Bible in German, translation by Kautzsch und Weizsäcker 1906",
+  "language": "de",
+  "externalIds": {
+    "youversion": 2200
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "12": 40
+    },
+    "1CO": {
+      "14": 39
+    },
+    "2CH": {
+      "21": 19
+    },
+    "DEU": {
+      "5": 30
+    },
+    "EXO": {
+      "5": 22
+    },
+    "ISA": {
+      "31": 8,
+      "38": 21
+    },
+    "JHN": {
+      "10": 41,
+      "15": 25
+    },
+    "JON": {
+      "1": 15
+    },
+    "MAT": {
+      "14": 35
+    },
+    "NEH": {
+      "7": 73
+    },
+    "NUM": {
+      "25": 18
+    },
+    "PSA": {
+      "2": 13,
+      "54": 8,
+      "64": 12,
+      "127": 6
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e2ba9b82116d675676e558af00f9de2ae8d0f2753f14c1ee8b555dcd8367059f"
+}
