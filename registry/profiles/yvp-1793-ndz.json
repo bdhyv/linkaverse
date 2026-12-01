@@ -23,7 +23,15 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:18-19",
+    "LUK 17:15-16",
+    "MAT 23:35-36",
+    "MAT 23:6-7",
+    "MRK 7:25-26",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

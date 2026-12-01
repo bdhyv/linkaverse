@@ -37,7 +37,16 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "ACT 24:2-3",
+    "ACT 8:1-2",
+    "ACT 8:27-28",
+    "MRK 15:3-4",
+    "MRK 15:42-43",
+    "MRK 7:11-12",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "MRK 9:49-50"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:43e858f01d2a3f4ae53466cb05303ed1bc080dcd16981207e73ed5fb8bf8b2fe"

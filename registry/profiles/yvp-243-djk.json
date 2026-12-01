@@ -17,7 +17,17 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:24-25",
+    "LUK 23:50-52",
+    "MRK 11:22-23",
+    "MRK 15:38-39",
+    "MRK 7:12-13",
+    "MRK 9:12-13",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "MRK 9:49-50"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:10b87123f0b4bf1c38f675bd435e64c8f5267165d3c142ad8416ab8f6ba3d891"
 }

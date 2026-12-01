@@ -20,7 +20,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 7:11-12",
+    "MRK 7:21-22"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

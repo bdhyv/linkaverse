@@ -309,7 +309,15 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18",
+    "ACT 15:20-21",
+    "ACT 24:2-3",
+    "ACT 24:6-7",
+    "ACT 28:28-29",
+    "MAT 17:20-21",
+    "MAT 18:10-11"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:971d5c6a8d8b636a4c6eb73e4e13b7fd37be39b9bbc44c2a5eda204ac37ede55"
 }

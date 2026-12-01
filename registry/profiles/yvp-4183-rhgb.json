@@ -24,7 +24,10 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:33-34",
+    "ACT 24:6-7"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:6ff0b372cd3cbc850a0f5db7448b00145ff90d8d6e1d4d906eac5b0961ffa247"
 }

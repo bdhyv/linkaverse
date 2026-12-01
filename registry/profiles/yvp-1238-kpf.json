@@ -29,7 +29,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:27-28",
+    "JHN 5:3-4",
+    "LUK 17:20-21",
+    "MRK 15:29-30",
+    "ROM 16:25-26"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:3289cd44b8c3793d3ddf51d584f46721766dc3319bb706b77c0aca809c1aaa57"
 }

@@ -15,8 +15,26 @@
     ]
   },
   "maxVerseOverrides": {},
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "MRK 15:27-28",
+    "MRK 15:42-43",
+    "MRK 15:9-10",
+    "MRK 7:1-4",
+    "MRK 7:15-16",
+    "MRK 7:18-19",
+    "MRK 7:25-26",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:76de2a5d34ba62001d30c23ca0c445402a805f585896da2687fbe93b6c78b317"
 }

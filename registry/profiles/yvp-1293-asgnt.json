@@ -17,7 +17,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:2a9d818a82877cbcaa3193fdc5692803eaf52e0f0eccd09ed00f4d7e21e9bd07"
 }

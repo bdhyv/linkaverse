@@ -93,7 +93,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "JHN 5:39-40"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:d35aca3294df6dd34d0b48980b80b8d39eed8feac08ef64f08a987010780f52b"
 }

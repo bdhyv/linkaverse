@@ -54,7 +54,12 @@
   },
   "omissions": [],
   "bridges": [
-    "REV 12:17-18"
+    "ACT 15:33-34",
+    "ACT 24:6-7",
+    "ACT 28:28-29",
+    "JHN 5:3-4",
+    "REV 12:17-18",
+    "ROM 16:23-24"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:11db81e5f1c3f7c07c60c73323ca88756d440d270aa323f15074e7341b4de5f3"

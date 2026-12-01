@@ -23,7 +23,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 7:25-26"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

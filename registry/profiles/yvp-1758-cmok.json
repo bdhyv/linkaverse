@@ -59,7 +59,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:28-29",
+    "ACT 8:1-2"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

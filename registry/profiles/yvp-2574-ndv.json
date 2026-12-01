@@ -61,7 +61,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "LUK 23:44-45",
+    "LUK 23:50-51",
+    "MRK 7:21-22",
+    "MRK 7:8-9"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:0f285fd82ebc1f1efc7f0a5ac140c65db65d7ed927eb93df441bdcc8cb704628"
 }

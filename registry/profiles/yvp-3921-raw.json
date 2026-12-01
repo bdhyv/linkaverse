@@ -24,7 +24,9 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 7:21-22"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:a62fb4719c2c6a8a447f26c262dd2bab4ec99a948d8255d50a35f740bacfdd08"
 }

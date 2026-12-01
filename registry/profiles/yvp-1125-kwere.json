@@ -72,9 +72,32 @@
       "13": 13
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "MRK 15:28",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 15:27-29",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [
-    "2CO 13:13-14"
+    "2CO 13:13-14",
+    "LUK 23:50-51"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:36c4343da3c0fe887bb385089e5f6394b61f26aaa118b01621ccfed82f81d0da"

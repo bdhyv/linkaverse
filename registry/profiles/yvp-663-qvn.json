@@ -18,7 +18,16 @@
   },
   "omissions": [],
   "bridges": [
-    "REV 12:17-18"
+    "ACT 15:34-35",
+    "ACT 28:28-29",
+    "MAT 17:20-21",
+    "MAT 18:10-11",
+    "MRK 15:28-29",
+    "MRK 7:15-16",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "REV 12:17-18",
+    "ROM 16:23-24"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:a14c2d0ca3247eabb4e5c064d916e21d3a606db29bc73ddd0ea970b67582559d"

@@ -51,7 +51,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:16-17",
+    "ACT 15:20-21",
+    "ACT 8:15-16"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:2ab34aca515670a3dd95fdc4c7aeffe3a21d0c9abd736ac695eb18140f1adc96"
 }

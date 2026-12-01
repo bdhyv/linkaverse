@@ -1141,7 +1141,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:50-51",
+    "MRK 9:12-13",
+    "MRK 9:30-31"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:20b8241fb7b8d97d426396aaf841c36a5d2478b8c58779f306485bd3286a83b7"
 }

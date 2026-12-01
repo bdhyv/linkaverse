@@ -17,7 +17,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:2-3",
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

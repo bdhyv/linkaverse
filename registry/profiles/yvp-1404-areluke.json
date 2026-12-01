@@ -15,7 +15,15 @@
     ]
   },
   "maxVerseOverrides": {},
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "LUK 23:17",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "LUK 23:16-18",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:ccff3c656e8da797ea6d4166bb75775879570bbd4d3895cc9f0b844dd582e611"

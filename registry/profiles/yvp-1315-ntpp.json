@@ -157,8 +157,18 @@
       "149": 0
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "ACT 8:37",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 8:36-38",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "ACT 8:27-28"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:373e52fdc49631ee6e83a96281dbba06c8a22ac4f1281627f2dc8a71f761a593"
 }

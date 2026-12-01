@@ -17,7 +17,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 7:15-16",
+    "MRK 9:12-13",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

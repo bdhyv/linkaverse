@@ -36,8 +36,46 @@
     ]
   },
   "maxVerseOverrides": {},
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "ACT 15:34",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 15:33-35",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "LUK 17:36",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "LUK 17:35-37",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "LUK 23:17",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "LUK 23:16-18",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "ACT 24:6-7",
+    "ACT 28:28-29",
+    "ACT 8:27-28",
+    "ACT 8:37-38",
+    "JHN 5:3-4",
+    "LUK 23:50-51",
+    "MAT 17:20-21",
+    "MAT 18:10-11",
+    "MAT 23:14-15",
+    "MRK 11:25-26",
+    "MRK 15:27-28",
+    "MRK 15:42-43",
+    "MRK 7:15-16",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:84d6a55001a104c590a3153495ddfb9717d01f0f8183aa6ac5cff7070ad0b9f9"
 }

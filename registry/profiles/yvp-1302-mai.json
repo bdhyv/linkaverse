@@ -19,8 +19,21 @@
       "11": 53
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "LUK 23:44-45",
+    "LUK 23:50-51",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:75264d9c73a956cfef97ae02171be04db4ea9ac4f9e0b57ba9ec506535126c03"
 }

@@ -29,7 +29,14 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18",
+    "ACT 15:2-3",
+    "ACT 24:2-3",
+    "JHN 5:28-29",
+    "LUK 23:16-17",
+    "MRK 7:11-12"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:4b11f112180e382791447e1755bbc41c86ff005b5afbc20d2c1143cda5b39d42"
 }

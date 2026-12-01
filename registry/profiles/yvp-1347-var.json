@@ -17,7 +17,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MAT 17:20-21"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

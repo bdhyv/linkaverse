@@ -216,7 +216,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 17:8-9",
+    "MAT 23:13-14",
+    "MRK 11:25-26"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

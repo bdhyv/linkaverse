@@ -42,7 +42,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 17:35-36",
+    "LUK 23:16-17",
+    "LUK 23:44-45"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:733e4fced79cc4e5856c41470490dfa11a79a786aee29464f8b9e4aa6d8eb11b"
 }

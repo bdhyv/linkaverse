@@ -20,7 +20,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "JHN 5:22-23",
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:ee301c81aa74e15add68e36406644b1b3fea2c5eabead7dbf3be7501d643c586"
 }

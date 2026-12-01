@@ -19,8 +19,46 @@
       "16": 22
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 15:28",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 15:27-29",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 7:16",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 7:15-17",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "MRK 15:42-43"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:0d7892f8628de8be1402fef9fa2638279866a7312626a082d40e72d93884331b"
 }

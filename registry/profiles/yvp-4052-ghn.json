@@ -12,8 +12,81 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {},
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "ACT 15:34",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 15:33-35",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 24:7",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 24:6-8",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 28:29",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 28:28-30",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 8:37",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 8:36-38",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "JHN 5:4",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "JHN 5:3-5",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 15:28",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 15:27-29",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ROM 16:24",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ROM 16:23-25",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "LUK 23:16-17"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

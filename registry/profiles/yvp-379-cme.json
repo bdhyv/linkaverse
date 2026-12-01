@@ -24,7 +24,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "JHN 5:3-4",
+    "MRK 7:36-37",
+    "MRK 9:30-31"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

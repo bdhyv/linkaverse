@@ -99,13 +99,14 @@
       </div>
 
       <div class="presets">
+        <button class="btn" data-ref="REV 12:17" data-src="esv-2016" data-dst="yvp-111-niv11">ESV Rev 12:17 &rarr; NIV11</button>
+        <button class="btn" data-ref="2CO 13:13" data-src="nrsv-1989" data-dst="kjv-1769">NRSV 2 Cor 13:13 &rarr; KJV</button>
+        <button class="btn" data-ref="1KI 4:21" data-src="yvp-1111-skb" data-dst="org">Swedish SKB 1 Kgs 4:21 &rarr; Hebrew</button>
+        <button class="btn" data-ref="ROM 16:25" data-src="syno-1876" data-dst="yvp-385-cars">Synodal Rom 16:25 &rarr; CARs</button>
         <button class="btn" data-ref="MRK 9:44" data-src="yvp-93-lsg" data-dst="yvp-111-niv11">LSG Mark 9:44 &rarr; NIV11</button>
-        <button class="btn" data-ref="MAT 18:11" data-src="kjv-1769" data-dst="niv-2011">KJV Matt 18:11 &rarr; NIV</button>
-        <button class="btn" data-ref="REV 13:1" data-src="yvp-111-niv11" data-dst="org">NIV11 Rev 13:1 &rarr; Hebrew/Greek</button>
-        <button class="btn" data-ref="PSA 23:1-6" data-src="yvp-111-niv11" data-dst="yvp-143-nrt">NIV11 Ps 23:1-6 &rarr; Russian NRT</button>
         <button class="btn" data-ref="MAL 3:18-4:6" data-src="eng" data-dst="org">English Mal 3:18-4:6 &rarr; Hebrew</button>
         <button class="btn" data-ref="TOB 1:1" data-src="vul" data-dst="niv-2011">Vulgate Tobit 1:1 &rarr; NIV</button>
-        <button class="btn" data-ref="PSA 51:3" data-src="yvp-93-lsg" data-dst="yvp-111-niv11">LSG Ps 51:3 &rarr; NIV11</button>
+        <button class="btn" id="swap-btn" title="Swap source and target">&harr; Swap source/target</button>
       </div>
     </section>
 
@@ -113,7 +114,7 @@
 
     <section class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0; font-size:1.1rem;">Profile registry explorer</h2>
+        <h2 style="margin:0; font-size:1.1rem;">Profile registry explorer <span style="font-weight:400; color:var(--muted); font-size:0.84rem;">(click any row to set as target)</span></h2>
         <input id="filter" placeholder="Filter by ID, abbr, language, base scheme..." style="max-width:320px;" />
       </div>
       <div style="overflow-x:auto; max-height:420px; overflow-y:auto;">
@@ -126,6 +127,7 @@
               <th>Base</th>
               <th>Overrides</th>
               <th>Omissions</th>
+              <th>Bridges</th>
               <th>Verified Rules</th>
             </tr>
           </thead>
@@ -144,10 +146,16 @@
 
     const schemeIds = Object.keys(bundle.schemes).sort();
     const profileIds = Object.keys(bundle.profiles).sort();
+    const totalRules = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].mo || []).length, 0);
+    const totalOmissions = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].om || []).length, 0);
+    const totalBridges = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].br || []).length, 0);
 
     document.getElementById("stats").innerHTML = `
       <span class="pill"><b>${schemeIds.length}</b> standard schemes</span>
-      <span class="pill"><b>${profileIds.length}</b> Bible profiles</span>
+      <span class="pill"><b>${profileIds.length.toLocaleString()}</b> Bible profiles</span>
+      <span class="pill"><b>${totalRules.toLocaleString()}</b> verified rules</span>
+      <span class="pill"><b>${totalOmissions.toLocaleString()}</b> omissions</span>
+      <span class="pill"><b>${totalBridges.toLocaleString()}</b> bridges</span>
       <span class="pill"><b>0</b> bytes of Scripture text</span>
     `;
 
@@ -232,7 +240,7 @@
     srcSelect.addEventListener("change", renderResolution);
     dstSelect.addEventListener("change", renderResolution);
 
-    for (const btn of document.querySelectorAll(".presets .btn")) {
+    for (const btn of document.querySelectorAll(".presets .btn[data-ref]")) {
       btn.addEventListener("click", () => {
         refInput.value = btn.dataset.ref;
         srcSelect.value = btn.dataset.src;
@@ -240,6 +248,12 @@
         renderResolution();
       });
     }
+    document.getElementById("swap-btn")?.addEventListener("click", () => {
+      const tmp = srcSelect.value;
+      srcSelect.value = dstSelect.value;
+      dstSelect.value = tmp;
+      renderResolution();
+    });
 
     const tbody = document.getElementById("profiles-body");
     const filterInput = document.getElementById("filter");
@@ -250,19 +264,27 @@
         .filter((p) => !q || `${p.id} ${p.abbr} ${p.name} ${p.lang} ${p.base}`.toLowerCase().includes(q))
         .map((p) => {
           const ovCount = Object.values(p.mvo || {}).reduce((acc, m) => acc + Object.keys(m).length, 0);
-          return `<tr>
+          return `<tr data-pid="${p.id}" style="cursor:pointer;">
             <td><code>${p.id}</code></td>
             <td>${p.abbr}</td>
             <td>${p.lang}</td>
             <td><code>${p.base}</code></td>
             <td>${ovCount}</td>
             <td>${(p.om || []).length}</td>
+            <td>${(p.br || []).length}</td>
             <td>${(p.mo || []).length}</td>
           </tr>`;
         })
         .join("");
       tbody.innerHTML = rows;
     }
+    tbody.addEventListener("click", (ev) => {
+      const row = ev.target.closest("tr[data-pid]");
+      if (!row) return;
+      dstSelect.value = row.dataset.pid;
+      renderResolution();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     filterInput.addEventListener("input", renderTable);
 
     renderResolution();

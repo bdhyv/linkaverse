@@ -20,7 +20,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:50-51",
+    "ROM 16:25-26"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

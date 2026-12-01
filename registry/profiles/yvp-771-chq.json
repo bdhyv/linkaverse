@@ -30,7 +30,11 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "ACT 8:1-2",
+    "ACT 8:18-19",
+    "MRK 11:31-32",
+    "MRK 9:30-31"
   ],
   "mappingOverrides": [
     {

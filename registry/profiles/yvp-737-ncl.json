@@ -20,7 +20,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:26-27",
+    "MRK 11:4-5"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

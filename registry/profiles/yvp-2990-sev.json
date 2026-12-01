@@ -52,7 +52,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:50-51",
+    "MRK 15:42-43",
+    "MRK 9:17-18"
+  ],
   "mappingOverrides": [
     {
       "source": "NUM 26:1a",

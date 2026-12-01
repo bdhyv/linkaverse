@@ -19,8 +19,25 @@
       "2": 16
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "ACT 24:7",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 24:6-8",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "JHN 5:4",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "JHN 5:3-5",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:fa0c4e3a74bfa9d83c996583a8c42fea17f8f1e85b02474c41ccb2973acbd8bb"
 }

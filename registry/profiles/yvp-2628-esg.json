@@ -20,7 +20,22 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 11:22-23",
+    "MRK 11:31-32",
+    "MRK 11:9-10",
+    "MRK 15:29-30",
+    "MRK 15:9-10",
+    "MRK 7:11-12",
+    "MRK 7:15-16",
+    "MRK 7:25-26",
+    "MRK 9:21-22",
+    "MRK 9:30-31",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "MRK 9:47-48",
+    "MRK 9:5-6"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:e49359cd221cd7aa3aeb2c450b18fb94345f6f90a2719a9b959fe66bf2fba24e"
 }

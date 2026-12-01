@@ -16,8 +16,26 @@
       "6": 19
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "MAT 17:21",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 17:20-22",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MAT 18:11",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 18:10-12",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "ACT 8:1-2",
+    "MRK 11:22-23"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:2a9d818a82877cbcaa3193fdc5692803eaf52e0f0eccd09ed00f4d7e21e9bd07"
 }

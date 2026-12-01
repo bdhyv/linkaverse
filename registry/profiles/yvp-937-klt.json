@@ -23,7 +23,27 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:33-34",
+    "ACT 24:6-8",
+    "ACT 28:28-29",
+    "ACT 28:5-6",
+    "ACT 8:1-2",
+    "ACT 8:15-16",
+    "ACT 8:36-37",
+    "LUK 17:35-36",
+    "LUK 23:16-17",
+    "LUK 23:44-45",
+    "LUK 23:50-51",
+    "MRK 11:25-26",
+    "MRK 11:27-28",
+    "MRK 15:27-28",
+    "MRK 7:15-16",
+    "MRK 9:30-31",
+    "MRK 9:39-40",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:ae9449a0a44f0554af9b0e24639b66e4fc11098baa8126aeec6507967f6b06c9"
 }

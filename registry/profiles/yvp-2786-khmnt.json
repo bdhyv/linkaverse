@@ -16,8 +16,18 @@
       "13": 13
     }
   },
-  "omissions": [],
-  "bridges": [],
+  "omissions": [
+    {
+      "ref": "MAT 17:21",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 17:20-22",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
+  "bridges": [
+    "ACT 15:25-26"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

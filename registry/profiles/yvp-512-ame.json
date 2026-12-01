@@ -48,7 +48,15 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "ACT 8:18-19",
+    "LUK 23:17-19",
+    "LUK 23:44-45",
+    "MAT 18:8-9",
+    "MRK 15:40-41",
+    "MRK 9:43-48"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

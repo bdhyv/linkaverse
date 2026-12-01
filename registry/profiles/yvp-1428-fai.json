@@ -20,7 +20,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 11:25-26",
+    "ROM 16:25-26"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

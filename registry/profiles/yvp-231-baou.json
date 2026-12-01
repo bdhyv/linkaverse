@@ -17,7 +17,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MAT 17:20-21"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:5df1c7e8e5d2578f502d191e21a89ac16eac5c0aae54d979de83764989186694"
 }

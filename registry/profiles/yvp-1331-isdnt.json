@@ -57,7 +57,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 28:10-11",
+    "ACT 8:1-2",
+    "ACT 8:10-11",
+    "ACT 8:27-28",
+    "MRK 15:42-43"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:9122579b9bf578897ccaa1e5c3132150919dd390b074759f0d41115e4c79ce52"
 }

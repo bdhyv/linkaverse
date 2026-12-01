@@ -13,7 +13,25 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18",
+    "ACT 15:33-34",
+    "ACT 24:6-8",
+    "ACT 28:28-29",
+    "ACT 8:36-37",
+    "JHN 5:3-4",
+    "LUK 17:35-36",
+    "LUK 23:16-17",
+    "MAT 17:20-21",
+    "MAT 18:10-11",
+    "MAT 23:13-14",
+    "MRK 11:25-26",
+    "MRK 15:27-28",
+    "MRK 15:42-43",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "ROM 16:23-24"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

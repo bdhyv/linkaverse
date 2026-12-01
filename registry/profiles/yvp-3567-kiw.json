@@ -16,7 +16,12 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 17:35-36",
+    "LUK 23:17-18",
+    "LUK 23:44-45",
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:ccff3c656e8da797ea6d4166bb75775879570bbd4d3895cc9f0b844dd582e611"
 }

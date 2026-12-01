@@ -27,7 +27,14 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:50-51",
+    "MRK 15:24-25",
+    "MRK 15:42-43",
+    "MRK 15:9-10",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

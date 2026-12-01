@@ -17,7 +17,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:6-7"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:fb8ad8c64bfe95019ed59b372bc0e50471bb40f0bd8997e32d122b70da917edd"
 }

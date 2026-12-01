@@ -23,7 +23,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:16-17",
+    "LUK 23:50-51",
+    "MRK 15:9-10"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:0a45d85b340746fa0e1d48170102618574553be32a7621872ae15d9ffff9d693"
 }

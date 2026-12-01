@@ -22,7 +22,15 @@
     ]
   },
   "maxVerseOverrides": {},
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "MAT 17:21",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 17:20-22",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:699ebe6ac51c346d8d6fa0bbb74c52d3749a6c5347b6f5291f3019dd0cea4828"

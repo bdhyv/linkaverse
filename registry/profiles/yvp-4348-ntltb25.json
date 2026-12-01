@@ -21,7 +21,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:27-28"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:627602c29544aa356fc60c7a320b25ba535d9a08037647ff2387aa7374fc6d56"
 }

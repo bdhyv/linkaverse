@@ -43,7 +43,11 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "JHN 5:3-4",
+    "LUK 23:16-17",
+    "ROM 16:23-24"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:9b54c2aa0294fb5a27383f41581e9a92175db065b9f3b2ea7da198c5fd10149a"
 }

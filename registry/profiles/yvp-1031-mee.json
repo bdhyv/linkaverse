@@ -23,7 +23,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:33-34",
+    "ACT 24:6-7",
+    "ACT 28:28-29",
+    "ACT 8:37-38"
+  ],
   "mappingOverrides": [
     {
       "source": "3JN 1:14",

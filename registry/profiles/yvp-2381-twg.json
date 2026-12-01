@@ -20,7 +20,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:38664b548a48d87e5dd0c8d110815394f75dcc7b367aea1e61bcedd6061babad"
 }

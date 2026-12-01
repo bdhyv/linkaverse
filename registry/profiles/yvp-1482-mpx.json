@@ -116,9 +116,28 @@
       "7": 24
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "ACT 15:33-34",
+    "JHN 5:3-4",
+    "LUK 23:50-51",
+    "MRK 7:11-12"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:76e3d19c68d976b98b510ab183739ec8ccfff13e9a704668e889adaaebd72e20"

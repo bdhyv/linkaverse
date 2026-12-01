@@ -42,7 +42,18 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "ACT 15:33-34",
+    "ACT 8:1-2",
+    "JHN 5:42-44",
+    "MAT 23:30-31",
+    "MRK 11:29-30",
+    "MRK 7:11-12",
+    "MRK 7:18-19",
+    "MRK 9:12-13",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "ROM 16:23-24"
   ],
   "mappingOverrides": [],
   "fingerprint": "sha256:781811ece842d354d5813a0dbed21f140dac8820e6db73da56291623df306db8"

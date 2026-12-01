@@ -28,7 +28,10 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:419975e93b1d7a5bf115a9abba38d4b4bbf0d7a09b95b279e71aff36ef20c052"
 }

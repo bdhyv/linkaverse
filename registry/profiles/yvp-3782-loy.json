@@ -20,7 +20,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "JHN 5:22-23",
+    "LUK 23:50-51",
+    "MRK 9:5-6"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:ce212e25cd9687fa890b9945c588537fd969fb426576cd569173d1b7cc2b8003"
 }

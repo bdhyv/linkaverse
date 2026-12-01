@@ -20,7 +20,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18",
+    "ACT 24:6-7",
+    "JHN 5:3-4"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:7e5e7a860627d123c972c295e6b1e9b13fc36af06c80698719f53aef345253a4"
 }

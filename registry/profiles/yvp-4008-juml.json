@@ -23,7 +23,9 @@
   },
   "maxVerseOverrides": {},
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:27-28"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:41b679f05fb5ca6fa3628a0074f1bf39426707363723bfc87352203f30dd1621"
 }

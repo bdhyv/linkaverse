@@ -28,7 +28,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ROM 16:8-9"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

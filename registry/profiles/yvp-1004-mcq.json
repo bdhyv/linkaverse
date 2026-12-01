@@ -23,7 +23,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MRK 11:12-13"
+  ],
   "mappingOverrides": [
     {
       "source": "3JN 1:14",

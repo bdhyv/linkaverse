@@ -34,7 +34,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "ACT 8:15-16"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

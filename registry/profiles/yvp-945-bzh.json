@@ -23,7 +23,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18"
+  ],
   "mappingOverrides": [
     {
       "source": "3JN 1:14",

@@ -23,7 +23,20 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "JHN 5:3-4",
+    "LUK 17:35-36",
+    "LUK 23:16-17",
+    "LUK 23:28-30",
+    "LUK 23:50-51",
+    "MRK 11:25-26",
+    "MRK 15:27-28",
+    "MRK 15:9-10",
+    "MRK 7:15-16",
+    "MRK 7:21-22",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:1910f7b74c66bce7d726ec2c66b1ff9c53b87608cdee25e4f27dd349b0972ee5"
 }

@@ -53,7 +53,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:27-28",
+    "MRK 15:42-43"
+  ],
   "mappingOverrides": [
     {
       "source": "3JN 1:14",

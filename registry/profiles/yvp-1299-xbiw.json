@@ -29,7 +29,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "MAT 17:20-21",
+    "MAT 18:10-11",
+    "MAT 18:6-7",
+    "MAT 23:13-14",
+    "MAT 23:29-32"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:c8268a34f2b0923e089f82378dd165811d36b93e165086044eac0fa1f69e1a58"
 }

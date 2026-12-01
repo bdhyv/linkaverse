@@ -39,7 +39,20 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:18-19",
+    "ACT 28:28-29",
+    "JHN 5:3-4",
+    "LUK 23:16-17",
+    "LUK 23:50-51",
+    "MAT 18:10-11",
+    "MAT 23:16-17",
+    "MAT 23:18-19",
+    "MRK 9:43-44",
+    "MRK 9:45-46",
+    "MRK 9:5-6",
+    "ROM 16:23-24"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:dd0522ebf507a116a3c2c27406cbef1330f2267f8ca0624b9e10ff5bf8a64f9f"
 }

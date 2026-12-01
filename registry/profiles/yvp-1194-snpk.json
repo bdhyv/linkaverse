@@ -26,7 +26,15 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:15-16",
+    "ACT 8:22-23",
+    "MRK 9:30-31",
+    "MRK 9:47-48",
+    "MRK 9:5-6",
+    "ROM 16:1-2",
+    "ROM 16:23-24"
+  ],
   "mappingOverrides": [
     {
       "source": "2CO 13:12",

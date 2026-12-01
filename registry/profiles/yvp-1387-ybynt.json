@@ -23,7 +23,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "ACT 8:15-16",
+    "MRK 15:9-10",
+    "MRK 7:18-19",
+    "MRK 9:30-31"
+  ],
   "mappingOverrides": [
     {
       "source": "3JN 1:14",

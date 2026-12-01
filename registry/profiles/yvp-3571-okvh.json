@@ -44,9 +44,61 @@
       "8": 38
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "ACT 15:34",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 15:33-35",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 8:37",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 8:36-38",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MAT 17:21",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 17:20-22",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MAT 18:11",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 18:10-12",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MAT 23:14",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MAT 23:13-15",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ROM 16:24",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ROM 16:23-25",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "LUK 23:50-51",
+    "MRK 11:15-16",
+    "MRK 11:26-28",
+    "MRK 15:24-25",
+    "MRK 15:29-30",
+    "MRK 15:7-10",
+    "MRK 7:12-13",
+    "MRK 9:12-13",
+    "ROM 16:1-2"
   ],
   "mappingOverrides": [
     {

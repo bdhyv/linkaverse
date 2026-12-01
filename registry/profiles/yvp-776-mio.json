@@ -26,7 +26,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:1-2",
+    "LUK 23:50-51"
+  ],
   "mappingOverrides": [
     {
       "source": "REV 13:1",

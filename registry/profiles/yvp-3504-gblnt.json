@@ -18,7 +18,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 24:18-19",
+    "MRK 7:11-12"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:1ad5df2f138c669f93b82bf55a3470bda2f90fa298d3d67b0237bd44be3b0a94"
 }

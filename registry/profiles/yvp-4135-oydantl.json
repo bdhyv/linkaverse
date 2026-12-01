@@ -20,7 +20,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:17-18",
+    "LUK 23:44-45",
+    "LUK 23:50-51",
+    "MRK 15:42-43"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:e8b09647c308d9ef69ad43086b9324bffee0b4554748ae04f309b198683cbd1e"
 }

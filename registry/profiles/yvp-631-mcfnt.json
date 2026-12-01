@@ -27,7 +27,15 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 15:34-35",
+    "ACT 8:15-16",
+    "JHN 5:34-35",
+    "LUK 23:50-51",
+    "MAT 17:20-21",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:13d52d0ab45ffe14e1ee3ec32e6f7e427c9e0717da9854f0704cf13d79a69470"
 }
