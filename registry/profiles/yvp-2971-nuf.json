@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2971-nuf",
+  "abbreviation": "nuf",
+  "name": "Nusu",
+  "language": "nuf",
+  "externalIds": {
+    "youversion": 2971
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "4": 36
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:38072c683c36a4f7997eb2bcf0a7edc76e0a15b92e91d132ad3e1aa13fe50a45"
+}

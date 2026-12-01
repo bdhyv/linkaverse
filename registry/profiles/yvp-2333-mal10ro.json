@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2333-mal10ro",
+  "abbreviation": "MAL10RO",
+  "name": "Malayalam Sathyavedapusthakam 1910 Edition (Revised Orthography)",
+  "language": "ml",
+  "externalIds": {
+    "youversion": 2333
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "30": 30
+    },
+    "1TI": {
+      "6": 22
+    },
+    "2SA": {
+      "17": 28
+    },
+    "ACT": {
+      "15": 40,
+      "28": 30
+    },
+    "DEU": {
+      "12": 31,
+      "13": 19,
+      "28": 69,
+      "29": 28
+    },
+    "EXO": {
+      "7": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "16": 26
+    },
+    "SNG": {
+      "6": 12,
+      "7": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b5721822475c476c299d13c4905b222d15052f8a3548a92d2bb2ee8d8bb5fdcd"
+}

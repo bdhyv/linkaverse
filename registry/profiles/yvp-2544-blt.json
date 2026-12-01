@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2544-blt",
+  "abbreviation": "blt",
+  "name": "Tai Dam",
+  "language": "blt",
+  "externalIds": {
+    "youversion": 2544
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "EXO",
+      "RUT",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:94fd62b4e47cb91b9b85b91d8bf4f79fa5a2d36d7bcbf454dee8f40cd8df5f0c"
+}

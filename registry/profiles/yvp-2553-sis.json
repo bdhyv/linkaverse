@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2553-sis",
+  "abbreviation": "SIS",
+  "name": "Sisaala Bible",
+  "language": "sil",
+  "externalIds": {
+    "youversion": 2553
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "JOL": {
+      "3": 20
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:daa1883bcd7472305a84dfa445bc3f9857cb67d6601dc18d1478abadfe7f2400"
+}

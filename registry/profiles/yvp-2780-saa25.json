@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2780-saa25",
+  "abbreviation": "Saa25",
+  "name": "Desiya Bible",
+  "language": "dso",
+  "externalIds": {
+    "youversion": 2780
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "GEN",
+      "EXO",
+      "EZR",
+      "NEH",
+      "PRO",
+      "ECC",
+      "ISA",
+      "DAN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5fb13112e7851e304140d7dd38869636e03207828876bfd0b330e93690fc3378"
+}

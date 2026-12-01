@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2244-ntr",
+  "abbreviation": "NTR",
+  "name": "New Testament",
+  "language": "rol",
+  "externalIds": {
+    "youversion": 2244
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ea338709ce3c3ee9410f0a56999c7405c2bf8775e78d4dcbbf236b1fc87fd32b"
+}

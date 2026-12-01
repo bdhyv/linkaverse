@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2639-ptu",
+  "abbreviation": "ptu",
+  "name": "Bambam",
+  "language": "ptu",
+  "externalIds": {
+    "youversion": 2639
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JOS",
+      "JDG",
+      "RUT",
+      "PSA",
+      "PRO",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {
+    "EXO": {
+      "5": 24,
+      "6": 29,
+      "7": 25,
+      "8": 32,
+      "21": 36,
+      "22": 31
+    },
+    "GEN": {
+      "15": 19,
+      "31": 55,
+      "32": 32,
+      "35": 28,
+      "36": 40
+    },
+    "JON": {
+      "1": 17,
+      "2": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0a58adfa4e8b66f27dc4c6b00c7fbe7561bbcb87e82d1899e324a88a9633b2ae"
+}

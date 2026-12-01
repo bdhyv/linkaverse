@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2428-ayhhat",
+  "abbreviation": "ayhHAT",
+  "name": "Hadrami Arabic Translation (Yemen)",
+  "language": "ayh",
+  "externalIds": {
+    "youversion": 2428
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "19": 30
+    },
+    "RUT": {
+      "4": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:67e2fc907641620a8f4fc372b3f9b22e5e6735213642e401b54efe635a55b892"
+}

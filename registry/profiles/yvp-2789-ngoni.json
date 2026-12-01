@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2789-ngoni",
+  "abbreviation": "Ngoni",
+  "name": "Ngoni Old Testament",
+  "language": "xnj",
+  "externalIds": {
+    "youversion": 2789
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8168c8652cebc4b28ffc32f392714181bcfed1b1685c73a996077ad3fce5c4f2"
+}

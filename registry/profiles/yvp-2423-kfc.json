@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2423-kfc",
+  "abbreviation": "kfc",
+  "name": "Good News in Konda Language 2006 Edition",
+  "language": "kfc",
+  "externalIds": {
+    "youversion": 2423
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1PE": {
+      "1": 24
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "23": 34
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53,
+      "24": 52
+    },
+    "MAT": {
+      "9": 37
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6ca30144c421b6eb0258a2ecbddafab791bbe8af7055a90a3c4cc4057ebf9d14"
+}

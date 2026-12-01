@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2075-ncq",
+  "abbreviation": "ncq",
+  "name": "Katang Language New Testament",
+  "language": "ncq",
+  "externalIds": {
+    "youversion": 2075
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PRO",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "4": 36,
+      "20": 37
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:13aeb0641dae2c8c5a6270a26b9c351e46e82197f0214a611d833a8f38fbbb8f"
+}

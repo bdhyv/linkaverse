@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2355-flr",
+  "abbreviation": "flr",
+  "name": "Fuliiru Bible",
+  "language": "flr",
+  "externalIds": {
+    "youversion": 2355
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2SA": {
+      "17": 28
+    },
+    "ACT": {
+      "19": 41
+    },
+    "GEN": {
+      "20": 17,
+      "35": 28
+    },
+    "ISA": {
+      "38": 21
+    },
+    "JER": {
+      "44": 29
+    },
+    "NUM": {
+      "25": 18
+    },
+    "PSA": {
+      "12": 8
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:85fb4fe315849f1af43e31fdcb2b703d5de8dcc0567f7dde15cd3b0f9430b7f7"
+}

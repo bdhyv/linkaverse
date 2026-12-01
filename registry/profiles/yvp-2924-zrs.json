@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2924-zrs",
+  "abbreviation": "zrs",
+  "name": "Mairasi New Testament",
+  "language": "zrs",
+  "externalIds": {
+    "youversion": 2924
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "1": 19,
+      "2": 20,
+      "3": 20
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5938d59407ff4e7b944fffe47d0d3df557c7c8a36494d9ecfd0b3e98727bdf41"
+}

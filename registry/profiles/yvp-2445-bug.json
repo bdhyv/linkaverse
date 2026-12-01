@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2445-bug",
+  "abbreviation": "BUG",
+  "name": "Bugun New Testament",
+  "language": "bgg",
+  "externalIds": {
+    "youversion": 2445
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:66164726e8e714a045df74917f56f5a9bdc2ec32576a9c8b4027a011afcccd30"
+}

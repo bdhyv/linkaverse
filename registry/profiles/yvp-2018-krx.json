@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2018-krx",
+  "abbreviation": "KRX",
+  "name": "New Testament and Old Testament portions in Kuloonaay",
+  "language": "krx",
+  "externalIds": {
+    "youversion": 2018
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "MAT",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "EXO": {
+      "21": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0
+    },
+    "GEN": {
+      "35": 28,
+      "36": 40
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bd45ef5aa19eea69b49dc6919c0376bc05d57ea0d9c9ae6ce4db4e2b84bdd848"
+}

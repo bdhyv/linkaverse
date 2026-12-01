@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2715-llu",
+  "abbreviation": "llu",
+  "name": "Lau New Testament",
+  "language": "llu",
+  "externalIds": {
+    "youversion": 2715
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:41eba3d7e88b220e585b288f0bd49bdce5e976f7a26ae904f994dd79b91e59b1"
+}

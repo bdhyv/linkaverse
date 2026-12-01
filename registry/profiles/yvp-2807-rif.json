@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2807-rif",
+  "abbreviation": "RIF",
+  "name": "Tarifit 2020",
+  "language": "rif",
+  "externalIds": {
+    "youversion": 2807
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "23": 34
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "10": 41
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4b11f112180e382791447e1755bbc41c86ff005b5afbc20d2c1143cda5b39d42"
+}

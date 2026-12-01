@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2751-diq",
+  "abbreviation": "diq",
+  "name": "Scripture Portions in Zazaki_Dimli",
+  "language": "zza",
+  "externalIds": {
+    "youversion": 2751
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK",
+      "PSA"
+    ]
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:733e4fced79cc4e5856c41470490dfa11a79a786aee29464f8b9e4aa6d8eb11b"
+}

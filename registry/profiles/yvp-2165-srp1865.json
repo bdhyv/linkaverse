@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2165-srp1865",
+  "abbreviation": "srp1865",
+  "name": "Serbian Bible",
+  "language": "sr",
+  "externalIds": {
+    "youversion": 2165
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1KI": {
+      "22": 54
+    },
+    "1SA": {
+      "20": 43,
+      "24": 23
+    },
+    "EZK": {
+      "20": 44,
+      "21": 37
+    },
+    "HOS": {
+      "11": 11,
+      "12": 15
+    },
+    "JOB": {
+      "39": 38,
+      "40": 28,
+      "41": 25
+    },
+    "JON": {
+      "1": 16,
+      "2": 11
+    },
+    "NUM": {
+      "13": 34,
+      "30": 17
+    },
+    "REV": {
+      "12": 17
+    },
+    "SNG": {
+      "5": 17,
+      "6": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:33c2fa6b9f09cbddc57920212d9e7e3ced822649cd3ef6c6e65ec6aed8e1a2c2"
+}
