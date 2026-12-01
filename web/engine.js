@@ -395,26 +395,28 @@ export class LinkaverseBundleEngine {
       if (prof.bridges.length > 0) {
         const bridged = [];
         const seenB = new Set();
+        const plain = [];
         for (const pt of currentPoints) {
           const matched = prof.bridges.find(
             (br) => br.book === pt.book && br.startChapter === pt.chapter && br.endChapter === pt.chapter &&
               br.startVerse <= pt.verse && pt.verse <= br.endVerse,
           );
           if (matched) {
-            observedKinds.add("merged");
-            const k = formatSpan(matched);
-            if (!seenB.has(k)) { seenB.add(k); bridged.push(matched); }
+            const key = formatSpan(matched);
+            if (!seenB.has(key)) {
+              bridged.push(...coalescePoints(plain), matched);
+              plain.length = 0;
+              seenB.add(key);
+            }
           } else {
-            bridged.push({
-              book: pt.book, startChapter: pt.chapter, startVerse: pt.verse,
-              endChapter: pt.chapter, endVerse: pt.verse, startPart: pt.part, endPart: pt.part,
-            });
+            plain.push(pt);
           }
         }
-        if (observedKinds.has("merged")) {
+        if (seenB.size > 0) {
+          bridged.push(...coalescePoints(plain));
           return {
             source: sourceId, sourceRef: normSrc, target: targetId,
-            status: "merged", targets: bridged.map(formatSpan), hops, note: notes[0],
+            status: observedKinds.has("partial") ? "partial" : "merged", targets: bridged.map(formatSpan), hops, note: notes[0],
           };
         }
       }

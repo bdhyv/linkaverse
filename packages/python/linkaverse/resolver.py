@@ -414,6 +414,8 @@ class LinkaverseEngine:
             # Bridges
             if prof.bridges:
                 bridged_spans: list[VerseSpan] = []
+                plain: list[VersePoint] = []
+                seen_bridges: set[VerseSpan] = set()
                 for pt in current_points:
                     matched_bridge = None
                     for br in prof.bridges:
@@ -425,19 +427,20 @@ class LinkaverseEngine:
                             matched_bridge = br
                             break
                     if matched_bridge is not None:
-                        observed_kinds.add("merged")
-                        if matched_bridge not in bridged_spans:
+                        if matched_bridge not in seen_bridges:
+                            bridged_spans.extend(coalesce_points(plain))
+                            plain.clear()
+                            seen_bridges.add(matched_bridge)
                             bridged_spans.append(matched_bridge)
                     else:
-                        bridged_spans.append(
-                            VerseSpan(pt.book, pt.chapter, pt.verse, pt.chapter, pt.verse, pt.part, pt.part)
-                        )
-                if "merged" in observed_kinds:
+                        plain.append(pt)
+                if seen_bridges:
+                    bridged_spans.extend(coalesce_points(plain))
                     return ResolutionResult(
                         source=source_id,
                         source_ref=norm_src,
                         target=target_id,
-                        status="merged",
+                        status="partial" if "partial" in observed_kinds else "merged",
                         targets=tuple(bridged_spans),
                         hops=tuple(hops),
                         note=notes[0] if notes else None,

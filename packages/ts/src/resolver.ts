@@ -502,6 +502,7 @@ export class LinkaverseEngine {
       if (prof.bridges.length > 0) {
         const bridgedSpans: VerseSpan[] = [];
         const seenBridges = new Set<string>();
+        const plain: VersePoint[] = [];
         for (const pt of currentPoints) {
           const matched = prof.bridges.find(
             (br) =>
@@ -512,30 +513,23 @@ export class LinkaverseEngine {
               pt.verse <= br.endVerse,
           );
           if (matched) {
-            observedKinds.add("merged");
             const key = formatSpan(matched);
             if (!seenBridges.has(key)) {
+              bridgedSpans.push(...coalescePoints(plain), matched);
+              plain.length = 0;
               seenBridges.add(key);
-              bridgedSpans.push(matched);
             }
           } else {
-            bridgedSpans.push({
-              book: pt.book,
-              startChapter: pt.chapter,
-              startVerse: pt.verse,
-              endChapter: pt.chapter,
-              endVerse: pt.verse,
-              startPart: pt.part,
-              endPart: pt.part,
-            });
+            plain.push(pt);
           }
         }
-        if (observedKinds.has("merged")) {
+        if (seenBridges.size > 0) {
+          bridgedSpans.push(...coalescePoints(plain));
           return {
             source: sourceId,
             sourceRef: normSrc,
             target: targetId,
-            status: "merged",
+            status: observedKinds.has("partial") ? "partial" : "merged",
             targets: bridgedSpans.map(formatSpan),
             hops,
             note: notes[0],
