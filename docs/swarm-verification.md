@@ -52,6 +52,16 @@ Open-licensed Bible (USFM / USX / plain verse table)
 
 ## Step 1: Deterministic pre-filter
 
+For a local edition, extract the primary book, chapter and verse markers, then pass the resulting JSON to the pre-filter. Keep one edition per input directory. The extractor writes only chapter maxima, gaps in the observed numbering, and explicit verse bridges.
+
+```bash
+mkdir -p .cache
+python3 tools/extract_structure.py /path/to/edition > .cache/structure.json
+python3 tools/swarm/prefilter.py --structure .cache/structure.json
+```
+
+The extractor reads USFM markers and USX start milestones. It ignores alternate and published verse labels and cannot infer missing verses after a chapter's final marker. [USFM and USX marker syntax](https://docs.usfm.bible/usfm/3.1.1/syntax.html)
+
 Before calling any LLM, a deterministic script inspects the target Bible's structure:
 
 - **Exact-match fast path.** If a chapter's verse count matches the candidate base scheme, has no bridged or missing verse numbers, and is not in the known divergence zone list (chapters where two traditions have the *same* verse count but shifted internal boundaries, such as certain Psalms or Exodus 20 / Deuteronomy 5), mark it `tier_0_mechanical` without LLM calls.
