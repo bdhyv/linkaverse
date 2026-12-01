@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "2es-apocalypse-alias",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Paratext rso.vrs declares 70 verses in 2ES 7 and maps 36-70 to Original 106-140. https://github.com/ubsicap/versification_json/blob/0833abd5252e810fc76e80919a3109ed9c9cc3ae/examples/rso.vrs#L393-L404",
+    "Russian Synodal Orthodox edition, editorial note (PDF page 7) and printed pages 887-890. https://scripture.dbs.org/books/Russian-1876-Synodal-Bible.pdf",
+    "Source bounds and the separate Greek Esther coordinate model are audited in docs/audits/rso-source-bounds.md."
+  ],
+  "remove": [
+    "2ES 7:106-140"
+  ],
+  "add": []
+}

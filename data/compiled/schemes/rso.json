@@ -8,6 +8,18 @@
       "name": "Copenhagen Alliance standard-mappings/rso.json",
       "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/rso.json",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "name": "Linkaverse patch (2es-apocalypse-alias.json): Paratext rso.vrs declares 70 verses in 2ES 7 and maps 36-70 to Original 106-140. https://github.com/ubsicap/versification_json/blob/0833abd5252e810fc76e80919a3109ed9c9cc3ae/examples/rso.vrs#L393-L404",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (2es-apocalypse-alias.json): Russian Synodal Orthodox edition, editorial note (PDF page 7) and printed pages 887-890. https://scripture.dbs.org/books/Russian-1876-Synodal-Bible.pdf",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (2es-apocalypse-alias.json): Source bounds and the separate Greek Esther coordinate model are audited in docs/audits/rso-source-bounds.md.",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -3053,12 +3065,6 @@
     {
       "source": "2ES 7:1-35",
       "target": "EZA 5:1-35",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 7:106-140",
-      "target": "EZA 5:36-70",
       "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
