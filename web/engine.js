@@ -52,6 +52,14 @@ function basePointKey(pt) {
   return `${pt.book} ${pt.chapter}:${pt.verse}`;
 }
 
+// Move a labeled part through a one-to-one whole-verse rule, keeping its label.
+function carryPart(index, pt) {
+  if (!pt.part) return undefined;
+  const entry = index.get(basePointKey(pt));
+  if (!entry || entry.points.length !== 1 || entry.points[0].part) return undefined;
+  return { ...entry, points: [{ ...entry.points[0], part: pt.part }] };
+}
+
 export function formatSpan(s) {
   const start = `${s.book} ${s.startChapter}:${s.startVerse}${s.startPart ?? ""}`;
   if (isSingleVerse(s)) return start;
@@ -337,10 +345,15 @@ export class LinkaverseBundleEngine {
       const next = [];
       for (const pt of currentPoints) {
         const entry = node.forward.get(formatPoint(pt));
+        let carried;
         if (entry) {
           next.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
+        } else if ((carried = carryPart(node.forward, pt))) {
+          next.push(...carried.points);
+          observedKinds.add(carried.kind);
+          if (carried.note) notes.push(carried.note);
         } else if (!pt.part && node.forwardParts.has(basePointKey(pt))) {
           for (const pe of node.forwardParts.get(basePointKey(pt))) {
             next.push(...pe.points);
@@ -362,10 +375,15 @@ export class LinkaverseBundleEngine {
       const next = [];
       for (const pt of currentPoints) {
         const entry = node.inverse.get(formatPoint(pt));
+        let carried;
         if (entry) {
           next.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
+        } else if ((carried = carryPart(node.inverse, pt))) {
+          next.push(...carried.points);
+          observedKinds.add(carried.kind);
+          if (carried.note) notes.push(carried.note);
         } else if (!pt.part && node.inverseParts.has(basePointKey(pt))) {
           for (const pe of node.inverseParts.get(basePointKey(pt))) {
             next.push(...pe.points);

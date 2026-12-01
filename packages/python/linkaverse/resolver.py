@@ -25,6 +25,17 @@ from .ref import coalesce_points, expand_span_points, parse_span
 EdgeEntry = tuple[tuple[VersePoint, ...], str, str | None]
 
 
+def _carry_part(index: dict[VersePoint, EdgeEntry], pt: VersePoint) -> EdgeEntry | None:
+    """Move a labeled part through a one-to-one whole-verse rule, keeping its label."""
+    if pt.part is None:
+        return None
+    entry = index.get(VersePoint(pt.book, pt.chapter, pt.verse))
+    if entry is None or len(entry[0]) != 1 or entry[0][0].part is not None:
+        return None
+    whole = entry[0][0]
+    return (VersePoint(whole.book, whole.chapter, whole.verse, pt.part),), entry[1], entry[2]
+
+
 def _default_repo_root() -> Path:
     # packages/python/linkaverse/resolver.py -> repo root is 3 parents up
     return Path(__file__).resolve().parents[3]
@@ -326,6 +337,12 @@ class LinkaverseEngine:
                     observed_kinds.add(kind)
                     if note:
                         notes.append(note)
+                elif (carried := _carry_part(node.forward, pt)) is not None:
+                    mapped, kind, note = carried
+                    next_points.extend(mapped)
+                    observed_kinds.add(kind)
+                    if note:
+                        notes.append(note)
                 elif pt.part is None and (pt.book, pt.chapter, pt.verse) in node.forward_parts:
                     for mapped, kind, note in node.forward_parts[(pt.book, pt.chapter, pt.verse)]:
                         next_points.extend(mapped)
@@ -352,6 +369,12 @@ class LinkaverseEngine:
             for pt in current_points:
                 if pt in node.inverse:
                     mapped, kind, note = node.inverse[pt]
+                    next_points.extend(mapped)
+                    observed_kinds.add(kind)
+                    if note:
+                        notes.append(note)
+                elif (carried := _carry_part(node.inverse, pt)) is not None:
+                    mapped, kind, note = carried
                     next_points.extend(mapped)
                     observed_kinds.add(kind)
                     if note:

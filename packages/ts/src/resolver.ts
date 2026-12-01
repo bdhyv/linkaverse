@@ -36,6 +36,14 @@ interface EdgeEntry {
   readonly note?: string;
 }
 
+/** Move a labeled part through a one-to-one whole-verse rule, keeping its label. */
+function carryPart(index: Map<string, EdgeEntry>, pt: VersePoint): EdgeEntry | undefined {
+  if (pt.part === undefined) return undefined;
+  const entry = index.get(basePointKey(pt));
+  if (!entry || entry.points.length !== 1 || entry.points[0].part !== undefined) return undefined;
+  return { ...entry, points: [{ ...entry.points[0], part: pt.part }] };
+}
+
 class NodeIndex {
   readonly nodeId: string;
   readonly parentId: string | null;
@@ -429,10 +437,15 @@ export class LinkaverseEngine {
       const nextPoints: VersePoint[] = [];
       for (const pt of currentPoints) {
         const entry = node.forward.get(pointKey(pt));
+        let carried: EdgeEntry | undefined;
         if (entry) {
           nextPoints.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
+        } else if ((carried = carryPart(node.forward, pt))) {
+          nextPoints.push(...carried.points);
+          observedKinds.add(carried.kind);
+          if (carried.note) notes.push(carried.note);
         } else if (pt.part === undefined && node.forwardParts.has(basePointKey(pt))) {
           for (const partEntry of node.forwardParts.get(basePointKey(pt))!) {
             nextPoints.push(...partEntry.points);
@@ -460,10 +473,15 @@ export class LinkaverseEngine {
       const nextPoints: VersePoint[] = [];
       for (const pt of currentPoints) {
         const entry = node.inverse.get(pointKey(pt));
+        let carried: EdgeEntry | undefined;
         if (entry) {
           nextPoints.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
+        } else if ((carried = carryPart(node.inverse, pt))) {
+          nextPoints.push(...carried.points);
+          observedKinds.add(carried.kind);
+          if (carried.note) notes.push(carried.note);
         } else if (pt.part === undefined && node.inverseParts.has(basePointKey(pt))) {
           for (const partEntry of node.inverseParts.get(basePointKey(pt))!) {
             nextPoints.push(...partEntry.points);
