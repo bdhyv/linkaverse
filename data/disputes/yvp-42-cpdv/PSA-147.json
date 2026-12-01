@@ -1,0 +1,45 @@
+{
+  "profile": "yvp-42-cpdv",
+  "anchor": "yvp-12-asv",
+  "checkedOn": "2026-12-01",
+  "decision": "dispute",
+  "packetId": "5cf8b6afc22a12dd3670edceca9db333597882a2eaa2003b1841d1521fa78f20",
+  "flag": {
+    "book": "PSA",
+    "chapter": 147,
+    "targetMax": 9,
+    "baseMax": 20,
+    "reasons": [
+      "verse_count_diff(target=9,base=20)",
+      "known_divergence_zone"
+    ]
+  },
+  "targetCount": 9,
+  "anchorCount": 20,
+  "tier": null,
+  "disputeCount": 1,
+  "disputes": [
+    {
+      "source": "PSA 147:1",
+      "workerA": {
+        "targets": [
+          "PSA 147:12"
+        ],
+        "kind": "renumbered"
+      },
+      "workerB": {
+        "targets": [
+          "PSA 147:12"
+        ],
+        "kind": "partial"
+      }
+    }
+  ],
+  "judgeReview": {
+    "disputedSource": "PSA 147:1",
+    "destination": "PSA 147:12",
+    "recommendedKind": "partial",
+    "formulaOrigin": "unresolved",
+    "evidence": "docs/audits/yvp-vulgate-psalm-acclamations.md"
+  }
+}

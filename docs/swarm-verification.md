@@ -117,6 +117,15 @@ python3 tools/swarm/adjudicate.py \
   --manifest .cache/swarm/runs/manifest.json
 ```
 
+### Choosing the next YVP chapter
+
+Run `python3 tools/swarm/triage.py --limit 10` from the repository root for the first ten items in each review queue. Use `--limit 0` for the complete JSON. The command reads local registry data and requires no Platform key.
+
+* **Dual-agent verification.** Candidates have a chapter-count difference, a recorded bridge, an omission, or an edition mapping. Impact counts distinct verse numbers touched by these signals. A count difference contributes the positions between the two chapter maxima. Overlapping signals count once. A range crossing a chapter boundary contributes to each chapter it touches. A known divergence zone alone does not establish an edition-specific difference.
+* **Ranking.** Score is the fingerprint cluster size multiplied by impact. Each row lists exactly the unverified profiles sharing the same chapter evidence and base scheme. A large cluster can contain an edition-specific bridge shared by only one member. The first profile in the sorted list is a reproducible starting point for inspection. Ties favor more matching profiles, followed by stable coordinate and profile order.
+* **Human review.** A chapter with a recorded worker dispute goes to the human queue, even if the registry has no structural delta or a previous review. The queue ranks by distinct disputed source rows first, then by score. Check the evidence for the named edition before deciding whether to apply a rule.
+* **Completed reviews.** After a full chapter reaches consensus, add its profile, book, chapter, emitted `chapterSignature` and audit path to `data/yvp/verified-chapters.json`. A changed chapter maximum, bridge, omission or mapping reopens the item. An edition’s review is never inherited by a cluster peer. Recheck the witness when an edition is revised without structural changes.
+
 ### Running a chapter pilot
 
 The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.

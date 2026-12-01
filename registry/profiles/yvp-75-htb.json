@@ -182,9 +182,6 @@
       "29": 40,
       "30": 16
     },
-    "RUT": {
-      "4": 18
-    },
     "SNG": {
       "6": 13,
       "7": 13
@@ -196,7 +193,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "RUT 4:18-22"
+  ],
   "mappingOverrides": [
     {
       "source": "EXO 22:1",
@@ -283,5 +282,5 @@
       "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:8a747f8163d80845119fd4a537aeb040b3d4acae6b7b0c42554579de773d8cf8"
+  "fingerprint": "sha256:cc7513a6f64ac5100b2216e0e7a99f6342679e41c8c0cdf3dca57c0c2eeaf51f"
 }
