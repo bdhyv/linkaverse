@@ -1,0 +1,60 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-75-htb-printed-ot-bridges",
+  "description": "Dual-worker full chapter check against Platform ASV. See docs/audits/yvp-ezekiel-isaiah-psalm125.md.",
+  "cases": [
+    {
+      "id": "yvp-75-htb.ezk-2.v9",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:9",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-75-htb.ezk-2.v10",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:10",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-75-htb.ezk-2.boundary",
+      "category": "range_mapping",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:8-9",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:8",
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-75-htb.ezk-2.return",
+      "category": "range_mapping",
+      "source": "yvp-75-htb",
+      "sourceRef": "EZK 2:9-10",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    }
+  ]
+}
