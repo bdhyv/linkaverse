@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f1419" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#2c3a47" stroke-width="2" />
+  <!-- Open book pages -->
+  <path d="M12 20c6-2 13-2 20 2v24c-7-4-14-4-20-2V20z" fill="#171f27" stroke="#58a6ff" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M52 20c-6-2-13-2-20 2v24c7-4 14-4 20-2V20z" fill="#171f27" stroke="#3fb950" stroke-width="2.6" stroke-linejoin="round" />
+  <!-- Verse link bridge across pages -->
+  <path d="M19 30h8m10 4h8" stroke="#e6edf3" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M25 30c4 0 5 4 14 4" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" />
+  <circle cx="24" cy="30" r="2.8" fill="#58a6ff" />
+  <circle cx="40" cy="34" r="2.8" fill="#3fb950" />
+</svg>

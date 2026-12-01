@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Linkaverse Atlas — Bible Versification Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
     :root {
       --bg: #0f1419;
@@ -33,17 +34,22 @@
     h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
     h2 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
     .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; max-width: 720px; }
-    .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-      padding: 4px 11px; font-size: 0.8rem; color: var(--muted);
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .pill b { color: var(--text); }
-    .pill[data-tip] { cursor: help; }
-    .pill[data-tip]:hover { border-color: var(--accent); }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
-    .intro-text { color: var(--muted); font-size: 0.92rem; margin: 6px 0 16px; max-width: 940px; }
+    details.explainer { padding: 0; }
+    details.explainer > summary {
+      list-style: none; cursor: pointer; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      user-select: none;
+    }
+    details.explainer > summary::-webkit-details-marker { display: none; }
+    details.explainer > summary::after {
+      content: "Show ▾"; font-size: 0.8rem; font-weight: 500; color: var(--muted);
+    }
+    details.explainer[open] > summary::after { content: "Hide ▴"; color: var(--accent); }
+    details.explainer > summary:hover { color: var(--accent); }
+    .explainer-body { padding: 0 20px 20px; border-top: 1px solid var(--border); }
+    .intro-text { color: var(--muted); font-size: 0.92rem; margin: 14px 0 16px; max-width: 940px; }
     .intro-text b { color: var(--text); font-weight: 600; }
     .examples-grid {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
@@ -206,36 +212,37 @@
           Bible IDs directly in your browser.
         </div>
       </div>
-      <div class="stats" id="stats"></div>
     </header>
 
-    <section class="card">
-      <h2>Why verse numbers do not always match</h2>
-      <p class="intro-text">
-        The same biblical passage often has different chapter and verse numbers across translations. Hebrew, Greek, Latin, Russian, and English traditions count Psalm titles differently, place chapter breaks in different spots, omit certain verses from modern critical-text editions, or combine verses into bridges.
-        <b>Linkaverse</b> maps verse references across 1,475 indexed
-        <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">YouVersion Platform</a>
-        Bible IDs and 7 standard versification schemes using structural metadata alone (zero Scripture text in this bundle). Optionally add your own YouVersion Platform App Key below to fetch and compare live verse text side by side. Hover any <span class="info-dot" tabindex="0" data-tip="Hover or focus any ? icon, status badge, stat pill, or column header for a plain-English explanation.">?</span> for details, or click a simple example:
-      </p>
-      <div class="examples-grid">
-        <button class="example-card" data-ref="PSA 23:1-6" data-src="111" data-dst="143">
-          <div class="ex-title"><span>1. Psalm chapter shift</span><span class="ex-ref">PSA 23:1-6 &rarr; 22:1-6</span></div>
-          <div class="ex-desc">NIV11 (111) Psalm 23 is numbered Psalm 22 in New Russian Translation (143) because the Russian tradition combines Psalms 9 and 10.</div>
-        </button>
-        <button class="example-card" data-ref="MAT 18:11" data-src="206" data-dst="111">
-          <div class="ex-title"><span>2. Missing verse</span><span class="ex-ref">MAT 18:11 &rarr; fallback</span></div>
-          <div class="ex-desc">Present in World English Bible (206), omitted from NIV11 (111) main text. Linkaverse flags the omission and supplies fallback range MAT 18:10-12.</div>
-        </button>
-        <button class="example-card" data-ref="MAL 3:18-4:6" data-src="111" data-dst="130">
-          <div class="ex-title"><span>3. Cross-chapter range</span><span class="ex-ref">MAL 3:18-4:6 &rarr; 3:18-24</span></div>
-          <div class="ex-desc">NIV11 (111) puts the closing verses of Malachi in chapter 4; Orthodox Jewish Bible (130) keeps them at the end of chapter 3.</div>
-        </button>
-        <button class="example-card" data-ref="RUT 4:22" data-src="12" data-dst="75">
-          <div class="ex-title"><span>4. Verse bridge</span><span class="ex-ref">RUT 4:22 &rarr; 4:18-22</span></div>
-          <div class="ex-desc">ASV (12) numbers Ruth 4:22 on its own; Dutch Het Boek (75) prints verses 18-22 as one combined bridge.</div>
-        </button>
+    <details class="card explainer">
+      <summary>Explanation <span style="font-weight:400; color:var(--muted); font-size:0.86rem; margin-left:6px;">Why verse numbers do not always match &amp; simple examples</span></summary>
+      <div class="explainer-body">
+        <p class="intro-text">
+          The same biblical passage often has different chapter and verse numbers across translations. Hebrew, Greek, Latin, Russian, and English traditions count Psalm titles differently, place chapter breaks in different spots, omit certain verses from modern critical-text editions, or combine verses into bridges.
+          <b>Linkaverse</b> maps verse references across 1,475 indexed
+          <a href="https://platform.youversion.com/" target="_blank" rel="noopener noreferrer">YouVersion Platform</a>
+          Bible IDs and 7 standard versification schemes using structural metadata alone (zero Scripture text in this bundle). Optionally add your own YouVersion Platform App Key below to fetch and compare live verse text side by side. Hover any <span class="info-dot" tabindex="0" data-tip="Hover or focus any ? icon, status badge, or column header for a plain-English explanation.">?</span> for details, or click a simple example:
+        </p>
+        <div class="examples-grid">
+          <button class="example-card" data-ref="PSA 23:1-6" data-src="111" data-dst="143">
+            <div class="ex-title"><span>1. Psalm chapter shift</span><span class="ex-ref">PSA 23:1-6 &rarr; 22:1-6</span></div>
+            <div class="ex-desc">NIV11 (111) Psalm 23 is numbered Psalm 22 in New Russian Translation (143) because the Russian tradition combines Psalms 9 and 10.</div>
+          </button>
+          <button class="example-card" data-ref="MAT 18:11" data-src="206" data-dst="111">
+            <div class="ex-title"><span>2. Missing verse</span><span class="ex-ref">MAT 18:11 &rarr; fallback</span></div>
+            <div class="ex-desc">Present in World English Bible (206), omitted from NIV11 (111) main text. Linkaverse flags the omission and supplies fallback range MAT 18:10-12.</div>
+          </button>
+          <button class="example-card" data-ref="MAL 3:18-4:6" data-src="111" data-dst="130">
+            <div class="ex-title"><span>3. Cross-chapter range</span><span class="ex-ref">MAL 3:18-4:6 &rarr; 3:18-24</span></div>
+            <div class="ex-desc">NIV11 (111) puts the closing verses of Malachi in chapter 4; Orthodox Jewish Bible (130) keeps them at the end of chapter 3.</div>
+          </button>
+          <button class="example-card" data-ref="RUT 4:22" data-src="12" data-dst="75">
+            <div class="ex-title"><span>4. Verse bridge</span><span class="ex-ref">RUT 4:22 &rarr; 4:18-22</span></div>
+            <div class="ex-desc">ASV (12) numbers Ruth 4:22 on its own; Dutch Het Boek (75) prints verses 18-22 as one combined bridge.</div>
+          </button>
+        </div>
       </div>
-    </section>
+    </details>
 
     <section class="card">
       <div class="form-stack">
@@ -410,7 +417,6 @@
     const bundle = await res.json();
     const engine = new LinkaverseBundleEngine(bundle);
 
-    const schemeIds = Object.keys(bundle.schemes).sort();
     const profileIds = Object.keys(bundle.profiles).sort();
 
     // Index profiles by numeric YouVersion Bible ID, preferring canonical yvp-* entries over curated aliases
@@ -428,19 +434,6 @@
     const yvpProfiles = Array.from(yvpById.entries())
       .sort((a, b) => a[0] - b[0])
       .map(([yvpId, p]) => ({ yvpId, profile: p }));
-
-    const totalRules = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].mo || []).length, 0);
-    const totalOmissions = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].om || []).length, 0);
-    const totalBridges = profileIds.reduce((acc, id) => acc + (bundle.profiles[id].br || []).length, 0);
-
-    document.getElementById("stats").innerHTML = `
-      <span class="pill" tabindex="0" data-tip="Indexed YouVersion Platform Bible IDs with structural versification profiles ready for numeric lookup."><b>${yvpProfiles.length.toLocaleString()}</b> YouVersion Bibles</span>
-      <span class="pill" tabindex="0" data-tip="Canonical historical versification systems (org, eng, lxx, vul, rso, rsc, ethiopian_custom) audited against STEPBible TVTMS."><b>${schemeIds.length}</b> standard schemes</span>
-      <span class="pill" tabindex="0" data-tip="Per-Bible mappingOverrides verified against live chapter structure or TVTMS for hybrid OT/NT boundaries, splits, and merges."><b>${totalRules.toLocaleString()}</b> verified rules</span>
-      <span class="pill" tabindex="0" data-tip="Critical-text verse omissions (such as MAT 18:11, MRK 9:44, ACT 8:37) verified across full-Bible and NT profiles so links degrade gracefully."><b>${totalOmissions.toLocaleString()}</b> omissions</span>
-      <span class="pill" tabindex="0" data-tip="In-chapter verse bridges (such as RUT 4:18-22) detected from HTML structural markers so bridged verses are never mistaken for missing verses."><b>${totalBridges.toLocaleString()}</b> bridges</span>
-      <span class="pill" tabindex="0" data-tip="Linkaverse stores only structural coordinates. Zero Scripture text is stored in this bundle; live verse text is fetched directly from YouVersion Platform only when you supply an App Key."><b>0</b> bytes of stored Scripture</span>
-    `;
 
     const refInput = document.getElementById("ref");
     const srcInput = document.getElementById("src-id");
