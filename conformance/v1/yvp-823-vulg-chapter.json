@@ -1,0 +1,58 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-823-vulg-chapter",
+  "cases": [
+    {
+      "id": "yvp-823-vulg.chapter",
+      "category": "psalm_numbering",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 147:1-9",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 147:12-20"
+        ]
+      }
+    },
+    {
+      "id": "yvp-823-vulg.reverse",
+      "category": "round_trip",
+      "source": "org",
+      "sourceRef": "PSA 147:12-20",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 147:1-9"
+        ]
+      }
+    },
+    {
+      "id": "yvp-823-vulg.first",
+      "category": "psalm_numbering",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 147:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 147:12"
+        ]
+      }
+    },
+    {
+      "id": "yvp-823-vulg.last",
+      "category": "psalm_numbering",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 147:9",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 147:20"
+        ]
+      }
+    }
+  ]
+}
