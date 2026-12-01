@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bsb",
+  "abbreviation": "BSB",
+  "name": "Berean Standard Bible",
+  "language": "en",
+  "externalIds": {
+    "youversion": 3034
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [
+    {
+      "ref": "ACT 8:37",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "ACT 8:36-38",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to ACT 8:36."
+    },
+    {
+      "ref": "ACT 15:34",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "ACT 15:33-35",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to ACT 15:33."
+    },
+    {
+      "ref": "ACT 24:7",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "ACT 24:6-8",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to ACT 24:6."
+    },
+    {
+      "ref": "ACT 28:29",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "ACT 28:28-30",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to ACT 28:28."
+    },
+    {
+      "ref": "JHN 5:4",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "JHN 5:3-5",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to JHN 5:3."
+    },
+    {
+      "ref": "LUK 17:36",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "LUK 17:35-37",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to LUK 17:35."
+    },
+    {
+      "ref": "LUK 23:17",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "LUK 23:16-18",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to LUK 23:16."
+    },
+    {
+      "ref": "MAT 17:21",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MAT 17:20-22",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MAT 17:20."
+    },
+    {
+      "ref": "MAT 18:11",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MAT 18:10-12",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MAT 18:10."
+    },
+    {
+      "ref": "MAT 23:14",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MAT 23:13-15",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MAT 23:13."
+    },
+    {
+      "ref": "MRK 7:16",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MRK 7:15-17",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MRK 7:15."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MRK 9:43."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MRK 9:45."
+    },
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MRK 11:25."
+    },
+    {
+      "ref": "MRK 15:28",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "MRK 15:27-29",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to MRK 15:27."
+    },
+    {
+      "ref": "ROM 16:24",
+      "reason": "textual_variant",
+      "inFootnote": true,
+      "fallbackAnchor": "ROM 16:23-25",
+      "note": "Publisher translation table: main-text field empty; variant recorded in the footnotes to ROM 16:23."
+    }
+  ],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
+}

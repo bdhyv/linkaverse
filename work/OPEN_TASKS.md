@@ -34,7 +34,7 @@ Remember: **zero copyrighted Scripture text.** Commit structural metadata only (
 
 - [ ] **B1 (`esv-2016`):** English Standard Version structural profile (critical-text omissions + `REV 12:17` boundary quirk documented in TVTMS).
 - [ ] **B2 (`nrsv-1989`):** NRSV structural profile (matches TVTMS English standard: `2CO 13:13`, `3JN 1:15`, `REV 12:18`, 66-book or deuterocanon variant).
-- [ ] **B3 (`bsb`):** Berean Standard Bible (public domain / CC0) structural profile + verification against BSB open tables.
+- [x] **B3 (`bsb`):** Berean Standard Bible structural profile verified against the [publisher translation table](../docs/audits/bsb-profile.md).
 - [ ] **B4 (`web`):** World English Bible (public domain) structural profile.
 - [ ] **B5 (`syno-1876`):** Russian Synodal 1876 (public domain) structural profile (inherits `rso`/`rsc`, `ROM 14:24-26`, Psalm numbering).
 - [ ] **B6 (`lut-1912`):** German Luther 1912 (public domain) hybrid structural profile (verify against TVTMS German/Luther notes).
