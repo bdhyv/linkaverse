@@ -62,6 +62,7 @@ python3 tools/compile_schemes.py
 - `registry/profiles/`: Copyright-free per-Bible structural profiles (zero Scripture text).
 - `conformance/v1/`: Language-agnostic JSON test vectors.
 - `packages/python/`: Zero-dependency Python reference resolver, CLI, and test suite.
+- [Rust crate](packages/rust/): Offline, zero-dependency resolver for the full v1 data bundle.
 - `tools/`: Upstream auditors, scheme compiler, repository gatekeeper, and swarm verification tools.
 
 ## License

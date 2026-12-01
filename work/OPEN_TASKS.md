@@ -53,7 +53,7 @@ Add sharded suite files (`conformance/v1/<topic>.json`) following `spec/schemas/
 ## Track D: Multi-language resolvers & tooling
 
 - [x] **D1 (TypeScript package `packages/ts/`):** Zero-dependency TypeScript implementation (`@linkaverse/core`) of `LinkaverseEngine` reading `data/compiled/schemes/` and `registry/profiles/`, passing 100% of all 82 `conformance/v1/*.json` vectors under Node 22 native test runner and GitHub Actions CI.
-- [ ] **D2 (Rust crate `packages/rust/`):** Zero-dependency Rust crate passing 100% of `conformance/v1/*.json`.
+- [x] **D2 (Rust crate `packages/rust/`):** [Zero-dependency Rust resolver](../packages/rust/) passing the full `conformance/v1/*.json` suite in CI.
 - [x] **D3 (USFM/USX structural extractor `tools/extract_structure.py`):** Parse a local USFM or USX directory into the structural JSON format consumed by `tools/swarm/prefilter.py` (maxVerses, skippedVerses, bridges, zero text persisted).
 - [x] **D4 (Structural sniffer `tools/sniff.py`):** Scores an input structure JSON (stdin or `--structure`) against all compiled schemes, detects hybrid patterns and existing fingerprint cluster matches, and emits either a diagnostic report or a draft `TranslationProfile`.
 - [x] **D5 (Swarm pilot runner `tools/swarm/run_pilot.py`):** End-to-end deterministic runner connecting `extract_structure.py` -> `sniff.py` -> `prefilter.py` -> `adjudicate.py` -> `apply_consensus.py` with dispute packet emission, strict zero-text enforcement, and unit tests (`packages/python/tests/test_run_pilot.py`). [Two-model Latin Psalm 147 pilot](../docs/swarm-verification.md#running-a-chapter-pilot).
