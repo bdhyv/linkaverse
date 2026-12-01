@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-777-cbv",
+  "abbreviation": "cbv",
+  "name": "Cacua NT",
+  "language": "cbv",
+  "externalIds": {
+    "youversion": 777
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46
+    },
+    "EPH": {
+      "1": 22,
+      "3": 20
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "7": 49,
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "4": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:97b6581ee299517a5740381933629d87424b482a98e2b68b42a4fba52bf24966"
+}

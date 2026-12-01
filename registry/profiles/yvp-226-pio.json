@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-226-pio",
+  "abbreviation": "pio",
+  "name": "Piapoco NT",
+  "language": "pio",
+  "externalIds": {
+    "youversion": 226
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "6": 16,
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:243bfbdd0279c1ec6b0ed5ab20bca31735195d0c302a816a15c3662aea81f155"
+}

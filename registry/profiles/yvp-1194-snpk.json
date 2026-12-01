@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1194-snpk",
+  "abbreviation": "snpK",
+  "name": "Siani, Komongu NT",
+  "language": "snp",
+  "externalIds": {
+    "youversion": 1194
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "HEB": {
+      "12": 28
+    },
+    "MAT": {
+      "7": 28
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:10eeeb8ca733becc32cb743a765d23a912ad3167e76386c8e50c84d534af547a"
+}

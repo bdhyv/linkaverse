@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1303-xsmdbl",
+  "abbreviation": "xsmDBL",
+  "name": "xsm New Testament in Kasem",
+  "language": "xsm",
+  "externalIds": {
+    "youversion": 1303
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:554392fc78406b64cda0e7cde8141c16253cba00c06dcb102b2b218bcce9a151"
+}

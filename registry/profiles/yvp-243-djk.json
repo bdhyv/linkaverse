@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-243-djk",
+  "abbreviation": "djk",
+  "name": "Maroon Creole (Eastern) NT",
+  "language": "djk",
+  "externalIds": {
+    "youversion": 243
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "9": 49
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:10b87123f0b4bf1c38f675bd435e64c8f5267165d3c142ad8416ab8f6ba3d891"
+}

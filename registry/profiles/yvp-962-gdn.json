@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-962-gdn",
+  "abbreviation": "gdn",
+  "name": "Umanakaina NT",
+  "language": "gdn",
+  "externalIds": {
+    "youversion": 962
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "10": 47,
+      "11": 29
+    },
+    "EPH": {
+      "5": 32
+    },
+    "HEB": {
+      "13": 24
+    },
+    "LUK": {
+      "3": 23,
+      "11": 53
+    },
+    "MRK": {
+      "5": 42
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "9": 20,
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f37190fbdfccd061b06595c0ef31d50977c6351303c2b7e0b6964e74cbcd70a6"
+}

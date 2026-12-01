@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-654-mam",
+  "abbreviation": "mam",
+  "name": "Mam Comitancillo NT",
+  "language": "mam",
+  "externalIds": {
+    "youversion": 654
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "9": 27
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f610de4a4721b51ef7a50a0cf5b8e547e9e0e6766f53e3691717c67b0089d0a7"
+}

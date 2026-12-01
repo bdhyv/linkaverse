@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1349-pbbnnt",
+  "abbreviation": "pbbNNT",
+  "name": "Dyus Yuwe Uꞌsesa",
+  "language": "pbb",
+  "externalIds": {
+    "youversion": 1349
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3763e3725176b7ea81aeed45493b3cef20b4fd9217fe774335f7dacb96709223"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3876-ponpd",
+  "abbreviation": "ponPD",
+  "name": "Old Pohnpeian Bible",
+  "language": "pon",
+  "externalIds": {
+    "youversion": 3876
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8438e4a2833619291cf79c2a0a1dd6b235567bc9fc7a56e58c5476aaf34e5ba5"
+}

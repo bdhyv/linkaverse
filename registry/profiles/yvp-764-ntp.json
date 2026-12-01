@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-764-ntp",
+  "abbreviation": "ntp",
+  "name": "Tepehuan, Northern NT",
+  "language": "ntp",
+  "externalIds": {
+    "youversion": 764
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 22,
+      "5": 12,
+      "9": 24
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "2": 21
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "23": 38
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:40559bf71950c82ff61b52c06304e53543b287fd03c4aae28591b5e6ecb4f35e"
+}

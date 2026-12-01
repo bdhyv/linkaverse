@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1192-rwoknt",
+  "abbreviation": "rwoKNT",
+  "name": "Rawa (Karo) NT",
+  "language": "rwo",
+  "externalIds": {
+    "youversion": 1192
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TI": {
+      "3": 16
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "5": 13,
+      "6": 19,
+      "9": 27
+    },
+    "LUK": {
+      "10": 41
+    },
+    "MAT": {
+      "7": 28,
+      "14": 35
+    },
+    "REV": {
+      "6": 16,
+      "12": 17
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:16fb6043948e33f2eaa075c601105b9bf5efc4d513e73055946d7b63a50fb7e8"
+}

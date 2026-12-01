@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1574-kpr",
+  "abbreviation": "kpr",
+  "name": "Korafe-Yegha Revised New Testament",
+  "language": "kpr",
+  "externalIds": {
+    "youversion": 1574
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "11": 33
+    },
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2TI": {
+      "2": 25
+    },
+    "ACT": {
+      "4": 36,
+      "7": 57,
+      "10": 47
+    },
+    "HEB": {
+      "9": 27
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53,
+      "14": 34
+    },
+    "MAT": {
+      "1": 22
+    },
+    "MRK": {
+      "7": 36
+    },
+    "ROM": {
+      "4": 24,
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3d391b1609e925e907869dccffe1458b64189469f29be1a1ff8b97ae1ca7981b"
+}

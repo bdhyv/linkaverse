@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4387-kbtp",
+  "abbreviation": "KBTP",
+  "name": "Kitaabua New Testament",
+  "language": "tap",
+  "externalIds": {
+    "youversion": 4387
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "RUT",
+      "EZR",
+      "NEH",
+      "EST",
+      "PRO",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {
+    "JOL": {
+      "3": 20
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7a92b8281afeab3f350afd8705bdbdc40a7782eeaa03f69efd543b3f8767b2c1"
+}

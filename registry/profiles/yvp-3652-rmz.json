@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3652-rmz",
+  "abbreviation": "RMZ",
+  "name": "Marma",
+  "language": "rmz",
+  "externalIds": {
+    "youversion": 3652
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "1": 17
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "3": 24,
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9f3c62109118fc7aff7d94410a1118a26338e24d8e3e2885c9846f677da7ee23"
+}

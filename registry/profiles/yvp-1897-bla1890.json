@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1897-bla1890",
+  "abbreviation": "bla1890",
+  "name": "Blackfoot Matthew",
+  "language": "bla",
+  "externalIds": {
+    "youversion": 1897
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5fb604a87d869ecc154fcacfb292f9915bc26cd23a33aee48e45b5d892d7f843"
+}

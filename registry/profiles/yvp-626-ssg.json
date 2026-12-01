@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-626-ssg",
+  "abbreviation": "ssg",
+  "name": "Seimat NT",
+  "language": "ssg",
+  "externalIds": {
+    "youversion": 626
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JAS": {
+      "5": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8596f5737489a8b6949d77c6778695928497ccd19bb4b7dbe237c0bcccf77408"
+}

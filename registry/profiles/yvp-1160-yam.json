@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1160-yam",
+  "abbreviation": "yam",
+  "name": "Yamba NT",
+  "language": "yam",
+  "externalIds": {
+    "youversion": 1160
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "LUK": {
+      "3": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8444a0e9ab9dcd6627147104d2bfa53632de51e114df1b3b1b72b79a696cb56d"
+}

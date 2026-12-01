@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1213-tbo",
+  "abbreviation": "tbo",
+  "name": "Tawala NT",
+  "language": "tbo",
+  "externalIds": {
+    "youversion": 1213
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "MAT": {
+      "11": 29
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "2": 28,
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6721a37fd557e8a16896590061c59b2d340cd39b97f7bf863a946f06d93e8c5c"
+}

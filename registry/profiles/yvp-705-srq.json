@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-705-srq",
+  "abbreviation": "srq",
+  "name": "Sirionó NT",
+  "language": "srq",
+  "externalIds": {
+    "youversion": 705
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "LUK": {
+      "11": 53
+    },
+    "REV": {
+      "9": 20,
+      "12": 17
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a36dc5215e6b0ee67e13aab8d7d525f66da407691907844d1a55f0052a7b9f14"
+}

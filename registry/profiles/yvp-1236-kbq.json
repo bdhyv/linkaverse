@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1236-kbq",
+  "abbreviation": "kbq",
+  "name": "Kamano NT+",
+  "language": "kbq",
+  "externalIds": {
+    "youversion": 1236
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "PRO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "7": 28
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:11db81e5f1c3f7c07c60c73323ca88756d440d270aa323f15074e7341b4de5f3"
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-721-chd",
+  "abbreviation": "chd",
+  "name": "Chontal, Highland Oaxaca",
+  "language": "chd",
+  "externalIds": {
+    "youversion": 721
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "9": 26
+    },
+    "EPH": {
+      "1": 22
+    },
+    "JAS": {
+      "5": 19
+    },
+    "ROM": {
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:793717015c8e08023f6dd30fafeb7a95241b6a73c20de9c7beba989fb666f1ff"
+}

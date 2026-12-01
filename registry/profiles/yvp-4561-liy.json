@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4561-liy",
+  "abbreviation": "liy",
+  "name": "Banda-Linda Bible",
+  "language": "liy",
+  "externalIds": {
+    "youversion": 4561
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "EST",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "19": 41
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:886788a72eac9badf81c543d7b47947585c0dc32c108f80db8e6a1d5523db6ce"
+}

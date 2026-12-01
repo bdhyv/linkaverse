@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1470-wncb",
+  "abbreviation": "wncB",
+  "name": "Wantoat Bible",
+  "language": "wnc",
+  "externalIds": {
+    "youversion": 1470
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "4": 17
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "EPH": {
+      "2": 21,
+      "3": 20
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "4": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:72d6828a094628a0033261c225a40212bc7a66440e0d0adae71c21a9c1f88ce3"
+}

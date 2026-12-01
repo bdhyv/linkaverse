@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3121-sjm",
+  "abbreviation": "sjm",
+  "name": "Mapun: A Part of the Holy-book Torah: Start of Early Times and the New Testament",
+  "language": "sjm",
+  "externalIds": {
+    "youversion": 3121
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "GEN": {
+      "17": 23,
+      "20": 17
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JHN": {
+      "1": 50
+    },
+    "MAT": {
+      "11": 29
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e252a4b8867500df402d08e40e5a83f689a15e70c00a90f97c609fdc70e27c60"
+}

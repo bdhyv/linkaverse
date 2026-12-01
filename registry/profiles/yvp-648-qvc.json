@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-648-qvc",
+  "abbreviation": "qvc",
+  "name": "Quechua, Cajamarca NT",
+  "language": "qvc",
+  "externalIds": {
+    "youversion": 648
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "JHN": {
+      "2": 24
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0cd51ba2f9dbb37309a99aabaedef1e6ce53ee42a4b67f89a0252e8689620863"
+}

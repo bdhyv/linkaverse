@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-958-aojf",
+  "abbreviation": "aojF",
+  "name": "Filifita (Mufian) NT",
+  "language": "aoj",
+  "externalIds": {
+    "youversion": 958
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "1TH": {
+      "2": 19
+    },
+    "MAT": {
+      "1": 24
+    },
+    "MRK": {
+      "9": 49
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f24f24db47a301c20cda472a507c4b9a06ae517e7f24f7e104cdd7d8c40c0531"
+}

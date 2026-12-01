@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3974-ntnhbl",
+  "abbreviation": "NTNHBL",
+  "name": "Ndondehamba",
+  "language": "njd",
+  "externalIds": {
+    "youversion": 3974
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bce44f08a8da112a17c89531e1162b136d486a97dee4fc97ef09288051bae5ef"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1445-bjvdbl",
+  "abbreviation": "bjvDBL",
+  "name": "bjv Bible in Nangnda",
+  "language": "bjv",
+  "externalIds": {
+    "youversion": 1445
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "LAM",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4e2d3c90f14e08860f966e694468ba690ea8ee2070afe82a02fe7dca18b82df5"
+}

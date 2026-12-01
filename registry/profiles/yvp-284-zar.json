@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-284-zar",
+  "abbreviation": "zar",
+  "name": "Zapotec, Rincón NT",
+  "language": "zar",
+  "externalIds": {
+    "youversion": 284
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "14": 30
+    },
+    "JUD": {
+      "1": 24
+    },
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d31f9f14df2150e6c89adb3fce3d8c328aeb69a72c4450d8c94ca01848024f98"
+}

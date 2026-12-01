@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4503-ttp",
+  "abbreviation": "TTP",
+  "name": "Tonga Translation Project",
+  "language": "toi",
+  "externalIds": {
+    "youversion": 4503
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:caee2027953e0444360d40762206054b944bec8e867c6c71b3f64b83bfac4fb2"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4396-saba",
+  "abbreviation": "Saba",
+  "name": "Saba-Bible portions",
+  "language": "saa",
+  "externalIds": {
+    "youversion": 4396
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "20": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:68ee4408535664bb32d58a67f61423401ac46718cf4e045b5adb9aa5f961ab41"
+}

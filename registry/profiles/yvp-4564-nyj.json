@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4564-nyj",
+  "abbreviation": "nyj",
+  "name": "TRADUCTION BILBE EN KINYANGA",
+  "language": "nyj",
+  "externalIds": {
+    "youversion": 4564
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "LUK",
+      "JHN",
+      "COL"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8bbaae2990e96073432957e611ed2ae4e63a19f8b717ecfcdaadb76c56f53152"
+}

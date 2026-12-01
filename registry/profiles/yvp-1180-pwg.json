@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1180-pwg",
+  "abbreviation": "pwg",
+  "name": "Gapapaiwa Bible DBL",
+  "language": "pwg",
+  "externalIds": {
+    "youversion": 1180
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c3c9239617622f3dfd730312d7895b19b0a3f918adc9226431b7b27325ef8a3d"
+}

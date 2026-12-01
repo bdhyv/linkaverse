@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1555-ghbs",
+  "abbreviation": "GHBS",
+  "name": "God's Holy Book in Sankaran",
+  "language": "msc",
+  "externalIds": {
+    "youversion": 1555
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JOS",
+      "RUT",
+      "JON",
+      "MAT",
+      "LUK",
+      "JHN",
+      "ACT",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "MRK",
+      "ROM",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "1CO",
+      "2CO"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c49b66e83f26dd4cfe38271572781391c6a9065ac0429bd005951df79d76e445"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-230-auc",
+  "abbreviation": "auc",
+  "name": "Waorani NT",
+  "language": "auc",
+  "externalIds": {
+    "youversion": 230
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a14c2d0ca3247eabb4e5c064d916e21d3a606db29bc73ddd0ea970b67582559d"
+}

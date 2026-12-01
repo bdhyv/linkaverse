@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4006-fag",
+  "abbreviation": "fag",
+  "name": "Finongan Translation",
+  "language": "fag",
+  "externalIds": {
+    "youversion": 4006
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JON",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4d44f0ddd86500d13aadd8fad3e3f0ea82d0ccd27bdf391e2d849c197e044c1a"
+}

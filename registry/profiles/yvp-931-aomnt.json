@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-931-aomnt",
+  "abbreviation": "aomNT",
+  "name": "Ömie NT",
+  "language": "aom",
+  "externalIds": {
+    "youversion": 931
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "PHP": {
+      "2": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f1faec62eec2802540adf101a3fd394abcfe52a3ac1ed36ac70de43e3dcdc7e0"
+}

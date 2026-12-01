@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1759-ngl",
+  "abbreviation": "ngl",
+  "name": "Bible En IFE",
+  "language": "ife",
+  "externalIds": {
+    "youversion": 1759
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8029c0f8704901f408e55dd6c569158379f5a5c43fbe36579fdc50d134d3413b"
+}

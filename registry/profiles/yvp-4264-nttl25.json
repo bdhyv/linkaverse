@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4264-nttl25",
+  "abbreviation": "NTTL25",
+  "name": "Tichurong",
+  "language": "tcn",
+  "externalIds": {
+    "youversion": 4264
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JHN",
+      "ACT",
+      "MAT",
+      "MRK",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a7e00f44d2304e388180765a82dfe60f9c68eb0ec2145ff75750f928f7cc819f"
+}

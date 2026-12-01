@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1831-dnjbl",
+  "abbreviation": "dnjBL",
+  "name": "Dan Blowo (Western) New Testament",
+  "language": "dnj",
+  "externalIds": {
+    "youversion": 1831
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "6": 17,
+      "13": 13
+    },
+    "2TI": {
+      "1": 16
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6d11e705180e37fb5c2c63d7008eb9919c22181cbbf33d49007da08520135575"
+}

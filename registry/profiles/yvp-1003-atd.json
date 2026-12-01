@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1003-atd",
+  "abbreviation": "atd",
+  "name": "Manobo, Ata NT",
+  "language": "atd",
+  "externalIds": {
+    "youversion": 1003
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "7": 52
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "3": 34,
+      "9": 49
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:43e858f01d2a3f4ae53466cb05303ed1bc080dcd16981207e73ed5fb8bf8b2fe"
+}

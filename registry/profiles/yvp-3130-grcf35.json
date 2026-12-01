@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3130-grcf35",
+  "abbreviation": "grcF35",
+  "name": "The Greek New Testament According to Family 35",
+  "language": "grc",
+  "externalIds": {
+    "youversion": 3130
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:373adce772fd78bb3dc0bf9ab0d467b927d26d368dd475493879cfa0acd97268"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1723-bbl",
+  "abbreviation": "BBL",
+  "name": "Bible (V. Semukha translation)",
+  "language": "be",
+  "externalIds": {
+    "youversion": 1723
+  },
+  "baseScheme": "rsc",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:08e0aa0a5fe3450f20f277bc5d298899b30bc68316a7550755f5a5ace73bbdfa"
+}

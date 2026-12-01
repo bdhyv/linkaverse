@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1902-far",
+  "abbreviation": "far",
+  "name": "Fataleka New Testament",
+  "language": "far",
+  "externalIds": {
+    "youversion": 1902
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f22530cb7a7a1416b6f8ce9bf3d1f5e1e9ce69a1dc787a874212370f273fa78d"
+}

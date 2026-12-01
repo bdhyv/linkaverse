@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-679-yaa",
+  "abbreviation": "yaa",
+  "name": "Yaminahua NT",
+  "language": "yaa",
+  "externalIds": {
+    "youversion": 679
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "EPH": {
+      "1": 22,
+      "2": 20
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "6": 16,
+      "7": 16
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fa87f58ea2a4cc6dbe2c9d2285c8bd783a8c447419aeca59f03323ccbeeefc41"
+}

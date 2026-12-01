@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-217-cle",
+  "abbreviation": "cle",
+  "name": "Chinantec, Lealao",
+  "language": "cle",
+  "externalIds": {
+    "youversion": 217
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "5": 42
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e16062d77b835929218b68a964af2b2149bc5b5f34b4a34bafb1f163260454a8"
+}

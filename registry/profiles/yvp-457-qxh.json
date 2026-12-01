@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-457-qxh",
+  "abbreviation": "qxh",
+  "name": "Quechua, Panao Huánuco NT",
+  "language": "qxh",
+  "externalIds": {
+    "youversion": 457
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "9": 26
+    },
+    "1TH": {
+      "2": 19
+    },
+    "ACT": {
+      "4": 36,
+      "17": 33
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JHN": {
+      "2": 24
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:dd0522ebf507a116a3c2c27406cbef1330f2267f8ca0624b9e10ff5bf8a64f9f"
+}

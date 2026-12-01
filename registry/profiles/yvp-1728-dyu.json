@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1728-dyu",
+  "abbreviation": "dyu",
+  "name": "Jula NT of Côte d’Ivoire",
+  "language": "dyu",
+  "externalIds": {
+    "youversion": 1728
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "19": 41
+    },
+    "NUM": {
+      "25": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9ef8a81dabd70727f2bf641efb5e41959030cdaaa49996b6377b50eea21a92d5"
+}

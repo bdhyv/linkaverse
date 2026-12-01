@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1014-gfk",
+  "abbreviation": "gfk",
+  "name": "Patpatar New Testament and Psalms",
+  "language": "gfk",
+  "externalIds": {
+    "youversion": 1014
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "1": 8
+    },
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "23": 34
+    },
+    "EPH": {
+      "1": 22,
+      "3": 20
+    },
+    "HEB": {
+      "11": 39
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "14": 30
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "7": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e5f9d598424923f94cec5110bbcc00e7a1b1810fe6f345b0540ab1d21aab9c7e"
+}

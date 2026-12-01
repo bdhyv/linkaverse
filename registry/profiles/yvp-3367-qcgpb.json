@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3367-qcgpb",
+  "abbreviation": "qcgPB",
+  "name": "Bible portions",
+  "language": "qwa",
+  "externalIds": {
+    "youversion": 3367
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e61a2909de5f85017b5ddf3c43bf4ad235e094cee6d9b3794dbffcb6804a958f"
+}

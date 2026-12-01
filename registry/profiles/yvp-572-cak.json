@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-572-cak",
+  "abbreviation": "cak",
+  "name": "Kaqchikel, Eastern",
+  "language": "cak",
+  "externalIds": {
+    "youversion": 572
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "11": 29
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f29b24f2375358edbc6dd2c5736c0b5c11ac4a86d06e5743cfeb3cd3cf0046a8"
+}

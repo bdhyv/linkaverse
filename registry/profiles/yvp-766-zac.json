@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-766-zac",
+  "abbreviation": "zac",
+  "name": "Zapotec, Ocotlán NT",
+  "language": "zac",
+  "externalIds": {
+    "youversion": 766
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e6c89ee282ff24427a28f40135da63bb5d6df0e4ebe4f8058a926e4c006e7d84"
+}

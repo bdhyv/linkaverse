@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1895-irvtel",
+  "abbreviation": "IRVTel",
+  "name": "Indian Revised Version (IRV) Telugu - 2019",
+  "language": "te",
+  "externalIds": {
+    "youversion": 1895
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2TI": {
+      "2": 25,
+      "3": 16
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "1": 29
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b6d0401b0bf125e3970db3962aa6a8482f5296663a6ae21664b1598ee33464ca"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1301-kgf",
+  "abbreviation": "kgf",
+  "name": "The New Testament and Psalms in the Kube Language of Papua New Guinea",
+  "language": "kgf",
+  "externalIds": {
+    "youversion": 1301
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "16": 22
+    },
+    "PSA": {
+      "3": 7,
+      "54": 6
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2ab34aca515670a3dd95fdc4c7aeffe3a21d0c9abd736ac695eb18140f1adc96"
+}

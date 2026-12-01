@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-413-smk",
+  "abbreviation": "smk",
+  "name": "Bolinao NT",
+  "language": "smk",
+  "externalIds": {
+    "youversion": 413
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JAS": {
+      "5": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b612357a0e77a82f84d9f24f5428601b13ce9d97ae4e774e1ef0aaf8bf76a69c"
+}

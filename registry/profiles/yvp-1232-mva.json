@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1232-mva",
+  "abbreviation": "mva",
+  "name": "Manam NT",
+  "language": "mva",
+  "externalIds": {
+    "youversion": 1232
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e6837a9062eb534eab0ec534ad3f90e52d7be3f9b346792596b4deee2d774fc0"
+}

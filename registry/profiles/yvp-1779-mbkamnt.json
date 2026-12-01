@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1779-mbkamnt",
+  "abbreviation": "MbKamNT",
+  "name": "New Testament in Mborena Kam",
+  "language": "gai",
+  "externalIds": {
+    "youversion": 1779
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "LUK": {
+      "19": 47
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c1d0ab03cd814222ed3225ed62f0f5258abc5742ba9a262a403be81fa8a7e28b"
+}

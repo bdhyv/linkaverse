@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4031-hass",
+  "abbreviation": "HASS",
+  "name": "Hassaniya Bible",
+  "language": "mey",
+  "externalIds": {
+    "youversion": 4031
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6d650ed7b25ecb8b14869b4b7cecea98280963e1327bcd8babc483be091a909f"
+}

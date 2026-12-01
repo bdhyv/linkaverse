@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-995-cjv",
+  "abbreviation": "cjv",
+  "name": "Chuave NT",
+  "language": "cjv",
+  "externalIds": {
+    "youversion": 995
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TI": {
+      "2": 25
+    },
+    "MAT": {
+      "11": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:49e4dbcaedc6edc3de1d09f4880429440fa10bfc3bd3ad829c2a6ce275abfd50"
+}

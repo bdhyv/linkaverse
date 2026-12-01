@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1648-nmws",
+  "abbreviation": "NMWS",
+  "name": "Matthew and Ephesians in the Saisai dialect of the Rifao language, formerly called the Nimowa language",
+  "language": "nmw",
+  "externalIds": {
+    "youversion": 1648
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "EPH"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:921fc39f8f3a5b7956931b74cdfda846024e2556d4fd15df9fa1969e2f867bfd"
+}

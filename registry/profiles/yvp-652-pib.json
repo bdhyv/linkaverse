@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-652-pib",
+  "abbreviation": "pib",
+  "name": "Yine NT",
+  "language": "pib",
+  "externalIds": {
+    "youversion": 652
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "EPH": {
+      "2": 21
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b22f429a07337e8f694807327803354fd9ce61752ebfc93c7678c2e77b9936c3"
+}

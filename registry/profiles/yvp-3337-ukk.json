@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3337-ukk",
+  "abbreviation": "ukk",
+  "name": "Muak Sa-aak",
+  "language": "ukk",
+  "externalIds": {
+    "youversion": 3337
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c9c8e6ea029337c0a543787b600437cb84e48b91ecc37827404d68ed3d6c5220"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-989-knvf",
+  "abbreviation": "knvF",
+  "name": "Tabo Fly River New Testament",
+  "language": "knv",
+  "externalIds": {
+    "youversion": 989
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "20": 37
+    },
+    "MRK": {
+      "7": 36
+    },
+    "REV": {
+      "12": 17,
+      "13": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f21212d2cf4c96d66097c43fe63d3f8f1da1ffc18b803fc764b9fb875cff159b"
+}

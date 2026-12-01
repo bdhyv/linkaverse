@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1293-asgnt",
+  "abbreviation": "asgNT",
+  "name": "NewTestament",
+  "language": "asg",
+  "externalIds": {
+    "youversion": 1293
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "HEB": {
+      "6": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2a9d818a82877cbcaa3193fdc5692803eaf52e0f0eccd09ed00f4d7e21e9bd07"
+}

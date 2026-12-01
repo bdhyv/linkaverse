@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1170-dgc",
+  "abbreviation": "dgc",
+  "name": "Agta, Casiguran Dumagat",
+  "language": "dgc",
+  "externalIds": {
+    "youversion": 1170
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "13": 36
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:77b1532a44613037ad0776eebf8983b5e156e0a37f87823452d0aa7dc2dd9f97"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4131-yemnteth",
+  "abbreviation": "YemNTEth",
+  "name": "ጋዶ ቴያ",
+  "language": "jnj",
+  "externalIds": {
+    "youversion": 4131
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:dee578702577d5f952e8fc34f2086093f7f7fdbb81a3743a8a707a3dad9d2655"
+}

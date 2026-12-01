@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3157-dzo",
+  "abbreviation": "dzo",
+  "name": "The Holy Scripture in Dzongkha",
+  "language": "dz",
+  "externalIds": {
+    "youversion": 3157
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "2": 24
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e2821ec657b31a0f548153faac5d62678de5adf9e2495717b4ce9de4a9addf78"
+}

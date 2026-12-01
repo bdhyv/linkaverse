@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-987-kmu",
+  "abbreviation": "kmu",
+  "name": "Kanite New Testament",
+  "language": "kmu",
+  "externalIds": {
+    "youversion": 987
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "11": 32,
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46,
+      "4": 36,
+      "11": 29,
+      "17": 33,
+      "20": 37
+    },
+    "EPH": {
+      "2": 21
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "7": 49,
+      "11": 53,
+      "15": 31,
+      "24": 52
+    },
+    "MAT": {
+      "7": 28,
+      "9": 37,
+      "23": 38
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:642fd38c2ac5770c163886c939d9dc81fbf51c96b6ae01ece53347678ad7b20e"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4138-hlb",
+  "abbreviation": "hlb",
+  "name": "ሃዕሮ ወኣድ መጻፈ",
+  "language": "alw",
+  "externalIds": {
+    "youversion": 4138
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TI": {
+      "3": 16
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ecf907458edb66b5d1ac5c133c8d5de7b48efe0f0007cc3d5698a800986f18aa"
+}

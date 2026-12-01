@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-977-dgz",
+  "abbreviation": "dgz",
+  "name": "Daga NT",
+  "language": "dgz",
+  "externalIds": {
+    "youversion": 977
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "3": 23,
+      "11": 53
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:920af8bd53ade7d1b0d5584f2a0b549cfb0b63c7cfb2d80fce229a9a94a1439e"
+}

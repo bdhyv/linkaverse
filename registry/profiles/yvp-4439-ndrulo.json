@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4439-ndrulo",
+  "abbreviation": "NDRULO",
+  "name": "Ndrulo Ruth and New Testament Books",
+  "language": "dno",
+  "externalIds": {
+    "youversion": 4439
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "MAT",
+      "MRK",
+      "ACT",
+      "1CO",
+      "2CO",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:54404172ffc053d1dbc5813b01d04cdc9df73ab2339926ce5f17ca9c4627531e"
+}

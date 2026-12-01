@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4468-ntskm25",
+  "abbreviation": "NTSKm25",
+  "name": "छार बाचा",
+  "language": "kip",
+  "externalIds": {
+    "youversion": 4468
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "JHN",
+      "ACT",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a7e00f44d2304e388180765a82dfe60f9c68eb0ec2145ff75750f928f7cc819f"
+}

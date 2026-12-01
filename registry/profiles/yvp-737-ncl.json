@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-737-ncl",
+  "abbreviation": "ncl",
+  "name": "Nahuatl, Michoacán NT",
+  "language": "ncl",
+  "externalIds": {
+    "youversion": 737
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2248ba290550f4d57ed36b6e78ef0481f766915f83f7ce11e8643776bfd68458"
+}

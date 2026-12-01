@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-534-cax",
+  "abbreviation": "cax",
+  "name": "Manitanati Tuparrü NT",
+  "language": "cax",
+  "externalIds": {
+    "youversion": 534
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "HEB": {
+      "5": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:43b4c0d2f84be29cb44b4b49a5779fc7bf0d4596c50e562bfeee685632da3f8f"
+}

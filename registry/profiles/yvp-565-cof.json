@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-565-cof",
+  "abbreviation": "cof",
+  "name": "Colorado NT",
+  "language": "cof",
+  "externalIds": {
+    "youversion": 565
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 14,
+      "5": 12
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2PE": {
+      "1": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25
+    },
+    "ACT": {
+      "25": 25
+    },
+    "EPH": {
+      "1": 22,
+      "2": 20
+    },
+    "HEB": {
+      "5": 13
+    },
+    "MAT": {
+      "11": 29,
+      "16": 27
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "2": 28,
+      "4": 24,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:20350b870292867102a1c47d729a6a2768f5f701a1cd991b9dd8b31726e1a522"
+}

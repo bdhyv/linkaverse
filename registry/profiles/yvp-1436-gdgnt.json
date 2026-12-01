@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1436-gdgnt",
+  "abbreviation": "gdgNT",
+  "name": "Ga'dang WNT 2000",
+  "language": "gdg",
+  "externalIds": {
+    "youversion": 1436
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "2": 21
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3f412c796e5841a0a661dfb15f05cbd2cc9619a5ff67c54765d9964d238b409a"
+}

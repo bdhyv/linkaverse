@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4068-baynt",
+  "abbreviation": "BayNT",
+  "name": "Ammato O?usub",
+  "language": "bsw",
+  "externalIds": {
+    "youversion": 4068
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1b437b5228f8d9de7d2e1e70cbf38771ac8c6b6fbfe5110b8ed9c93d50c2a7a8"
+}

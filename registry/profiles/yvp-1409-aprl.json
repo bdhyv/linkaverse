@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1409-aprl",
+  "abbreviation": "aprL",
+  "name": "Arop-Lokep New Testament",
+  "language": "apr",
+  "externalIds": {
+    "youversion": 1409
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cdd9d7841de257e4c7f7cb7ff4329bedf68fbe112acb71fbfe421ead77807b1a"
+}

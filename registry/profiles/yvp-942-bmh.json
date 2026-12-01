@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-942-bmh",
+  "abbreviation": "bmh",
+  "name": "Kein",
+  "language": "bmh",
+  "externalIds": {
+    "youversion": 942
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "1PE": {
+      "3": 21
+    },
+    "1TI": {
+      "5": 23
+    },
+    "GAL": {
+      "1": 21
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "14": 30
+    },
+    "MAT": {
+      "24": 50
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cedd21dd944b9442fdcaa957aa2b230cc0d07c5ab5236f842a12185514ba67b1"
+}

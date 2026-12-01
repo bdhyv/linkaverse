@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1407-bgh",
+  "abbreviation": "bgh",
+  "name": "Bindanere NT Portions",
+  "language": "bhg",
+  "externalIds": {
+    "youversion": 1407
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "GAL",
+      "EPH",
+      "PHM",
+      "JAS",
+      "1PE",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "25": 26
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "12": 43
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:622db9eb9fa41e3aab06b58c0ab2dc5837b2e5fc55e7b68173833cea18dfa0bf"
+}

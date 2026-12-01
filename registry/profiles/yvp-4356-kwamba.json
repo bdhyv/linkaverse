@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4356-kwamba",
+  "abbreviation": "KWAMBA",
+  "name": "Matthew and Acts in Kwamba",
+  "language": "rwm",
+  "externalIds": {
+    "youversion": 4356
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1d6589977aeda4dc03fda79c744cf9af6b325455c8082b41ab8fe596ebf1a8d7"
+}

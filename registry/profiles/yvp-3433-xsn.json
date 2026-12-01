@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3433-xsn",
+  "abbreviation": "XSN",
+  "name": "Sanga Luke",
+  "language": "xsn",
+  "externalIds": {
+    "youversion": 3433
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3ff3aabbc19259357a5233ee643086089857cfb6c79d91de57cbec699111790d"
+}

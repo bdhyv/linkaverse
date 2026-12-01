@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4003-dry",
+  "abbreviation": "DRY",
+  "name": "Darai",
+  "language": "dry",
+  "externalIds": {
+    "youversion": 4003
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "ACT",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:41b679f05fb5ca6fa3628a0074f1bf39426707363723bfc87352203f30dd1621"
+}

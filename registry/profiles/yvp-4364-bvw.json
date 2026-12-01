@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4364-bvw",
+  "abbreviation": "BVW",
+  "name": "Boga New Testament",
+  "language": "bvw",
+  "externalIds": {
+    "youversion": 4364
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT",
+      "1CO"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:31ebcebd9efecacefa521c6d3e180737c320e3023ef036b52cef9c2966476a3a"
+}

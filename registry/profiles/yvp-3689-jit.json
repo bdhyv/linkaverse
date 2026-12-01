@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3689-jit",
+  "abbreviation": "jit",
+  "name": "Jita New Testament",
+  "language": "jit",
+  "externalIds": {
+    "youversion": 3689
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1eeb30f8272589a28b5a9a4eeb44bd971536a52e44a0a44088424e97a89a4a22"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4497-stp",
+  "abbreviation": "STP",
+  "name": "Sala Translation Project",
+  "language": "shq",
+  "externalIds": {
+    "youversion": 4497
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JHN",
+      "MAT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4bd1503ffdc0e52a82ceefd1d7034f19849c85f17b480ab20b57de99ee3cde8e"
+}

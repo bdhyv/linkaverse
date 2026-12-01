@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1837-gungu",
+  "abbreviation": "GUNGU",
+  "name": "New Testament Books in Lugungu with 6 Old Testament Books",
+  "language": "rub",
+  "externalIds": {
+    "youversion": 1837
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "EST",
+      "PSA",
+      "PRO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:def2de58a34dcf6a2121c68b82700dc36a1912a3aff0e9b00cfa25035a07debc"
+}

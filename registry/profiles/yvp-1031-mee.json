@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1031-mee",
+  "abbreviation": "mee",
+  "name": "Mengen NT",
+  "language": "mee",
+  "externalIds": {
+    "youversion": 1031
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:004be5d657edeb6bc882a5186fd0219df921afd4c43a2464cb7119d3a7405f53"
+}

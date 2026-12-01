@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4399-mbu",
+  "abbreviation": "mbu",
+  "name": "Mbula",
+  "language": "mbu",
+  "externalIds": {
+    "youversion": 4399
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "GEN": {
+      "20": 17
+    },
+    "JOS": {
+      "3": 16
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5b52d98759cabdcdcaa4e22d20009d0cbe52ca38d8cad9607432656cb586391f"
+}

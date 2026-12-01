@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3909-jkb",
+  "abbreviation": "JKB",
+  "name": "Jarai Kampuchea Portions (Latin script)",
+  "language": "jra",
+  "externalIds": {
+    "youversion": 3909
+  },
+  "baseScheme": "rso",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "RUT",
+      "JON",
+      "MAT",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "19": 41
+    },
+    "EXO": {
+      "25": 1,
+      "26": 1,
+      "27": 1,
+      "28": 1,
+      "29": 1,
+      "30": 1,
+      "35": 4,
+      "36": 1,
+      "37": 1,
+      "38": 1,
+      "39": 1
+    },
+    "GEN": {
+      "19": 30,
+      "20": 1,
+      "23": 1,
+      "24": 1,
+      "30": 25,
+      "31": 1,
+      "34": 1,
+      "36": 1
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ffde6a82644fc72f1cfc63a5a9977d487a318dbb009feb9fc6b0d75a516704fe"
+}

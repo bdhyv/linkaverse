@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4084-wja",
+  "abbreviation": "wja",
+  "name": "Waja",
+  "language": "wja",
+  "externalIds": {
+    "youversion": 4084
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "PHM",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:841758f43fd434adc1716f78c8abacc7c3bb23bd5b751608a01bf3e6f93b2151"
+}

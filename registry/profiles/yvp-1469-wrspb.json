@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1469-wrspb",
+  "abbreviation": "wrsPB",
+  "name": "Waris Bible",
+  "language": "wrs",
+  "externalIds": {
+    "youversion": 1469
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "20": 37
+    },
+    "GEN": {
+      "10": 31,
+      "15": 19,
+      "17": 24,
+      "19": 37,
+      "20": 17
+    },
+    "LUK": {
+      "2": 51,
+      "10": 41,
+      "11": 53,
+      "12": 57,
+      "14": 34,
+      "15": 31,
+      "21": 37
+    },
+    "MAT": {
+      "1": 24,
+      "7": 28,
+      "9": 37,
+      "11": 29,
+      "12": 48,
+      "20": 32,
+      "21": 45,
+      "24": 50,
+      "26": 74,
+      "27": 65
+    },
+    "MRK": {
+      "3": 33,
+      "12": 43
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d2e6e0f733551518a34c5e245dcd94184fddda31e75c290aa385451cd4af460f"
+}

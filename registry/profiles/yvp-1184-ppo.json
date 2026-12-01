@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1184-ppo",
+  "abbreviation": "ppo",
+  "name": "Folopa NT",
+  "language": "ppo",
+  "externalIds": {
+    "youversion": 1184
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "6": 19
+    },
+    "1PE": {
+      "1": 24
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "6": 17
+    },
+    "3JN": {
+      "1": 14
+    },
+    "GAL": {
+      "1": 23
+    },
+    "HEB": {
+      "6": 19,
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2f54a7f4fad3a39eada5d50d1ff225ef0566e881acca3760d746bf7cd5bae38c"
+}

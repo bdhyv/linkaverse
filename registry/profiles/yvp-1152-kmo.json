@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1152-kmo",
+  "abbreviation": "KMO",
+  "name": "Common-Language Translation in Tajik",
+  "language": "tg",
+  "externalIds": {
+    "youversion": 1152
+  },
+  "baseScheme": "rso",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "EPH": {
+      "3": 20
+    },
+    "REV": {
+      "12": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:34b98ae8afc08944e63fee65e9d9c91e7613f2fe27e5591c1995f75cfc039e69"
+}

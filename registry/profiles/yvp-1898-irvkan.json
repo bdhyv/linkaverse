@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1898-irvkan",
+  "abbreviation": "IRVKan",
+  "name": "Indian Revised Version (IRV) Kannada - 2019",
+  "language": "kn",
+  "externalIds": {
+    "youversion": 1898
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "4": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:008fbc08fc9805f50fb42d20b70b42fe85b0c11a2e24f58afe5303553628de65"
+}

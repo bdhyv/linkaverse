@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-941-agunt",
+  "abbreviation": "aguNT",
+  "name": "Yi Antiw Testament / Yi Ac'aj Testament",
+  "language": "agu",
+  "externalIds": {
+    "youversion": 941
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "EZR",
+      "NEH",
+      "EST",
+      "PSA",
+      "PRO",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "4": 21
+    },
+    "2TH": {
+      "2": 16
+    },
+    "DAN": {
+      "10": 20
+    },
+    "HAG": {
+      "1": 14
+    },
+    "JOL": {
+      "3": 20
+    },
+    "JOS": {
+      "12": 9
+    },
+    "ROM": {
+      "7": 24
+    },
+    "ZEC": {
+      "13": 8
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d35aca3294df6dd34d0b48980b80b8d39eed8feac08ef64f08a987010780f52b"
+}

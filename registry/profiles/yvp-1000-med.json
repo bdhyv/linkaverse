@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1000-med",
+  "abbreviation": "med",
+  "name": "Melpa NT",
+  "language": "med",
+  "externalIds": {
+    "youversion": 1000
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "5": 24
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 24
+    },
+    "ACT": {
+      "2": 46,
+      "9": 41,
+      "23": 34,
+      "27": 43
+    },
+    "EPH": {
+      "1": 22
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53,
+      "12": 58
+    },
+    "MAT": {
+      "2": 22,
+      "21": 45,
+      "26": 74
+    },
+    "REV": {
+      "4": 9
+    },
+    "ROM": {
+      "5": 20,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3e1872d03e6ce345d16372f3e392627613959fc22337e581db34952a7e6a0528"
+}

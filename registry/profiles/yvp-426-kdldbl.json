@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-426-kdldbl",
+  "abbreviation": "kdlDBL",
+  "name": "Tsikimba New Testament",
+  "language": "kdl",
+  "externalIds": {
+    "youversion": 426
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "20": 37
+    },
+    "HEB": {
+      "6": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fa3cd34d7986e95e8a05c35561e145333e549e085ead740a29a6b212785b93ce"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-379-cme",
+  "abbreviation": "cme",
+  "name": "Cerma",
+  "language": "cme",
+  "externalIds": {
+    "youversion": 379
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "MRK": {
+      "7": 36
+    },
+    "REV": {
+      "7": 16,
+      "14": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ed270ad90e3f8580df85d4c6d094bceb72bd4bae3e4750de66af0b3b6b76ed25"
+}

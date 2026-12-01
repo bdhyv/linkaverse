@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1345-sim",
+  "abbreviation": "sim",
+  "name": "The New Testament in the Mende language of Papua New Guinea",
+  "language": "sim",
+  "externalIds": {
+    "youversion": 1345
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2TI": {
+      "2": 25
+    },
+    "JHN": {
+      "2": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:92defd8426acef0a8556c9ebc64f881cbf90d6d807f85bf3b2d81c45a443675f"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-936-bojnt",
+  "abbreviation": "bojNT",
+  "name": "Yesus Aqa Anjam Bole",
+  "language": "boj",
+  "externalIds": {
+    "youversion": 936
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "2": 46
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "19": 47
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fb4bf31e18783d78deb1b154fddbdff484805dacfc6903e20cf7e2c7796441c2"
+}

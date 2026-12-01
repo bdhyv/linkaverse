@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3946-lga",
+  "abbreviation": "LGA",
+  "name": "Luqa Full Bible",
+  "language": "lga",
+  "externalIds": {
+    "youversion": 3946
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8dd15b2564ffd9a5cb9e6b1419ec600d8097f165fc7154ce5b81e0ee06cf5095"
+}

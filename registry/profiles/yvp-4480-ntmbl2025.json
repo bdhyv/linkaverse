@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4480-ntmbl2025",
+  "abbreviation": "NTMBL2025",
+  "name": "Mbugu New Testament",
+  "language": "mhd",
+  "externalIds": {
+    "youversion": 4480
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c2ed472987381234031a0cb4113174f8d1704628d47a8c10f2104407f0238de9"
+}

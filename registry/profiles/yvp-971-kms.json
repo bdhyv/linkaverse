@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-971-kms",
+  "abbreviation": "kms",
+  "name": "Kamasau NT",
+  "language": "kms",
+  "externalIds": {
+    "youversion": 971
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "20": 37,
+      "25": 26
+    },
+    "HEB": {
+      "1": 13
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ab93c0546ee61f425249352c31f877614a0b9d8527157fffbeba40bc7972d9f9"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4183-rhgb",
+  "abbreviation": "rhgB",
+  "name": "Rohingya Bible Portions",
+  "language": "rhg",
+  "externalIds": {
+    "youversion": 4183
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "GAL",
+      "EPH"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6ff0b372cd3cbc850a0f5db7448b00145ff90d8d6e1d4d906eac5b0961ffa247"
+}

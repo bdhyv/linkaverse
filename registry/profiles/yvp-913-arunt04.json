@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-913-arunt04",
+  "abbreviation": "AruNT04",
+  "name": "Aruamu New Testament",
+  "language": "msy",
+  "externalIds": {
+    "youversion": 913
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1PE": {
+      "1": 24
+    },
+    "2CO": {
+      "6": 17,
+      "13": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "MRK": {
+      "15": 46
+    },
+    "PHP": {
+      "2": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d2308b1212161c43c6124a98a280a7288c1dcd2b043aec7453c2c1c35363fc00"
+}

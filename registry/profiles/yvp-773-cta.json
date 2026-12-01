@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-773-cta",
+  "abbreviation": "cta",
+  "name": "Chatino, Tataltepec",
+  "language": "cta",
+  "externalIds": {
+    "youversion": 773
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:818015e40de3d5b588e9f2915197114c3369be88cc8b8ef0b0048c65dbe159bb"
+}

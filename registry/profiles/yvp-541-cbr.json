@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-541-cbr",
+  "abbreviation": "cbr",
+  "name": "Cashibo-Cakataibo",
+  "language": "cbr",
+  "externalIds": {
+    "youversion": 541
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "20": 37
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "6": 16,
+      "7": 16,
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "11": 35
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:24141b2f693a664cdfb5f7ef88165bf3deb1b520964d29236cb71cae7bc6f0a5"
+}

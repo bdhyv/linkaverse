@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3712-btp25",
+  "abbreviation": "BTP25",
+  "name": "Bhumiya Bible",
+  "language": "bhu",
+  "externalIds": {
+    "youversion": 3712
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "GEN",
+      "ECC",
+      "SNG",
+      "DAN",
+      "EXO",
+      "PSA",
+      "HOS",
+      "AMO",
+      "ZEC"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:66537e89757c3bbb268a52f06241222fcee4b529842d6083a7ebfc8a13d56a9f"
+}

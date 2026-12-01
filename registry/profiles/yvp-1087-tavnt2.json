@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1087-tavnt2",
+  "abbreviation": "TAVNT2",
+  "name": "New Testament in Tatuyo",
+  "language": "tav",
+  "externalIds": {
+    "youversion": 1087
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "4": 17
+    },
+    "1TH": {
+      "1": 8,
+      "2": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "20": 37
+    },
+    "HEB": {
+      "6": 19,
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "7": 28,
+      "9": 37
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2266bfc4feec534552701d056577227406dc593224dd57b788ebc4fe0a080803"
+}

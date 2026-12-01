@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-923-faint",
+  "abbreviation": "faiNT",
+  "name": "Got Weng Abem",
+  "language": "fai",
+  "externalIds": {
+    "youversion": 923
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0cd5347fac0244d5b010f0a576d68ef5e8176a301c7a200b07c6a9a51d71be38"
+}

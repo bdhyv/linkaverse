@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3723-enq",
+  "abbreviation": "enq",
+  "name": "Enga New Testament",
+  "language": "enq",
+  "externalIds": {
+    "youversion": 3723
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "1": 9
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "20": 37
+    },
+    "HEB": {
+      "6": 19,
+      "12": 28
+    },
+    "LUK": {
+      "11": 53,
+      "14": 34
+    },
+    "MAT": {
+      "7": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38,
+      "14": 26,
+      "16": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:816e5917ab64647398434c464ba75b8494164c2b2886e0ec804460b7adbdef29"
+}

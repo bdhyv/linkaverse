@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3035-nty",
+  "abbreviation": "NTY",
+  "name": "Nouveau Testament en Yaka",
+  "language": "iyx",
+  "externalIds": {
+    "youversion": 3035
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fb8ad8c64bfe95019ed59b372bc0e50471bb40f0bd8997e32d122b70da917edd"
+}

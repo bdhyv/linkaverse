@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-832-maa",
+  "abbreviation": "maa",
+  "name": "New Testament in Mazatec, San Jerónimo Tecóatl",
+  "language": "maa",
+  "externalIds": {
+    "youversion": 832
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:00c30b6fc0298368e20e839fedaac64b1ae974c0ff229551ebfabdd10f80bf7a"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-587-hix",
+  "abbreviation": "hix",
+  "name": "Hixkaryána NT",
+  "language": "hix",
+  "externalIds": {
+    "youversion": 587
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TI": {
+      "1": 16
+    },
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "1": 22,
+      "11": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "13": 17,
+      "20": 14
+    },
+    "ROM": {
+      "4": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:781811ece842d354d5813a0dbed21f140dac8820e6db73da56291623df306db8"
+}

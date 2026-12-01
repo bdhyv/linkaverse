@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4270-tbx",
+  "abbreviation": "TBX",
+  "name": "KAPIN",
+  "language": "tbx",
+  "externalIds": {
+    "youversion": 4270
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a65fc013a9ab7582ab6d16c1fa4632b61e35c297133710b84a36ffe949cae395"
+}

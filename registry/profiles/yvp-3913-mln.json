@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3913-mln",
+  "abbreviation": "mln",
+  "name": "Malango",
+  "language": "mln",
+  "externalIds": {
+    "youversion": 3913
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MRK",
+      "LUK",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:271960c63ca5ca918c484fd9d073fa0eb35185c72485e09bec8e84c0b9554071"
+}

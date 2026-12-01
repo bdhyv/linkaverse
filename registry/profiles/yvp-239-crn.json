@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-239-crn",
+  "abbreviation": "crn",
+  "name": "Cora, El Nayar Presidio De Los Reyes NT",
+  "language": "crn",
+  "externalIds": {
+    "youversion": 239
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19,
+      "9": 26
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "9": 27,
+      "11": 39,
+      "12": 28
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53,
+      "12": 58
+    },
+    "MRK": {
+      "2": 27
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ac09520dcb8541aa1dae5e91d230fe6014058a4b05d1110b76ea028ebb6df411"
+}

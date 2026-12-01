@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4577-ruuli-nyala",
+  "abbreviation": "RUULI-NYALA",
+  "name": "Ebitabo abiri n'ebitaanu ebya mu Ndagaano Egiyaaka omu Ruruuli-Runyala",
+  "language": "ruc",
+  "externalIds": {
+    "youversion": 4577
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5fe063a167414057bf716082a4444bd28b04461db00f45c772418095deadd2cb"
+}

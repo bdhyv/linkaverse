@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1009-imo",
+  "abbreviation": "imo",
+  "name": "Imbongu NT",
+  "language": "imo",
+  "externalIds": {
+    "youversion": 1009
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "1": 23
+    },
+    "3JN": {
+      "1": 13
+    },
+    "EPH": {
+      "3": 20
+    },
+    "GAL": {
+      "1": 23
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 24,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:819b7bccf363fc232c0fdf23be56b002aabbde53962a8deb69361a7ea9d1fd07"
+}

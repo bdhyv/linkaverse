@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4385-sons",
+  "abbreviation": "Sons",
+  "name": "Satawalese Gospels: Matthew and Mark",
+  "language": "sov",
+  "externalIds": {
+    "youversion": 4385
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bb633f1682c5cc1f7577f44e0bafb9a5d2bbd69d68c8b76ee92ecdb470c7b6a6"
+}

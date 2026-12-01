@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3381-mgj",
+  "abbreviation": "MGJ",
+  "name": "Abureni",
+  "language": "mgj",
+  "externalIds": {
+    "youversion": 3381
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "EPH",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:419975e93b1d7a5bf115a9abba38d4b4bbf0d7a09b95b279e71aff36ef20c052"
+}

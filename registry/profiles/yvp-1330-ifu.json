@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1330-ifu",
+  "abbreviation": "ifu",
+  "name": "Mayoyao Ifugao ifu 2004",
+  "language": "ifu",
+  "externalIds": {
+    "youversion": 1330
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "3": 23
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1d58e7f09d8168c796cd0b6500cbbf7f82efa8df90e51c889b6abbc8f7289bdf"
+}

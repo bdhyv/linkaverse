@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1074-kpx",
+  "abbreviation": "kpx",
+  "name": "Koiali, Mountain NT",
+  "language": "kpx",
+  "externalIds": {
+    "youversion": 1074
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 21,
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "4": 15,
+      "6": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "HEB": {
+      "5": 13
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53,
+      "21": 37
+    },
+    "MAT": {
+      "24": 50
+    },
+    "MRK": {
+      "9": 49
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:62091f8d22e7f7e4612af540644ccccec885e03a4f759c295ed8af0ebe7417fa"
+}

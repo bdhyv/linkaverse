@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4460-hbt",
+  "abbreviation": "HBT",
+  "name": "Holoholo Bible Translation",
+  "language": "hoo",
+  "externalIds": {
+    "youversion": 4460
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "1PE"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fb89dbcb6f83d9d0158b60b7028b3c86daf17e2e791f440ef5fb56686a1f3ef0"
+}

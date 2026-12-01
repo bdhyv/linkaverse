@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1258-tpa",
+  "abbreviation": "tpa",
+  "name": "Taupota Mark",
+  "language": "tpa",
+  "externalIds": {
+    "youversion": 1258
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:76de2a5d34ba62001d30c23ca0c445402a805f585896da2687fbe93b6c78b317"
+}

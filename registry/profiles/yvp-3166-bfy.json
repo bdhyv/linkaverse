@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3166-bfy",
+  "abbreviation": "bfy",
+  "name": "Bagheli Bible",
+  "language": "bfy",
+  "externalIds": {
+    "youversion": 3166
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1b1d2e913389588e77421f9c11d6fabe68b993991f84ac1b621d1b7dcbadde45"
+}

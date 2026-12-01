@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1299-xbiw",
+  "abbreviation": "xbiW",
+  "name": "Kambio, Wampukuamp Portions",
+  "language": "xbi",
+  "externalIds": {
+    "youversion": 1299
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JON",
+      "1TH",
+      "2TH",
+      "MAT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JON": {
+      "1": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c8268a34f2b0923e089f82378dd165811d36b93e165086044eac0fa1f69e1a58"
+}

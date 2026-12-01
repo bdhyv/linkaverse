@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1351-sjab",
+  "abbreviation": "sjaB",
+  "name": "Epena Scriptures",
+  "language": "sja",
+  "externalIds": {
+    "youversion": 1351
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "EST",
+      "PSA",
+      "PRO",
+      "DAN",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "GEN": {
+      "20": 17,
+      "35": 28
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b15506eabc55fed25be84cce7959ac8b0b13b8b7ac8e5024a8aa960ce2362649"
+}

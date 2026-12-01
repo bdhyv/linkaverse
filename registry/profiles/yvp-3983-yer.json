@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3983-yer",
+  "abbreviation": "YER",
+  "name": "Tarok",
+  "language": "yer",
+  "externalIds": {
+    "youversion": 3983
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "EXO",
+      "LEV",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "EZK",
+      "HOS",
+      "AMO",
+      "HAG",
+      "ZEC",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "1JN",
+      "2JN",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d885f425622e41b8bf4d085c4c993cde3a37b1bab7dd4c749b08c060d027a411"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1274-kmk",
+  "abbreviation": "kmk",
+  "name": "Kalinga, Limos",
+  "language": "kmk",
+  "externalIds": {
+    "youversion": 1274
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:011f7109d873c7850cd07741f7118f06f4b21735e3f805a333b509e3257ea170"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1282-sgb",
+  "abbreviation": "sgb",
+  "name": "The Word of God: The New Testament in Ayta Mag-antsi",
+  "language": "sgb",
+  "externalIds": {
+    "youversion": 1282
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b163fc5bddc45177cc44238032a01cf905bf732b72edfbf0075f0efe63abf8e6"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3792-loy",
+  "abbreviation": "LOY",
+  "name": "Lowa",
+  "language": "loy-Deva",
+  "externalIds": {
+    "youversion": 3792
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "10": 32
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ce212e25cd9687fa890b9945c588537fd969fb426576cd569173d1b7cc2b8003"
+}

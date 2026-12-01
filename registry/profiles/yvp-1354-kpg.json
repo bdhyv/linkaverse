@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1354-kpg",
+  "abbreviation": "kpg",
+  "name": "Kapungamarangi Bible",
+  "language": "kpg",
+  "externalIds": {
+    "youversion": 1354
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "11": 26,
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "2CH": {
+      "5": 11
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28,
+      "23": 24
+    },
+    "DAN": {
+      "10": 20
+    },
+    "GEN": {
+      "20": 17,
+      "36": 40
+    },
+    "JER": {
+      "1": 18,
+      "9": 25,
+      "29": 31,
+      "30": 23,
+      "41": 17
+    },
+    "JHN": {
+      "7": 52
+    },
+    "JOB": {
+      "23": 16
+    },
+    "JOL": {
+      "3": 20
+    },
+    "PSA": {
+      "12": 7,
+      "116": 18
+    },
+    "RUT": {
+      "4": 18
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f82e8d28f125d2908a26fa361cc5d24eaad21d430b38ac84c4b328a6909b21b4"
+}

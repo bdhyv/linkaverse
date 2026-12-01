@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1103-inb",
+  "abbreviation": "inb",
+  "name": "Inga NT",
+  "language": "inb",
+  "externalIds": {
+    "youversion": 1103
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3fefc6fb0dd752beec09a0493dc6c234d6b97816f4d9fb1286309a049e1f2ccf"
+}

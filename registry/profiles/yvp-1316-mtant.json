@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1316-mtant",
+  "abbreviation": "mtaNT",
+  "name": "Kagi nemula (Word of God)",
+  "language": "mta",
+  "externalIds": {
+    "youversion": 1316
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "HEB": {
+      "6": 19
+    },
+    "MRK": {
+      "5": 42
+    },
+    "REV": {
+      "20": 14
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2c61c8b6d44af81a5a95da380ef68a72bfb515c5bddb70095e2d7b1112307bfe"
+}

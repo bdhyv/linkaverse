@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-650-qufnt",
+  "abbreviation": "qufNT",
+  "name": "Lambayeque Quechua New Testament",
+  "language": "quf",
+  "externalIds": {
+    "youversion": 650
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "1": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "11": 29,
+      "25": 26
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "14": 19
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:515cfd630887524cf110742287122e89362339ff26f6d71134616feabb89b336"
+}

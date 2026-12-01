@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-537-caf",
+  "abbreviation": "caf",
+  "name": "Southern Carrier NT",
+  "language": "caf",
+  "externalIds": {
+    "youversion": 537
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c7c0c27dfd12f0e622e25807b25fc0e1ef162b3e18867eea648fd8098e4623c1"
+}

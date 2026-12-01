@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3207-khpb",
+  "abbreviation": "KhPB",
+  "name": "Khanty Bible Translation",
+  "language": "kca",
+  "externalIds": {
+    "youversion": 3207
+  },
+  "baseScheme": "rso",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "JON",
+      "LUK",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ddcca2a5218234148fae30997db537e2d031110769932453d983132324d4df78"
+}

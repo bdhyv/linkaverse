@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4100-sur",
+  "abbreviation": "SUR",
+  "name": "Manji Yiljep",
+  "language": "sur",
+  "externalIds": {
+    "youversion": 4100
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "TIT",
+      "JAS",
+      "1PE",
+      "2PE",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d49210e35be1143361736f9500b9b271466494e217d0decd4e0c91ffb9aeb3a0"
+}

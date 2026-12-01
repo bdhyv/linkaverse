@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4475-mbtp",
+  "abbreviation": "MBTP",
+  "name": "Mbalanhu Bible Translation Project",
+  "language": "lnb",
+  "externalIds": {
+    "youversion": 4475
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8bfdcb2d12c5655cbe10dce4e47e4321b7ae20ef8da69f0b6dbdab4f73043bde"
+}

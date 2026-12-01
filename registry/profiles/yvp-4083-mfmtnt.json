@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4083-mfmtnt",
+  "abbreviation": "mfmTNT",
+  "name": "Gospels and Acts in Margi",
+  "language": "mfm",
+  "externalIds": {
+    "youversion": 4083
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "11": 35
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:12c77448bf824d52be5b7c773d59fbbca01614da35685a902155c6c6980cf061"
+}

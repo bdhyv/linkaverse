@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1453-nss",
+  "abbreviation": "nss",
+  "name": "Nali New Testament portions",
+  "language": "nss",
+  "externalIds": {
+    "youversion": 1453
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "ACT",
+      "TIT",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "20": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5660f7523d0b7812302963256e6b84374d9a18c663710d57e8869ecd18e2a4d4"
+}

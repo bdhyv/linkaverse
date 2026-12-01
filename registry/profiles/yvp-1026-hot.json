@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1026-hot",
+  "abbreviation": "hot",
+  "name": "Hote NT",
+  "language": "hot",
+  "externalIds": {
+    "youversion": 1026
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 15,
+      "6": 19
+    },
+    "1PE": {
+      "1": 22
+    },
+    "2CO": {
+      "1": 23,
+      "10": 17,
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "11": 29,
+      "12": 49
+    },
+    "MRK": {
+      "3": 34
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "10": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a395b87297b51ae33042eacd7d87755c2ae05f3cd3ae0f052e6df5755f42ed5f"
+}

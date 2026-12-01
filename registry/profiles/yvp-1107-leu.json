@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1107-leu",
+  "abbreviation": "leu",
+  "name": "Kara NT",
+  "language": "leu",
+  "externalIds": {
+    "youversion": 1107
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "1TI": {
+      "5": 24
+    },
+    "2TI": {
+      "3": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:651e2aa74f3c9693e0104dfde71e5ab58730df076c2d9f6f839683d0cd44a8df"
+}

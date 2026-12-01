@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1909-rov",
+  "abbreviation": "rov",
+  "name": "Roviana Bible",
+  "language": "rug",
+  "externalIds": {
+    "youversion": 1909
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "11": 26,
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "2CH": {
+      "5": 11,
+      "11": 22
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28,
+      "23": 24
+    },
+    "GEN": {
+      "20": 17,
+      "36": 40
+    },
+    "JER": {
+      "15": 20
+    },
+    "JOB": {
+      "23": 16,
+      "35": 15
+    },
+    "JOL": {
+      "3": 20
+    },
+    "PSA": {
+      "12": 7
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6c8313e4236010e1bf9d1abb971d551be3925f1db2295439f5337aa20807d09b"
+}

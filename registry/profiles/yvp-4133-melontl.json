@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4133-melontl",
+  "abbreviation": "MeloNTL",
+  "name": "Melo New Testament Latin Version",
+  "language": "mfx",
+  "externalIds": {
+    "youversion": 4133
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "7": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cc119fdc43586d579fccec757585c86d049b289838e0533439dfb13fa29931b2"
+}

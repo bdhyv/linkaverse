@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4066-nkn",
+  "abbreviation": "nkn",
+  "name": "Nkangala Bible Translation Project",
+  "language": "nkn",
+  "externalIds": {
+    "youversion": 4066
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f526130b82194aeceb9752ed06dccc8b34984e9466ac6869ad9b2ac4f8e532b0"
+}

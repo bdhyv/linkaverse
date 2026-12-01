@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-858-mig",
+  "abbreviation": "mig",
+  "name": "Mixtec, San Miguel el Grande NT",
+  "language": "mig",
+  "externalIds": {
+    "youversion": 858
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:81e48e86ae2b4e9985e6601a7add4502a8cf18ec8044b68c65b79760f12a0a16"
+}

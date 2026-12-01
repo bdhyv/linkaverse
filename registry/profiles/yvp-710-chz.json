@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-710-chz",
+  "abbreviation": "chz",
+  "name": "Chinantec, Ozumacín NT+Psalms",
+  "language": "chz",
+  "externalIds": {
+    "youversion": 710
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:77b729375e6d656862f447d7ac0b3e5003fb5c8508ea7bc0ae49452460cd0f5c"
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1584-guc",
+  "abbreviation": "guc",
+  "name": "El Nuevo Testamento en el idioma wayuunaiki de Colombia y Venezuela",
+  "language": "guc",
+  "externalIds": {
+    "youversion": 1584
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "1": 30,
+      "2": 15,
+      "3": 22,
+      "5": 12,
+      "6": 19
+    },
+    "1PE": {
+      "1": 24
+    },
+    "2CO": {
+      "6": 17
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25
+    },
+    "COL": {
+      "1": 28
+    },
+    "EPH": {
+      "2": 21,
+      "3": 20
+    },
+    "GAL": {
+      "1": 23
+    },
+    "HEB": {
+      "6": 19,
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53,
+      "12": 57
+    },
+    "MAT": {
+      "11": 29,
+      "12": 49
+    },
+    "MRK": {
+      "3": 34
+    },
+    "REV": {
+      "12": 17,
+      "14": 19
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:aefbc57aa4229548689b6906818fbd367c320e912614a95af2e23795c3945ad7"
+}

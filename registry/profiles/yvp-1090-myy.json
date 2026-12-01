@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1090-myy",
+  "abbreviation": "myy",
+  "name": "Macuna NT",
+  "language": "myy",
+  "externalIds": {
+    "youversion": 1090
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46,
+      "11": 28
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6e8efa92f45ab1a287c684d56f95c8e48dc94694feeac1df3156baf6f291acd9"
+}

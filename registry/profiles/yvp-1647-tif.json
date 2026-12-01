@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1647-tif",
+  "abbreviation": "tif",
+  "name": "Tifal NT",
+  "language": "tif",
+  "externalIds": {
+    "youversion": 1647
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 15,
+      "5": 12,
+      "6": 19,
+      "11": 33
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2PE": {
+      "1": 20
+    },
+    "3JN": {
+      "1": 14
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MRK": {
+      "12": 43,
+      "15": 46
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "6": 16,
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c9e3efe8a6c17c179f238a4c6b3c924688ce0508a469d0aaf39e018e0e7d9fe1"
+}

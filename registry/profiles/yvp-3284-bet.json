@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3284-bet",
+  "abbreviation": "bet",
+  "name": "Nouveau Testament Bete de Guibéroua",
+  "language": "bet",
+  "externalIds": {
+    "youversion": 3284
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6ecaf49b932fe5cbe20025c1074e7ddaa6e631afa7ba2c57f1a7308c1a7547a0"
+}

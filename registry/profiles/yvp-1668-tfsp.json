@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1668-tfsp",
+  "abbreviation": "TFSP",
+  "name": "The New Testament in the Kara Language",
+  "language": "leu",
+  "externalIds": {
+    "youversion": 1668
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "1TI": {
+      "5": 24
+    },
+    "2TI": {
+      "3": 16
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a19413fc3786767dd4beca281f05b0b9e8498f9dc744ea0b0608bad2ab736c2a"
+}

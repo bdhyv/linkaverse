@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1211-tim",
+  "abbreviation": "tim",
+  "name": "Timbe NT",
+  "language": "tim",
+  "externalIds": {
+    "youversion": 1211
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "10": 32
+    },
+    "JHN": {
+      "5": 45
+    },
+    "LUK": {
+      "3": 23
+    },
+    "MAT": {
+      "1": 22,
+      "7": 28,
+      "11": 28
+    },
+    "REV": {
+      "7": 16,
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:da948be7ccf10e87df7428e437996772cee40c15270a3b62d94fa366077288cd"
+}

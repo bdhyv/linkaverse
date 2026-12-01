@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1408-kkc",
+  "abbreviation": "kkc",
+  "name": "Odoodee Partial NT",
+  "language": "kkc",
+  "externalIds": {
+    "youversion": 1408
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25,
+      "3": 16
+    },
+    "ACT": {
+      "2": 46,
+      "4": 36,
+      "8": 39,
+      "20": 37,
+      "23": 34
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "2": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d5da96aa772c8125197b71bef9cabb5d6502f9032e404956ac966a4c1ce77961"
+}

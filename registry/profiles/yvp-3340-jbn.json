@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3340-jbn",
+  "abbreviation": "jbn",
+  "name": "STB transliteration standard project",
+  "language": "jbn",
+  "externalIds": {
+    "youversion": 3340
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "DAN",
+      "MRK",
+      "LUK",
+      "1CO",
+      "EPH",
+      "PHP",
+      "1TH",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "20": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3835d476f54514c19f8e9539ef12c8ac1e1633190b672b86a8d89be88f4bb9c0"
+}

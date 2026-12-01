@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-937-klt",
+  "abbreviation": "klt",
+  "name": "Nukna Bible",
+  "language": "klt",
+  "externalIds": {
+    "youversion": 937
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "MRK",
+      "LUK",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ae9449a0a44f0554af9b0e24639b66e4fc11098baa8126aeec6507967f6b06c9"
+}

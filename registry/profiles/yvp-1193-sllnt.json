@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1193-sllnt",
+  "abbreviation": "sllNT",
+  "name": "Salt-Yui NT",
+  "language": "sll",
+  "externalIds": {
+    "youversion": 1193
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "16": 39
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "3": 18
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 51
+    },
+    "LUK": {
+      "6": 48
+    },
+    "MAT": {
+      "21": 45
+    },
+    "REV": {
+      "6": 16
+    },
+    "ROM": {
+      "7": 24
+    },
+    "TIT": {
+      "1": 15
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0044d639d7b65bc9d8d5657b0448ad8f5731f17d8658c1546f7a1707b16ac31b"
+}

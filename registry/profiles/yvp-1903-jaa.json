@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1903-jaa",
+  "abbreviation": "jaa",
+  "name": "Jarawara NT+",
+  "language": "jaa",
+  "externalIds": {
+    "youversion": 1903
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "DAN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "DAN": {
+      "10": 20
+    },
+    "EPH": {
+      "3": 20
+    },
+    "GEN": {
+      "20": 17,
+      "36": 40
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "4": 13
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "3": 34,
+      "8": 36
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fc10103008e086279da0db6dc68c946b6e7ddc7ecc15cba0f5e5545f586120c7"
+}

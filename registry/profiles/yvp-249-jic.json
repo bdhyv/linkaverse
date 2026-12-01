@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-249-jic",
+  "abbreviation": "jic",
+  "name": "Tol NT",
+  "language": "jic",
+  "externalIds": {
+    "youversion": 249
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8a6875ae8d8c0745a6cf0d627cf0d0f8ff7bf1a6b56257f1c70d71ca07178011"
+}

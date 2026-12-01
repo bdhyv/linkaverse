@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-485-nwi",
+  "abbreviation": "nwi",
+  "name": "Tanna, Southwest NT",
+  "language": "nwi",
+  "externalIds": {
+    "youversion": 485
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "EPH": {
+      "2": 21
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "11": 29
+    },
+    "REV": {
+      "14": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1940093abdb95d15ccc52e9104cc032a24fa376c3b96db0f7358651eeef5108c"
+}

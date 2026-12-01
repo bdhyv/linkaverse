@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-738-cco",
+  "abbreviation": "cco",
+  "name": "Chinantec, Comaltepec",
+  "language": "cco",
+  "externalIds": {
+    "youversion": 738
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "LUK": {
+      "14": 34
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:282e53ad755cf2ea0beee2ff8340a3a44ade750c46eb5470de85d51a8117b81b"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-725-kpj",
+  "abbreviation": "kpj",
+  "name": "Karajá NT",
+  "language": "kpj",
+  "externalIds": {
+    "youversion": 725
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "HEB": {
+      "9": 27
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "6": 48
+    },
+    "MAT": {
+      "7": 28
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0964b518dc2489e3f9a36399bd0293d292376dafdd868316b3f57deaa44ca49f"
+}

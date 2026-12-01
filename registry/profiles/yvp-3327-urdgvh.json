@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3327-urdgvh",
+  "abbreviation": "urdgvh",
+  "name": "Urdu Geo Version (Hindi Script)",
+  "language": "ur-Deva",
+  "externalIds": {
+    "youversion": 3327
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "4": 21,
+      "30": 29
+    },
+    "2CH": {
+      "35": 26
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2KI": {
+      "10": 35
+    },
+    "2SA": {
+      "9": 12
+    },
+    "EZK": {
+      "42": 16
+    },
+    "GEN": {
+      "20": 17,
+      "35": 28,
+      "36": 40
+    },
+    "HAG": {
+      "1": 14
+    },
+    "JER": {
+      "27": 19,
+      "43": 12
+    },
+    "JOS": {
+      "14": 14
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:329423f29f4c93c0d82fcc48ced627cb0acb7d5a7fa4a70d3bb846cdecf0a15a"
+}

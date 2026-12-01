@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4481-mbtp",
+  "abbreviation": "MBTP",
+  "name": "Bassa (Methew)",
+  "language": "mho",
+  "externalIds": {
+    "youversion": 4481
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "1TH"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:442d59f53cdbc85414dff9443d4cd6235163cb3e11053ec20d424485b8bcaa6d"
+}

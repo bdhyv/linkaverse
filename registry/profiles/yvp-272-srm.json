@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-272-srm",
+  "abbreviation": "srm",
+  "name": "Saramaccan NT",
+  "language": "srm",
+  "externalIds": {
+    "youversion": 272
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MRK": {
+      "3": 34,
+      "9": 49
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8fd328f589e5858aabba6f21af3090dd8395cf0031a0efb6c8c2d7de22b3054c"
+}

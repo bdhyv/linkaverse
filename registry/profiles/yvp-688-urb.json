@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-688-urb",
+  "abbreviation": "urb",
+  "name": "Kaapor NT",
+  "language": "urb",
+  "externalIds": {
+    "youversion": 688
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "1": 16
+    },
+    "ACT": {
+      "17": 33,
+      "23": 34
+    },
+    "JHN": {
+      "7": 52
+    },
+    "MAT": {
+      "16": 27
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "6": 16,
+      "7": 16,
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0f636e76b2983c60b8948078400f698c5e45e67c1b0030b7892c275c61b8fb4b"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-955-hla",
+  "abbreviation": "hla",
+  "name": "Halia Bible",
+  "language": "hla",
+  "externalIds": {
+    "youversion": 955
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "23": 34
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "4": 10
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:582f8a6fee99ce1351e0e5519f001db059b81418fedd42af3ac8b193f91b4bed"
+}

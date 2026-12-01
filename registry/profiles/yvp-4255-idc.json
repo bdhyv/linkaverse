@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4255-idc",
+  "abbreviation": "IDC",
+  "name": "Ajigha",
+  "language": "idc",
+  "externalIds": {
+    "youversion": 4255
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a1d6693fffe55b56be12d4db241a17583f44f20a4db964bb57e41b4a1a8cc7b3"
+}

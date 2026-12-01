@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1904-kwf",
+  "abbreviation": "kwf",
+  "name": "Kwara'ae New Testament and Genesis",
+  "language": "kwf",
+  "externalIds": {
+    "youversion": 1904
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "GEN": {
+      "15": 19,
+      "20": 17,
+      "35": 28,
+      "36": 40
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e12879320dc7429525053497c7ae2a287a2e1a225e239e738cb6a1d63ae16db2"
+}

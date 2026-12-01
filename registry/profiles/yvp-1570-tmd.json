@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1570-tmd",
+  "abbreviation": "tmd",
+  "name": "HARUAI NEW TESTAMENT",
+  "language": "tmd",
+  "externalIds": {
+    "youversion": 1570
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "18": 27
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "2": 24,
+      "6": 70
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "6": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:383b1ae0d3e279478d8567877881cadc87f18c9fff5bc3443f4cee838aa0af14"
+}

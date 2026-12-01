@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4504-ttbp",
+  "abbreviation": "TTBP",
+  "name": "Totela New Testament",
+  "language": "ttl",
+  "externalIds": {
+    "youversion": 4504
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "JHN",
+      "1CO",
+      "2CO"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f1ed47425232f8276753b6e759fab4b332099363f1ca831f3ca338b1e7d2fd06"
+}

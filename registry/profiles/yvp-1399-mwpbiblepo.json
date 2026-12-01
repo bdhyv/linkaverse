@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1399-mwpbiblepo",
+  "abbreviation": "mwpBIBLEPO",
+  "name": "Sacred Writings",
+  "language": "mwp",
+  "externalIds": {
+    "youversion": 1399
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ROM",
+      "1TI",
+      "2TI"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "17": 26,
+      "20": 17,
+      "36": 40
+    },
+    "JHN": {
+      "2": 24
+    },
+    "MAT": {
+      "5": 47,
+      "11": 28,
+      "13": 57
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c5e7d6204df726776300fa2a69a37a3f974a37d1114271d2cea27b9921b206ac"
+}

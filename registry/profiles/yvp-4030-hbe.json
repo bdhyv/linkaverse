@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4030-hbe",
+  "abbreviation": "HBe",
+  "name": "Hruso Bible",
+  "language": "hru",
+  "externalIds": {
+    "youversion": 4030
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b27bde433093ab7ff3211802adf99535c29ab308afcdafd55d4dff0eb9225adc"
+}

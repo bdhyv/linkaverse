@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1729-gjnb",
+  "abbreviation": "GJNb",
+  "name": "GONJA BIBLE",
+  "language": "gjn",
+  "externalIds": {
+    "youversion": 1729
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "11": 26,
+      "25": 9
+    },
+    "2CH": {
+      "5": 11
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28,
+      "23": 24
+    },
+    "DAN": {
+      "10": 20
+    },
+    "DEU": {
+      "8": 19
+    },
+    "GEN": {
+      "20": 17
+    },
+    "JER": {
+      "1": 18,
+      "6": 29,
+      "9": 25,
+      "29": 31,
+      "30": 23,
+      "41": 17
+    },
+    "JOB": {
+      "10": 21
+    },
+    "JOL": {
+      "3": 20
+    },
+    "LEV": {
+      "14": 54
+    },
+    "PSA": {
+      "116": 18
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:64c4203757623227874ea4ac454e82137694f839c0e3f6d4d6d739a093315bbc"
+}

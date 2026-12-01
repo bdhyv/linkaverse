@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-842-bjr",
+  "abbreviation": "bjr",
+  "name": "Binumarien New Testament+ Revision",
+  "language": "bjr",
+  "externalIds": {
+    "youversion": 842
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "EST",
+      "PSA",
+      "PRO",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "1": 30,
+      "3": 21,
+      "5": 12
+    },
+    "2CO": {
+      "6": 17,
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "3": 16
+    },
+    "GEN": {
+      "15": 19,
+      "17": 26,
+      "20": 17,
+      "36": 40
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52,
+      "18": 39
+    },
+    "LUK": {
+      "22": 70,
+      "23": 55,
+      "24": 52
+    },
+    "MAT": {
+      "21": 45
+    },
+    "MRK": {
+      "3": 32,
+      "4": 40,
+      "10": 51,
+      "11": 32,
+      "12": 43,
+      "14": 71
+    },
+    "PSA": {
+      "116": 18
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fdb67c7b99fcf0a6eb756a8090c0ac8104eee2982a2f12794949b4004f8e9883"
+}

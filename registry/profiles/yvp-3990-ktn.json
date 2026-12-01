@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3990-ktn",
+  "abbreviation": "KTn",
+  "name": "Koda Translation",
+  "language": "cdz",
+  "externalIds": {
+    "youversion": 3990
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "ACT",
+      "1CO",
+      "GAL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f8d74921eeb3239dafd9e77dfd0115e5430f1efd92ddb09ecb57e6567590c52d"
+}

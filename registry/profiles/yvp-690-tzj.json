@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-690-tzj",
+  "abbreviation": "tzj",
+  "name": "Tz'utujil [Eastern] NT",
+  "language": "tzj",
+  "externalIds": {
+    "youversion": 690
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b63101d2d3b3e4e819b6cfc3c73e3bc5762313882ee93e538304f4c01d4c8377"
+}

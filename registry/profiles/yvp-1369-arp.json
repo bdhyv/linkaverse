@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1369-arp",
+  "abbreviation": "arp",
+  "name": "Arapaho Luke",
+  "language": "arp",
+  "externalIds": {
+    "youversion": 1369
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ccff3c656e8da797ea6d4166bb75775879570bbd4d3895cc9f0b844dd582e611"
+}

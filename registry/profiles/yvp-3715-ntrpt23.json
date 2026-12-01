@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3715-ntrpt23",
+  "abbreviation": "NTRPT23",
+  "name": "Relli New Testament",
+  "language": "rei",
+  "externalIds": {
+    "youversion": 3715
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1af4d2aa9485fbf66b26ca674b5c976296d90da62dfe58c7f1704b21389fdcc2"
+}

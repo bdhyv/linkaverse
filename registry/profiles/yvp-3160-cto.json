@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3160-cto",
+  "abbreviation": "cto",
+  "name": "Embera-Catio Portions",
+  "language": "cto",
+  "externalIds": {
+    "youversion": 3160
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2d5e6ff4979abbb1e86d317d15bdd411ae9e7d10f4c6f3acc3d58bf26e695bee"
+}

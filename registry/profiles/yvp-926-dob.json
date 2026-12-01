@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-926-dob",
+  "abbreviation": "dob",
+  "name": "Dobu NT",
+  "language": "dob",
+  "externalIds": {
+    "youversion": 926
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ebac86f4517720e3d7a13edeaffe272da46195c272a4cb228a84bc5159f080ad"
+}

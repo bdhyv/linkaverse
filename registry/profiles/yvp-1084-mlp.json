@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1084-mlp",
+  "abbreviation": "mlp",
+  "name": "Bargam NT",
+  "language": "mlp",
+  "externalIds": {
+    "youversion": 1084
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TI": {
+      "2": 25
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "27": 43
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4338e8882740a3600d2f435b53e6c7cbbcfd361323b788cbd5d6de6e621cb7b8"
+}

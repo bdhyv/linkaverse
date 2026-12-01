@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3769-yakh",
+  "abbreviation": "YAKH",
+  "name": "Yakkha",
+  "language": "ybh",
+  "externalIds": {
+    "youversion": 3769
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "4": 36
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ee301c81aa74e15add68e36406644b1b3fea2c5eabead7dbf3be7501d643c586"
+}

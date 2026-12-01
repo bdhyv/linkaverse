@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1099-mmx",
+  "abbreviation": "mmx",
+  "name": "Madak NT+",
+  "language": "mmx",
+  "externalIds": {
+    "youversion": 1099
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "12": 7
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:43512433f2c5a3d8b628a5c2a5a465be10c7e7f9f00fa00bdc903fc34ddbec51"
+}

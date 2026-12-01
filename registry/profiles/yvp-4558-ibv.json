@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4558-ibv",
+  "abbreviation": "IBV",
+  "name": "Isanzu New Testament",
+  "language": "isn",
+  "externalIds": {
+    "youversion": 4558
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b511c08a78a33fb5fc0884d22590138ae82a02caab667292da0fe16d11de652f"
+}

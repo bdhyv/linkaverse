@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3954-grg",
+  "abbreviation": "grg",
+  "name": "Madi",
+  "language": "grg",
+  "externalIds": {
+    "youversion": 3954
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "JHN",
+      "GAL"
+    ]
+  },
+  "maxVerseOverrides": {
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1910f7b74c66bce7d726ec2c66b1ff9c53b87608cdee25e4f27dd349b0972ee5"
+}

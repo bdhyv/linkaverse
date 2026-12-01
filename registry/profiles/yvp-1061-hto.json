@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1061-hto",
+  "abbreviation": "hto",
+  "name": "Huitoto, Minica NT",
+  "language": "hto",
+  "externalIds": {
+    "youversion": 1061
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8422176d3fcd9e35ab295087638391308b421e64e5ebb37270e6a561cf6c5258"
+}

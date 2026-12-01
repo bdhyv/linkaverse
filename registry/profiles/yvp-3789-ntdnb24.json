@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3789-ntdnb24",
+  "abbreviation": "NTDNB24",
+  "name": "The New Testament in Danu Language",
+  "language": "dnv",
+  "externalIds": {
+    "youversion": 3789
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "MRK": {
+      "16": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b268029ad834eacde5ca1710c36dc361161a3e18669de2235e7f837338310c7f"
+}

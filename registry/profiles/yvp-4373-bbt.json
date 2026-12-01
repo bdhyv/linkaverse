@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4373-bbt",
+  "abbreviation": "BBT",
+  "name": "Bwile Bible Translation Project",
+  "language": "bwc",
+  "externalIds": {
+    "youversion": 4373
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "2TH",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3b09ca9720a5817c8726a155f6c85edd5c63e3e193ea482606c0fa03adbfc0e8"
+}

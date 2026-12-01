@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-616-kyz",
+  "abbreviation": "kyz",
+  "name": "Kayabí NT",
+  "language": "kyz",
+  "externalIds": {
+    "youversion": 616
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 22,
+      "5": 12
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "4": 36,
+      "20": 37
+    },
+    "EPH": {
+      "2": 20
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "MAT": {
+      "7": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "4": 10,
+      "7": 16,
+      "12": 17
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:61e5cc0286a0ab9e238c0941e2f80dcf453f7b814f14d21e7591f7870a493347"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3067-xsu",
+  "abbreviation": "xsu",
+  "name": "Sabumá New Testament",
+  "language": "xsu",
+  "externalIds": {
+    "youversion": 3067
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MRK": {
+      "5": 42
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6146e61f10af97ae801156ce81e52078c38102b78325958f4e4e82be75533303"
+}

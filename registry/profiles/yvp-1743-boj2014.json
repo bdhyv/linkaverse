@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1743-boj2014",
+  "abbreviation": "BOJ2014",
+  "name": "The New Testament in the Anjam language of Papua New Guinea",
+  "language": "boj",
+  "externalIds": {
+    "youversion": 1743
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "2": 46
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8dcc3667cd05dd58e3e02f7d92335fb9d832e948746d9325fa7c09034e6f0560"
+}

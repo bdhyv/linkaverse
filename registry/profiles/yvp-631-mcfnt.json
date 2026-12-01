@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-631-mcfnt",
+  "abbreviation": "mcfNT",
+  "name": "New Testament in Matsés",
+  "language": "mcf",
+  "externalIds": {
+    "youversion": 631
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "EPH": {
+      "1": 22
+    },
+    "JHN": {
+      "11": 56,
+      "19": 41
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "7": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:13d52d0ab45ffe14e1ee3ec32e6f7e427c9e0717da9854f0704cf13d79a69470"
+}

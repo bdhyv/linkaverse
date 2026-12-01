@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-837-tzoa",
+  "abbreviation": "tzoA",
+  "name": "Tzotzil de Huixtán NT",
+  "language": "tzo",
+  "externalIds": {
+    "youversion": 837
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "11": 33
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JHN": {
+      "11": 56
+    },
+    "MAT": {
+      "12": 48
+    },
+    "MRK": {
+      "3": 33
+    },
+    "REV": {
+      "12": 17,
+      "14": 19
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f3798baf772900035e6f19f1f56640550c62197499534d108493de00ad6f7b58"
+}

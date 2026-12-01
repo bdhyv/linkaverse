@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1206-suent",
+  "abbreviation": "sueNT",
+  "name": "Tua Yesu Kristora Oziga Ewanana",
+  "language": "sue",
+  "externalIds": {
+    "youversion": 1206
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "LUK": {
+      "3": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1f85b969573b3d53cc54b16ec04826274d48cb76634324e1f2fe94ddcf8da7a2"
+}

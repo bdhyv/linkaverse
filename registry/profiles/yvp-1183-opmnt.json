@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1183-opmnt",
+  "abbreviation": "opmNT",
+  "name": "Oksapmin NT",
+  "language": "opm",
+  "externalIds": {
+    "youversion": 1183
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 22
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "5": 41,
+      "20": 37
+    },
+    "EPH": {
+      "3": 20
+    },
+    "JHN": {
+      "11": 56,
+      "19": 41
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "15": 46
+    },
+    "REV": {
+      "7": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:27ddaf6844b548b2d24f977cea0b333edad1d638fce3a1a8108c12c8c5f6e43b"
+}

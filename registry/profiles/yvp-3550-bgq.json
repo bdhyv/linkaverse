@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3550-bgq",
+  "abbreviation": "BGQ",
+  "name": "Bagri Bible",
+  "language": "bgq",
+  "externalIds": {
+    "youversion": 3550
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "1TH": {
+      "1": 9
+    },
+    "EPH": {
+      "2": 21
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "8": 55
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0d2f0c65227c5002ad11bfecc3b4a44a036404b66f07aa60eaf7c8b170af4fe9"
+}

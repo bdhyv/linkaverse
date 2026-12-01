@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1400-tcsdbl",
+  "abbreviation": "tcsDBL",
+  "name": "Torres Strait Creole NT+",
+  "language": "tcs",
+  "externalIds": {
+    "youversion": 1400
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "GEN": {
+      "20": 17
+    },
+    "LUK": {
+      "14": 34
+    },
+    "MRK": {
+      "2": 27
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3f407c3299c198527578b07d1e2c6952469b387b73f50b39b257804f0ea921bc"
+}

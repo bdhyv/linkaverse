@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-934-apebnt",
+  "abbreviation": "apeBNT",
+  "name": "God Ananin Balan",
+  "language": "ape",
+  "externalIds": {
+    "youversion": 934
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "3": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "4": 9
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c3c772a75f450f39722fb4ceda53f3d354ad71f1f9a3ee0eebffd9866d6a1876"
+}

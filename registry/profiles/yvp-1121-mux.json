@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1121-mux",
+  "abbreviation": "mux",
+  "name": "Bo-Ung NT",
+  "language": "mux",
+  "externalIds": {
+    "youversion": 1121
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1PE": {
+      "1": 24
+    },
+    "2CO": {
+      "1": 23
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "9": 27,
+      "12": 28
+    },
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "8": 38,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8634349efc3ceb903e7228424331a812d1ce37ae12e3deed33388d94f90b145a"
+}

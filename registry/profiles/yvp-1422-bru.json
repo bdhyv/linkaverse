@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1422-bru",
+  "abbreviation": "bru",
+  "name": "Bru Bible (Eastern)",
+  "language": "bru",
+  "externalIds": {
+    "youversion": 1422
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28
+    },
+    "ACT": {
+      "4": 36,
+      "20": 37
+    },
+    "DAN": {
+      "10": 20
+    },
+    "JER": {
+      "1": 18,
+      "9": 25
+    },
+    "JOL": {
+      "3": 20
+    },
+    "ROM": {
+      "8": 38
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f852e9582349be27c317b66adce1ad9fcd7c017bef3957d97411b91c2f9a7d1b"
+}

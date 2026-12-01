@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4492-sstp",
+  "abbreviation": "SSTP",
+  "name": "SUKWA BIBLE TRANLATION PROJECT",
+  "language": "nyy",
+  "externalIds": {
+    "youversion": 4492
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JHN",
+      "ACT",
+      "ROM"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "23": 48
+    },
+    "JHN": {
+      "7": 52
+    },
+    "ROM": {
+      "1": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d0df18a1fd8db3f03b616cb57b4a7f0103ef646229c0de515a2aa4aebd7d22e1"
+}

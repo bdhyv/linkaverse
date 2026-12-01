@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1448-nifpnt",
+  "abbreviation": "nifPNT",
+  "name": "New Testament portions in the Nek language of Papua New Guinea",
+  "language": "nif",
+  "externalIds": {
+    "youversion": 1448
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "12": 43
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bf757466dbe999570c47b66b2bfad7fd3dccb0e1e97682778ad7af6fa82fa70d"
+}

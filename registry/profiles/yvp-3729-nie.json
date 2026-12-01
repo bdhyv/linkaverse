@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3729-nie",
+  "abbreviation": "nie",
+  "name": "Niellim NT",
+  "language": "nie",
+  "externalIds": {
+    "youversion": 3729
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:200f8b70fa9ebc8437c516346d036201c50c8e432e6a14d676c11c1d3adda39c"
+}

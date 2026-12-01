@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-279-tzoz",
+  "abbreviation": "tzoZ",
+  "name": "Tzotzil Zinacantan NT",
+  "language": "tzo",
+  "externalIds": {
+    "youversion": 279
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "3": 12
+    },
+    "HEB": {
+      "9": 27
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "REV": {
+      "12": 17,
+      "14": 19,
+      "20": 12
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6026e75631b425c78a97a96aad49b35c2158a48b89cd897b01010c4033a427e0"
+}

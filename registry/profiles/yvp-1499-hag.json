@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1499-hag",
+  "abbreviation": "hag",
+  "name": "Hanga (Genesis)",
+  "language": "hag",
+  "externalIds": {
+    "youversion": 1499
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "10": 0,
+      "36": 0,
+      "38": 0,
+      "48": 1
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c67ea6cec265974861dd0694d2f01c5a6e4eb3477dffb191707143579d25ead6"
+}

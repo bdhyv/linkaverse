@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-930-zyp",
+  "abbreviation": "zyp",
+  "name": "Chin, Zyphe NT",
+  "language": "zyp",
+  "externalIds": {
+    "youversion": 930
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "4": 36
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cbfb7ea600f487e1eea9672a17c61f25ea526925d7a11b2de2d7b8e5706a066e"
+}

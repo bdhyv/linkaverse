@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-965-big",
+  "abbreviation": "big",
+  "name": "Biangai NT",
+  "language": "big",
+  "externalIds": {
+    "youversion": 965
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "EPH": {
+      "1": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:03c46f39824cbc0fae8b273befdd485980dc8d725670bc53c4f90ced53e57aa7"
+}

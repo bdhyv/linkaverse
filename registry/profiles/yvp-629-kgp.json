@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-629-kgp",
+  "abbreviation": "kgp",
+  "name": "Kaingang New Testament",
+  "language": "kgp",
+  "externalIds": {
+    "youversion": 629
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e8abcbcf1613243182a28f844493b50adec6dcec79941ce20ba172746c4bca4e"
+}

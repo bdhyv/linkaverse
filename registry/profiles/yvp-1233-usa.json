@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1233-usa",
+  "abbreviation": "usa",
+  "name": "Usarufa NT",
+  "language": "usa",
+  "externalIds": {
+    "youversion": 1233
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "10": 32
+    },
+    "2CO": {
+      "11": 30
+    },
+    "HEB": {
+      "6": 19,
+      "12": 28
+    },
+    "JHN": {
+      "7": 52
+    },
+    "MRK": {
+      "2": 27
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c5a7369ee05d36b19d6891f9070db19ac907ace65dfeaaffe3bf5e11ea375810"
+}

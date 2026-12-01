@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3555-pgg",
+  "abbreviation": "pgg",
+  "name": "Walangi NT",
+  "language": "pgg",
+  "externalIds": {
+    "youversion": 3555
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "EPH": {
+      "3": 20
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0a45d85b340746fa0e1d48170102618574553be32a7621872ae15d9ffff9d693"
+}

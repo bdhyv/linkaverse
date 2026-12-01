@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1823-akg-mkac",
+  "abbreviation": "Akg-MkAc",
+  "name": "Akukem Portions for DBL",
+  "language": "spm",
+  "externalIds": {
+    "youversion": 1823
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "15": 46
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:92d2265e76beca32e8bdc0fe2d024d5b0b128add6a411c0adf1cfdb491436529"
+}

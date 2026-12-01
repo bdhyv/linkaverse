@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-865-apy",
+  "abbreviation": "apy",
+  "name": "Apalai Bible",
+  "language": "apy",
+  "externalIds": {
+    "youversion": 865
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "1KI": {
+      "22": 54
+    },
+    "2CH": {
+      "9": 30
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2KI": {
+      "12": 20
+    },
+    "DAN": {
+      "10": 20
+    },
+    "GEN": {
+      "20": 17
+    },
+    "ISA": {
+      "38": 21
+    },
+    "JER": {
+      "1": 18,
+      "9": 25,
+      "29": 30,
+      "30": 23
+    },
+    "JOB": {
+      "23": 16
+    },
+    "JOL": {
+      "3": 20
+    },
+    "PSA": {
+      "116": 18
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3423a2beb14d33aabd9cb19aab3fe067e19af2ac09271b7ead4a143cf89f0d79"
+}

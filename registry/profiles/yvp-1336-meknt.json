@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1336-meknt",
+  "abbreviation": "mekNT",
+  "name": "Mauni Mamaga Iifaga",
+  "language": "mek",
+  "externalIds": {
+    "youversion": 1336
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "3": 16
+    },
+    "HEB": {
+      "1": 13,
+      "7": 27,
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4cd80945db717ba6bc285df2c233eeb24e3020f1b18007791e33806fe42cf5f7"
+}

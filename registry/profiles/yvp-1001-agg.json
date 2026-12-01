@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1001-agg",
+  "abbreviation": "agg",
+  "name": "Angor NT",
+  "language": "agg",
+  "externalIds": {
+    "youversion": 1001
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "6": 19
+    },
+    "1PE": {
+      "1": 24
+    },
+    "ACT": {
+      "23": 34
+    },
+    "LUK": {
+      "3": 37
+    },
+    "MRK": {
+      "2": 27
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5335ba7a206a51462abc998f681eaccc31643d5f032077c553e02281d79835c0"
+}

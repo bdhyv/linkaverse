@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3428-grctcgnt",
+  "abbreviation": "grcTCGNT",
+  "name": "Text-Critical Greek New Testament",
+  "language": "grc",
+  "externalIds": {
+    "youversion": 3428
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f73b89a69a722b6a4d7ac7cb471460c96036215fbca297a67bcf266125233ec9"
+}

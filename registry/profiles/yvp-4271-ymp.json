@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4271-ymp",
+  "abbreviation": "YMP",
+  "name": "Yamap",
+  "language": "ymp",
+  "externalIds": {
+    "youversion": 4271
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "12": 49
+    },
+    "MRK": {
+      "3": 34
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6646bb92044e1e72cb10b03468b96d92c21f96dcedde927fbe37457e08bde45f"
+}

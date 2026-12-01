@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-744-zpq",
+  "abbreviation": "zpq",
+  "name": "Dižaʼ güen c̱he ancho Jesucristo",
+  "language": "zpq",
+  "externalIds": {
+    "youversion": 744
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "4": 24,
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bb10f7834fa8ea004c405bd3acc8d2f272cf74a42264a447dd49113f942abe0a"
+}

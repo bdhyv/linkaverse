@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-267-qvw",
+  "abbreviation": "qvw",
+  "name": "Quechua, Huaylla Wanca NT",
+  "language": "qvw",
+  "externalIds": {
+    "youversion": 267
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "1": 9
+    },
+    "ACT": {
+      "2": 46,
+      "11": 28,
+      "18": 27,
+      "20": 37,
+      "25": 26
+    },
+    "HEB": {
+      "11": 39
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53,
+      "14": 34,
+      "21": 37
+    },
+    "MAT": {
+      "11": 29
+    },
+    "MRK": {
+      "7": 36
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a944975e7c2ba867a722782cbe729d2e85512cba8aa3272d4761e300c3e6cdb0"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-749-ngunt",
+  "abbreviation": "nguNT",
+  "name": "In yencuic iyectlajtoltzin Dios itech ica toTeco Jesucristo",
+  "language": "ngu",
+  "externalIds": {
+    "youversion": 749
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "LUK": {
+      "18": 42
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a985e16e74a07c0ce57099daeed8f6c6f078585699b4d1d4b897d3421f293719"
+}

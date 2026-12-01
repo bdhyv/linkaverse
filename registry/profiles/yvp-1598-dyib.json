@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1598-dyib",
+  "abbreviation": "dyiB",
+  "name": "Djimini Bible",
+  "language": "dyi",
+  "externalIds": {
+    "youversion": 1598
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "19": 41
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7808c162129feb8de1447680b724f4eae8954b562ff02a6d912ea63a643c0874"
+}

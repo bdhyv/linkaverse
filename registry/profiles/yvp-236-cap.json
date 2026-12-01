@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-236-cap",
+  "abbreviation": "cap",
+  "name": "Chipaya NT",
+  "language": "cap",
+  "externalIds": {
+    "youversion": 236
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "16": 23
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f6a0ab9a87a24d12c6db73e8921bce8daa96103f5e9df86bad60dc002fae0135"
+}

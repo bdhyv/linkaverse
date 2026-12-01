@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3605-pkp",
+  "abbreviation": "PKP",
+  "name": "Piibel Kõigile",
+  "language": "et",
+  "externalIds": {
+    "youversion": 3605
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ROM",
+      "GAL",
+      "EPH",
+      "1PE",
+      "2PE"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d53ec4bb2370b325183fe37ea8863d7054e15ff5869596f12f90c15175b8a42e"
+}

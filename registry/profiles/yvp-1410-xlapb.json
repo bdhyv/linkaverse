@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1410-xlapb",
+  "abbreviation": "xlaPB",
+  "name": "Kamula NT+",
+  "language": "xla",
+  "externalIds": {
+    "youversion": 1410
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "6": 17,
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25,
+      "3": 16
+    },
+    "ACT": {
+      "2": 46,
+      "4": 36,
+      "8": 39,
+      "20": 37,
+      "23": 34
+    },
+    "EXO": {
+      "2": 23,
+      "9": 34,
+      "16": 35,
+      "20": 21,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "34": 34
+    },
+    "GEN": {
+      "16": 15,
+      "17": 23,
+      "20": 17,
+      "35": 28,
+      "36": 40,
+      "39": 21,
+      "46": 33
+    },
+    "JAS": {
+      "5": 19
+    },
+    "MAT": {
+      "2": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a266e91c101a17fbeb1a5030cdfb5957392615eefabe48c4ec5d2cf16e5723fe"
+}

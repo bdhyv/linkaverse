@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3622-gyz",
+  "abbreviation": "GYZ",
+  "name": "Geji New Testament",
+  "language": "gyz",
+  "externalIds": {
+    "youversion": 3622
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "JAS",
+      "1JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0dfb077850466f6c1cb401a0540e9e0d914c7cb32babe20df24aebca8c98af92"
+}

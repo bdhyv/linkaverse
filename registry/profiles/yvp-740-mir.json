@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-740-mir",
+  "abbreviation": "mir",
+  "name": "New Testament in Mixe, Isthmus",
+  "language": "mir",
+  "externalIds": {
+    "youversion": 740
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 10
+    },
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TI": {
+      "1": 16
+    },
+    "ACT": {
+      "13": 51,
+      "25": 26
+    },
+    "EPH": {
+      "2": 21
+    },
+    "HEB": {
+      "3": 18,
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "1": 22,
+      "11": 28,
+      "16": 27
+    },
+    "MRK": {
+      "3": 34,
+      "6": 55,
+      "12": 43
+    },
+    "PHP": {
+      "1": 29
+    },
+    "REV": {
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "5": 20,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3eb51b0759cb57e545d7ece6aeb98b47e31c81be19f36e23c7b63e6b4a7bff9d"
+}

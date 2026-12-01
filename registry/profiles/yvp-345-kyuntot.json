@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-345-kyuntot",
+  "abbreviation": "kyuNTOT",
+  "name": "The New Testament and Old Testament portions in the Kayah Li Language",
+  "language": "kyu",
+  "externalIds": {
+    "youversion": 345
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "EST",
+      "PSA",
+      "PRO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "2TH": {
+      "2": 16
+    },
+    "GEN": {
+      "20": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2e152ca0b5c42b94b7e22c368f286853331bbc981225126205fe31ec43c820ca"
+}

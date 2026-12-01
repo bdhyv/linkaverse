@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4232-haz",
+  "abbreviation": "HAZ",
+  "name": "Hazaragi Translation Project",
+  "language": "haz",
+  "externalIds": {
+    "youversion": 4232
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "PRO",
+      "ECC",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:72e0d8d7ed665c282b32ae50bc7c83a07fde458566a1d61701cb94f032b81ced"
+}

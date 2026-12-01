@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-486-pri",
+  "abbreviation": "pri",
+  "name": "Paicî NT",
+  "language": "pri",
+  "externalIds": {
+    "youversion": 486
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1JN": {
+      "1": 9
+    },
+    "1TH": {
+      "2": 19
+    },
+    "HEB": {
+      "5": 13,
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "19": 41
+    },
+    "LUK": {
+      "21": 37
+    },
+    "MAT": {
+      "16": 27
+    },
+    "REV": {
+      "14": 19,
+      "20": 14
+    },
+    "ROM": {
+      "4": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:194d1ac269f9943353ce9485bb7b4d4424a8a463d6cae5705a9ad4bda0f336ea"
+}

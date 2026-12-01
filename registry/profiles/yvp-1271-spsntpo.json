@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1271-spsntpo",
+  "abbreviation": "spsNTpo",
+  "name": "U Vurungan Rof Foun Ten Gov Nane Jisas Krais",
+  "language": "sps",
+  "externalIds": {
+    "youversion": 1271
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "JOS",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JOS": {
+      "2": 23
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6b69b3a29b56edcd9f291da543453ba0c88cb89eb174e5f23ace334a727b7e47"
+}

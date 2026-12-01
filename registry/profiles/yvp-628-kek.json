@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-628-kek",
+  "abbreviation": "kek",
+  "name": "The Holy Word",
+  "language": "kek",
+  "externalIds": {
+    "youversion": 628
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "20": 17
+    },
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3c137be6ca775d4be7d3ee13e8b710f5517fde0ba18b73096bc6e9f4cc79740f"
+}

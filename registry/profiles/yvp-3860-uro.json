@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3860-uro",
+  "abbreviation": "uro",
+  "name": "Ura New Testament (Papua New Guinea)",
+  "language": "uro",
+  "externalIds": {
+    "youversion": 3860
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7e5e7a860627d123c972c295e6b1e9b13fc36af06c80698719f53aef345253a4"
+}

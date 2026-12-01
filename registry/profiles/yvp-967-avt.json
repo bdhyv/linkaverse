@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-967-avt",
+  "abbreviation": "avt",
+  "name": "Au NT",
+  "language": "avt",
+  "externalIds": {
+    "youversion": 967
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "16": 23
+    },
+    "ACT": {
+      "17": 33
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:80a9501f763822121c2985237b36483bdc3ef7956a77174e65b42feb705a70c0"
+}

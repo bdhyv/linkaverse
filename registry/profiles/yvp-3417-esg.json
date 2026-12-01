@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3417-esg",
+  "abbreviation": "esg",
+  "name": "Aheri Gondi",
+  "language": "esg",
+  "externalIds": {
+    "youversion": 3417
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1PE": {
+      "1": 24
+    },
+    "JHN": {
+      "2": 24,
+      "10": 41
+    },
+    "MAT": {
+      "11": 29
+    },
+    "MRK": {
+      "12": 43
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:165eb4e00b350b11c89544d89bfe718c6c3ceea654f73ff9aa7a5ffe23d387e6"
+}

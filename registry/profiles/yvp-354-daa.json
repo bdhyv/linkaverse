@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-354-daa",
+  "abbreviation": "daa",
+  "name": "Dangaléat NT",
+  "language": "daa",
+  "externalIds": {
+    "youversion": 354
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4b96f806dcaac97a584fcff3f301f1fdca59c6b2edcb9a12ed5396cc606815d5"
+}

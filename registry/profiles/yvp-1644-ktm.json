@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1644-ktm",
+  "abbreviation": "KTM",
+  "name": "Kurti Genesis, Mark, Galatians, and 1 Timothy",
+  "language": "ktm",
+  "externalIds": {
+    "youversion": 1644
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MRK",
+      "GAL",
+      "1TI"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "20": 17,
+      "36": 40
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fdb59619c2db718c64e093497467b7324d0ada81f0d0f68753290980b2f3efe9"
+}

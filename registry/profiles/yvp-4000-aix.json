@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4000-aix",
+  "abbreviation": "aix",
+  "name": "Aighon (aix) Translation Project",
+  "language": "aix",
+  "externalIds": {
+    "youversion": 4000
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MRK",
+      "COL",
+      "TIT",
+      "PHM",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:925575c8a4faac64fec45e31619909eeea27625c489501205e98320567ef7395"
+}

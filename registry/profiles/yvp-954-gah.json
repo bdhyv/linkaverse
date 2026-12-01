@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-954-gah",
+  "abbreviation": "gah",
+  "name": "Alekano NT",
+  "language": "gah",
+  "externalIds": {
+    "youversion": 954
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "PHP": {
+      "2": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8c77bd0669a65c98dd7612f8b36e6201427122f67f23b296032d30dd37915fca"
+}

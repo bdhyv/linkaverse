@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1471-yonb",
+  "abbreviation": "yonB",
+  "name": "God Ye Weng Karadmo",
+  "language": "yon",
+  "externalIds": {
+    "youversion": 1471
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "GEN": {
+      "17": 26
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ec935b63116ebffac63c786df93727c2898613ff2e09c328ace4333503f6f6cc"
+}

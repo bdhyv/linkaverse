@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1751-bib",
+  "abbreviation": "bib",
+  "name": "Bissa NT (Burkina Fasso)",
+  "language": "bib",
+  "externalIds": {
+    "youversion": 1751
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9a7d0057df0d1954bc2dd0142abb0abd2f821596e077e5569cf84f4f8ec1e22f"
+}

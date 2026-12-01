@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-512-ame",
+  "abbreviation": "ame",
+  "name": "Yanesha' NT",
+  "language": "ame",
+  "externalIds": {
+    "youversion": 512
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "1": 18
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "2": 20,
+      "3": 20
+    },
+    "HEB": {
+      "5": 13
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "11": 28
+    },
+    "REV": {
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "4": 24,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3b7255fc2ac329f01dbc5f1640f8a601c832e1885309dbbeed62457792a99385"
+}

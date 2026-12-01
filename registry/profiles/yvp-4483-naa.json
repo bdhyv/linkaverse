@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4483-naa",
+  "abbreviation": "NAA",
+  "name": "Numana New Testament",
+  "language": "nbr",
+  "externalIds": {
+    "youversion": 4483
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "ACT",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "12": 0
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e22b401d316592bcfe1b0a080472e634cecb6b03bc6235faf170e289673c6bdc"
+}

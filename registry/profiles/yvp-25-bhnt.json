@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-25-bhnt",
+  "abbreviation": "BHNT",
+  "name": "Navarro-Labourdin Basque",
+  "language": "eu",
+  "externalIds": {
+    "youversion": 25
+  },
+  "baseScheme": "vul",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 22
+    },
+    "2JN": {
+      "1": 12
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "7": 60,
+      "14": 28
+    },
+    "DAN": {
+      "14": 42
+    },
+    "DEU": {
+      "6": 28
+    },
+    "EST": {
+      "1": 22,
+      "2": 23,
+      "3": 15,
+      "4": 17,
+      "5": 14,
+      "6": 14,
+      "7": 10,
+      "8": 17,
+      "9": 32,
+      "10": 13,
+      "11": 12,
+      "12": 6,
+      "13": 18,
+      "14": 19,
+      "15": 19,
+      "16": 24
+    },
+    "GEN": {
+      "5": 31
+    },
+    "ISA": {
+      "45": 26
+    },
+    "JHN": {
+      "6": 71,
+      "7": 52
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "17": 27
+    },
+    "MRK": {
+      "4": 41,
+      "8": 38,
+      "9": 50
+    },
+    "PSA": {
+      "9": 21,
+      "22": 7,
+      "113": 18
+    },
+    "REV": {
+      "10": 10,
+      "12": 17
+    },
+    "ROM": {
+      "3": 30,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d1d37eb26436f702bd2ce5eac2b9710f9cfe09e6436c93cdf0b641a9d3f8fe2b"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1377-mgc",
+  "abbreviation": "MGC",
+  "name": "Morokodo",
+  "language": "mgc",
+  "externalIds": {
+    "youversion": 1377
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "HAB",
+      "HAG",
+      "GAL",
+      "EPH",
+      "COL",
+      "GEN",
+      "JOS",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "1CO",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN",
+      "2CO",
+      "PHP",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:84d6a55001a104c590a3153495ddfb9717d01f0f8183aa6ac5cff7070ad0b9f9"
+}

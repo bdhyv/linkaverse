@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3589-kht",
+  "abbreviation": "kht",
+  "name": "KhamtiShan NT",
+  "language": "kht",
+  "externalIds": {
+    "youversion": 3589
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "2": 22
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "2": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3c9e641442723fcc24e5bcac4944c1390d4dc3ae650244ca500b0c9643cdcc98"
+}

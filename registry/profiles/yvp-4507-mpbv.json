@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4507-mpbv",
+  "abbreviation": "MpBV",
+  "name": "The Old Testamen in Mpoto",
+  "language": "mpa",
+  "externalIds": {
+    "youversion": 4507
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "DEU",
+      "JOS",
+      "JDG",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1dea0dc12151c08dc233f4395178d268c490652dcd947b467a2cd5bc2a7e27ee"
+}

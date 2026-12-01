@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3349-bez",
+  "abbreviation": "BEZ",
+  "name": "Bena New Testament",
+  "language": "bez",
+  "externalIds": {
+    "youversion": 3349
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0761240be686352f7ff9c692b668ddf2e363b7e8f5eeb6ae9acebbde96ea8a1b"
+}

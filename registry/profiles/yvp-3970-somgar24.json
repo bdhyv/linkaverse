@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3970-somgar24",
+  "abbreviation": "SomGar24",
+  "name": "Somau Garia New Testament Portions",
+  "language": "six",
+  "externalIds": {
+    "youversion": 3970
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK",
+      "ACT",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "PHM",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:99a21fe018ca2d3abd190eb3a9577c5f0965bd530803910b5e785feee52c56b6"
+}

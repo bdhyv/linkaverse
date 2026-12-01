@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1187-ongnt",
+  "abbreviation": "ongNT",
+  "name": "Olo NT",
+  "language": "ong",
+  "externalIds": {
+    "youversion": 1187
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "4": 36
+    },
+    "JAS": {
+      "5": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3848b3f77fd7abb32e0ac618868e482c0a48844bbaf52e274eda13215f9aa772"
+}

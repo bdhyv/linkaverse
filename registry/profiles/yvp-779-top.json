@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-779-top",
+  "abbreviation": "top",
+  "name": "Totonac, Papantla NT",
+  "language": "top",
+  "externalIds": {
+    "youversion": 779
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0bb0f77f9566c3c333f46090e086b08b84bc7901c0984494032f370c590ea600"
+}

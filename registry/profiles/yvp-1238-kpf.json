@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1238-kpf",
+  "abbreviation": "kpf",
+  "name": "Komba NT",
+  "language": "kpf",
+  "externalIds": {
+    "youversion": 1238
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "20": 37
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "13": 36
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3289cd44b8c3793d3ddf51d584f46721766dc3319bb706b77c0aca809c1aaa57"
+}

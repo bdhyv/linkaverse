@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1215-tew",
+  "abbreviation": "tew",
+  "name": "Tewa NT",
+  "language": "tew",
+  "externalIds": {
+    "youversion": 1215
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "PHP",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1PE",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1TI": {
+      "6": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "21": 37
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "8": 38,
+      "9": 32,
+      "16": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7d61c141193833ef25d9dcba24dcd20a82c1424108d40b44df03132e07c70afb"
+}

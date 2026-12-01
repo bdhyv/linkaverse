@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3965-mtspb",
+  "abbreviation": "mtsPB",
+  "name": "Yora [mts] Bible portions",
+  "language": "mts",
+  "externalIds": {
+    "youversion": 3965
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "LUK",
+      "JHN",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:81ad6f5e4771ed78377cca3e1d661cf5ddb4f8512c95edd6df9013b254ac99da"
+}

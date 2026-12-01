@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1601-izii",
+  "abbreviation": "Izii",
+  "name": "Izii Bible",
+  "language": "izz",
+  "externalIds": {
+    "youversion": 1601
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "12": 7
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c69f3fd1354c1cf5edefc35efa4d38477e52fdb6514476ad23ccb2051117a406"
+}

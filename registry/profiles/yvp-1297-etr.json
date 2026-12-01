@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1297-etr",
+  "abbreviation": "etr",
+  "name": "Bible in Edolo",
+  "language": "etr",
+  "externalIds": {
+    "youversion": 1297
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "MAT",
+      "LUK",
+      "JHN",
+      "ACT",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:809b5c30c9511ce97fa0940e5c966b8a36a0852c1b45655fc6532480e3be5298"
+}

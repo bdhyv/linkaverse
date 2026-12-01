@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-364-lifotnt",
+  "abbreviation": "LIFOTNT",
+  "name": "Limbu",
+  "language": "lif",
+  "externalIds": {
+    "youversion": 364
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "4": 36,
+      "8": 39
+    },
+    "LAM": {
+      "5": 21
+    },
+    "PSA": {
+      "116": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6dbfac81e62fc49f522efcd2429c59f328913441b974e14f149c8d88671287d5"
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-681-tna",
+  "abbreviation": "tna",
+  "name": "Tacana NT",
+  "language": "tna",
+  "externalIds": {
+    "youversion": 681
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "13": 51,
+      "20": 37
+    },
+    "GAL": {
+      "1": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "12": 58
+    },
+    "MAT": {
+      "23": 38
+    },
+    "REV": {
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "8": 38,
+      "11": 35
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a83e78f74e3f8f237e7a72b19809d3cae270cd16754be1f557e9bad3dee33c90"
+}

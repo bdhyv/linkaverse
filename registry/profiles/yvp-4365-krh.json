@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4365-krh",
+  "abbreviation": "KRH",
+  "name": "Akurumi NT",
+  "language": "krh",
+  "externalIds": {
+    "youversion": 4365
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:77aec4317aa9df7aa8ff61273e2acd542a33d6bce3973aa34a3bc18c7c1aa444"
+}

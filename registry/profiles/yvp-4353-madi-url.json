@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4353-madi-url",
+  "abbreviation": "MADI-URL",
+  "name": "(Madi-URL) Some New Testament books and Jonah",
+  "language": "snm",
+  "externalIds": {
+    "youversion": 4353
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JON",
+      "MAT",
+      "1CO",
+      "2CO",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:699ebe6ac51c346d8d6fa0bbb74c52d3749a6c5347b6f5291f3019dd0cea4828"
+}

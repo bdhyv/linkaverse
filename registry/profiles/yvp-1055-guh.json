@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1055-guh",
+  "abbreviation": "guh",
+  "name": "Guahibo NT",
+  "language": "guh",
+  "externalIds": {
+    "youversion": 1055
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "LUK": {
+      "11": 53
+    },
+    "REV": {
+      "12": 17,
+      "14": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5fa7efb9f1b643ab33961f1855604ca8d15c1b34c9c2740300e5d222bb7a8529"
+}

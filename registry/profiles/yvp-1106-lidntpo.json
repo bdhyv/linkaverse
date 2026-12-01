@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1106-lidntpo",
+  "abbreviation": "lidNTpo",
+  "name": "Nyindrou NT+",
+  "language": "lid",
+  "externalIds": {
+    "youversion": 1106
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "3JN": {
+      "1": 14
+    },
+    "GEN": {
+      "35": 28,
+      "36": 40
+    },
+    "REV": {
+      "12": 17
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4be939089968d944915d2f307f2100abacb9f0bc82e5afb275d21cae78f03024"
+}

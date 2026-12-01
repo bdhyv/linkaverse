@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-473-tucont",
+  "abbreviation": "tucONT",
+  "name": "Mutu (Oov) NT",
+  "language": "tuc",
+  "externalIds": {
+    "youversion": 473
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46,
+      "4": 36
+    },
+    "EPH": {
+      "1": 22
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "24": 50,
+      "28": 19
+    },
+    "MRK": {
+      "11": 32
+    },
+    "REV": {
+      "14": 19
+    },
+    "ROM": {
+      "2": 28,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9c997103f05c29e43940812eca392b6bab92f11201d3e4bc09054db9258a1230"
+}

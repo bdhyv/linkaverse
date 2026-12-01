@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-428-nsn",
+  "abbreviation": "nsn",
+  "name": "Nehan NT",
+  "language": "nsn",
+  "externalIds": {
+    "youversion": 428
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "2": 46,
+      "20": 37
+    },
+    "EPH": {
+      "3": 20
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:801b052202e7be2b54f69bdfb4780009e2fe01eb96a317491625b0c40d724f37"
+}

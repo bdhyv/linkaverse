@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-957-apznt",
+  "abbreviation": "apzNT",
+  "name": "Safeyoka NT",
+  "language": "apz",
+  "externalIds": {
+    "youversion": 957
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 15,
+      "3": 22,
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "HEB": {
+      "6": 19
+    },
+    "LUK": {
+      "11": 53
+    },
+    "ROM": {
+      "7": 23
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5438798810083d8f86b0e984d8054b50efeb550ceb641dc277e0ebd112b45315"
+}

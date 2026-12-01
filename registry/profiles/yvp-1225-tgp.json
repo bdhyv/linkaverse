@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1225-tgp",
+  "abbreviation": "tgp",
+  "name": "Tangoa NT",
+  "language": "tgp",
+  "externalIds": {
+    "youversion": 1225
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "LUK": {
+      "17": 36
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bd6357dfa90c055769551e51cee6a23912b6143da560a6eb6d078bafcf5b2926"
+}

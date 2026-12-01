@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3659-suq",
+  "abbreviation": "SUQ",
+  "name": "Suri Latin",
+  "language": "suq",
+  "externalIds": {
+    "youversion": 3659
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "JON",
+      "MAT",
+      "MRK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "17": 23,
+      "33": 18
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9dcb66f9b78600de3b4f8668061f21ba9f1948983c4d6651ab9709a3e8c0fef9"
+}

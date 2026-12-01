@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-718-qvz",
+  "abbreviation": "qvz",
+  "name": "Quichua, Northern Pastaza NT",
+  "language": "qvz",
+  "externalIds": {
+    "youversion": 718
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b9adb0a11dfd7845d3cc13f64e567f21b57fbbbba8756848bf087a93364686ec"
+}

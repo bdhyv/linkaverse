@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4471-shbv",
+  "abbreviation": "SHBV",
+  "name": "The Shambala Bible Version",
+  "language": "ksb",
+  "externalIds": {
+    "youversion": 4471
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "EXO",
+      "JER"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4e60c1bfe7bdcbea47f6964102c724306a0977d8d340d40f116ae367aa8dbeec"
+}

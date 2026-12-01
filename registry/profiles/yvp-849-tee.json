@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-849-tee",
+  "abbreviation": "tee",
+  "name": "Tepehua, Huehuetla NT",
+  "language": "tee",
+  "externalIds": {
+    "youversion": 849
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JAS": {
+      "5": 19
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:28b8392bee422250c751afd101465be6829d170b1bcb90d29fd28349984f5821"
+}

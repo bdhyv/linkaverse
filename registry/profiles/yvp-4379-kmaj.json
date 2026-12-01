@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4379-kmaj",
+  "abbreviation": "KMAJ",
+  "name": "The New Testament in Juba Arabic",
+  "language": "pga",
+  "externalIds": {
+    "youversion": 4379
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bb94adc56945c2a7cae42bf7456e99cb22e6ae0441701d7f0750c6de54b43647"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1326-mbd",
+  "abbreviation": "mbd",
+  "name": "Kasulatan to Diyus: Manobo, Dibabawon",
+  "language": "mbd",
+  "externalIds": {
+    "youversion": 1326
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 23,
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:34af93f47d4eddd7f0981023d10b5fd70dcb3a2fb88c78a2cba29ded56338ad0"
+}

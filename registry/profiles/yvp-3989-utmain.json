@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3989-utmain",
+  "abbreviation": "UtMain",
+  "name": "ut-Mai'n Scripture portions",
+  "language": "gel",
+  "externalIds": {
+    "youversion": 3989
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EST",
+      "JON",
+      "MAT",
+      "ACT",
+      "ROM",
+      "GAL",
+      "EPH",
+      "PHP",
+      "1TI",
+      "2TI",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:afde90cde4926c77e7dfcd7f4ddac9840547f486a032fdebce3cc339186bfd1a"
+}

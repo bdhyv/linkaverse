@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4477-mfn",
+  "abbreviation": "MFN",
+  "name": "Mbembe Osopong",
+  "language": "mfn",
+  "externalIds": {
+    "youversion": 4477
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7ac69f3addbfe02d8239ffe00cabe417148b713fa5332cfd8fdbe8a11b4b3c40"
+}

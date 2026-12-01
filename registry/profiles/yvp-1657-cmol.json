@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1657-cmol",
+  "abbreviation": "cmoL",
+  "name": "Bunong Bible Latin Script Cambodian dialect",
+  "language": "cmo",
+  "externalIds": {
+    "youversion": 1657
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "GEN": {
+      "20": 17
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JON": {
+      "1": 16,
+      "2": 11
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5debfab8d17e6282ab577f06a088df1de0a1c2190aa7af67f972ef61d6697c62"
+}

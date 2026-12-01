@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-992-rmc",
+  "abbreviation": "RMC",
+  "name": "Carpathian Romani 2021",
+  "language": "rmc",
+  "externalIds": {
+    "youversion": 992
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "2CH": {
+      "16": 13
+    },
+    "EPH": {
+      "3": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b05f1775fe5c8d4ac82d1569defd650a68cd258f5c56552dcac5577011d0e579"
+}

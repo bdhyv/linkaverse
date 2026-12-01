@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1405-mhlnt",
+  "abbreviation": "mhlNT",
+  "name": "Yeesus Opor Eliwa",
+  "language": "mhl",
+  "externalIds": {
+    "youversion": 1405
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "18": 27,
+      "25": 26,
+      "27": 43
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "3": 33,
+      "12": 43
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f893b8ff4e4919e65f9cf7def8c9e348e37d9aa98f3b9aa9965743f4da17760b"
+}

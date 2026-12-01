@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-956-faa",
+  "abbreviation": "faa",
+  "name": "Fasu NT",
+  "language": "faa",
+  "externalIds": {
+    "youversion": 956
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JHN": {
+      "5": 45,
+      "11": 56
+    },
+    "MAT": {
+      "1": 22
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "6": 16,
+      "14": 19,
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3a12237540ab9a0a72d36fb02d9901594f4a5879c8737ad329c104b5c9f511cb"
+}

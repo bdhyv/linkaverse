@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3277-gfkh",
+  "abbreviation": "gfkh",
+  "name": "Hinsaal dialect of Patpatar New Testament",
+  "language": "gfk",
+  "externalIds": {
+    "youversion": 3277
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "1": 8
+    },
+    "ACT": {
+      "23": 34
+    },
+    "EPH": {
+      "1": 22,
+      "3": 20
+    },
+    "HEB": {
+      "11": 39
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "14": 30
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "7": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:096b273df0a52689d2f09b54b1b7d7dbd5593ba51d30b3b9a2019eef84c7781a"
+}

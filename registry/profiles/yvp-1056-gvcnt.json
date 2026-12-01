@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1056-gvcnt",
+  "abbreviation": "gvcNT",
+  "name": "Cohamacʉ Yare Yahari Tjuel",
+  "language": "gvc",
+  "externalIds": {
+    "youversion": 1056
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "18": 27,
+      "25": 26
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "6": 19
+    },
+    "LUK": {
+      "11": 53
+    },
+    "ROM": {
+      "8": 38,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cca235b6757ebf2f39471e4467f4214be6759ef966b8f370592d5870dd48e741"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3070-tcd",
+  "abbreviation": "tcd",
+  "name": "Tɛgbɔ NT",
+  "language": "tcd",
+  "externalIds": {
+    "youversion": 3070
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bb9bd8b7308e884842273ffa88881592bc3ebf288834bbb5270ed574986b2b12"
+}

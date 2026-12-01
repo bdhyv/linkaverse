@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1139-kyf",
+  "abbreviation": "kyf",
+  "name": "Kouya NT",
+  "language": "kyf",
+  "externalIds": {
+    "youversion": 1139
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "5": 46
+    },
+    "LUK": {
+      "3": 23
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:62cd24a9d267c319e4984ee9e8a09c951ae195fbff1f6326b94de30aa62c9cfd"
+}

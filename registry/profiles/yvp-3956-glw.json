@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3956-glw",
+  "abbreviation": "GLW",
+  "name": "Glavda",
+  "language": "glw",
+  "externalIds": {
+    "youversion": 3956
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "JHN",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "COL"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:91e02750e9aaec75efcda2a72e28f6473d7d33ece0c026be172c67eaae7d1ce2"
+}

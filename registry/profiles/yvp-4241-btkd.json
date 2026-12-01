@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4241-btkd",
+  "abbreviation": "BTKD",
+  "name": "Biblia Tokodede",
+  "language": "tkd",
+  "externalIds": {
+    "youversion": 4241
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c49fd01363c0e1cc0b8e84a6e65cc42894bde2710d60ec93459098fa833df710"
+}

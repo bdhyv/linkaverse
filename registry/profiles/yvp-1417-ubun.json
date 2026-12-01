@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1417-ubun",
+  "abbreviation": "ubuN",
+  "name": "Umbu-Ungu (No Penge)",
+  "language": "ubu",
+  "externalIds": {
+    "youversion": 1417
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "1": 23
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "9": 27,
+      "12": 28
+    },
+    "JHN": {
+      "2": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:42e8b17147c80366d248c639a07fd901015ab669533438696923386d5d558833"
+}

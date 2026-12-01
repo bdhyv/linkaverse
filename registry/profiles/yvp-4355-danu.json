@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4355-danu",
+  "abbreviation": "DANU",
+  "name": "Danuwar",
+  "language": "dhw",
+  "externalIds": {
+    "youversion": 4355
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LUK",
+      "ACT",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:aaf757135dbf1e0a5f41bc3716af07e539a4b5bea2c38a2888fc8aaa66586543"
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1110-tnc",
+  "abbreviation": "TNC",
+  "name": "New Testament Portions in Letuama",
+  "language": "tnc",
+  "externalIds": {
+    "youversion": 1110
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT",
+      "1CO",
+      "2CO",
+      "PHP",
+      "1TH",
+      "2TH",
+      "JAS",
+      "1JN",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46,
+      "11": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "MRK": {
+      "10": 51,
+      "14": 71
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "6": 16,
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f0e8bad3fea79c902ea518009363ea1dccd8919cc6f180913450d0c95372e90c"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1292-xbiy",
+  "abbreviation": "xbiY",
+  "name": "Kombio, Yanimoi Portions",
+  "language": "xbi",
+  "externalIds": {
+    "youversion": 1292
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "1TH",
+      "2TH",
+      "RUT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1a44ca0c7f870dbae0f1951fe280e590404a221106be10e62ed331e161ab758b"
+}

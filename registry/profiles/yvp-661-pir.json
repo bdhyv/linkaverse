@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-661-pir",
+  "abbreviation": "pir",
+  "name": "Piratapuyo NT",
+  "language": "pir",
+  "externalIds": {
+    "youversion": 661
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "18": 27,
+      "25": 26
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "ROM": {
+      "8": 38,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1de5dc96c972cc955c2235bf00f7800ae6ca9b5d98ad922eea69b3fe52be8a21"
+}

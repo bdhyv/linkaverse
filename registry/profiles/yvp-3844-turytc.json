@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3844-turytc",
+  "abbreviation": "turytc",
+  "name": "Literal Turkish Bible Translation (YTC)",
+  "language": "tr",
+  "externalIds": {
+    "youversion": 3844
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "1": 9
+    },
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "EPH": {
+      "3": 20
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5a84ffb3bad481484f324084fae2eeb22ae1e51c44567ba4c959def603d3a169"
+}

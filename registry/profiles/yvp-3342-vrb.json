@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3342-vrb",
+  "abbreviation": "VRB",
+  "name": "Власитский перевод",
+  "language": "rom",
+  "externalIds": {
+    "youversion": 3342
+  },
+  "baseScheme": "rso",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "LUK",
+      "ACT",
+      "GEN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8145df7185274e5cb080d21d86f14b30c7aa39a1a5ee06a5f0674ad2a1afc2f9"
+}

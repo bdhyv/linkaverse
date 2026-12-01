@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-866-iou",
+  "abbreviation": "iou",
+  "name": "Tuma-Irumu NT+",
+  "language": "iou",
+  "externalIds": {
+    "youversion": 866
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2TH": {
+      "2": 16
+    },
+    "COL": {
+      "1": 28
+    },
+    "EPH": {
+      "3": 20
+    },
+    "GEN": {
+      "15": 18,
+      "20": 17,
+      "35": 28,
+      "36": 40,
+      "46": 33
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "11": 53,
+      "19": 47
+    },
+    "MAT": {
+      "2": 22,
+      "11": 29,
+      "24": 50
+    },
+    "PSA": {
+      "65": 12,
+      "102": 27,
+      "109": 30,
+      "115": 17
+    },
+    "REV": {
+      "14": 19
+    },
+    "ROM": {
+      "8": 38
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:95ef167d3e8980a87742305df0d4a8226ea7f4b5195eeccf2039137f8ec6e87a"
+}

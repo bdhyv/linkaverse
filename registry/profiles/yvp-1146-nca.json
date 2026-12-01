@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1146-nca",
+  "abbreviation": "nca",
+  "name": "The New Testament in the Iyo language of Papua New Guinea",
+  "language": "nca",
+  "externalIds": {
+    "youversion": 1146
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ebeb2789a8a7135ba532e4a9cba52f11ab3b2e1402141903a1f168afe9a75e2e"
+}

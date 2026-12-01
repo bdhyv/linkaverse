@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1088-qub",
+  "abbreviation": "qub",
+  "name": "Quechua, Huallaga Huánuco",
+  "language": "qub",
+  "externalIds": {
+    "youversion": 1088
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "6": 80,
+      "25": 9
+    },
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "4": 21
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "20": 37
+    },
+    "EZK": {
+      "40": 48
+    },
+    "GEN": {
+      "20": 17
+    },
+    "HAG": {
+      "1": 14
+    },
+    "PSA": {
+      "12": 7
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4580b1938b63a9077fb9edefedf028320f7b56acadff007a8cc8f378fc9d4ecc"
+}

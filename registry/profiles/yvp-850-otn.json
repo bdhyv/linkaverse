@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-850-otn",
+  "abbreviation": "otn",
+  "name": "Otomi, Tenango NT",
+  "language": "otn",
+  "externalIds": {
+    "youversion": 850
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "EPH": {
+      "2": 20
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:250448596b16c49615feb797f4d240f44994aac2a64db3a0069eabb3a37e3650"
+}

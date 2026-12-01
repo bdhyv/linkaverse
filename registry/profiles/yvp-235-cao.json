@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-235-cao",
+  "abbreviation": "cao",
+  "name": "Chácobo NT",
+  "language": "cao",
+  "externalIds": {
+    "youversion": 235
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0cfbba11a50e15b5b62b8694e8e03c25b5742c44ec5e367d8249163e34e00d86"
+}

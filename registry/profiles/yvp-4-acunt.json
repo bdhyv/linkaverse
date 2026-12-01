@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4-acunt",
+  "abbreviation": "acuNT",
+  "name": "Yuse chichame aarmauri; Yaanchuik, Chicham; Yamaram Chicham",
+  "language": "acu",
+  "externalIds": {
+    "youversion": 4
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "10": 17
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "4": 36,
+      "13": 51,
+      "18": 27,
+      "20": 37,
+      "25": 26
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "2": 51,
+      "11": 53
+    },
+    "MAT": {
+      "7": 28,
+      "11": 29,
+      "23": 38
+    },
+    "REV": {
+      "6": 16,
+      "7": 16,
+      "12": 17,
+      "13": 17,
+      "14": 19,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:79c9eb0b58053ad4027caf816184ba138f3a3754890265633657bcb601bd3cd1"
+}

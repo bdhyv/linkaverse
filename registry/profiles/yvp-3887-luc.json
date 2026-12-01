@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3887-luc",
+  "abbreviation": "LUC",
+  "name": "5 Aringa books from Old Testament",
+  "language": "luc",
+  "externalIds": {
+    "youversion": 3887
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "DEU",
+      "RUT",
+      "PRO"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e910ccb03e45b5eee6c88b55ca566b183b41c86fc81790a4da39ea5f9fb27a07"
+}

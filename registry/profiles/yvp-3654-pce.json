@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3654-pce",
+  "abbreviation": "pce",
+  "name": "PCE Bible Mymr",
+  "language": "pce",
+  "externalIds": {
+    "youversion": 3654
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "ROM": {
+      "13": 13
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b7baa24b7c7ae7da39ea11bd8d7fba3b18fc5f949a6430bacdfa4cccc294e546"
+}

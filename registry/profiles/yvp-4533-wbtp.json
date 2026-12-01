@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4533-wbtp",
+  "abbreviation": "WBTP",
+  "name": "Afā Wanyɛnyɛ wu Nugé Wàpyóò",
+  "language": "jub",
+  "externalIds": {
+    "youversion": 4533
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5fb604a87d869ecc154fcacfb292f9915bc26cd23a33aee48e45b5d892d7f843"
+}

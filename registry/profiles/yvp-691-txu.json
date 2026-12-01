@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-691-txu",
+  "abbreviation": "txu",
+  "name": "Kayapó NT",
+  "language": "txu",
+  "externalIds": {
+    "youversion": 691
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 22,
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "6": 17
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "LUK": {
+      "3": 23,
+      "11": 53,
+      "21": 37,
+      "23": 55
+    },
+    "MAT": {
+      "7": 28,
+      "11": 29
+    },
+    "REV": {
+      "12": 17,
+      "14": 19,
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3815f41cd50a6e3cfd4da88ffc0eb1284c4f69d6dc42fef77e204fefa51b23a7"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3504-gblnt",
+  "abbreviation": "GBLNT",
+  "name": "Gamit New Testament",
+  "language": "gbl",
+  "externalIds": {
+    "youversion": 3504
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "REV": {
+      "17": 17,
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1ad5df2f138c669f93b82bf55a3470bda2f90fa298d3d67b0237bd44be3b0a94"
+}

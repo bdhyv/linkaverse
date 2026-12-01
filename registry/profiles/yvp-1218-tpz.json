@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1218-tpz",
+  "abbreviation": "tpz",
+  "name": "Tinputz NT",
+  "language": "tpz",
+  "externalIds": {
+    "youversion": 1218
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "5": 37
+    },
+    "MRK": {
+      "6": 55
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2808b7384cd53f121cb20c9fb3b8ef7d0601e5c41196a95bb1c1fbe12615da92"
+}

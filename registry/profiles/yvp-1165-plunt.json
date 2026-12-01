@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1165-plunt",
+  "abbreviation": "pluNT",
+  "name": "Uhokri Gannasan",
+  "language": "plu",
+  "externalIds": {
+    "youversion": 1165
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "16": 23
+    },
+    "JHN": {
+      "11": 56
+    },
+    "REV": {
+      "6": 15
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0b3132b1f7541dfc893ae5b44c6980907076494b82e09e4f8e697bb83184c080"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1331-isdnt",
+  "abbreviation": "isdNT",
+  "name": "Ya bàbànán ne Dios nga nesúrát kiya baru wa túlag Genesis se Exodus",
+  "language": "isd",
+  "externalIds": {
+    "youversion": 1331
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "GEN": {
+      "17": 26
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "21": 37
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9122579b9bf578897ccaa1e5c3132150919dd390b074759f0d41115e4c79ce52"
+}

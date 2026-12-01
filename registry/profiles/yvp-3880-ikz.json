@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3880-ikz",
+  "abbreviation": "IKZ",
+  "name": "Ikizu New Testament",
+  "language": "ikz",
+  "externalIds": {
+    "youversion": 3880
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:95e9314ce84e7d9435715953cecb2adf97b272f63b2cf88fbb9c42747559c493"
+}

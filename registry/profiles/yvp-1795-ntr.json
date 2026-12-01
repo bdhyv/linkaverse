@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1795-ntr",
+  "abbreviation": "ntr",
+  "name": "Delo (Ntrubo) NT",
+  "language": "ntr",
+  "externalIds": {
+    "youversion": 1795
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "EPH": {
+      "3": 20
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d80671ff2cccd3f0df2563850c9d21de4b76c4a81f42fcbd18ef57fbbaea8cf4"
+}

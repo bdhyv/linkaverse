@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1660-ngunt",
+  "abbreviation": "nguNT",
+  "name": "New Testament",
+  "language": "ngu",
+  "externalIds": {
+    "youversion": 1660
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8bcc193b2751cbd18a19b1228982f4668168c7acfaa2a9035383f4c2280eaede"
+}

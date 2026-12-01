@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-943-gaw",
+  "abbreviation": "gaw",
+  "name": "Nobonob Bible",
+  "language": "gaw",
+  "externalIds": {
+    "youversion": 943
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "1": 51
+    },
+    "1CO": {
+      "5": 12
+    },
+    "1SA": {
+      "30": 27
+    },
+    "2CH": {
+      "35": 26
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28
+    },
+    "2TI": {
+      "3": 16
+    },
+    "EZK": {
+      "4": 16
+    },
+    "GEN": {
+      "20": 17,
+      "36": 40,
+      "49": 29
+    },
+    "JDG": {
+      "11": 39
+    },
+    "JER": {
+      "9": 25
+    },
+    "LEV": {
+      "15": 32
+    },
+    "NUM": {
+      "25": 17
+    },
+    "PRO": {
+      "30": 32
+    },
+    "PSA": {
+      "12": 7
+    },
+    "ROM": {
+      "7": 24
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:037318d35f72046695aa44dc1aa6ac7706a6607fdaa421820d437fd3b2a4fa1e"
+}

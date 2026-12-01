@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1912-mal-irv",
+  "abbreviation": "MAL-IRV",
+  "name": "Indian Revised Version (IRV) - Malayalam - 06",
+  "language": "ml",
+  "externalIds": {
+    "youversion": 1912
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "30": 30
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ea3e0f0ad4a8a5e0a5ddfbf722452b2021e1af4dbcb63540ca29b13832bd13ad"
+}

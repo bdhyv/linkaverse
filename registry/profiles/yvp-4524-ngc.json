@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4524-ngc",
+  "abbreviation": "ngc",
+  "name": "Miwera",
+  "language": "ngc",
+  "externalIds": {
+    "youversion": 4524
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6f89e86ca2e912f3995b8746e08e78f6640fee1666466afc97b0666c23572443"
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-757-tzosa",
+  "abbreviation": "tzoSA",
+  "name": "Tzotzil, San Andres NT",
+  "language": "tzo",
+  "externalIds": {
+    "youversion": 757
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "11": 33
+    },
+    "ACT": {
+      "23": 34
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "12": 48
+    },
+    "MRK": {
+      "3": 33
+    },
+    "REV": {
+      "12": 17,
+      "14": 19,
+      "20": 12
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5caec4b76aedd5427cfcda1c8341768a6d98909786551b1ec7d97a6cb2c1f86a"
+}

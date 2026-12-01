@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3163-wos",
+  "abbreviation": "wos",
+  "name": "The New Testament and Jonah in Hanga Hundi",
+  "language": "wos",
+  "externalIds": {
+    "youversion": 3163
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "3JN": {
+      "1": 14
+    },
+    "ACT": {
+      "4": 36
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "7": 16
+    },
+    "ROM": {
+      "4": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7baa28823bc55c2652759b78d0c53b19b917ba83964d741979616d8a4e8e9c10"
+}

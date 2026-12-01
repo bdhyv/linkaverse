@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1890-did",
+  "abbreviation": "did",
+  "name": "The New Testament with Old Testament portions in the Didinga Language of South Sudan.",
+  "language": "did",
+  "externalIds": {
+    "youversion": 1890
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "GEN",
+      "EXO",
+      "RUT",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:311f023efbbb0574501141a05c567fe9071d417e885424a27a867e7b130d96a8"
+}

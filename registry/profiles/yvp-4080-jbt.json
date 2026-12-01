@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4080-jbt",
+  "abbreviation": "JBT",
+  "name": "Jumjum Bible Translation",
+  "language": "jum",
+  "externalIds": {
+    "youversion": 4080
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "JON",
+      "MAT",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:36d6a719194b5c4110bb46c3a9bc4a83ad87d5fa160b7e9a34d6204f6b3f53c0"
+}

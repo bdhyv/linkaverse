@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-861-zam",
+  "abbreviation": "zam",
+  "name": "Zapotec, Miahuatlán NT",
+  "language": "zam",
+  "externalIds": {
+    "youversion": 861
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:32dd07bddfe7ee6a28c02348a0995da43a5be98bdefb1ea4fb7ea058d3baf62b"
+}

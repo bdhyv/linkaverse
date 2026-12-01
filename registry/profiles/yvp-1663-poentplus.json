@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1663-poentplus",
+  "abbreviation": "poeNTplus",
+  "name": "New Testament, Psalms and Proverbs",
+  "language": "poe",
+  "externalIds": {
+    "youversion": 1663
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "PSA",
+      "PRO"
+    ]
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "47": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ea53c5f1130dc8be2b3232c1cc21809a570b9e36bd227b0356529a2003a57215"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1432-kyuldbl",
+  "abbreviation": "kyuLDBL",
+  "name": "Western Kayah (Latin) NT",
+  "language": "kyu",
+  "externalIds": {
+    "youversion": 1432
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:67ad1f90ce15fce578537d1b9ec0000119d7ad3ed539d4c69c2831e4913d969d"
+}

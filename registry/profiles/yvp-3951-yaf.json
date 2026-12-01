@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3951-yaf",
+  "abbreviation": "YAF",
+  "name": "Projet Yaka",
+  "language": "yaf",
+  "externalIds": {
+    "youversion": 3951
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:a1a921e91311060503b25a5df54270e44e0e6201218629a779a8ced39c88270b"
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1572-tuo",
+  "abbreviation": "tuo",
+  "name": "Tucano Scripture",
+  "language": "tuo",
+  "externalIds": {
+    "youversion": 1572
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JOS",
+      "JDG",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "1TH": {
+      "2": 19
+    },
+    "ACT": {
+      "10": 47
+    },
+    "EXO": {
+      "12": 42,
+      "16": 35,
+      "20": 21,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "33": 22,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0
+    },
+    "GEN": {
+      "20": 17
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JDG": {
+      "1": 26,
+      "11": 33,
+      "12": 7
+    },
+    "JHN": {
+      "2": 24
+    },
+    "JOS": {
+      "13": 14,
+      "18": 11,
+      "22": 9
+    },
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:270959cab8aaf4f7a829361dc0c6066d84376929d791b09a1abcc4348534fc0a"
+}

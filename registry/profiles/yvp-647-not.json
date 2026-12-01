@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-647-not",
+  "abbreviation": "not",
+  "name": "Nomatsiguenga",
+  "language": "not",
+  "externalIds": {
+    "youversion": 647
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "EPH": {
+      "2": 20,
+      "3": 20
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0d10cbfcffdafe3df62b248d67984a17a5b9652495a5707ab0abeb12875c8b42"
+}

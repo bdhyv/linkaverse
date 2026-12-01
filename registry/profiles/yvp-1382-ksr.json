@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1382-ksr",
+  "abbreviation": "ksr",
+  "name": "Borong NT",
+  "language": "ksr",
+  "externalIds": {
+    "youversion": 1382
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "GEN": {
+      "20": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f4bcaaf2b7fba2c555650ebd6299c0d54e1db99bde08f8099ad67ef68de1e6f0"
+}

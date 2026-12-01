@@ -117,7 +117,7 @@ test("linkaverse v1 URI and JSON request codec matches spec/link-format.md", () 
   assert.throws(() => parseLinkObject({ version: 1, source: "eng", sourceRef: "JHN 3:16", target: null }));
 });
 
-test("packed browser bundle + web/engine.js passes all 122 v1 conformance vectors", () => {
+test("packed browser bundle + web/engine.js passes all v1 conformance vectors", () => {
   const bundle = JSON.parse(fs.readFileSync(path.join(repoRoot, "web", "bundle.json"), "utf-8"));
   const webEngine = new LinkaverseBundleEngine(bundle);
   const suiteDir = path.join(repoRoot, "conformance", "v1");

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-928-mbb",
+  "abbreviation": "mbb",
+  "name": "Manobo, Western Bukidnon OT",
+  "language": "mbb",
+  "externalIds": {
+    "youversion": 928
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "ISA",
+      "JER",
+      "LAM",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "4": 21
+    },
+    "2CH": {
+      "35": 26
+    },
+    "AMO": {
+      "7": 16
+    },
+    "EST": {
+      "3": 14
+    },
+    "EXO": {
+      "24": 17
+    },
+    "EZK": {
+      "4": 16,
+      "36": 37
+    },
+    "GEN": {
+      "20": 17,
+      "36": 40
+    },
+    "JER": {
+      "27": 21
+    },
+    "JOS": {
+      "23": 15
+    },
+    "LEV": {
+      "5": 18,
+      "9": 23,
+      "12": 7,
+      "14": 54,
+      "15": 32,
+      "19": 36
+    },
+    "PSA": {
+      "67": 6
+    },
+    "ZEC": {
+      "9": 16,
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7ea1c93bee2bc42ba49b35b2dc6dbeaeaa3f2f05683e3baeb4702ade8e6d2698"
+}

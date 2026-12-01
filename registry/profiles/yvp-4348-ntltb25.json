@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4348-ntltb25",
+  "abbreviation": "NTLTB25",
+  "name": "The New Testament in Lente Language",
+  "language": "cfm",
+  "externalIds": {
+    "youversion": 4348
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "16": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:627602c29544aa356fc60c7a320b25ba535d9a08037647ff2387aa7374fc6d56"
+}

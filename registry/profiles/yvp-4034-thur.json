@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4034-thur",
+  "abbreviation": "THUR",
+  "name": "Thur - Some books from the Old and New Testament",
+  "language": "lth",
+  "externalIds": {
+    "youversion": 4034
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "DEU",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:38e8218764283c35d903e8c97b1e8d7055a9f38ede0c866d18696b16f9c557ce"
+}

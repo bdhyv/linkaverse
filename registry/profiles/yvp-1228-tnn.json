@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1228-tnn",
+  "abbreviation": "tnn",
+  "name": "Tanna, North  NT",
+  "language": "tnn",
+  "externalIds": {
+    "youversion": 1228
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TI": {
+      "5": 23
+    },
+    "EPH": {
+      "2": 21
+    },
+    "REV": {
+      "14": 19
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e467bc6a08c4d16525de46f23f7f16aac06f40653b2378ee28d73e3381a669c6"
+}

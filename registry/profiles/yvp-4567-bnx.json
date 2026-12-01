@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4567-bnx",
+  "abbreviation": "bnx",
+  "name": "Bangubangu Traduction",
+  "language": "bnx",
+  "externalIds": {
+    "youversion": 4567
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "LUK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8bfdcb2d12c5655cbe10dce4e47e4321b7ae20ef8da69f0b6dbdab4f73043bde"
+}

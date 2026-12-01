@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3318-qvw",
+  "abbreviation": "QVW",
+  "name": "Old Testament Quechua Wanca",
+  "language": "qvw",
+  "externalIds": {
+    "youversion": 3318
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "ISA",
+      "JER",
+      "LAM",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "10": 13
+    },
+    "1SA": {
+      "4": 21
+    },
+    "2SA": {
+      "16": 22
+    },
+    "PSA": {
+      "15": 4,
+      "47": 10
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:63f3d1a2fd4a3dd26ed0297f0a95affc050d083475c35785a9df920593fca166"
+}

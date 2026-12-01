@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-609-gyr",
+  "abbreviation": "gyr",
+  "name": "Guarayu NT",
+  "language": "gyr",
+  "externalIds": {
+    "youversion": 609
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "20": 37
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MAT": {
+      "2": 22,
+      "11": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:124a300463dbdb96d26896268022ac9805ecd33b6ddd0035b051912c47eef5ca"
+}

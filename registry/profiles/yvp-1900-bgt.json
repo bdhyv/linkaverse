@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1900-bgt",
+  "abbreviation": "bgt",
+  "name": "Bugotu New Testament",
+  "language": "bgt",
+  "externalIds": {
+    "youversion": 1900
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "MRK": {
+      "5": 42
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:870898e97bd5bc4a7968a4d4cfecee92a8f76a7855fa553e3321d4cbb18fdc2c"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-752-toc",
+  "abbreviation": "toc",
+  "name": "Totonac, Coyutla NT",
+  "language": "toc",
+  "externalIds": {
+    "youversion": 752
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JHN": {
+      "11": 56
+    },
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9be185ef6a0ff7f22246cbcc734b2d40a4eeb538d2179f8797f55aca9cde0df6"
+}

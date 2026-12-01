@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1672-dfblvl",
+  "abbreviation": "DFBLVL",
+  "name": "Holy Bible",
+  "language": "dwr",
+  "externalIds": {
+    "youversion": 1672
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "10": 13
+    },
+    "2CH": {
+      "5": 11
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "3": 16
+    },
+    "EPH": {
+      "3": 20
+    },
+    "GEN": {
+      "14": 23,
+      "15": 19,
+      "20": 17
+    },
+    "ISA": {
+      "31": 8
+    },
+    "JDG": {
+      "11": 39
+    },
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:43e6a3e99c5e53664da8661bd6cb3d4f4e865ef02da04890435d0c9fa77d8bd9"
+}

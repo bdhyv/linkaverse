@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1332-wimnt",
+  "abbreviation": "wimNT",
+  "name": "Wik-Mungkan New Testament",
+  "language": "wim",
+  "externalIds": {
+    "youversion": 1332
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "5": 22
+    },
+    "2CO": {
+      "13": 13
+    },
+    "EPH": {
+      "2": 20
+    },
+    "GAL": {
+      "2": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "23": 55
+    },
+    "ROM": {
+      "2": 28,
+      "4": 23,
+      "5": 20,
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8f104f1be0de3dc9164be09234f6c51249fb1868e56678d4f1abd0b47f27e320"
+}

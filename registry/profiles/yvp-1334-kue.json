@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1334-kue",
+  "abbreviation": "kue",
+  "name": "Kuman NT",
+  "language": "kue",
+  "externalIds": {
+    "youversion": 1334
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
+}

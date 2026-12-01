@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1300-bqjdbl2",
+  "abbreviation": "bqjDBL2",
+  "name": "bqj The Bible in Bandial",
+  "language": "bqj",
+  "externalIds": {
+    "youversion": 1300
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "GEN": {
+      "17": 26,
+      "20": 17,
+      "35": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fd0c61e3f393538756e43b43d2813396a46b2049ada66b96ccd59268b82ec83c"
+}

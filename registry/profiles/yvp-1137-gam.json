@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1137-gam",
+  "abbreviation": "gam",
+  "name": "Kandawo NT",
+  "language": "gam",
+  "externalIds": {
+    "youversion": 1137
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "EPH": {
+      "1": 22
+    },
+    "MAT": {
+      "11": 29
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:be89d02b141ebc2d977993d5a57ace81fa5ed00c9e247ad23d63a689c72703d6"
+}

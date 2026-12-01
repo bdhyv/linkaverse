@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1319-tsg",
+  "abbreviation": "tsg",
+  "name": "The New Testament in Tausug",
+  "language": "tsg",
+  "externalIds": {
+    "youversion": 1319
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4b6cd29a836fd89873b17de16fd5f2ab68e02b56b58c28945a278f31bbd0b9a4"
+}

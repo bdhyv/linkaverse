@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1688-mb",
+  "abbreviation": "MB",
+  "name": "Maale Bible",
+  "language": "mdy",
+  "externalIds": {
+    "youversion": 1688
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "11": 26
+    },
+    "2CH": {
+      "5": 13
+    },
+    "2KI": {
+      "12": 20
+    },
+    "2SA": {
+      "17": 28,
+      "23": 24
+    },
+    "DAN": {
+      "10": 20
+    },
+    "EZK": {
+      "14": 22
+    },
+    "GEN": {
+      "20": 17
+    },
+    "JER": {
+      "1": 18,
+      "41": 17
+    },
+    "JOL": {
+      "3": 20
+    },
+    "NUM": {
+      "3": 49
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:32639d6298fdf844070d1aecb9921f93e476e114972bf390eb1209e0325231f0"
+}

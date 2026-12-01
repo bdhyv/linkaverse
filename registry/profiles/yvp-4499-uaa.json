@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4499-uaa",
+  "abbreviation": "UAA",
+  "name": "Shamang New Testament",
+  "language": "sqa",
+  "externalIds": {
+    "youversion": 4499
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "JHN",
+      "ROM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e9dccf11f5db5ac1d4ecd6418c3c8e6e4109a2cfa41c735ffb6ca8554e0b017e"
+}

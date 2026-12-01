@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1457-new",
+  "abbreviation": "NEW",
+  "name": "Newar Bible",
+  "language": "new",
+  "externalIds": {
+    "youversion": 1457
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "4": 36
+    },
+    "DAN": {
+      "10": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f017fa06068b3a0fefbb354ce37dfe69d7b4c0da3aefb3cb66fc4b0613a77885"
+}

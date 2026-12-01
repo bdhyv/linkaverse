@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-976-znot",
+  "abbreviation": "znot",
+  "name": "Zaiwa Bible",
+  "language": "atb",
+  "externalIds": {
+    "youversion": 976
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1CH": {
+      "29": 29
+    },
+    "2KI": {
+      "9": 36
+    },
+    "2SA": {
+      "17": 28
+    },
+    "GEN": {
+      "15": 18
+    },
+    "HAG": {
+      "1": 14
+    },
+    "JER": {
+      "41": 17
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LAM": {
+      "5": 21
+    },
+    "LEV": {
+      "7": 37
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PSA": {
+      "62": 11,
+      "105": 44,
+      "116": 18,
+      "149": 8
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:58951ca1bb7a35e7293278896d0ee896fe07897445a2d2dcd5c887acc7e3a34d"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-331-bjvnt",
+  "abbreviation": "bjvNT",
+  "name": "KƗLӘ-MƗNDƗ KƗ SƗGƗ",
+  "language": "bjv",
+  "externalIds": {
+    "youversion": 331
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:1de52d98837112ae696030b2b92bcfc25b8d63576efb69107b0cddc3f796821c"
+}

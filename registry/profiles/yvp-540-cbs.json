@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-540-cbs",
+  "abbreviation": "cbs",
+  "name": "Kashinawa (PE) NT",
+  "language": "cbs",
+  "externalIds": {
+    "youversion": 540
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 18,
+      "11": 33
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2CO": {
+      "4": 16,
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "1": 50,
+      "2": 24,
+      "11": 56,
+      "14": 30,
+      "19": 41,
+      "20": 30,
+      "21": 24
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53,
+      "14": 34
+    },
+    "MAT": {
+      "1": 24,
+      "2": 22,
+      "7": 28,
+      "9": 37
+    },
+    "MRK": {
+      "12": 43,
+      "15": 46
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6a77219d81754bc4ab7be9608baff5a4ec95baf5135beb8dc07a535a70cf5f0a"
+}

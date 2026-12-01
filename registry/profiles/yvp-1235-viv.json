@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1235-viv",
+  "abbreviation": "viv",
+  "name": "Iduna NT",
+  "language": "viv",
+  "externalIds": {
+    "youversion": 1235
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "1": 24,
+      "3": 21
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "2": 25
+    },
+    "EPH": {
+      "1": 22
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "PHP": {
+      "2": 29
+    },
+    "ROM": {
+      "2": 28,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3342b73a62b5c91909112c95fa9b79f96ea61875e2eb6dba539063b6bbc667be"
+}

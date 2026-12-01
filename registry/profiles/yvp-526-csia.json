@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-526-csia",
+  "abbreviation": "CSIA",
+  "name": "Hungarian Bible by Lajos Csia",
+  "language": "hu",
+  "externalIds": {
+    "youversion": 526
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "19": 40
+    },
+    "EPH": {
+      "1": 22
+    },
+    "LUK": {
+      "19": 47
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e1c804ad6586882b50edc96522ea6afe26619203fab49e27714fbf8e0ca814ba"
+}

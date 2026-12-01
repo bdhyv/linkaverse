@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-846-mazdbl",
+  "abbreviation": "mazDBL",
+  "name": "Mazahua, Central NT",
+  "language": "maz",
+  "externalIds": {
+    "youversion": 846
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 15,
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "18": 27
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:17f8acdec84720b016c0dc2004036f9ef85d4d38d3c8b4d866692d6a3016ed13"
+}

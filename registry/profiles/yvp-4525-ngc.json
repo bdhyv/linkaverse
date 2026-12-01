@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4525-ngc",
+  "abbreviation": "ngc",
+  "name": "Bodjenga",
+  "language": "ngc",
+  "externalIds": {
+    "youversion": 4525
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0b11701ae36ca792e4738358c29e76f130fada9496c0ab03918c7d152d2bd952"
+}

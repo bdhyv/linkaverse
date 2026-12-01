@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1830-dnjgw",
+  "abbreviation": "dnjGW",
+  "name": "Eastern Dan (Gweetaawu) New Testament",
+  "language": "dnj",
+  "externalIds": {
+    "youversion": 1830
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "3": 21
+    },
+    "1TH": {
+      "1": 9
+    },
+    "2CO": {
+      "13": 13
+    },
+    "EPH": {
+      "3": 20
+    },
+    "JHN": {
+      "15": 26
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "6": 55
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9bf791f7eaf9abf11b933835eaa8c065b8ac08cae7c83af2a08c1c26dfeb50d4"
+}

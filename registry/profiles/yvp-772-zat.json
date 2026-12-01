@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-772-zat",
+  "abbreviation": "zat",
+  "name": "Xela wezria cube nen salmo caʼ",
+  "language": "zat",
+  "externalIds": {
+    "youversion": 772
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "PSA",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JUD": {
+      "1": 24
+    },
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:eeb8e3eec1eddc24755955533ef204ac406d97b2d0245b4e93253e452768958b"
+}

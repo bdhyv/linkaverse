@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-781-azz",
+  "abbreviation": "azz",
+  "name": "Nahuatl, Highland Puebla NT",
+  "language": "azz",
+  "externalIds": {
+    "youversion": 781
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "EPH": {
+      "3": 20
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7067478183b0be9244596ca76f61cdbe62fe19f6d19369e2656045538a8b0eb1"
+}

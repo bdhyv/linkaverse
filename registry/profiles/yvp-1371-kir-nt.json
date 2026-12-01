@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1371-kir-nt",
+  "abbreviation": "Kir-NT",
+  "name": "The New Testament in Kire",
+  "language": "geb",
+  "externalIds": {
+    "youversion": 1371
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6c3a4aa26daafa69b850ee677d00b393438f767b7f59847aa29a99a6fd603b16"
+}

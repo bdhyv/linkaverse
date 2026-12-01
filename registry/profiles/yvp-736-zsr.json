@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-736-zsr",
+  "abbreviation": "zsr",
+  "name": "Zapotec, Southern Rincon NT",
+  "language": "zsr",
+  "externalIds": {
+    "youversion": 736
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "14": 30
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8cbe704e38795d4e2eeaa70383b4070a406a9de159db487df2383e5d6be020d9"
+}

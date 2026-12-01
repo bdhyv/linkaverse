@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-952-aojm",
+  "abbreviation": "aojM",
+  "name": "Mufian NT",
+  "language": "aoj",
+  "externalIds": {
+    "youversion": 952
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "JHN": {
+      "7": 52
+    },
+    "MAT": {
+      "1": 24
+    },
+    "MRK": {
+      "9": 49
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:aa3621760d5e4f0857d07f31715eb56e5a8a068509f09ba6351eff4340a10a5b"
+}

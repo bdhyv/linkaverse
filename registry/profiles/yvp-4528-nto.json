@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4528-nto",
+  "abbreviation": "nto",
+  "name": "Lontomba",
+  "language": "nto",
+  "externalIds": {
+    "youversion": 4528
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "RUT",
+      "JON",
+      "MRK"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f68f80d356a651022215f07c25c34c31a5234b428558cdaddae1692361dc433d"
+}

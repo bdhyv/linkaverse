@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1109-kze",
+  "abbreviation": "kze",
+  "name": "Kosena NT",
+  "language": "kze",
+  "externalIds": {
+    "youversion": 1109
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "4": 36
+    },
+    "HEB": {
+      "6": 19
+    },
+    "REV": {
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bac0343f7e2e986f7e24036cae9b07cb5845fbe2fc994cc1443b8230499dc51c"
+}

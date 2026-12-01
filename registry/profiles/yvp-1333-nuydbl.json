@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1333-nuydbl",
+  "abbreviation": "nuyDBL",
+  "name": "Wubuy NT+",
+  "language": "nuy",
+  "externalIds": {
+    "youversion": 1333
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "11": 31,
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "2": 20
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "16": 8
+    },
+    "RUT": {
+      "4": 18
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0c45af78648641b2cf69c4cdd4482abea1cddd265c954f993e6866482b0b10e7"
+}

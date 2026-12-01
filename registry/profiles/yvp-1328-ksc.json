@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1328-ksc",
+  "abbreviation": "ksc",
+  "name": "The Word of God",
+  "language": "ksc",
+  "externalIds": {
+    "youversion": 1328
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2931196db95975d694deba07668542d666d9786b7d460d4691eebdfb888ce595"
+}

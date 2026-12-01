@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1067-kup",
+  "abbreviation": "kup",
+  "name": "Kunimaipa NT",
+  "language": "kup",
+  "externalIds": {
+    "youversion": 1067
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "10": 32
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TI": {
+      "2": 25
+    },
+    "ACT": {
+      "20": 37
+    },
+    "EPH": {
+      "2": 21
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53
+    },
+    "MAT": {
+      "7": 28,
+      "11": 29,
+      "12": 49
+    },
+    "MRK": {
+      "3": 34,
+      "5": 42,
+      "6": 55,
+      "12": 43
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "7": 16,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:70abfa9dbe2be7851e217b57144a8f9af3e816cbc41b1d3c57f4342d76a0fb61"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-584-kbc",
+  "abbreviation": "kbc",
+  "name": "Kadiwéu New Testament",
+  "language": "kbc",
+  "externalIds": {
+    "youversion": 584
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JAS": {
+      "5": 19
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:67957c43deab300977bd2c03f452b2afb02d66f7f7a08eafb9c1d1d9182c94e6"
+}

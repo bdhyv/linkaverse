@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1116-bgs",
+  "abbreviation": "bgs",
+  "name": "Tagabawa",
+  "language": "bgs",
+  "externalIds": {
+    "youversion": 1116
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "EXO": {
+      "20": 17
+    },
+    "HEB": {
+      "6": 19
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:86df3facdd37af94d09ce26ad940015a665d3191f01f917b19dd5502856ca61a"
+}

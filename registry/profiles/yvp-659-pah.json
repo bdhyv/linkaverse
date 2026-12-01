@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-659-pah",
+  "abbreviation": "pah",
+  "name": "Tenharim NT",
+  "language": "pah",
+  "externalIds": {
+    "youversion": 659
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "2": 46,
+      "11": 29
+    },
+    "JAS": {
+      "5": 19
+    },
+    "REV": {
+      "17": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cfe3bb7caf11be11211616550c51d6e07222b4fd05963ab715444209bda460af"
+}

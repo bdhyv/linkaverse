@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-568-cjo",
+  "abbreviation": "cjo",
+  "name": "Asheninca Pajonal",
+  "language": "cjo",
+  "externalIds": {
+    "youversion": 568
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "17": 33
+    },
+    "EPH": {
+      "2": 20
+    },
+    "JAS": {
+      "5": 19
+    },
+    "LUK": {
+      "14": 34
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "20": 12
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:5cdbdfb9708b0a37903f861ee93b9e4f7848e42efa5505e715108fcef89039a3"
+}

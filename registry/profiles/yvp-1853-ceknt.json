@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1853-ceknt",
+  "abbreviation": "cekNT",
+  "name": "Chin, Lemi (Eastern) NT",
+  "language": "cek",
+  "externalIds": {
+    "youversion": 1853
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "4": 36
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4e69827a21caf8286e5fffddcea65ecc6629c9416357205dd4d4a917e381d596"
+}

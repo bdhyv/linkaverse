@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1302-mai",
+  "abbreviation": "mai",
+  "name": "jivən səndesh",
+  "language": "mai",
+  "externalIds": {
+    "youversion": 1302
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "1": 9
+    },
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:75264d9c73a956cfef97ae02171be04db4ea9ac4f9e0b57ba9ec506535126c03"
+}

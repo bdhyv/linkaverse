@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-342-dwrnt",
+  "abbreviation": "dwrNT",
+  "name": "Ooratha Caaquwaa",
+  "language": "dwr",
+  "externalIds": {
+    "youversion": 342
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "3": 16
+    },
+    "EPH": {
+      "3": 20
+    },
+    "JUD": {
+      "1": 24
+    },
+    "ROM": {
+      "8": 38,
+      "9": 32
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ef828d0bb90a87850a108b1b69334ba02ddee73f69c161377f478f69f760ddb5"
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1140-mykntpo",
+  "abbreviation": "mykNTpo",
+  "name": "New Testament, Senoufo, Mamara",
+  "language": "myk",
+  "externalIds": {
+    "youversion": 1140
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV",
+      "RUT",
+      "JON"
+    ]
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "19": 41
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6dc482b6064c1b0d9876256bd27107340566d6eb3d940182a71bf1e81d455bfc"
+}

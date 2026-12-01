@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-438-prf",
+  "abbreviation": "prf",
+  "name": "Paranan NT",
+  "language": "prf",
+  "externalIds": {
+    "youversion": 438
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "MRK": {
+      "12": 43
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ebcc495efe584eb57de8941da55e76dfe40122d8759f2075ce1b1fcb3509352b"
+}

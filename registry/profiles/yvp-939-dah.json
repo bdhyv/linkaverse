@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-939-dah",
+  "abbreviation": "dah",
+  "name": "Gwahatike",
+  "language": "dah",
+  "externalIds": {
+    "youversion": 939
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "6": 19
+    },
+    "1TI": {
+      "5": 22,
+      "6": 20
+    },
+    "ACT": {
+      "4": 36,
+      "18": 27,
+      "25": 26
+    },
+    "HEB": {
+      "12": 28
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "7": 28,
+      "12": 49
+    },
+    "REV": {
+      "6": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f60de2374f0d2c8aad7b53b484e79bdbaf6a3b63a8fe6d17905736c66ca23533"
+}

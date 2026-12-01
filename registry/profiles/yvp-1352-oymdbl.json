@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1352-oymdbl",
+  "abbreviation": "oymDBL",
+  "name": "Wayampi NT",
+  "language": "oym",
+  "externalIds": {
+    "youversion": 1352
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TI": {
+      "1": 17
+    },
+    "ACT": {
+      "18": 27
+    },
+    "EPH": {
+      "2": 21
+    },
+    "HEB": {
+      "5": 13
+    },
+    "JHN": {
+      "11": 56
+    },
+    "LUK": {
+      "10": 41,
+      "11": 53
+    },
+    "MAT": {
+      "9": 37
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "14": 19
+    },
+    "ROM": {
+      "2": 28,
+      "7": 23
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9afcea69432e63e04df2b5f5a556b0995caae024e45128cee9a942de92295a8f"
+}

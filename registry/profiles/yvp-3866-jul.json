@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3866-jul",
+  "abbreviation": "JUL",
+  "name": "Jirel",
+  "language": "jul",
+  "externalIds": {
+    "youversion": 3866
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "9": 37
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:153cc87cb3387e1e935be6e3c772b5100d2777c05a8857af0461e3f982a727ae"
+}

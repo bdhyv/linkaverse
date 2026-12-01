@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1834-log",
+  "abbreviation": "log",
+  "name": "The New Testament in Logo",
+  "language": "log",
+  "externalIds": {
+    "youversion": 1834
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fa0c4e3a74bfa9d83c996583a8c42fea17f8f1e85b02474c41ccb2973acbd8bb"
+}

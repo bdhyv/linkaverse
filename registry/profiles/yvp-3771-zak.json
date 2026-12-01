@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3771-zak",
+  "abbreviation": "zak",
+  "name": "New Testament",
+  "language": "zak",
+  "externalIds": {
+    "youversion": 3771
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "JHN": {
+      "7": 52
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:889dc2a72b2e7e1c53b0560852230ee4b1d237078b2cfaa95726a991142b2a95"
+}

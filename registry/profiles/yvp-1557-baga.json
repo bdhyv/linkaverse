@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1557-baga",
+  "abbreviation": "Baga",
+  "name": "Baga Translation Unicode",
+  "language": "bsp",
+  "externalIds": {
+    "youversion": 1557
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "RUT",
+      "MAT",
+      "MRK",
+      "LUK",
+      "ACT",
+      "ROM",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "JAS",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:33ad811168d51fc84771feddb06c54c918a8cda397735953e4f7b9aff1933789"
+}

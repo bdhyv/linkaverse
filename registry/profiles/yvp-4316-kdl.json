@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4316-kdl",
+  "abbreviation": "KDL",
+  "name": "Tsikimba Project",
+  "language": "kdl",
+  "externalIds": {
+    "youversion": 4316
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "LEV",
+      "RUT",
+      "JOB",
+      "SNG",
+      "EZK",
+      "AMO",
+      "MIC",
+      "NAM",
+      "HAB"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e97560443bf10620eb003df12a66a6bf0aaae8bfd39222d46a03ea20406f85db"
+}

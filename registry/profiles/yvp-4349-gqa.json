@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4349-gqa",
+  "abbreviation": "GQA",
+  "name": "Ga'anda",
+  "language": "gqa",
+  "externalIds": {
+    "youversion": 4349
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "JHN",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "1JN",
+      "2JN",
+      "3JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:56634fcba74438c056f99b77dd19a798e3d6cb0b8946311ef59ee80da9e313d0"
+}

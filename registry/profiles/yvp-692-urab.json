@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-692-urab",
+  "abbreviation": "uraB",
+  "name": "Urarina Bible",
+  "language": "ura",
+  "externalIds": {
+    "youversion": 692
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1PE": {
+      "3": 21
+    },
+    "1TI": {
+      "6": 20
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "6": 23
+    },
+    "EXO": {
+      "2": 24
+    },
+    "GAL": {
+      "1": 23
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MAT": {
+      "12": 48,
+      "21": 45,
+      "22": 45
+    },
+    "MRK": {
+      "2": 27
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "4": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:de5fbf3dc4f1bb3d005312f636e916f25eb7a0607a5d73aec63eb107dd7ff30d"
+}

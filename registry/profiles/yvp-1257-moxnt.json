@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1257-moxnt",
+  "abbreviation": "moxNT",
+  "name": "Yaubada ena vona gwalagwalana",
+  "language": "mox",
+  "externalIds": {
+    "youversion": 1257
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    },
+    "JHN": {
+      "2": 24
+    },
+    "MAT": {
+      "9": 37
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cc175259a2de833046ac2fe85e487f45ab007eb9aa7eccfdf46be5be59721e3f"
+}

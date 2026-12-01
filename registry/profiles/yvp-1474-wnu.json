@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1474-wnu",
+  "abbreviation": "wnu",
+  "name": "Usan NT",
+  "language": "wnu",
+  "externalIds": {
+    "youversion": 1474
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "20": 37
+    },
+    "JHN": {
+      "7": 52
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6bef039f7b57d57c9bbc71df8a45a8776d76c995c6245ee888e93f642ce2d451"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-511-amr",
+  "abbreviation": "amr",
+  "name": "Amarakaeri NT",
+  "language": "amr",
+  "externalIds": {
+    "youversion": 511
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "9": 26
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2PE": {
+      "1": 20
+    },
+    "2TI": {
+      "1": 16
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "MRK": {
+      "12": 43
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "4": 23,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:dfbf536b74750acbaa56c735991fc14c43c997908eb921d4164d455c2e3d58a0"
+}

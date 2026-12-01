@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1603-lhint",
+  "abbreviation": "lhiNT",
+  "name": "The New Testament in the Lahu Si language",
+  "language": "lhi",
+  "externalIds": {
+    "youversion": 1603
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "10": 32
+    },
+    "HEB": {
+      "6": 19
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:4c07f3831a19c31efb7957489c80b721c0fbf63341aa79cef405af0ddf72f8d5"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-533-cbc",
+  "abbreviation": "cbc",
+  "name": "Carapana",
+  "language": "cbc",
+  "externalIds": {
+    "youversion": 533
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2PE": {
+      "1": 20
+    },
+    "EPH": {
+      "2": 21
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "11": 53
+    },
+    "MRK": {
+      "2": 27,
+      "12": 43
+    },
+    "PHP": {
+      "2": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:46ccccdd09be2304dd3cd829d686c0f0d69dffee33018a4f93480eca5dad6581"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3679-aph",
+  "abbreviation": "APH",
+  "name": "Athpahariya",
+  "language": "aph",
+  "externalIds": {
+    "youversion": 3679
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "4": 36
+    },
+    "EPH": {
+      "3": 20
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ff803d6fcac617508fa6d95998a846bd3122fe028eababa7250c501bea45e30a"
+}

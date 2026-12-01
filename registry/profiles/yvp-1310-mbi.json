@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1310-mbi",
+  "abbreviation": "mbi",
+  "name": "Manobo, Ilianen",
+  "language": "mbi",
+  "externalIds": {
+    "youversion": 1310
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2TH": {
+      "2": 16
+    },
+    "2TI": {
+      "1": 16
+    },
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:bf342b127d9155d13605dfc97d0f8282f6fc2767dcdc57309df0174a7345ebf1"
+}

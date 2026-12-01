@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1325-syb",
+  "abbreviation": "syb",
+  "name": "Subanen, Central",
+  "language": "syb",
+  "externalIds": {
+    "youversion": 1325
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "3": 20
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fd25af418a2e3f753532d29d6e43d1613771abf9725ace5165d81d33350bb85b"
+}

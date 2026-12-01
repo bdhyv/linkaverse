@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-935-agd",
+  "abbreviation": "agd",
+  "name": "Agarabi NT",
+  "language": "agd",
+  "externalIds": {
+    "youversion": 935
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "LUK": {
+      "11": 53
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e3296b4795a23ac88e6237f9162b6d88411992beae881be9a9a803a5032e3c64"
+}

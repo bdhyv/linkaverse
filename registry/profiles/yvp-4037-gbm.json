@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4037-gbm",
+  "abbreviation": "GBM",
+  "name": "Garhwali",
+  "language": "gbm",
+  "externalIds": {
+    "youversion": 4037
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TI": {
+      "5": 24
+    },
+    "2TI": {
+      "2": 25
+    },
+    "ACT": {
+      "20": 37
+    },
+    "HEB": {
+      "2": 17
+    },
+    "ROM": {
+      "16": 25
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:702085d6b66e985c87b8283b43e6fe47afb0c1453ec026a43df4cf2f2526e979"
+}

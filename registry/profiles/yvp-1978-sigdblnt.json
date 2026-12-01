@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1978-sigdblnt",
+  "abbreviation": "sigDBLnt",
+  "name": "Sisaala-Paasaal NT",
+  "language": "sig",
+  "externalIds": {
+    "youversion": 1978
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "2": 46
+    },
+    "MAT": {
+      "7": 28
+    },
+    "REV": {
+      "12": 17,
+      "14": 19
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fd3924b3e460fa77c7536d60f0507b833790211d246aeaddf00a423d80090aa3"
+}

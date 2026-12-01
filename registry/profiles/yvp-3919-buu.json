@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3919-buu",
+  "abbreviation": "buu",
+  "name": "Buda-Nita Genesis + New Testament",
+  "language": "buu",
+  "externalIds": {
+    "youversion": 3919
+  },
+  "baseScheme": "org",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "19": 41
+    },
+    "GEN": {
+      "20": 17
+    },
+    "ROM": {
+      "8": 37
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:91e24428c957794880b9b904b492da28b67b2151fc72d39f13aab338a2f97da3"
+}

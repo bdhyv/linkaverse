@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4354-mfo",
+  "abbreviation": "mfo",
+  "name": "Mbembe Okohm",
+  "language": "mfo",
+  "externalIds": {
+    "youversion": 4354
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e506ea8f87997d609c388fcc94602186ca04e81b5def5975f353d453de979bb8"
+}

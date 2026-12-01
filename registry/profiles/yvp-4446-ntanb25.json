@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4446-ntanb25",
+  "abbreviation": "NTANB25",
+  "name": "The New Testament in Anu Language",
+  "language": "anl",
+  "externalIds": {
+    "youversion": 4446
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK"
+    ]
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "16": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:0d7892f8628de8be1402fef9fa2638279866a7312626a082d40e72d93884331b"
+}

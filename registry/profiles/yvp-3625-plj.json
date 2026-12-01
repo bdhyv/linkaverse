@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3625-plj",
+  "abbreviation": "PLJ",
+  "name": "Zul",
+  "language": "plj",
+  "externalIds": {
+    "youversion": 3625
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "JAS",
+      "1JN"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e19ece25ed217287bc81c7a1b6f9f72146dfc096dfd2d302f62528399c8fd072"
+}

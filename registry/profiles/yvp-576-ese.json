@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-576-ese",
+  "abbreviation": "ese",
+  "name": "Ese Ejja NT",
+  "language": "ese",
+  "externalIds": {
+    "youversion": 576
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "1": 50,
+      "2": 24,
+      "15": 26
+    },
+    "LUK": {
+      "11": 53
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7250d4932d0d1590c1646ce6c17ac9593fbf59c87a5d9c8b6f9af21b0773710c"
+}

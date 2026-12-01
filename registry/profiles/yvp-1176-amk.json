@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1176-amk",
+  "abbreviation": "amk",
+  "name": "Ambai",
+  "language": "amk",
+  "externalIds": {
+    "youversion": 1176
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:496903013dcf742c296962052548080aa080c811fa08a9fd55d5d238888af5ca"
+}

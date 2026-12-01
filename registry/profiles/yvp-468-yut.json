@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-468-yut",
+  "abbreviation": "yut",
+  "name": "Yopno NT",
+  "language": "yut",
+  "externalIds": {
+    "youversion": 468
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "18": 27,
+      "25": 26
+    },
+    "JHN": {
+      "2": 24
+    },
+    "MAT": {
+      "11": 29
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:16c369a8a4cb8e8d878bc70c1d79fe58c4ea969b5b10e7dc9a9fa92b07ee3f55"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4408-hav",
+  "abbreviation": "HAV",
+  "name": "Nouveau Testament Havu",
+  "language": "hav",
+  "externalIds": {
+    "youversion": 4408
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "LUK",
+      "ACT"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:46c00f5ecd6c11bca3c854083cac800baf676555835283a88160050ba2e21f5c"
+}

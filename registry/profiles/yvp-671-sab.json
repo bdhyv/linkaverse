@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-671-sab",
+  "abbreviation": "sab",
+  "name": "Buglere",
+  "language": "sab",
+  "externalIds": {
+    "youversion": 671
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "3": 21,
+      "5": 12
+    },
+    "2TH": {
+      "2": 16
+    },
+    "EPH": {
+      "1": 22
+    },
+    "GAL": {
+      "5": 25
+    },
+    "HEB": {
+      "2": 16,
+      "6": 19
+    },
+    "JAS": {
+      "5": 19
+    },
+    "JHN": {
+      "2": 24,
+      "5": 46,
+      "11": 56,
+      "15": 26
+    },
+    "JUD": {
+      "1": 24
+    },
+    "LUK": {
+      "8": 55
+    },
+    "MAT": {
+      "7": 28
+    },
+    "MRK": {
+      "5": 42,
+      "6": 55
+    },
+    "REV": {
+      "14": 19
+    },
+    "ROM": {
+      "2": 28,
+      "4": 24,
+      "5": 20,
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:c11258fccd7c8d2435d634406eceb8fc72a0ef28c98bf29a5c6dbdfcf5c6ca53"
+}

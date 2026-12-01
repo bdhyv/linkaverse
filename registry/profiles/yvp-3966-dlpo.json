@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3966-dlpo",
+  "abbreviation": "DLPO",
+  "name": "Dolpo",
+  "language": "dre",
+  "externalIds": {
+    "youversion": 3966
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2TH": {
+      "2": 16,
+      "3": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:12a2b4f2afa70d99329fa2c92f8ee361d72f0171a1b21c19f2261454151338f1"
+}

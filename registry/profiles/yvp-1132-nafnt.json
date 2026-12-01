@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1132-nafnt",
+  "abbreviation": "nafNT",
+  "name": "Nabak NT",
+  "language": "naf",
+  "externalIds": {
+    "youversion": 1132
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "ACT": {
+      "7": 57
+    },
+    "HEB": {
+      "1": 13,
+      "6": 19
+    },
+    "MAT": {
+      "2": 22
+    },
+    "MRK": {
+      "13": 36
+    },
+    "PHP": {
+      "2": 29
+    },
+    "REV": {
+      "7": 16,
+      "12": 17
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:68bbb3d7ddd45081242532347099f4d62581ce4a4edfeb928422ebc1d79b921a"
+}

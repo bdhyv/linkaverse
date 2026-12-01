@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1569-onsnt",
+  "abbreviation": "onsNT",
+  "name": "Ono NT",
+  "language": "ons",
+  "externalIds": {
+    "youversion": 1569
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "7": 52
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:854f135fb5320abf47e798f5d5dfcd2598cc8684d649d3764fdd54a6981d1951"
+}

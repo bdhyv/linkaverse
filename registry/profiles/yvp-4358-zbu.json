@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4358-zbu",
+  "abbreviation": "zbu",
+  "name": "Bu New Testament",
+  "language": "zbu",
+  "externalIds": {
+    "youversion": 4358
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MAT",
+      "MRK",
+      "ACT",
+      "JAS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ba1dbefb546dc2e49da8748d76d3f935d561b6620341e6a58e5b2f4896fd66b9"
+}

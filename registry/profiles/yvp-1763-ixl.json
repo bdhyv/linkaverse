@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1763-ixl",
+  "abbreviation": "ixl",
+  "name": "Primera edición del Nuevo Testamento en Ixil de Chajul",
+  "language": "ixl",
+  "externalIds": {
+    "youversion": 1763
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "11": 56
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:e42865e2c5ff35e4b71cead553e64852876fffc375be65935dd75572ff796d14"
+}

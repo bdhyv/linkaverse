@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4465-kad",
+  "abbreviation": "KAD",
+  "name": "Eda",
+  "language": "kad",
+  "externalIds": {
+    "youversion": 4465
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "ACT",
+      "EPH",
+      "COL"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7343c3c9fd3c40a53f990e7a098b1a9f9e32a2d4b2f99747d20fb4b2e0770933"
+}

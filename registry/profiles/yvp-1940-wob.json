@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1940-wob",
+  "abbreviation": "wob",
+  "name": "Wè Northern NT",
+  "language": "wob",
+  "externalIds": {
+    "youversion": 1940
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "2TH": {
+      "2": 16
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:fa883414efd9d15977165425948f3885a637635e5ea1005044ac822aa1ba1d2c"
+}

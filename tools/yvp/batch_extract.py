@@ -11,10 +11,12 @@ Requires YVP_APP_KEY in the environment. Zero external dependencies.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import importlib.util
 import json
 import os
 import sys
+import threading
 import time
 import urllib.error
 from pathlib import Path
@@ -76,6 +78,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--limit", type=int, default=None, help="Maximum Bibles to process in this run.")
     parser.add_argument("--delay", type=float, default=0.15, help="Delay between requests in seconds.")
+    parser.add_argument("--workers", type=int, default=1, help="Concurrent extraction workers (default: 1).")
     parser.add_argument("--probe-omissions", action="store_true")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args(argv)
@@ -123,42 +126,74 @@ def main(argv: list[str] | None = None) -> int:
     extracted = 0
     skipped = 0
     failed = 0
-    print(f"Selected {len(selected)} Bibles from catalog (already extracted: {len(existing_yvp_ids)}).")
+    lock = threading.Lock()
+    print(
+        f"Selected {len(selected)} Bibles from catalog "
+        f"(already extracted: {len(existing_yvp_ids)}, workers={max(1, args.workers)})."
+    )
 
+    to_process: list[tuple[int, dict[str, Any]]] = []
     for idx, row in enumerate(selected, 1):
         bid = int(row["id"])
         if not args.overwrite and bid in existing_yvp_ids:
             skipped += 1
             continue
+        to_process.append((idx, row))
 
+    def process_one(item: tuple[int, dict[str, Any]]) -> str:
+        idx, row = item
+        bid = int(row["id"])
         cli_args = ["--bible-id", str(bid)]
         if args.probe_omissions:
             cli_args.append("--probe-omissions")
 
-        for attempt in range(3):
+        status = "failed"
+        for attempt in range(4):
             try:
                 rc = ext.main(cli_args)
-                if rc == 0:
-                    extracted += 1
-                else:
-                    failed += 1
+                status = "extracted" if rc == 0 else "failed"
                 break
             except urllib.error.HTTPError as exc:
                 if exc.code == 429:
                     retry_after = int(exc.headers.get("Retry-After", "10"))
-                    sys.stderr.write(f"[{idx}/{len(selected)}] 429 on {bid}; sleeping {retry_after}s...\n")
+                    with lock:
+                        sys.stderr.write(
+                            f"[{idx}/{len(selected)}] 429 on {bid}; sleeping {retry_after}s...\n"
+                        )
                     time.sleep(min(retry_after, 60))
                     continue
-                sys.stderr.write(f"[{idx}/{len(selected)}] HTTP {exc.code} on Bible {bid} ({row.get('abbreviation')}): skipping\n")
-                failed += 1
+                with lock:
+                    sys.stderr.write(
+                        f"[{idx}/{len(selected)}] HTTP {exc.code} on Bible {bid} ({row.get('abbreviation')}): skipping\n"
+                    )
+                status = "failed"
                 break
             except Exception as exc:
-                sys.stderr.write(f"[{idx}/{len(selected)}] Error on Bible {bid}: {exc}\n")
-                failed += 1
+                with lock:
+                    sys.stderr.write(f"[{idx}/{len(selected)}] Error on Bible {bid}: {exc}\n")
+                status = "failed"
                 break
 
         if args.delay > 0:
             time.sleep(args.delay)
+        return status
+
+    workers = max(1, args.workers)
+    if workers == 1:
+        for item in to_process:
+            res = process_one(item)
+            if res == "extracted":
+                extracted += 1
+            else:
+                failed += 1
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(process_one, item) for item in to_process]
+            for fut in as_completed(futures):
+                if fut.result() == "extracted":
+                    extracted += 1
+                else:
+                    failed += 1
 
     print(f"Done: extracted={extracted}, skipped={skipped}, failed={failed}")
     return 0

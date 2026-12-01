@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-946-gdr",
+  "abbreviation": "gdr",
+  "name": "Wipi NT",
+  "language": "gdr",
+  "externalIds": {
+    "youversion": 946
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "25": 26
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:8243d85b2d3cddfee04c32796899e2cba6d5cd64c3c35da54e4432398b83c180"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1906-nlg",
+  "abbreviation": "nlg",
+  "name": "Gela Bible",
+  "language": "nlg",
+  "externalIds": {
+    "youversion": 1906
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JOS",
+      "EST",
+      "PSA",
+      "DAN",
+      "JON",
+      "ZEC",
+      "MAL",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "DAN": {
+      "10": 20
+    },
+    "ZEC": {
+      "12": 12
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:f58b8d44abeb56baa67c8ff0f80a4cef52d5a285fe4af4313698d3bb065e7593"
+}

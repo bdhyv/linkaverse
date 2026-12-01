@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3859-ojv",
+  "abbreviation": "ojv",
+  "name": "Luaniua New Testament",
+  "language": "ojv",
+  "externalIds": {
+    "youversion": 3859
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "JHN": {
+      "19": 41
+    },
+    "ROM": {
+      "7": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:65662f3c7b469359f1195e5adb5967b731a99f1d6346319988c0393ce2566cbf"
+}

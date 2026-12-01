@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3863-cdm93",
+  "abbreviation": "CDM93",
+  "name": "Chepang",
+  "language": "cdm",
+  "externalIds": {
+    "youversion": 3863
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12,
+      "9": 26
+    },
+    "2TI": {
+      "1": 16
+    },
+    "3JN": {
+      "1": 13
+    },
+    "ACT": {
+      "2": 46,
+      "4": 36,
+      "20": 37
+    },
+    "MAT": {
+      "7": 28
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7f5736c6348626d2c9ab79220b3411c23ba1f2c23b950c0c177c8edf7bfbb13c"
+}

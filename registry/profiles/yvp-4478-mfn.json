@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4478-mfn",
+  "abbreviation": "mfn",
+  "name": "Mbembe Adun [mfn]",
+  "language": "mfn",
+  "externalIds": {
+    "youversion": 4478
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "JOS",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "HOS"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7437c34cb572341ee0024f275311cac287d24d19dffc38221eac3ac91b39628a"
+}

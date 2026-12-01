@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3952-aabv",
+  "abbreviation": "AABV",
+  "name": "Ayta Ambala New Testament Portions",
+  "language": "abc",
+  "externalIds": {
+    "youversion": 3952
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "MRK",
+      "EPH",
+      "PHP",
+      "COL",
+      "TIT",
+      "PHM"
+    ]
+  },
+  "maxVerseOverrides": {},
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:716652e738521e75aecfb2536c0abf470677d191750766154265a61417e75e28"
+}

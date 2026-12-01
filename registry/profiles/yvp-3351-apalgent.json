@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3351-apalgent",
+  "abbreviation": "ApalGENT",
+  "name": "Genesis, Exodus, and the New Testament in the Apal Language of Papua New Guinea",
+  "language": "ena",
+  "externalIds": {
+    "youversion": 3351
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "6": 19
+    },
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "10": 47
+    },
+    "EPH": {
+      "1": 22
+    },
+    "GEN": {
+      "3": 23,
+      "17": 23,
+      "20": 17,
+      "35": 28,
+      "36": 40,
+      "46": 33
+    },
+    "HEB": {
+      "12": 28
+    },
+    "JHN": {
+      "2": 24
+    },
+    "MAT": {
+      "1": 22,
+      "7": 28,
+      "24": 50
+    },
+    "REV": {
+      "6": 16,
+      "7": 16,
+      "13": 17,
+      "18": 22
+    },
+    "ROM": {
+      "7": 24,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b78b9c1ed891b77df8ca90c93de4f9f0894f5335818e6cfaba60c0c884864463"
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-751-nch",
+  "abbreviation": "nch",
+  "name": "Icamanal Toteco (Central) - Bible",
+  "language": "nch",
+  "externalIds": {
+    "youversion": 751
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "1SA": {
+      "4": 21
+    },
+    "DAN": {
+      "10": 20
+    },
+    "GEN": {
+      "20": 17
+    },
+    "JER": {
+      "35": 18
+    },
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:48adb3a7c2d53863d9b57125d2c6d4643bd5abe0b3d6e94cebdb09c3fcc971a7"
+}

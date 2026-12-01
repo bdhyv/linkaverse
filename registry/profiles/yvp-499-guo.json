@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-499-guo",
+  "abbreviation": "guo",
+  "name": "New Testament in Guayabero",
+  "language": "guo",
+  "externalIds": {
+    "youversion": 499
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ACT": {
+      "20": 37
+    },
+    "HEB": {
+      "6": 19
+    },
+    "JUD": {
+      "1": 24
+    },
+    "REV": {
+      "7": 16,
+      "14": 19,
+      "15": 7
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:ef000d7ae7db9f26a01f3ee7d1983f1e30478dd8a379eef98dd4b57a599dc8c0"
+}

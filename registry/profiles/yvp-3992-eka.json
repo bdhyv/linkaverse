@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3992-eka",
+  "abbreviation": "EKA",
+  "name": "Ekajuk Scriptures",
+  "language": "eka",
+  "externalIds": {
+    "youversion": 3992
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "1CH",
+      "EZR",
+      "NEH",
+      "EST",
+      "ECC",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "JUD": {
+      "1": 24
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:2b8837c4cdea6f9d6de41edb76fa5eaa5c5299db6abcd6062cbc84551ad85ae0"
+}

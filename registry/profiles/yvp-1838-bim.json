@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1838-bim",
+  "abbreviation": "BIM",
+  "name": "Bimoba NT (Ghana)",
+  "language": "bim",
+  "externalIds": {
+    "youversion": 1838
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "JHN": {
+      "7": 52
+    },
+    "LUK": {
+      "8": 55
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:7818ab848ccfd039f0b63b34dd9d78b7f57c2cc15eaf97943b590f0e13523579"
+}

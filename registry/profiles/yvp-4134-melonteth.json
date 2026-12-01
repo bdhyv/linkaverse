@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4134-melonteth",
+  "abbreviation": "MeloNTEth",
+  "name": "Melo New Testament Ethiopic Version",
+  "language": "mfx",
+  "externalIds": {
+    "youversion": 4134
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MAT": {
+      "7": 28
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:cc119fdc43586d579fccec757585c86d049b289838e0533439dfb13fa29931b2"
+}

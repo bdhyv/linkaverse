@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1281-bhl",
+  "abbreviation": "bhl",
+  "name": "Bimin NT+",
+  "language": "bhl",
+  "externalIds": {
+    "youversion": 1281
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "RUT",
+      "DAN",
+      "JON",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "1TH": {
+      "2": 19
+    },
+    "2CO": {
+      "13": 13
+    },
+    "2PE": {
+      "1": 20
+    },
+    "ACT": {
+      "13": 51,
+      "20": 37,
+      "23": 34
+    },
+    "GEN": {
+      "20": 17,
+      "41": 56
+    },
+    "HEB": {
+      "2": 17
+    },
+    "JHN": {
+      "2": 24
+    },
+    "REV": {
+      "20": 14
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:3bb2c9eb939220152a3a9857ed7b747155d2aed7f543dc2505eee2ddba9e4ab9"
+}

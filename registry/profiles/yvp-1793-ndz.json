@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1793-ndz",
+  "abbreviation": "ndz",
+  "name": "The New Testament in the Ndogo language of the Sudan",
+  "language": "ndz",
+  "externalIds": {
+    "youversion": 1793
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "2CO": {
+      "13": 13
+    },
+    "ACT": {
+      "4": 36
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:9698f7aa6e7e974e7c12f9df3502c9d610a151d389f77f134c042e05095c713e"
+}

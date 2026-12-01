@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-3791-ntdwb24",
+  "abbreviation": "NTDWB24",
+  "name": "The New Testament in Dawei Language",
+  "language": "tvn",
+  "externalIds": {
+    "youversion": 3791
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "MRK": {
+      "16": 22
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:d0a030eafd735902f6694d03d960e53518737d50d25f563891847c056aec34e4"
+}

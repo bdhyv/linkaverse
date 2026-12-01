@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-4487-ltp",
+  "abbreviation": "LTP",
+  "name": "NAMBYA TRANSLATION PROJECT",
+  "language": "nmq",
+  "externalIds": {
+    "youversion": 4487
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "2": 15
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:b296755294e1d2e1c177576fe2188ad8160a01969c1e7e9e94e3e131ac83b471"
+}

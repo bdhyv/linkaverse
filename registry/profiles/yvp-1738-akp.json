@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1738-akp",
+  "abbreviation": "akp",
+  "name": "Siwu NT",
+  "language": "akp",
+  "externalIds": {
+    "youversion": 1738
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "ROM": {
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6dfb172e74f0d29671f411b74c6eed81472efa25e6550c55b062daa295adeb60"
+}

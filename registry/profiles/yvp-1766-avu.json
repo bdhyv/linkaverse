@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-1766-avu",
+  "abbreviation": "avu",
+  "name": "Avokaya NT",
+  "language": "avu",
+  "externalIds": {
+    "youversion": 1766
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "5": 12
+    },
+    "1TH": {
+      "2": 19
+    },
+    "1TI": {
+      "5": 23
+    },
+    "2TH": {
+      "2": 16
+    },
+    "ACT": {
+      "7": 58,
+      "11": 28
+    },
+    "EPH": {
+      "6": 21
+    },
+    "JAS": {
+      "2": 24
+    },
+    "LUK": {
+      "3": 23,
+      "14": 34
+    },
+    "MAT": {
+      "1": 22
+    },
+    "MRK": {
+      "5": 42
+    },
+    "REV": {
+      "7": 16,
+      "12": 17,
+      "20": 14
+    },
+    "ROM": {
+      "2": 28,
+      "8": 38
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:6ef690be4a714df2d5f3aac931e4a4addcb3d45d17af5889ded44127e527ae33"
+}

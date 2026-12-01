@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-271-snn",
+  "abbreviation": "snn",
+  "name": "Siona NT",
+  "language": "snn",
+  "externalIds": {
+    "youversion": 271
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "nt_only"
+  },
+  "maxVerseOverrides": {
+    "1CO": {
+      "9": 26
+    },
+    "EPH": {
+      "3": 20
+    },
+    "HEB": {
+      "6": 19
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:07f87d3ba5428944ff7e49f8858866cf520ed49afd46cc6b37ca5d4f6622c148"
+}
