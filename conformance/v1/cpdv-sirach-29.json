@@ -1,0 +1,71 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "cpdv-sirach-29",
+  "cases": [
+    {
+      "id": "cpdv.sirach29.before",
+      "category": "range_mapping",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "SIR 29:15",
+      "target": "vul",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "SIR 29:15"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.sirach29.division",
+      "category": "split_merge",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "SIR 29:16",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "SIR 29:16-17"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.sirach29.reverse-second",
+      "category": "split_merge",
+      "source": "yvp-823-vulg",
+      "sourceRef": "SIR 29:17",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "SIR 29:16"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.sirach29.following",
+      "category": "range_mapping",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "SIR 29:17-34",
+      "target": "vul",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "SIR 29:18-35"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.sirach29.end-reverse",
+      "category": "range_mapping",
+      "source": "vul",
+      "sourceRef": "SIR 29:35",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "SIR 29:34"
+        ]
+      }
+    }
+  ]
+}
