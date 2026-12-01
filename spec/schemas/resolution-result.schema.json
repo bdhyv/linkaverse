@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/resolution-result.schema.json",
+  "title": "Linkaverse Resolution Result",
+  "description": "Lossless, typed output of mapping a Bible reference from a source scheme or translation profile to a target.",
+  "type": "object",
+  "required": ["source", "sourceRef", "target", "status", "targets"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "Source scheme or translation profile id."
+    },
+    "sourceRef": {
+      "type": "string",
+      "description": "Normalized source reference."
+    },
+    "target": {
+      "type": "string",
+      "description": "Target scheme or translation profile id."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "exact",
+        "renumbered",
+        "split",
+        "merged",
+        "partial",
+        "absent_textual_variant",
+        "absent_canon",
+        "unmapped"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "description": "Ordered resolved references in the target coordinate space. Empty only for absent_* or unmapped statuses.",
+      "items": {
+        "$ref": "#/$defs/resolvedSpan"
+      }
+    },
+    "fallback": {
+      "type": ["object", "null"],
+      "description": "Safe neighboring reading anchor when targets is empty.",
+      "required": ["ref", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["surrounding_context", "preceding_verse", "following_verse", "chapter_start"]
+        },
+        "inFootnote": { "type": "boolean" }
+      }
+    },
+    "hops": {
+      "type": "array",
+      "description": "Optional trace of intermediate hops through shared ancestors.",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "ref": { "type": "string" }
+        }
+      }
+    },
+    "note": {
+      "type": "string",
+      "description": "Human-readable explanation of why the reference shifted, split, or was omitted."
+    }
+  },
+  "$defs": {
+    "resolvedSpan": {
+      "type": "object",
+      "required": ["ref", "book", "startChapter", "startVerse", "endChapter", "endVerse"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": "string" },
+        "book": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+        "startChapter": { "type": "integer", "minimum": 1 },
+        "startVerse": { "type": "integer", "minimum": 0 },
+        "startPart": { "type": ["string", "null"] },
+        "endChapter": { "type": "integer", "minimum": 1 },
+        "endVerse": { "type": "integer", "minimum": 0 },
+        "endPart": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

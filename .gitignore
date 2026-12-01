@@ -1,0 +1,23 @@
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+*.egg-info/
+
+# Node / TypeScript
+node_modules/
+coverage/
+
+# Rust
+target/
+
+# Local caches and raw downloaded corpora
+.cache/
+data/raw/

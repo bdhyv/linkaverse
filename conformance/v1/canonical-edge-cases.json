@@ -1,0 +1,225 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "canonical-edge-cases",
+  "description": "Core cross-scheme and translation-profile conformance vectors covering all major versification divergence classes.",
+  "cases": [
+    {
+      "id": "psa.22.31.eng-to-org",
+      "category": "psalm_superscription",
+      "description": "Psalm 22 superscription shifts verse numbers by +1 in Hebrew (org).",
+      "source": "eng",
+      "sourceRef": "PSA 22:31",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 22:32"]
+      }
+    },
+    {
+      "id": "psa.22.31.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Same verse across English, Hebrew, and Septuagint shifts both Psalm and verse number.",
+      "source": "eng",
+      "sourceRef": "PSA 22:31",
+      "target": "lxx",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 21:32"]
+      }
+    },
+    {
+      "id": "psa.23.1.eng-to-org",
+      "category": "psalm_superscription",
+      "description": "Psalm 23 is an exception: Hebrew includes the short title inside verse 1, so eng 23:1 equals org 23:1.",
+      "source": "eng",
+      "sourceRef": "PSA 23:1",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["PSA 23:1"]
+      }
+    },
+    {
+      "id": "psa.23.1.eng-to-rso",
+      "category": "psalm_numbering",
+      "description": "Psalm 23 in English is Psalm 22 in Russian Synodal Orthodox (and LXX/Vulgate).",
+      "source": "eng",
+      "sourceRef": "PSA 23:1",
+      "target": "rso",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 22:1"]
+      }
+    },
+    {
+      "id": "psa.51.0.eng-to-org",
+      "category": "split_merge",
+      "description": "Psalm 51 has a two-verse Hebrew superscription (51:1-2 in org) corresponding to verse 0 in eng.",
+      "source": "eng",
+      "sourceRef": "PSA 51:0",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["PSA 51:1-2"]
+      }
+    },
+    {
+      "id": "psa.51.1.eng-to-org",
+      "category": "psalm_superscription",
+      "description": "Psalm 51 poetic body shifts by +2 from eng to org.",
+      "source": "eng",
+      "sourceRef": "PSA 51:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 51:3"]
+      }
+    },
+    {
+      "id": "psa.51.1.eng-to-lxx",
+      "category": "psalm_numbering",
+      "description": "Psalm 51:1 in eng shifts chapter by -1 and verse by +2 in lxx.",
+      "source": "eng",
+      "sourceRef": "PSA 51:1",
+      "target": "lxx",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 50:3"]
+      }
+    },
+    {
+      "id": "mal.4.1.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Malachi has 4 chapters in eng/vul/rso and 3 chapters in org/lxx.",
+      "source": "eng",
+      "sourceRef": "MAL 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 3:19"]
+      }
+    },
+    {
+      "id": "mal.4.1-6.eng-to-org",
+      "category": "range_mapping",
+      "description": "Full chapter 4 of Malachi in eng maps cleanly to 3:19-24 in org.",
+      "source": "eng",
+      "sourceRef": "MAL 4:1-6",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 3:19-24"]
+      }
+    },
+    {
+      "id": "jol.2.28-32.eng-to-org",
+      "category": "chapter_boundary",
+      "description": "Joel 2:28-32 in eng is the entirety of Joel chapter 3 in org.",
+      "source": "eng",
+      "sourceRef": "JOL 2:28-32",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOL 3:1-5"]
+      }
+    },
+    {
+      "id": "rom.16.25-27.eng-to-rso",
+      "category": "chapter_boundary",
+      "description": "Romans doxology sits at 16:25-27 in eng/org and 14:24-26 in Russian Synodal.",
+      "source": "eng",
+      "sourceRef": "ROM 16:25-27",
+      "target": "rso",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "2co.13.12-13.eng-to-org",
+      "category": "split_merge",
+      "description": "2 Corinthians 13:12-13 in KJV/eng merges into 2 Corinthians 13:12 in org/NRSV.",
+      "source": "eng",
+      "sourceRef": "2CO 13:12-13",
+      "target": "org",
+      "expected": {
+        "status": "merged",
+        "targets": ["2CO 13:12"]
+      }
+    },
+    {
+      "id": "2co.13.14.eng-to-org",
+      "category": "split_merge",
+      "description": "2 Corinthians 13:14 in KJV/eng maps to 2 Corinthians 13:13 in org/NRSV.",
+      "source": "eng",
+      "sourceRef": "2CO 13:14",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:13"]
+      }
+    },
+    {
+      "id": "rev.12.18.org-to-kjv",
+      "category": "subverse",
+      "description": "Revelation 12:18 in org/NRSV is the opening clause of Revelation 13:1 in KJV.",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "kjv-1769",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 13:1a"]
+      }
+    },
+    {
+      "id": "3jn.1.15.org-to-kjv",
+      "category": "subverse",
+      "description": "3 John 1:15 in org/NRSV is the second half of 3 John 1:14 in KJV.",
+      "source": "org",
+      "sourceRef": "3JN 1:15",
+      "target": "kjv-1769",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "mat.18.11.kjv-to-niv",
+      "category": "textual_variant",
+      "description": "Matthew 18:11 exists in KJV (Textus Receptus) but is omitted from the main text of NIV (critical text).",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 18:11",
+      "target": "niv-2011",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 18:10-12"
+      }
+    },
+    {
+      "id": "dag.13.1-63.vul-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Greek Daniel chapter 13 maps to Susanna chapter 1 across all 63 verses (catching the upstream vul.json typo).",
+      "source": "vul",
+      "sourceRef": "DAG 13:1-63",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["SUS 1:1-63"]
+      }
+    },
+    {
+      "id": "tob.1.1.vul-to-niv",
+      "category": "canon_deuterocanon",
+      "description": "Tobit exists in Catholic/Vulgate canons but is absent from 66-book Protestant editions.",
+      "source": "vul",
+      "sourceRef": "TOB 1:1",
+      "target": "niv-2011",
+      "expected": {
+        "status": "absent_canon",
+        "targets": [],
+        "fallbackRef": null
+      }
+    }
+  ]
+}

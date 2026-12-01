@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/conformance-suite.schema.json",
+  "title": "Linkaverse Conformance Test Suite",
+  "description": "Language-agnostic test vectors that every Linkaverse resolver implementation must pass.",
+  "type": "object",
+  "required": ["suiteVersion", "name", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "suiteVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "source", "sourceRef", "target", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "psalm_superscription",
+              "psalm_numbering",
+              "chapter_boundary",
+              "split_merge",
+              "subverse",
+              "textual_variant",
+              "canon_deuterocanon",
+              "verse_bridge",
+              "range_mapping",
+              "round_trip"
+            ]
+          },
+          "description": { "type": "string" },
+          "source": { "type": "string" },
+          "sourceRef": { "type": "string" },
+          "target": { "type": "string" },
+          "expected": {
+            "type": "object",
+            "required": ["status", "targets"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "renumbered",
+                  "split",
+                  "merged",
+                  "partial",
+                  "absent_textual_variant",
+                  "absent_canon",
+                  "unmapped"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "fallbackRef": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

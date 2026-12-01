@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/versification-scheme.schema.json",
+  "title": "Linkaverse Canonical Versification Scheme",
+  "description": "A validated numbering scheme defining chapter verse counts and explicit, typed mappings to a parent scheme.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "basedOn", "maxVerses", "mappings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Canonical scheme identifier (for example: org, eng, lxx, vul, rso, rsc, ethiopian_custom)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the scheme."
+    },
+    "basedOn": {
+      "type": ["string", "null"],
+      "description": "Parent scheme id, or null for the root hub (org)."
+    },
+    "description": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "description": "Upstream provenance and license attributions.",
+      "items": {
+        "type": "object",
+        "required": ["name", "license"],
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "commit": { "type": "string" },
+          "license": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maxVerses": {
+      "type": "object",
+      "description": "Map of 3-character USFM book code to array of last verse numbers (1-indexed chapters).",
+      "propertyNames": {
+        "pattern": "^[A-Z0-9]{3}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "description": "Typed mapping rules from this scheme to its parent (basedOn) scheme.",
+      "items": {
+        "$ref": "#/$defs/mappingRule"
+      }
+    },
+    "partialVerses": {
+      "type": "object",
+      "description": "Map of verse reference (BOOK C:V) to ordered sub-verse part identifiers.",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "pattern": "^[a-z]+$" },
+        "minItems": 2
+      }
+    },
+    "excludedVerses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/verseRef" }
+    }
+  },
+  "$defs": {
+    "verseRef": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3} [0-9]+:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?$",
+      "description": "USFM-book verse or range reference (allows verse 0 for Psalm superscriptions and optional sub-verse letters)."
+    },
+    "mappingRule": {
+      "type": "object",
+      "required": ["source", "target", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/verseRef" },
+        "target": { "$ref": "#/$defs/verseRef" },
+        "kind": {
+          "type": "string",
+          "enum": ["renumber", "parallel_range", "split", "merge", "partial", "cross_book"]
+        },
+        "note": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    }
+  }
+}

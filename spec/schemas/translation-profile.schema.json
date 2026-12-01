@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/translation-profile.schema.json",
+  "title": "Linkaverse Translation Versification Profile",
+  "description": "Copyright-free structural versification delta for a specific published Bible translation. Contains no Scripture text.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "abbreviation", "language", "baseScheme", "canon"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Stable profile identifier (for example: niv-2011, esv-2016, kjv-1769, syno-1876)."
+    },
+    "abbreviation": {
+      "type": "string",
+      "description": "Common short abbreviation (for example: NIV, ESV, KJV, SYNO)."
+    },
+    "name": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP-47 language tag (for example: en, ru, de, es, fr)."
+    },
+    "editionYear": {
+      "type": "integer",
+      "minimum": 1400,
+      "maximum": 2100
+    },
+    "baseScheme": {
+      "type": "string",
+      "description": "Base canonical scheme id from which this translation inherits."
+    },
+    "canon": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["protestant_66", "catholic_73", "orthodox", "ethiopian", "nt_only", "ot_only", "custom"]
+        },
+        "books": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+          "description": "Explicit book list when type is custom or partial."
+        }
+      }
+    },
+    "maxVerseOverrides": {
+      "type": "object",
+      "description": "Per-book chapter max verse overrides where this edition differs from baseScheme.",
+      "propertyNames": { "pattern": "^[A-Z0-9]{3}$" },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "pattern": "^[0-9]+$" },
+        "additionalProperties": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "omissions": {
+      "type": "array",
+      "description": "Verses skipped in this edition's numbering.",
+      "items": {
+        "type": "object",
+        "required": ["ref", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "type": "string" },
+          "reason": {
+            "type": "string",
+            "enum": ["textual_variant", "editorial", "untranslated", "canon"]
+          },
+          "inFootnote": { "type": "boolean" },
+          "fallbackAnchor": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "bridges": {
+      "type": "array",
+      "description": "Merged verse ranges combined into a single rendered unit (for example: GEN 1:1-2).",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{3} [0-9]+:[0-9]+-[0-9]+$"
+      }
+    },
+    "mappingOverrides": {
+      "type": "array",
+      "description": "Custom mapping overrides relative to baseScheme for hybrid translations.",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["renumber", "parallel_range", "split", "merge", "partial", "cross_book"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "fingerprint": {
+      "type": "string",
+      "description": "Deterministic SHA-256 fingerprint of this edition's full chapter/verse count table."
+    }
+  }
+}
