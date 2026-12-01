@@ -42,7 +42,15 @@
       "6": 30
     }
   },
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "ACT 24:7",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 24:6-8",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:84f7b088e3c1578a5e2aab318d35ec70cdc7a64e6d6cfd2c22b88130ef895cbb"

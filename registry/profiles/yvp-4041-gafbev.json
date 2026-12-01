@@ -28,7 +28,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "LUK 17:7-8",
+    "MAT 17:14-15",
+    "MAT 18:2-3",
+    "MAT 18:32-33"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:59906b426869884c79916f966e92e7ee141793bf2ae24271d76144906da91dfa"
 }

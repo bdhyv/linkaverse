@@ -17,7 +17,13 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "ACT 8:15-16",
+    "JHN 5:3-4",
+    "LUK 17:7-10",
+    "MRK 9:43-44",
+    "MRK 9:45-46"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:b7baa24b7c7ae7da39ea11bd8d7fba3b18fc5f949a6430bacdfa4cccc294e546"
 }
