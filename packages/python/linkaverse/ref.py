@@ -27,7 +27,7 @@ def parse_span(raw: str) -> VerseSpan:
     ch2 = int(m.group("ch2")) if m.group("ch2") else ch1
     v2 = int(m.group("v2"))
     p2 = m.group("p2")
-    if (ch2, v2) < (ch1, v1):
+    if (ch2, v2) < (ch1, v1) or ((ch1, v1) == (ch2, v2) and p1 and p2 and p2 < p1):
         raise ValueError(f"Reversed verse range: {raw!r}")
     return VerseSpan(book, ch1, v1, ch2, v2, p1, p2)
 

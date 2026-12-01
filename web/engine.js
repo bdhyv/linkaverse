@@ -34,7 +34,7 @@ export function parseSpan(raw) {
   const ch2 = m.groups.ch2 ? Number.parseInt(m.groups.ch2, 10) : ch1;
   const v2 = Number.parseInt(m.groups.v2, 10);
   const p2 = m.groups.p2 || undefined;
-  if (ch2 < ch1 || (ch2 === ch1 && v2 < v1)) throw new Error(`Reversed verse range: ${raw}`);
+  if (ch2 < ch1 || (ch2 === ch1 && (v2 < v1 || (v2 === v1 && p1 && p2 && p2 < p1)))) throw new Error(`Reversed verse range: ${raw}`);
   return { book, startChapter: ch1, startVerse: v1, endChapter: ch2, endVerse: v2, startPart: p1, endPart: p2 };
 }
 
@@ -298,12 +298,32 @@ export class LinkaverseBundleEngine {
 
     const srcSpan = parseSpan(sourceRef);
     const normSrc = formatSpan(srcSpan);
-    const points = expandSpanPoints(srcSpan, srcNode.maxVerses);
+    let points = expandSpanPoints(srcSpan, srcNode.maxVerses);
     if (sourceId === targetId) {
       return { source: sourceId, sourceRef: normSrc, target: targetId, status: "exact", targets: [normSrc], hops: [] };
     }
 
     const { up, down } = this._findPath(sourceId, targetId);
+    // Some editions skip section letters. Use only labels recorded on the mapping edge.
+    const { startPart, endPart } = srcSpan;
+    if (srcSpan.startChapter === srcSpan.endChapter && srcSpan.startVerse === srcSpan.endVerse &&
+        startPart && endPart && startPart !== endPart) {
+      const prefix = `${srcSpan.book} ${srcSpan.startChapter}:${srcSpan.startVerse}`;
+      const indices = [...up.map(id => this.nodes.get(id).forward), ...down.map(id => this.nodes.get(id).inverse)];
+      points = [];
+      for (const index of indices) {
+        const labels = [...index.keys()].filter(ref => ref.startsWith(prefix))
+          .map(ref => ref.slice(prefix.length)).filter(label => /^[a-z]+$/.test(label)).sort();
+        if (labels.length) {
+          points = labels.filter(label => startPart <= label && label <= endPart)
+            .map(part => ({ book: srcSpan.book, chapter: srcSpan.startChapter, verse: srcSpan.startVerse, part }));
+          break;
+        }
+      }
+      if (!points.length || points[0].part !== startPart || points[points.length - 1].part !== endPart) {
+        return { source: sourceId, sourceRef: normSrc, target: targetId, status: "unmapped", targets: [], hops: [] };
+      }
+    }
     let currentPoints = [...points];
     const hops = [];
     const notes = [];

@@ -291,6 +291,22 @@ class LinkaverseEngine:
             )
 
         up, down, _lca = self._path(source_id, target_id)
+        # Same-verse section labels may skip letters (e.g. Greek Esther skips j).
+        # Expand from the first applicable mapping edge rather than guessing a sequence.
+        if (src_span.start_chapter == src_span.end_chapter and src_span.start_verse == src_span.end_verse
+                and src_span.start_part and src_span.end_part and src_span.start_part != src_span.end_part):
+            indices = [self._nodes[n].forward for n in up] + [self._nodes[n].inverse for n in down]
+            points = []
+            for index in indices:
+                labeled = sorted((p for p in index if p.book == src_span.book and
+                                  p.chapter == src_span.start_chapter and p.verse == src_span.start_verse
+                                  and p.part), key=lambda p: p.part)
+                if labeled:
+                    points = [p for p in labeled if src_span.start_part <= p.part <= src_span.end_part]
+                    break
+            if not points or points[0] != src_span.start_point or points[-1] != src_span.end_point:
+                return ResolutionResult(source=source_id, source_ref=norm_src, target=target_id,
+                                        status="unmapped", targets=())
         current_points = list(points)
         hops: list[Hop] = []
         notes: list[str] = []
