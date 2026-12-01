@@ -477,6 +477,7 @@ export class LinkaverseEngine {
             }
           : undefined;
         const status: ResolutionStatus =
+          om.reason === "editorial" ? "unmapped" :
           om.reason === "textual_variant" ? "absent_textual_variant" : "absent_canon";
         return {
           source: sourceId,

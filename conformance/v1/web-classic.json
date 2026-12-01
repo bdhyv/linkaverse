@@ -1,0 +1,58 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "web-classic",
+  "description": "Structural vectors from eBible.org eng-web USFM, recorded in docs/audits/web-profile.md.",
+  "cases": [
+    {
+      "id": "web.sirach-bridge",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "SIR 26:23",
+      "target": "web",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "SIR 26:19-27"
+        ]
+      }
+    },
+    {
+      "id": "web.fourth-maccabees-bridge",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "4MA 8:29",
+      "target": "web",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "4MA 8:28-29"
+        ]
+      }
+    },
+    {
+      "id": "web.esther-numbering-gap",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ESG 4:6",
+      "target": "web",
+      "expected": {
+        "status": "unmapped",
+        "targets": [],
+        "fallbackRef": "ESG 4:5-7"
+      }
+    },
+    {
+      "id": "web.psalm-151",
+      "category": "canon_deuterocanon",
+      "source": "eng",
+      "sourceRef": "PS2 1:7",
+      "target": "web",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "PS2 1:7"
+        ]
+      }
+    }
+  ]
+}

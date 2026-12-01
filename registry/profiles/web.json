@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "web",
+  "abbreviation": "WEB",
+  "name": "World English Bible Classic (American English, with Apocrypha)",
+  "language": "en",
+  "baseScheme": "eng",
+  "canon": {
+    "type": "custom",
+    "books": [
+      "GEN",
+      "EXO",
+      "LEV",
+      "NUM",
+      "DEU",
+      "JOS",
+      "JDG",
+      "RUT",
+      "1SA",
+      "2SA",
+      "1KI",
+      "2KI",
+      "1CH",
+      "2CH",
+      "EZR",
+      "NEH",
+      "EST",
+      "JOB",
+      "PSA",
+      "PRO",
+      "ECC",
+      "SNG",
+      "ISA",
+      "JER",
+      "LAM",
+      "EZK",
+      "DAN",
+      "HOS",
+      "JOL",
+      "AMO",
+      "OBA",
+      "JON",
+      "MIC",
+      "NAM",
+      "HAB",
+      "ZEP",
+      "HAG",
+      "ZEC",
+      "MAL",
+      "TOB",
+      "JDT",
+      "ESG",
+      "WIS",
+      "SIR",
+      "BAR",
+      "1MA",
+      "2MA",
+      "1ES",
+      "MAN",
+      "PS2",
+      "3MA",
+      "2ES",
+      "4MA",
+      "DAG",
+      "MAT",
+      "MRK",
+      "LUK",
+      "JHN",
+      "ACT",
+      "ROM",
+      "1CO",
+      "2CO",
+      "GAL",
+      "EPH",
+      "PHP",
+      "COL",
+      "1TH",
+      "2TH",
+      "1TI",
+      "2TI",
+      "TIT",
+      "PHM",
+      "HEB",
+      "JAS",
+      "1PE",
+      "2PE",
+      "1JN",
+      "2JN",
+      "3JN",
+      "JUD",
+      "REV"
+    ]
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "4MA": {
+      "7": 25,
+      "12": 20
+    },
+    "BAR": {
+      "1": 22
+    },
+    "ESG": {
+      "1": 22,
+      "3": 15,
+      "5": 14,
+      "8": 17,
+      "10": 14
+    },
+    "REV": {
+      "12": 17
+    },
+    "ROM": {
+      "14": 26,
+      "16": 25
+    },
+    "SIR": {
+      "23": 28,
+      "33": 33,
+      "41": 24
+    },
+    "TOB": {
+      "5": 22,
+      "10": 12
+    }
+  },
+  "omissions": [
+    {
+      "ref": "ESG 4:6",
+      "reason": "editorial",
+      "fallbackAnchor": "ESG 4:5-7",
+      "note": "Numbering gap in the published WEB Classic USFM and the Platform index."
+    },
+    {
+      "ref": "ESG 9:5",
+      "reason": "editorial",
+      "fallbackAnchor": "ESG 9:4-6",
+      "note": "Numbering gap in the published WEB Classic USFM and the Platform index."
+    },
+    {
+      "ref": "ESG 9:30",
+      "reason": "editorial",
+      "fallbackAnchor": "ESG 9:29-31",
+      "note": "Numbering gap in the published WEB Classic USFM and the Platform index."
+    }
+  ],
+  "bridges": [
+    "4MA 8:28-29",
+    "SIR 11:15-16",
+    "SIR 16:15-16",
+    "SIR 19:18-19",
+    "SIR 22:9-10",
+    "SIR 26:19-27"
+  ],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:aab1a99a4003a88523dac5df483209df1077144f688f09cb6c88f3d421dc2bc5"
+}
