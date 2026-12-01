@@ -1,0 +1,46 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "lsg-1910",
+  "description": "Verified Platform 93 boundaries. See docs/audits/lsg-1910-profile.md.",
+  "cases": [
+    {
+      "id": "lsg-1910.malachi-boundary",
+      "source": "lsg-1910",
+      "sourceRef": "MAL 3:18-4:2",
+      "target": "org",
+      "category": "range_mapping",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MAL 3:18-20"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.mark-verse-part",
+      "source": "lsg-1910",
+      "sourceRef": "MRK 10:53",
+      "target": "org",
+      "category": "subverse",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "MRK 10:52b"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ecclesiastes-boundary",
+      "source": "lsg-1910",
+      "sourceRef": "ECC 12:1-2",
+      "target": "org",
+      "category": "chapter_boundary",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ECC 11:9-10"
+        ]
+      }
+    }
+  ]
+}
