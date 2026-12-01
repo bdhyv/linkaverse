@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "kjv-1769",
+  "abbreviation": "KJV",
+  "name": "King James Version (1769 Blayney Edition)",
+  "language": "en",
+  "editionYear": 1769,
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14a",
+      "target": "3JN 1:14",
+      "kind": "partial",
+      "note": "KJV combines 3 John 1:14-15 (org/NRSV) into 3 John 1:14."
+    },
+    {
+      "source": "3JN 1:14b",
+      "target": "3JN 1:15",
+      "kind": "partial",
+      "note": "Second half of KJV 3 John 1:14 corresponds to 3 John 1:15 in org/NRSV."
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Opening clause of KJV Revelation 13:1 corresponds to Revelation 12:18 in org/NRSV."
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Remainder of KJV Revelation 13:1 corresponds to Revelation 13:1 in org/NRSV."
+    }
+  ]
+}

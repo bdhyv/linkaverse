@@ -1,0 +1,64 @@
+"""Unit tests and conformance runner for the Linkaverse Python resolver."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from linkaverse import LinkaverseEngine, parse_span
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+class TestConformanceSuite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.engine = LinkaverseEngine.from_directories()
+
+    def test_v1_conformance_vectors(self) -> None:
+        suite_dir = REPO_ROOT / "conformance/v1"
+        suite_files = sorted(suite_dir.glob("*.json"))
+        self.assertTrue(suite_files, "No conformance suite files found")
+        for suite_file in suite_files:
+            suite = json.loads(suite_file.read_text(encoding="utf-8"))
+            for case in suite["cases"]:
+                with self.subTest(case=case["id"]):
+                    res = self.engine.resolve(
+                        case["sourceRef"], case["source"], case["target"]
+                    )
+                    exp = case["expected"]
+                    self.assertEqual(res.status, exp["status"])
+                    self.assertEqual([t.format() for t in res.targets], exp["targets"])
+                    if "fallbackRef" in exp:
+                        got_fb = res.fallback.ref if res.fallback else None
+                        self.assertEqual(got_fb, exp["fallbackRef"])
+
+    def test_identity_resolution(self) -> None:
+        res = self.engine.resolve("JHN 3:16", "eng", "eng")
+        self.assertEqual(res.status, "exact")
+        self.assertEqual([t.format() for t in res.targets], ["JHN 3:16"])
+
+    def test_round_trip_psalm_and_malachi(self) -> None:
+        for ref, src, dst in [
+            ("PSA 22:31", "eng", "lxx"),
+            ("PSA 51:1", "eng", "org"),
+            ("MAL 4:1-6", "eng", "org"),
+            ("JOL 2:28-32", "eng", "org"),
+            ("ROM 16:25-27", "eng", "rso"),
+        ]:
+            with self.subTest(ref=ref, src=src, dst=dst):
+                fwd = self.engine.resolve(ref, src, dst)
+                self.assertEqual(len(fwd.targets), 1)
+                back = self.engine.resolve(fwd.targets[0].format(), dst, src)
+                self.assertEqual([t.format() for t in back.targets], [parse_span(ref).format()])
+
+    def test_parse_span_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            parse_span("not a ref")
+        with self.assertRaises(ValueError):
+            parse_span("GEN 1:5-2")
+
+
+if __name__ == "__main__":
+    unittest.main()
