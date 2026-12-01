@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "yvp-ot-hybrids",
+  "description": "Live HTML-marker verified Old Testament hybrid boundary vectors across European and international YouVersion Platform profiles (tools/yvp/verify_ot_hybrids.py).",
+  "cases": [
+    {
+      "id": "yvp.skb-1ki-4-21-to-eng",
+      "category": "chapter_boundary",
+      "description": "Swedish SKB (org base with English 1 Kings boundary) maps 1KI 4:21 identically to eng 1KI 4:21.",
+      "source": "yvp-1111-skb",
+      "sourceRef": "1KI 4:21",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["1KI 4:21"]
+      }
+    },
+    {
+      "id": "yvp.skb-1ki-4-21-to-org",
+      "category": "chapter_boundary",
+      "description": "Swedish SKB 1KI 4:21 maps to Hebrew/org 1KI 5:1.",
+      "source": "yvp-1111-skb",
+      "sourceRef": "1KI 4:21",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1KI 5:1"]
+      }
+    },
+    {
+      "id": "yvp.skb-psa-51-3-to-eng",
+      "category": "psalm_superscription",
+      "description": "Swedish SKB retains Hebrew Psalm superscription numbering (PSA 51:3 -> eng PSA 51:1).",
+      "source": "yvp-1111-skb",
+      "sourceRef": "PSA 51:3",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 51:1"]
+      }
+    },
+    {
+      "id": "yvp.nub-mal-4-1-to-eng",
+      "category": "chapter_boundary",
+      "description": "Biblica Swedish nuBibeln (org base with English Malachi 4) maps MAL 4:1 identically to eng MAL 4:1.",
+      "source": "yvp-916-nub",
+      "sourceRef": "MAL 4:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["MAL 4:1"]
+      }
+    },
+    {
+      "id": "yvp.nub-mal-4-1-to-org",
+      "category": "chapter_boundary",
+      "description": "Biblica Swedish nuBibeln MAL 4:1 maps to Hebrew/org MAL 3:19.",
+      "source": "yvp-916-nub",
+      "sourceRef": "MAL 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 3:19"]
+      }
+    },
+    {
+      "id": "yvp.ost-1ch-6-1-to-org",
+      "category": "chapter_boundary",
+      "description": "French Ostervald (org base with English 1 Chronicles 5-6 boundary) maps 1CH 6:1 to org 1CH 5:27.",
+      "source": "yvp-131-ost",
+      "sourceRef": "1CH 6:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1CH 5:27"]
+      }
+    },
+    {
+      "id": "yvp.ost-1ch-6-1-to-eng",
+      "category": "chapter_boundary",
+      "description": "French Ostervald 1CH 6:1 aligns identically with eng 1CH 6:1.",
+      "source": "yvp-131-ost",
+      "sourceRef": "1CH 6:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["1CH 6:1"]
+      }
+    },
+    {
+      "id": "yvp.ukrk-dan-3-31-to-eng",
+      "category": "chapter_boundary",
+      "description": "Ukrainian Kulish (eng base with org Daniel 3-4 boundary) maps DAN 3:31 to eng DAN 4:1.",
+      "source": "yvp-188-ukrk",
+      "sourceRef": "DAN 3:31",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["DAN 4:1"]
+      }
+    },
+    {
+      "id": "yvp.ukrk-dan-3-31-to-org",
+      "category": "chapter_boundary",
+      "description": "Ukrainian Kulish DAN 3:31 aligns identically with org DAN 3:31.",
+      "source": "yvp-188-ukrk",
+      "sourceRef": "DAN 3:31",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["DAN 3:31"]
+      }
+    },
+    {
+      "id": "yvp.albb-ezk-21-1-to-eng",
+      "category": "chapter_boundary",
+      "description": "Biblica Albanian ALBB (eng base with org Ezekiel 20-21 boundary) maps EZK 21:1 to eng EZK 20:45.",
+      "source": "yvp-7-albb",
+      "sourceRef": "EZK 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EZK 20:45"]
+      }
+    },
+    {
+      "id": "yvp.enggnv-ecc-4-17-to-eng",
+      "category": "chapter_boundary",
+      "description": "1599 Geneva Bible (eng base with org Ecclesiastes 4-5 boundary) maps ECC 4:17 to eng ECC 5:1.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ECC 4:17",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ECC 5:1"]
+      }
+    },
+    {
+      "id": "yvp.snpd4-gen-31-55-to-eng",
+      "category": "chapter_boundary",
+      "description": "Biblica Polish SNPD4 (org base with English Genesis 31-32 boundary) maps GEN 31:55 identically to eng GEN 31:55.",
+      "source": "yvp-3881-snpd4",
+      "sourceRef": "GEN 31:55",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["GEN 31:55"]
+      }
+    },
+    {
+      "id": "yvp.snpd4-gen-31-55-to-org",
+      "category": "chapter_boundary",
+      "description": "Biblica Polish SNPD4 GEN 31:55 maps to org GEN 32:1.",
+      "source": "yvp-3881-snpd4",
+      "sourceRef": "GEN 31:55",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["GEN 32:1"]
+      }
+    },
+    {
+      "id": "yvp.lsg-to-ukrk-dan-4-1",
+      "category": "chapter_boundary",
+      "description": "Cross-hybrid round-trip: French LSG DAN 4:1 maps across org/eng to Ukrainian Kulish DAN 3:31.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DAN 4:1",
+      "target": "yvp-188-ukrk",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["DAN 3:31"]
+      }
+    }
+  ]
+}

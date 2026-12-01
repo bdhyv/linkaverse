@@ -21,6 +21,19 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    }
+  ],
   "fingerprint": "sha256:9ef8a81dabd70727f2bf641efb5e41959030cdaaa49996b6377b50eea21a92d5"
 }

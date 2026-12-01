@@ -41,6 +41,42 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "EZK 21:1-2",
+      "target": "EZK 20:45-46",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:3",
+      "target": "EZK 20:47",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:4-5",
+      "target": "EZK 20:48-49",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:6-37",
+      "target": "EZK 21:1-32",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 12:1",
+      "target": "HOS 11:12",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 12:2-15",
+      "target": "HOS 12:1-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:9831ae88474fa84caeafa0fa7da1ec804c3e5cb538c5aa8bfe2dd088d890ff07"

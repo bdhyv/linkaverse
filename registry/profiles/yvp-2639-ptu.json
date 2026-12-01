@@ -44,6 +44,43 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "EXO 8:1-4",
+      "target": "EXO 7:26-29",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 7-8): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 8:5-32",
+      "target": "EXO 8:1-28",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 7-8): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 22:1",
+      "target": "EXO 21:37",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 21-22): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 22:2-31",
+      "target": "EXO 22:1-30",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 21-22): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "JON 1:17",
+      "target": "JON 2:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "JON 2:1-10",
+      "target": "JON 2:2-11",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match eng with zero bridges."
+    }
+  ],
   "fingerprint": "sha256:0a58adfa4e8b66f27dc4c6b00c7fbe7561bbcb87e82d1899e324a88a9633b2ae"
 }

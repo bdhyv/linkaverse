@@ -94,6 +94,18 @@
       "target": "2CO 13:14",
       "kind": "renumber",
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
+    },
+    {
+      "source": "DAN 6:1",
+      "target": "DAN 5:31",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 5-6): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DAN 6:2-29",
+      "target": "DAN 6:1-28",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 5-6): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:2d0e4afc295f7990593799e7d1d6bd5b7b1fb3d6fb11347b10e5f5c343103567"

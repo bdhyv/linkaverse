@@ -56,6 +56,54 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "EZK 21:1-2",
+      "target": "EZK 20:45-46",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:3",
+      "target": "EZK 20:47",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:4-5",
+      "target": "EZK 20:48-49",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "EZK 21:6-37",
+      "target": "EZK 21:1-32",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 12:1",
+      "target": "HOS 11:12",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 12:2-15",
+      "target": "HOS 12:1-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "JON 2:1",
+      "target": "JON 1:17",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "JON 2:2-11",
+      "target": "JON 2:1-10",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:33c2fa6b9f09cbddc57920212d9e7e3ced822649cd3ef6c6e65ec6aed8e1a2c2"

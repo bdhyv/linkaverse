@@ -248,6 +248,367 @@
     }
   ],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "1CH 6:1-15",
+      "target": "1CH 5:27-41",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (1CH 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "1CH 6:16-81",
+      "target": "1CH 6:1-66",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (1CH 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "1KI 4:21-34",
+      "target": "1KI 5:1-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (1KI 4-5): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "1KI 5:1-18",
+      "target": "1KI 5:15-32",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (1KI 4-5): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2CH 2:1",
+      "target": "2CH 1:18",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (2CH 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2CH 2:2-18",
+      "target": "2CH 2:1-17",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (2CH 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2CH 14:1",
+      "target": "2CH 13:23",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (2CH 13-14): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2CH 14:2-15",
+      "target": "2CH 14:1-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (2CH 13-14): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2KI 11:21",
+      "target": "2KI 12:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (2KI 11-12): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2KI 12:1-21",
+      "target": "2KI 12:2-22",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (2KI 11-12): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2SA 18:33",
+      "target": "2SA 19:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (2SA 18-19): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "2SA 19:1-43",
+      "target": "2SA 19:2-44",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (2SA 18-19): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DAN 5:31",
+      "target": "DAN 6:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DAN 6:1-28",
+      "target": "DAN 6:2-29",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 12:32",
+      "target": "DEU 13:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 12-13): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 13:1-18",
+      "target": "DEU 13:2-19",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 12-13): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 22:30",
+      "target": "DEU 23:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 22-23): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 23:1-25",
+      "target": "DEU 23:2-26",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 22-23): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 29:1",
+      "target": "DEU 28:69",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "DEU 29:2-29",
+      "target": "DEU 29:1-28",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 8:1-4",
+      "target": "EXO 7:26-29",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 7-8): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 8:5-32",
+      "target": "EXO 8:1-28",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 7-8): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 22:1",
+      "target": "EXO 21:37",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 21-22): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EXO 22:2-31",
+      "target": "EXO 22:1-30",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EXO 21-22): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EZK 20:45-46",
+      "target": "EZK 21:1-2",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EZK 20:47",
+      "target": "EZK 21:3",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EZK 20:48-49",
+      "target": "EZK 21:4-5",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "EZK 21:1-32",
+      "target": "EZK 21:6-37",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "GEN 31:55",
+      "target": "GEN 32:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (GEN 31-32): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "GEN 32:1-32",
+      "target": "GEN 32:2-33",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (GEN 31-32): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "HOS 1:10-11",
+      "target": "HOS 2:1-2",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "HOS 2:1-23",
+      "target": "HOS 2:3-25",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "HOS 11:12",
+      "target": "HOS 12:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "HOS 12:1-14",
+      "target": "HOS 12:2-15",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ISA 9:1",
+      "target": "ISA 8:23",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 8-9): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ISA 9:2-21",
+      "target": "ISA 9:1-20",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 8-9): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ISA 64:2-12",
+      "target": "ISA 64:1-11",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "JER 9:1",
+      "target": "JER 8:23",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (JER 8-9): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "JER 9:2-26",
+      "target": "JER 9:1-25",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (JER 8-9): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "LEV 6:1-7",
+      "target": "LEV 5:20-26",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (LEV 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "LEV 6:8-30",
+      "target": "LEV 6:1-23",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (LEV 5-6): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "MAL 4:1-6",
+      "target": "MAL 3:19-24",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (MAL 3-4): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "MIC 5:1",
+      "target": "MIC 4:14",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (MIC 4-5): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "MIC 5:2-15",
+      "target": "MIC 5:1-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (MIC 4-5): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NAM 1:15",
+      "target": "NAM 2:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (NAM 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NAM 2:1-13",
+      "target": "NAM 2:2-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NAM 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NEH 4:1-6",
+      "target": "NEH 3:33-38",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NEH 3-4): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NEH 4:7-23",
+      "target": "NEH 4:1-17",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NEH 3-4): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NEH 9:38",
+      "target": "NEH 10:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (NEH 9-10): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NEH 10:1-39",
+      "target": "NEH 10:2-40",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NEH 9-10): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 16:36-50",
+      "target": "NUM 17:1-15",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 16-17): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 17:1-13",
+      "target": "NUM 17:16-28",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 16-17): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "SNG 6:13",
+      "target": "SNG 7:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "SNG 7:1-13",
+      "target": "SNG 7:2-14",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ZEC 1:18-21",
+      "target": "ZEC 2:1-4",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "ZEC 2:1-13",
+      "target": "ZEC 2:5-17",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
+    }
+  ],
   "fingerprint": "sha256:571a3ac66ec1e726af77f9860373bbad67b77782661ca10c9d2bab9168ef8c17"
 }

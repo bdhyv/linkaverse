@@ -48,6 +48,19 @@
     "LUK 23:50-51",
     "MRK 9:5-6"
   ],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    }
+  ],
   "fingerprint": "sha256:85fb4fe315849f1af43e31fdcb2b703d5de8dcc0567f7dde15cd3b0f9430b7f7"
 }

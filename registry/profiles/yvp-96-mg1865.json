@@ -222,6 +222,24 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "ISA 64:1-11",
+      "target": "ISA 64:2-12",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "ISA 63:19a",
+      "target": "ISA 63:19",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "ISA 63:19b",
+      "target": "ISA 64:1",
+      "kind": "partial",
+      "note": "Live HTML-marker verified OT hybrid boundary (ISA 63-64): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:b97e0260c2b399aa36fb819831d2cf6022f560105eb9a884b0ff26865b12a28f"

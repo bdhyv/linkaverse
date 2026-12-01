@@ -127,6 +127,78 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "1SA 24:1",
+      "target": "1SA 23:29",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (1SA 23-24): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "1SA 24:2-23",
+      "target": "1SA 24:1-22",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (1SA 23-24): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DAN 3:31-33",
+      "target": "DAN 4:1-3",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 3-4): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DAN 4:1-34",
+      "target": "DAN 4:4-37",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DAN 3-4): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "ECC 4:17",
+      "target": "ECC 5:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (ECC 4-5): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "ECC 5:1-19",
+      "target": "ECC 5:2-20",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (ECC 4-5): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 14:1",
+      "target": "HOS 13:16",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 13-14): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "HOS 14:2-10",
+      "target": "HOS 14:1-9",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (HOS 13-14): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "JON 2:1",
+      "target": "JON 1:17",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "JON 2:2-11",
+      "target": "JON 2:1-10",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "SNG 7:1",
+      "target": "SNG 6:13",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "SNG 7:2-14",
+      "target": "SNG 7:1-13",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:5bbaa1e20749f6ade49edd4ff13f37beefcaa6d61851a1f07f9835c61abcf5d9"

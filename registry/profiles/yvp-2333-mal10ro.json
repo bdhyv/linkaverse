@@ -53,6 +53,42 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "DEU 13:1",
+      "target": "DEU 12:32",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 12-13): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DEU 13:2-19",
+      "target": "DEU 13:1-18",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 12-13): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DEU 28:69",
+      "target": "DEU 29:1",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "DEU 29:1-28",
+      "target": "DEU 29:2-29",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "SNG 7:1",
+      "target": "SNG 6:13",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "SNG 7:2-14",
+      "target": "SNG 7:1-13",
+      "kind": "parallel_range",
+      "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match org with zero bridges."
     }
   ],
   "fingerprint": "sha256:b5721822475c476c299d13c4905b222d15052f8a3548a92d2bb2ee8d8bb5fdcd"
