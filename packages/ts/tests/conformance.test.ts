@@ -4,7 +4,13 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { LinkaverseEngine, parseSpan } from "../src/index.ts";
+import {
+  LinkaverseEngine,
+  formatLinkUri,
+  parseLinkObject,
+  parseLinkUri,
+  parseSpan,
+} from "../src/index.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..", "..", "..");
@@ -78,4 +84,34 @@ test("engine loads compiled schemes and all extracted YVP profiles", () => {
   assert.ok(ids.includes("yvp-111-niv11"));
   assert.ok(ids.includes("yvp-93-lsg"));
   assert.ok(ids.includes("yvp-823-vulg"));
+});
+
+test("linkaverse v1 URI and JSON request codec matches spec/link-format.md", () => {
+  const uri = "linkaverse:v1/kjv-1769/MAT%2018%3A11?target=niv-2011";
+  const link = parseLinkUri(uri);
+  assert.deepEqual(link, {
+    version: 1,
+    source: "kjv-1769",
+    sourceRef: "MAT 18:11",
+    target: "niv-2011",
+  });
+  assert.equal(formatLinkUri(link), uri);
+  assert.deepEqual(parseLinkObject(link), link);
+
+  const noTarget = parseLinkUri("LINKAVERSE:v1/org/PSA%2051%3A0");
+  assert.equal(noTarget.target, undefined);
+  assert.equal(formatLinkUri(noTarget), "linkaverse:v1/org/PSA%2051%3A0");
+
+  for (const bad of [
+    "linkaverse://v1/eng/JHN%203%3A16",
+    "linkaverse:v2/eng/JHN%203%3A16",
+    "linkaverse:v1/eng/JHN%203%3A16#frag",
+    "linkaverse:v1/eng/JHN%203%3A16?target=",
+    "linkaverse:v1/eng/JHN%203%3A16?target=org&target=lxx",
+    "linkaverse:v1/eng/JHN%203%3A16?extra=1",
+    "linkaverse:v1/ENG/JHN%203%3A16",
+  ]) {
+    assert.throws(() => parseLinkUri(bad), `Expected rejection for ${bad}`);
+  }
+  assert.throws(() => parseLinkObject({ version: 1, source: "eng", sourceRef: "JHN 3:16", target: null }));
 });

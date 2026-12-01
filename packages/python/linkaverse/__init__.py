@@ -11,6 +11,7 @@ from .model import (
     VersePoint,
     VerseSpan,
 )
+from .link import PassageLink, parse_link_dict, parse_link_uri
 from .ref import format_point, format_span, parse_point, parse_span
 from .resolver import LinkaverseEngine
 
@@ -20,6 +21,7 @@ __all__ = [
     "LinkaverseEngine",
     "MappingRule",
     "Omission",
+    "PassageLink",
     "ResolutionResult",
     "Scheme",
     "TranslationProfile",
@@ -27,6 +29,8 @@ __all__ = [
     "VerseSpan",
     "format_point",
     "format_span",
+    "parse_link_dict",
+    "parse_link_uri",
     "parse_point",
     "parse_span",
 ]
