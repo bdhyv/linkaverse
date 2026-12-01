@@ -54,8 +54,7 @@
     "GEN": {
       "15": 19,
       "20": 17,
-      "35": 28,
-      "36": 40
+      "35": 28
     }
   },
   "omissions": [],
@@ -67,6 +66,13 @@
     "ACT 8:1-2",
     "ACT 8:27-28",
     "ACT 8:36-37",
+    "GEN 36:10-13",
+    "GEN 36:15-16",
+    "GEN 36:20-21",
+    "GEN 36:25-26",
+    "GEN 36:29-30",
+    "GEN 36:4-5",
+    "GEN 36:40-43",
     "JHN 5:3-4",
     "LUK 17:35-36",
     "LUK 23:50-51",
@@ -96,5 +102,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:e12879320dc7429525053497c7ae2a287a2e1a225e239e738cb6a1d63ae16db2"
+  "fingerprint": "sha256:d3ef8fb1a88383bc83d4e67db2de761fde1b0b2ffa5bc6236f320a2bf2010a6d"
 }

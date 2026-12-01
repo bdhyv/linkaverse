@@ -16,12 +16,14 @@
   },
   "maxVerseOverrides": {
     "GEN": {
-      "17": 23,
-      "36": 40
+      "17": 23
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "GEN 36:29-30",
+    "GEN 36:40-43"
+  ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:41df7cfc5143a5dca08647605d4471dc793ce3ac21454f9cfdd9055ebd4ba566"
+  "fingerprint": "sha256:8350486b31945c78a2dd167aa7c2892342aa2093979d74fc0fda40aa7424e0c0"
 }

@@ -66,7 +66,6 @@
       "17": 23,
       "20": 17,
       "35": 28,
-      "36": 40,
       "46": 33
     },
     "HEB": {
@@ -103,6 +102,9 @@
     "ACT 8:15-16",
     "ACT 8:27-28",
     "ACT 8:36-37",
+    "GEN 36:15-16",
+    "GEN 36:40-43",
+    "GEN 36:6-7",
     "JHN 5:3-4",
     "JHN 5:33-34",
     "LUK 17:12-13",
@@ -144,5 +146,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:b78b9c1ed891b77df8ca90c93de4f9f0894f5335818e6cfaba60c0c884864463"
+  "fingerprint": "sha256:3b90f20cf7079648b77e307c7eba4b35607ccb7ac6d975788dd03157bcbd7c99"
 }

@@ -85,8 +85,7 @@
       "39": 0
     },
     "GEN": {
-      "20": 17,
-      "36": 40
+      "20": 17
     },
     "JHN": {
       "7": 52
@@ -217,6 +216,8 @@
   },
   "omissions": [],
   "bridges": [
+    "GEN 36:31-39",
+    "GEN 36:40-43",
     "LUK 17:8-9",
     "MAT 23:13-14",
     "MRK 11:25-26"
@@ -235,5 +236,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:ec4729fa07ccf52fd1c021f91d7e4383da7b0a0f91db2a9a62e23415d439cf9f"
+  "fingerprint": "sha256:fa68fb52de9ea6a434f3c6c63bc5f30122337e42ac5619a7e839f1b3bf8d9e61"
 }

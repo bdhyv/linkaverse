@@ -81,7 +81,6 @@
       "33": 1,
       "34": 6,
       "35": 27,
-      "36": 1,
       "37": 31,
       "38": 1,
       "39": 10,
@@ -100,8 +99,9 @@
   },
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13"
+    "1CO 5:12-13",
+    "GEN 36:1-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:b7b1b0c94fdfc95621fd369660f80dd9a89b6dd34f3947f7f9d0400da0f94c21"
+  "fingerprint": "sha256:d0addd5605335ffb5ae87373d33f507e151c737fd0f367646608b1f425489d8f"
 }

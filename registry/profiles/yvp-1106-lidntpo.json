@@ -51,8 +51,7 @@
       "1": 14
     },
     "GEN": {
-      "35": 28,
-      "36": 40
+      "35": 28
     },
     "REV": {
       "12": 17
@@ -68,6 +67,10 @@
     "ACT 24:6-8",
     "ACT 28:28-29",
     "ACT 8:36-37",
+    "GEN 36:10-13",
+    "GEN 36:20-21",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "JHN 5:3-4",
     "LUK 17:12-13",
     "LUK 17:35-36",
@@ -94,5 +97,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:4be939089968d944915d2f307f2100abacb9f0bc82e5afb275d21cae78f03024"
+  "fingerprint": "sha256:100f6528179dc71b2cee5433c407a01c4ade9711c9ea9b8bce49b60d51a91936"
 }

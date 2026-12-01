@@ -52,7 +52,6 @@
       "16": 15,
       "20": 17,
       "35": 28,
-      "36": 40,
       "41": 56
     },
     "HAG": {
@@ -190,9 +189,14 @@
   "bridges": [
     "ACT 24:2-3",
     "ACT 8:27-28",
+    "GEN 36:15-16",
+    "GEN 36:2-3",
+    "GEN 36:20-21",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "LUK 23:50-52",
     "MRK 15:42-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:a224cdca125cc9d08dcb2f1616f8aeacb9a13cc86c520e67353dbb19865e38f3"
+  "fingerprint": "sha256:67f6515c400fe95f0458823e5b28f6b804c6c2062a7422605feec6722df43b51"
 }

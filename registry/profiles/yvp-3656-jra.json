@@ -43,12 +43,13 @@
       "24": 1,
       "30": 25,
       "31": 1,
-      "34": 1,
-      "36": 1
+      "34": 1
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "GEN 36:1-43"
+  ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:ffde6a82644fc72f1cfc63a5a9977d487a318dbb009feb9fc6b0d75a516704fe"
+  "fingerprint": "sha256:6cca6a88d7fb199ebf9a6d452b190b40c5291d7e49b31e03beded57ab9a33c28"
 }

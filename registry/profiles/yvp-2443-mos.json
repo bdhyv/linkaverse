@@ -47,9 +47,6 @@
     "1CO": {
       "5": 12
     },
-    "GEN": {
-      "36": 40
-    },
     "JUD": {
       "1": 24
     },
@@ -60,10 +57,13 @@
   "omissions": [],
   "bridges": [
     "ACT 24:2-3",
+    "GEN 36:20-21",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "LUK 23:44-45",
     "LUK 23:50-51",
     "MRK 15:42-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:37913b45b31c53075f45dbcd0fa425a89e39216fe6253afede237a322f770892"
+  "fingerprint": "sha256:b1eca260566ca22a881a3de92f37ffbcd1b465f641525930f8173727b109028f"
 }

@@ -52,8 +52,7 @@
       "1": 14
     },
     "GEN": {
-      "20": 17,
-      "36": 40
+      "20": 17
     },
     "JUD": {
       "1": 24
@@ -87,6 +86,12 @@
   ],
   "bridges": [
     "1CO 5:12-13",
+    "GEN 36:10-13",
+    "GEN 36:20-21",
+    "GEN 36:25-26",
+    "GEN 36:29-30",
+    "GEN 36:31-39",
+    "GEN 36:40-43",
     "LUK 23:44-45",
     "LUK 23:50-51"
   ],
@@ -98,5 +103,5 @@
       "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
     }
   ],
-  "fingerprint": "sha256:d90253cefcc99678c23c047c98e214f9bffde677102a172a50dbf1001b70dcb4"
+  "fingerprint": "sha256:082d8562c30445ba54ef32aed2857d97cb55eb75092367dfaab093fca72ba605"
 }

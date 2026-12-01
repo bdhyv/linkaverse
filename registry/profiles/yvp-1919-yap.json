@@ -35,9 +35,6 @@
     "DAN": {
       "10": 20
     },
-    "GEN": {
-      "36": 40
-    },
     "JER": {
       "1": 18,
       "9": 25,
@@ -68,6 +65,12 @@
   "bridges": [
     "1CO 5:12-13",
     "ACT 8:27-28",
+    "GEN 36:10-13",
+    "GEN 36:20-21",
+    "GEN 36:25-26",
+    "GEN 36:29-30",
+    "GEN 36:31-39",
+    "GEN 36:40-43",
     "JHN 5:3-4",
     "LUK 23:50-51"
   ],
@@ -85,5 +88,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:ae2df70d7acc29f1896d456499b116e757e0217d02575826ac15def583289c7d"
+  "fingerprint": "sha256:4bf883a33ba4534d93c38a73b48f4b75dfc31f015143966aa685bf0d7357607a"
 }

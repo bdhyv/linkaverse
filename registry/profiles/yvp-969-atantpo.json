@@ -51,8 +51,7 @@
     },
     "GEN": {
       "17": 26,
-      "20": 17,
-      "36": 40
+      "20": 17
     },
     "REV": {
       "12": 17
@@ -61,6 +60,9 @@
   "omissions": [],
   "bridges": [
     "2CO 13:13-14",
+    "GEN 36:15-16",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "JHN 5:3-4",
     "JHN 5:33-34",
     "LUK 17:35-36",
@@ -75,5 +77,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:22b8b50986ef7345af1b995db33edd56f36606ed335d0086fb6f1809da0e3e2d"
+  "fingerprint": "sha256:83df424cfd7fef5a751935b69899abd3875147d5eddfdacbc905618efe83695d"
 }

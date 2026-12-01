@@ -46,19 +46,20 @@
       "13": 13
     },
     "GEN": {
-      "35": 28,
-      "36": 40
+      "35": 28
     }
   },
   "omissions": [],
   "bridges": [
     "2CO 13:13-14",
     "ACT 15:33-34",
+    "GEN 36:31-32",
+    "GEN 36:40-43",
     "JHN 5:3-4",
     "LUK 23:50-51",
     "MAT 18:10-11",
     "MAT 23:13-14"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:94c81aee8251ad7ee860dae073649d9e0410e058813b5a316d6e301928ed4c47"
+  "fingerprint": "sha256:3582defe8fa9bda401915e259fd2883aa97f6a2368a40721ad1151c649f9ef5b"
 }

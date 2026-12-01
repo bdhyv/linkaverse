@@ -26,12 +26,15 @@
       "19": 30,
       "20": 17,
       "23": 19,
-      "25": 33,
-      "36": 31
+      "25": 33
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "GEN 36:1-5",
+    "GEN 36:31-43",
+    "GEN 36:8-30"
+  ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:8a0a70666c61d500beaebe106b4cf8c18cbb07ac7c97b64a7c97723f21543224"
+  "fingerprint": "sha256:e2917f8d6524e5da1be25b65574347a1fa2dd8d7180d3e5b1e48595ad876625e"
 }

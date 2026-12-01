@@ -52,8 +52,7 @@
       "31": 0
     },
     "GEN": {
-      "35": 28,
-      "36": 40
+      "35": 28
     }
   },
   "omissions": [
@@ -94,8 +93,11 @@
     }
   ],
   "bridges": [
+    "GEN 36:20-21",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:bd45ef5aa19eea69b49dc6919c0376bc05d57ea0d9c9ae6ce4db4e2b84bdd848"
+  "fingerprint": "sha256:f5aacf5f3234aef47c2be246f22df9fcb0787d306f7cb0db2db7ad1a4f52811f"
 }

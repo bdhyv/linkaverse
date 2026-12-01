@@ -1,18 +1,18 @@
 # YVP profile benchmark
 
-Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 67,594 of 280,584 probes.
+Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 72,198 of 284,102 probes.
 
 | Probe | Tested | Changed |
 |---|---:|---:|
-| range | 63,621 | 32,835 |
-| point | 216,963 | 34,759 |
-| bridge | 44,851 | 44,851 |
-| chapterMaximum | 219,556 | 6,566 |
+| range | 65,450 | 35,065 |
+| point | 218,652 | 37,133 |
+| bridge | 49,450 | 49,450 |
+| chapterMaximum | 218,473 | 6,569 |
 | chapterShiftMapping | 4,549 | 4,549 |
 | mapping | 19,767 | 19,767 |
 | omission | 1,586 | 1,586 |
 
-The edition-aware arm caught 793 recorded omissions. 18,468 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.
+The edition-aware arm caught 793 recorded omissions. 20,842 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.
 
 Each probe is unique per edition, direction and reference. Trigger rows overlap. Both arms use the edition’s base as the reference system. Each probe compares base-only resolution with a single profile hop in the relevant direction. The corpus contains every recorded bridge, omission, mapping and chapter-count difference, their component points and ranges around their boundaries. Changes measure resolver behavior against checked-in structure. Text alignment requires independent witness verification.
 
@@ -24,14 +24,13 @@ Ranked by edition-coordinate pairs that still land outside the destination chapt
 |---|---|---:|---:|---|
 | PSA 119 | toProfile | 17 | 1,766 | yvp-1214-knf · PSA 119:1 |
 | NUM 7 | toProfile | 16 | 1,424 | yvp-1350-cpyb · NUM 7:1 |
-| PSA 78 | toProfile | 22 | 1,383 | yvp-1214-knf · PSA 78:1 |
+| PSA 78 | toProfile | 21 | 1,382 | yvp-1214-knf · PSA 78:1 |
 | PSA 18 | toProfile | 24 | 1,086 | yvp-1245-twg · PSA 18:1 |
 | EXO 29 | toProfile | 23 | 1,056 | yvp-1214-knf · EXO 29:1 |
 | EXO 28 | toProfile | 27 | 986 | yvp-1214-knf · EXO 28:1 |
 | JOS 15 | toProfile | 15 | 945 | yvp-1350-cpyb · JOS 15:1 |
 | EXO 30 | toProfile | 26 | 917 | yvp-1214-knf · EXO 30:1 |
 | PSA 106 | toProfile | 20 | 908 | yvp-1214-knf · PSA 106:1 |
-| GEN 36 | toProfile | 70 | 847 | yvp-10-apd · GEN 36:41 |
 | JOS 19 | toProfile | 18 | 820 | yvp-1350-cpyb · JOS 19:1 |
 | EXO 21 | toProfile | 25 | 791 | yvp-1214-knf · EXO 21:1 |
 | EXO 36 | toProfile | 24 | 784 | yvp-1245-twg · EXO 36:1 |
@@ -42,5 +41,6 @@ Ranked by edition-coordinate pairs that still land outside the destination chapt
 | NUM 3 | toProfile | 21 | 743 | yvp-1350-cpyb · NUM 3:1 |
 | EXO 25 | toProfile | 24 | 732 | yvp-1214-knf · EXO 25:1 |
 | PSA 105 | toProfile | 18 | 725 | yvp-1214-knf · PSA 105:1 |
+| NUM 26 | toProfile | 16 | 720 | yvp-1350-cpyb · NUM 26:1 |
 
 Reproduce this table with `python3 tools/yvp/benchmark_profiles.py --format markdown`. Use `--format json` for the complete ranking and counts by resolver status.
