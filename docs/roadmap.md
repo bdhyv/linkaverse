@@ -22,17 +22,17 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [x] Implement multi-hop resolver with typed `ResolutionResult` output (`packages/python/linkaverse/resolver.py`)
 - [x] Ship zero-dependency Python reference package and CLI (`packages/python/linkaverse/`) passing starter `conformance/v1/` vectors
 - [x] Add repository gatekeeper (`tools/validate_repo.py`) and GitHub Actions CI (`.github/workflows/ci.yml`)
-- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (see `work/OPEN_TASKS.md` Track C)
+- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (82 vectors passing across Python and TypeScript; see `work/OPEN_TASKS.md` Track C)
 
 ## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
 - [x] Ship deterministic swarm pre-filter (`tools/swarm/prefilter.py`) and dual-worker consensus adjudicator (`tools/swarm/adjudicate.py`)
-- [x] Seed copyright-free translation profile registry (`registry/profiles/kjv-1769.json`, `registry/profiles/niv-2011.json`)
+- [x] Seed copyright-free translation profile registry (123 live YouVersion Platform profiles + `kjv-1769`, `niv-2011`, clustered into 71 SHA-256 structural fingerprints in `docs/audits/yvp-fingerprint-clusters.md`)
 - [ ] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON (`work/OPEN_TASKS.md` D3-D4)
 - [ ] Run end-to-end swarm pilot against public-domain corpora (`work/OPEN_TASKS.md` D5)
-- [ ] Expand open translation profiles across public-domain and modern editions (`work/OPEN_TASKS.md` Track B)
+- [ ] Expand open translation profiles across all 1,479 YouVersion Platform Bibles and public-domain editions (`work/OPEN_TASKS.md` Tracks Y & B)
 
 ## Phase 4: Multi-language SDKs
-- [ ] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, browser and edge compatible) passing 100% of `conformance/v1/`
+- [x] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, Node 22+ native TS) passing 100% of `conformance/v1/` (82/82 vectors)
 - [ ] Rust crate (`linkaverse`, with WASM target) passing 100% of `conformance/v1/`
 - [ ] Swift package and Kotlin/JVM library for native mobile apps passing 100% of `conformance/v1/`
 - [ ] Compact packed data bundle (<50 KB gzipped) for client-side SDKs
