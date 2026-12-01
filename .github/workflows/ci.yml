@@ -26,3 +26,6 @@ jobs:
 
       - name: Run TypeScript conformance suite
         run: node --test packages/ts/tests/conformance.test.ts
+
+      - name: Check invariants for an NT-only profile across all three runtimes
+        run: python3 tools/check_invariants.py --node yvp-1000-med
