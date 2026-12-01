@@ -1,0 +1,56 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "european-nt-markers",
+  "cases": [
+    {
+      "id": "skb.gap.mark",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-1111-skb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MRK 9:43-45"
+      }
+    },
+    {
+      "id": "skb.gap.john",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-1111-skb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "JHN 5:3-5"
+      }
+    },
+    {
+      "id": "ost.present.john",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "JHN 5:4"
+        ]
+      }
+    },
+    {
+      "id": "ukrk.present.john",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-188-ukrk",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "JHN 5:4"
+        ]
+      }
+    }
+  ]
+}
