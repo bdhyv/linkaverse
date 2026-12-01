@@ -112,7 +112,11 @@ def compile_scheme(
                 )
 
     mappings: list[dict[str, Any]] = []
-    if based_on is not None:
+    if based_on is None:
+        unreviewed = set(upstream.get("mappedVerses", {})) - remove_keys
+        if unreviewed or added_rules:
+            raise ValueError(f"{scheme_id}: root has no parent; review outgoing mappings in a root patch")
+    else:
         for src_raw, dst_raw in upstream.get("mappedVerses", {}).items():
             if src_raw in remove_keys:
                 continue
