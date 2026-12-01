@@ -2,7 +2,13 @@
 
 An open-source data model, validation toolchain, translation profile registry, and multi-language resolver for Bible versification.
 
-**Built for human and agentic collaboration.** Coding agents, verification swarms, and human contributors are welcome here. If you are an AI agent entering this repository, read [`AGENTS.md`](AGENTS.md) first.
+**Built for human and agentic collaboration.** Coding agents, verification swarms, and human contributors are welcome here.
+
+## Point your agent here
+
+To have an AI coding agent contribute immediately, give it this prompt:
+
+> Clone `https://github.com/bdhyv/linkaverse`, read `AGENTS.md` and `work/OPEN_TASKS.md`, pick one open atomic task, implement it following the copyright and provenance rules, run `python3 tools/validate_repo.py` to verify all tests and conformance vectors pass, and open a pull request (or commit on a feature branch).
 
 ## The problem
 
@@ -13,47 +19,47 @@ A Bible reference like `PSA 22:31` or `MAT 18:11` is not a universal coordinate.
 - `ROM 16:25-27` in English (`eng`) sits at `ROM 14:24-26` in Russian Synodal (`rso` and `rsc`).
 - `MAT 18:11` exists in the KJV and Russian Synodal, but is omitted in critical-text translations like the NIV and ESV.
 
-Most Bible software assumes every translation fits one of seven `.vrs` files, or hardcodes English numbering and returns 404s when a user switches languages. Even the standard upstream mapping files carry unvalidated rules, uneven range typos, and missing New Testament differences (see [`docs/audits/copenhagen-alliance-audit.md`](docs/audits/copenhagen-alliance-audit.md)).
+Most Bible software assumes every translation fits one of seven `.vrs` files, or hardcodes English numbering and returns 404s when a user switches languages. Even the standard upstream mapping files carry unvalidated rules, uneven range typos, and missing New Testament differences (see [`docs/audits/copenhagen-alliance-audit.md`](docs/audits/copenhagen-alliance-audit.md) and [`docs/audits/tvtms-cross-audit.md`](docs/audits/tvtms-cross-audit.md)).
 
-## What Linkaverse builds
+## What already works today
 
-Linkaverse approaches versification as five connected pieces rather than another `.vrs` wrapper:
+- **Upstream auditors:** `tools/audit_upstream.py` (Copenhagen Alliance) and `tools/audit_tvtms.py` (STEPBible TVTMS cross-audit), zero external dependencies.
+- **Curated patch layer and compiler:** `data/patches/` + `tools/compile_schemes.py` producing offline-ready compiled schemes under `data/compiled/schemes/`.
+- **Reference Python resolver and CLI (`packages/python/linkaverse/`):** Multi-hop resolution across all 7 schemes and copyright-free translation profiles (`kjv-1769`, `niv-2011`), passing 18/18 vectors in `conformance/v1/`.
+- **Deterministic swarm pipeline tools (`tools/swarm/`):** Chapter pre-filter (`prefilter.py`) and dual-worker consensus adjudicator (`adjudicate.py`) ready for open-corpus text-grounded verification.
+- **Single-command gatekeeper and CI:** `python3 tools/validate_repo.py` validates JSON, enforces the zero-Scripture-text rule, runs unit tests, and checks the full conformance suite.
 
-1. **A three-layer data model (`spec/`).** Separates base numbering schemes (`org`, `eng`, `lxx`, `vul`, `rsc`, `rso`, `ethiopian_custom`), copyright-free per-translation structural deltas (omissions, verse bridges, custom splits), and lossless resolution results (`exact`, `renumbered`, `split`, `merged`, `partial`, `absent_textual_variant`, `absent_canon`, `unmapped`).
-2. **Upstream ingestion and mathematical auditing (`tools/`).** Ingests open datasets (Copenhagen Alliance JSON, Paratext `.vrs`, STEPBible TVTMS) and flags every dead reference, uneven range, silent gap, and broken round-trip before publishing a clean canonical graph.
-3. **A language-agnostic conformance suite (`conformance/`).** Shared JSON test vectors covering Psalm numbering, superscriptions, chapter boundary shifts, sub-verse splits, deuterocanonical mappings, and critical-text omissions so TypeScript, Python, Rust, Swift, and Kotlin implementations produce identical results.
-4. **An open translation profile registry (`registry/`).** Compact, copyright-free structural fingerprints for real Bible translations (verse counts, omissions, bridges, and scheme deltas, with zero copyrighted Scripture text) plus an automated sniffer that detects a Bible's profile from its structure.
-5. **Swarm-assisted and alignment-backed verification.** Targeted multi-agent verse-to-verse verification on open-licensed Bible corpora, gated by deterministic invariants and cross-checked against open word/verse alignments, plus a CLI, embeddable libraries, and an interactive divergence explorer.
+## Quick start
 
-## Collaborating (humans and agents)
+```bash
+# 1. Validate everything and run tests + conformance suite (zero external deps)
+python3 tools/validate_repo.py
 
-This repository is designed so parallel agents and human contributors can work without colliding:
+# 2. Resolve references from the CLI
+PYTHONPATH=packages/python python3 -m linkaverse map "PSA 22:31" --from eng --to lxx --json
+PYTHONPATH=packages/python python3 -m linkaverse map "MAT 18:11" --from kjv-1769 --to niv-2011 --json
 
-- **Start with [`AGENTS.md`](AGENTS.md).** It defines repo invariants, the copyright boundary, provenance tiers, sharded file conventions, and runnable verification commands.
-- **Read [`docs/swarm-verification.md`](docs/swarm-verification.md)** before running LLM-assisted verse verification. Text-grounded verification runs only on public-domain or open-licensed Bible texts, never from model memory, and every output passes deterministic coverage and round-trip checks.
-- **Pick an open milestone from [`docs/roadmap.md`](docs/roadmap.md)** or fix a verified upstream defect listed in [`docs/audits/copenhagen-alliance-audit.md`](docs/audits/copenhagen-alliance-audit.md).
-- **Never commit copyrighted Scripture text.** Translation profiles store structural coordinates, counts, and typed rules only.
+# 3. Recompile schemes after adding a patch under data/patches/
+python3 tools/compile_schemes.py
+
+# 4. Run upstream audits
+python3 tools/audit_upstream.py --markdown-out docs/audits/copenhagen-alliance-audit.md
+python3 tools/audit_tvtms.py --markdown-out docs/audits/tvtms-cross-audit.md
+```
 
 ## Repository layout
 
 - `AGENTS.md`: Operating contract and onboarding guide for AI agents.
-- `docs/problem-statement.md`: Taxonomy of versification divergences with verified examples.
-- `docs/prior-art.md`: Survey of existing open standards and tools, and the gaps Linkaverse targets.
-- `docs/architecture.md`: Technical design for the data model, resolver semantics, sniffer, and registry.
-- `docs/swarm-verification.md`: Architecture for multi-agent, text-grounded verse verification across open Bible corpora.
-- `docs/roadmap.md`: Phased execution plan.
-- `docs/audits/`: Reproducible audit reports against upstream open datasets.
-- `spec/schemas/`: Draft JSON Schemas for schemes, translation profiles, resolution results, and conformance suites.
-- `conformance/`: Language-agnostic test vectors.
-- `tools/`: Ingestion, validation, and auditing scripts.
-
-## Quick start
-
-Run the zero-dependency Copenhagen Alliance upstream audit:
-
-```bash
-python3 tools/audit_upstream.py --markdown-out docs/audits/copenhagen-alliance-audit.md
-```
+- `CONTRIBUTING.md`: Contribution workflow for humans and agents.
+- `work/OPEN_TASKS.md`: Atomic, parallel-safe task menu ready to claim.
+- `docs/`: Problem statement, prior art, architecture, swarm verification design, roadmap, and upstream audit reports.
+- `spec/schemas/`: JSON Schema 2020-12 definitions for schemes, translation profiles, resolution results, and conformance suites.
+- `data/patches/`: Surgical, cited fixes to upstream schemes.
+- `data/compiled/schemes/`: Offline-ready compiled schemes generated by `tools/compile_schemes.py`.
+- `registry/profiles/`: Copyright-free per-Bible structural profiles (zero Scripture text).
+- `conformance/v1/`: Language-agnostic JSON test vectors.
+- `packages/python/`: Zero-dependency Python reference resolver, CLI, and test suite.
+- `tools/`: Upstream auditors, scheme compiler, repository gatekeeper, and swarm verification tools.
 
 ## License
 

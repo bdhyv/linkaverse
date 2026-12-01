@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Repository gatekeeper for Linkaverse (humans, agents, and CI).
+
+Validates:
+1. All committed JSON files parse cleanly.
+2. Patch files conform to required fields and valid rule kinds.
+3. Compiled schemes conform to required schema fields.
+4. Translation profiles conform to required fields and contain zero Scripture text fields.
+5. Conformance suite files conform to allowed categories and statuses.
+6. Python reference resolver unit tests and conformance vectors pass 100%.
+
+Zero external dependencies (Python 3.9+ stdlib only).
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
+VALID_STATUSES = {
+    "exact",
+    "renumbered",
+    "split",
+    "merged",
+    "partial",
+    "absent_textual_variant",
+    "absent_canon",
+    "unmapped",
+}
+VALID_CATEGORIES = {
+    "psalm_superscription",
+    "psalm_numbering",
+    "chapter_boundary",
+    "split_merge",
+    "subverse",
+    "textual_variant",
+    "canon_deuterocanon",
+    "verse_bridge",
+    "range_mapping",
+    "round_trip",
+}
+FORBIDDEN_TEXT_KEYS = {"text", "verseText", "content", "usfm", "usx", "html"}
+
+
+def check_no_scripture_text(obj: object, path: Path, errors: list[str]) -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in FORBIDDEN_TEXT_KEYS:
+                errors.append(f"{path}: forbidden text key {k!r} (no Scripture text in repo)")
+            check_no_scripture_text(v, path, errors)
+    elif isinstance(obj, list):
+        for item in obj:
+            check_no_scripture_text(item, path, errors)
+
+
+def main() -> int:
+    errors: list[str] = []
+
+    # 1. All committed JSON files parse cleanly
+    json_files = [
+        p
+        for p in sorted(REPO_ROOT.rglob("*.json"))
+        if ".cache" not in p.parts and "node_modules" not in p.parts
+    ]
+    parsed: dict[Path, object] = {}
+    for p in json_files:
+        try:
+            parsed[p] = json.loads(p.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"{p.relative_to(REPO_ROOT)}: invalid JSON ({exc})")
+
+    # 2. Validate patches
+    for p in sorted((REPO_ROOT / "data/patches").glob("*/*.json")):
+        data = parsed.get(p)
+        if not isinstance(data, dict):
+            continue
+        rel = p.relative_to(REPO_ROOT)
+        for req in ("schemaVersion", "scheme", "topic", "tier", "sources", "remove", "add"):
+            if req not in data:
+                errors.append(f"{rel}: missing required key {req!r}")
+        if data.get("scheme") != p.parent.name:
+            errors.append(f"{rel}: scheme {data.get('scheme')!r} != directory {p.parent.name!r}")
+        for idx, rule in enumerate(data.get("add", [])):
+            if rule.get("kind") not in VALID_RULE_KINDS:
+                errors.append(f"{rel}: add[{idx}] invalid kind {rule.get('kind')!r}")
+        check_no_scripture_text(data, rel, errors)
+
+    # 3. Validate compiled schemes
+    for p in sorted((REPO_ROOT / "data/compiled/schemes").glob("*.json")):
+        data = parsed.get(p)
+        if not isinstance(data, dict):
+            continue
+        rel = p.relative_to(REPO_ROOT)
+        for req in ("schemaVersion", "id", "name", "basedOn", "maxVerses", "mappings"):
+            if req not in data:
+                errors.append(f"{rel}: missing required key {req!r}")
+        check_no_scripture_text(data, rel, errors)
+
+    # 4. Validate translation profiles
+    for p in sorted((REPO_ROOT / "registry/profiles").glob("*.json")):
+        data = parsed.get(p)
+        if not isinstance(data, dict):
+            continue
+        rel = p.relative_to(REPO_ROOT)
+        for req in ("schemaVersion", "id", "abbreviation", "language", "baseScheme", "canon"):
+            if req not in data:
+                errors.append(f"{rel}: missing required key {req!r}")
+        if data.get("id") != p.stem:
+            errors.append(f"{rel}: profile id {data.get('id')!r} != filename stem {p.stem!r}")
+        check_no_scripture_text(data, rel, errors)
+
+    # 5. Validate conformance suites
+    for p in sorted((REPO_ROOT / "conformance/v1").glob("*.json")):
+        data = parsed.get(p)
+        if not isinstance(data, dict):
+            continue
+        rel = p.relative_to(REPO_ROOT)
+        for case in data.get("cases", []):
+            cid = case.get("id", "<missing>")
+            if case.get("category") not in VALID_CATEGORIES:
+                errors.append(f"{rel} ({cid}): invalid category {case.get('category')!r}")
+            exp = case.get("expected", {})
+            if exp.get("status") not in VALID_STATUSES:
+                errors.append(f"{rel} ({cid}): invalid expected status {exp.get('status')!r}")
+
+    if errors:
+        sys.stderr.write("Validation failed:\n" + "\n".join(f"  - {e}" for e in errors) + "\n")
+        return 1
+
+    print(f"JSON & schema checks passed ({len(json_files)} JSON files).")
+
+    # 6. Run Python unit tests and conformance suite
+    env = {"PYTHONPATH": str(REPO_ROOT / "packages/python")}
+    proc = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", str(REPO_ROOT / "packages/python/tests"), "-v"],
+        env=env,
+        cwd=REPO_ROOT,
+    )
+    if proc.returncode != 0:
+        return proc.returncode
+
+    proc_conf = subprocess.run(
+        [sys.executable, "-m", "linkaverse", "conformance"],
+        env=env,
+        cwd=REPO_ROOT,
+    )
+    return proc_conf.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -12,22 +12,24 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 ## Phase 1: Upstream data ingestion and mathematical audit
 - [x] Build zero-dependency upstream auditor (`tools/audit_upstream.py`)
 - [x] Publish first audit of all seven Copenhagen Alliance standard schemes (`docs/audits/copenhagen-alliance-audit.md`)
-- [ ] Build STEPBible TVTMS parser and cross-audit TVTMS against Copenhagen Alliance mappings
-- [ ] Publish curated patch layer fixing verified upstream bugs (uneven ranges, dropped verses like `PSA 51:1`, missing NT rules like `2CO 13`) with traceable citations for every fix
-- [ ] Compile verified canonical scheme builds (`data/compiled/schemes/`)
+- [x] Build STEPBible TVTMS parser and cross-audit TVTMS against Copenhagen Alliance mappings (`tools/audit_tvtms.py`, `docs/audits/tvtms-cross-audit.md`)
+- [x] Establish curated patch layer (`data/patches/`) fixing initial verified upstream bugs (`vul` uneven ranges/Jonah, `eng` two-verse Psalm superscriptions, `2CO 13`, `ACT 19`, `NUM 25-26`)
+- [x] Compile canonical scheme builds (`tools/compile_schemes.py` -> `data/compiled/schemes/`)
+- [ ] Complete curated patches for remaining `lxx`, `rso`, `rsc`, `org`, and `ethiopian_custom` defects (see `work/OPEN_TASKS.md` Track A)
 
 ## Phase 2: Reference resolver and full conformance suite
-- [ ] Implement reference parser and normalizer (USFM, OSIS, human strings, verse 0, sub-verses, cross-chapter ranges)
-- [ ] Implement multi-hop resolver with range-hull semantics and typed `ResolutionResult` output
-- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants
-- [ ] Ship Python reference package (`linkaverse`) and CLI (`linkaverse map`, `linkaverse diff`, `linkaverse audit`)
+- [x] Implement reference parser and normalizer (`packages/python/linkaverse/ref.py`: USFM coordinates, verse 0, sub-verses, same-chapter and cross-chapter ranges)
+- [x] Implement multi-hop resolver with typed `ResolutionResult` output (`packages/python/linkaverse/resolver.py`)
+- [x] Ship zero-dependency Python reference package and CLI (`packages/python/linkaverse/`) passing starter `conformance/v1/` vectors
+- [x] Add repository gatekeeper (`tools/validate_repo.py`) and GitHub Actions CI (`.github/workflows/ci.yml`)
+- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (see `work/OPEN_TASKS.md` Track C)
 
 ## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
-- [ ] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON
-- [ ] Build the swarm verification harness (`tools/swarm/`) per `docs/swarm-verification.md` (deterministic pre-filter, text-grounded dual-model worker contract, deterministic adjudicator, and dispute queue)
-- [ ] Generate and verify initial open translation profiles from public-domain and CC-licensed corpora (eBible.org, Open Scriptures, Berean Standard Bible, World English Bible, KJV, ASV, Vulgate, LXX, Russian Synodal)
-- [ ] Curate copyright-free structural profiles for major modern editions (NIV, ESV, NLT, CSB, NRSV, Reina-Valera, Luther, Louis Segond) using only verse counts, omissions, and bridges (never LLM text ingestion on copyrighted editions)
-- [ ] Automate profile validation and fingerprint indexing in CI
+- [x] Ship deterministic swarm pre-filter (`tools/swarm/prefilter.py`) and dual-worker consensus adjudicator (`tools/swarm/adjudicate.py`)
+- [x] Seed copyright-free translation profile registry (`registry/profiles/kjv-1769.json`, `registry/profiles/niv-2011.json`)
+- [ ] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON (`work/OPEN_TASKS.md` D3-D4)
+- [ ] Run end-to-end swarm pilot against public-domain corpora (`work/OPEN_TASKS.md` D5)
+- [ ] Expand open translation profiles across public-domain and modern editions (`work/OPEN_TASKS.md` Track B)
 
 ## Phase 4: Multi-language SDKs
 - [ ] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, browser and edge compatible) passing 100% of `conformance/v1/`

@@ -38,18 +38,21 @@ Never combine unrelated translation profiles or unrelated scheme patches into a 
 
 ## High-value tasks agents can pick up now
 
-Check [`docs/roadmap.md`](docs/roadmap.md) and [`docs/audits/copenhagen-alliance-audit.md`](docs/audits/copenhagen-alliance-audit.md) for concrete work:
-
-1. **TVTMS parser and cross-auditor (`tools/audit_tvtms.py`).** Parse STEPBible's TVTMS file, normalize references to USFM codes, and diff it against the seven Copenhagen Alliance schemes.
-2. **Curated patch layer (`data/patches/`).** Author cited patches for verified upstream defects (starting with `vul` uneven ranges, `eng` two-verse Psalm superscriptions `PSA 51/52/54/60`, `eng` missing `2CO 13` / `ACT 19` / `NUM 25` mappings, `org` `S3Y -> DAG`, and `lxx` duplicate `DAG 4-5` rules).
-3. **Canonical scheme compiler (`tools/compile_schemes.py`).** Apply patches to upstream JSON, enforce all six invariants in [`docs/architecture.md`](docs/architecture.md), and emit compiled schemes conforming to `spec/schemas/versification-scheme.schema.json`.
-4. **Reference resolver (`packages/python/linkaverse/` and `packages/ts/`).** Implement reference parsing, multi-hop graph composition, range-hull mapping, and a runner for `conformance/v1/*.json`.
-5. **Swarm verification harness (`tools/swarm/`).** Implement the deterministic chapter pre-filter, text-grounded alignment prompt runner, dual-model consensus adjudicator, and coverage validator described in [`docs/swarm-verification.md`](docs/swarm-verification.md).
-6. **Open-corpus translation profiles (`registry/profiles/`).** Run the sniffer and verifier against public-domain and CC-licensed USFM/USX Bibles to populate initial profiles.
+See [`work/OPEN_TASKS.md`](work/OPEN_TASKS.md) for the live checklist of atomic, parallel-safe tasks across four tracks:
+- **Track A:** Curated upstream scheme patches (`data/patches/`).
+- **Track B:** Copyright-free translation profiles (`registry/profiles/`).
+- **Track C:** Conformance suite expansion (`conformance/v1/`).
+- **Track D:** Multi-language resolvers (TypeScript, Rust, Swift, Kotlin), USFM/USX structural extractor, sniffer, and swarm pilot runner.
 
 ## Before you commit
 
-1. Run JSON syntax and schema checks on all modified JSON files.
-2. Run any relevant auditor or test suite (for example, `python3 tools/audit_upstream.py`).
+1. If you added or edited files under `data/patches/`, recompile canonical schemes:
+   ```bash
+   python3 tools/compile_schemes.py
+   ```
+2. Run the repository gatekeeper (validates JSON, enforces the zero-Scripture-text rule, runs unit tests, and checks `conformance/v1/`):
+   ```bash
+   python3 tools/validate_repo.py
+   ```
 3. Confirm no copyrighted Scripture text, API keys, or local cache files (`.cache/`, `data/raw/`) are staged.
 4. Use conventional commit messages (`feat`, `fix`, `docs`, `data`, `test`, `chore`) with one clear concern per commit.
