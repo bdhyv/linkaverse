@@ -99,12 +99,28 @@ impl Effects {
 }
 
 impl Direction {
+    fn carry_part(&self, p: &Point) -> Option<&Mapping> {
+        if p.part.is_empty() {
+            return None;
+        }
+        self.direct
+            .get(&p.whole())
+            .filter(|m| m.points.len() == 1 && m.points[0].part.is_empty())
+    }
+
     fn translate(&self, points: Vec<Point>, effects: &mut Effects) -> Vec<Point> {
         let mut next = Vec::new();
         for p in points {
             if let Some(m) = self.direct.get(&p) {
                 effects.observe(m);
                 next.extend_from_slice(&m.points);
+            } else if let Some(m) = self.carry_part(&p) {
+                // Move a labeled part through a one-to-one whole-verse rule, keeping its label.
+                effects.observe(m);
+                next.push(Point {
+                    part: p.part.clone(),
+                    ..m.points[0].clone()
+                });
             } else if let Some(parts) = self.parts.get(&p) {
                 for m in parts {
                     effects.observe(m);
