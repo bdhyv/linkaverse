@@ -50,8 +50,7 @@
       "19": 41
     },
     "GEN": {
-      "35": 28,
-      "36": 40
+      "35": 28
     },
     "MRK": {
       "9": 49
@@ -62,11 +61,13 @@
   },
   "omissions": [],
   "bridges": [
+    "GEN 36:20-21",
+    "GEN 36:40-43",
     "LUK 23:50-51",
     "MRK 7:11-12",
     "MRK 7:25-26",
     "MRK 9:49-50"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:5f43ecb7a419122d795caae1a7bd1e596505cefdac950d3228c621aa14d1427f"
+  "fingerprint": "sha256:abd2bc80ea46da954d076773a3310320535620ac3029e99494a13dc479d36317"
 }

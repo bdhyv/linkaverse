@@ -56,7 +56,7 @@ Generated on 2026-12-01 by `tools/yvp/cluster_fingerprints.py` across **1475** e
 | `cluster-039` | 3 | `eng` | `nt_only` | 1 | `asgNT` (1293, asg), `fmu` (3169, fmu), `tswNT` (429, tsw) | `HEB 6=19` |
 | `cluster-040` | 3 | `eng` | `nt_only` | 2 | `Kir-NT` (1371, geb), `kkj` (1768, kkj), `BDZU` (3902, dnn) | `2CO 13=13`, `ROM 8=38` |
 | `cluster-041` | 3 | `eng` | `custom` | 1 | `tke` (1426, tke), `Kizalamo` (2373, zaj), `bch` (960, bch) | `2CO 13=13` |
-| `cluster-042` | 3 | `eng` | `protestant_66` | 15 | `urdgvu` (187, ur), `urdgvr` (1887, ur-Latn), `urdgvh` (3327, ur-Deva) | `1SA 4=21`, `1SA 30=29`, `2CH 35=26`, `2CO 13=13` |
+| `cluster-042` | 3 | `eng` | `protestant_66` | 14 | `urdgvu` (187, ur), `urdgvr` (1887, ur-Latn), `urdgvh` (3327, ur-Deva) | `1SA 4=21`, `1SA 30=29`, `2CH 35=26`, `2CO 13=13` |
 | `cluster-043` | 3 | `eng` | `custom` | 0 | `SobP15` (1925, urw), `fag` (4006, fag), `TBDM` (4453, duq) | (exact scheme match) |
 | `cluster-044` | 3 | `eng` | `custom` | 0 | `BPL25` (2777, bdv), `NTJaa20` (2783, juy), `Kaa25` (2785, kff) | (exact scheme match) |
 | `cluster-045` | 3 | `eng` | `custom` | 1 | `Saa25` (2780, dso), `Koo25` (2784, kfc), `Noo25` (2791, peg) | `2CO 13=13` |

@@ -66,8 +66,7 @@
     "GEN": {
       "15": 19,
       "17": 26,
-      "20": 17,
-      "36": 40
+      "20": 17
     },
     "JAS": {
       "5": 19
@@ -124,6 +123,12 @@
   ],
   "bridges": [
     "1CO 5:12-13",
+    "GEN 36:10-13",
+    "GEN 36:15-16",
+    "GEN 36:20-21",
+    "GEN 36:25-26",
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "JHN 5:12-13",
     "JHN 5:32-33",
     "LUK 17:1-2",
@@ -198,5 +203,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:fdb67c7b99fcf0a6eb756a8090c0ac8104eee2982a2f12794949b4004f8e9883"
+  "fingerprint": "sha256:51dc67a2247b957e6a9edd35147f723850db5569eedb18bf186d67cf254dafdb"
 }

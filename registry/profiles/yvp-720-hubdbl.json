@@ -192,7 +192,6 @@
       "15": 18,
       "17": 23,
       "20": 17,
-      "36": 9,
       "46": 33
     },
     "HEB": {
@@ -431,6 +430,9 @@
     "ACT 15:2-3",
     "ACT 8:15-16",
     "ACT 8:27-28",
+    "GEN 36:1-4",
+    "GEN 36:6-8",
+    "GEN 36:9-43",
     "LUK 17:15-16",
     "LUK 23:14-15",
     "LUK 23:23-24",
@@ -447,5 +449,5 @@
     "ROM 16:6-7"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:a170a845a0cff97aec4f35b78bded8d8cf8e5f1cbaeab0a2258f349a6aba670d"
+  "fingerprint": "sha256:1e644eb37a2a3efb36d13c3fe0514d1bd643c69805647828b60a1be3a3d96c07"
 }

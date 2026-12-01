@@ -36,9 +36,6 @@
     "EZK": {
       "1": 27
     },
-    "GEN": {
-      "36": 40
-    },
     "JHN": {
       "7": 52
     },
@@ -65,8 +62,14 @@
   "omissions": [],
   "bridges": [
     "2CO 13:13-14",
+    "GEN 36:10-13",
+    "GEN 36:20-21",
+    "GEN 36:25-26",
+    "GEN 36:29-30",
+    "GEN 36:31-39",
+    "GEN 36:40-43",
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:1e0125bde542a185ea57becabc9dbd390dd075ae54ec8560e4d2a65c4e420834"
+  "fingerprint": "sha256:bc7bf45ef341531ecefff9bce04d9238db8409bd2ccfcc7ca24784edfb4a1634"
 }

@@ -34,8 +34,7 @@
       "15": 19,
       "31": 55,
       "32": 32,
-      "35": 28,
-      "36": 40
+      "35": 28
     },
     "JON": {
       "1": 17,
@@ -43,7 +42,11 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "GEN 36:29-30",
+    "GEN 36:31-39",
+    "GEN 36:40-43"
+  ],
   "mappingOverrides": [
     {
       "source": "EXO 8:1-4",
@@ -82,5 +85,5 @@
       "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:0a58adfa4e8b66f27dc4c6b00c7fbe7561bbcb87e82d1899e324a88a9633b2ae"
+  "fingerprint": "sha256:4cb80a652cc58c6da2cdef14b780812443b868bcc04aca69b633391cb3b8ba14"
 }

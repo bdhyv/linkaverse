@@ -1,0 +1,39 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-ot-terminal-bridges",
+  "description": "Live HTML-marker verified OT terminal verse bridges from tools/yvp/probe_terminal_bridges.py (GEN 36 across 58 profiles plus full HTB/JCB bridge sweep).",
+  "cases": [
+    {
+      "id": "ot-bridge.apd.gen36.v43",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "GEN 36:43",
+      "target": "yvp-10-apd",
+      "expected": { "status": "merged", "targets": ["GEN 36:40-43"] }
+    },
+    {
+      "id": "ot-bridge.apd.gen36.range",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "GEN 36:39-43",
+      "target": "yvp-10-apd",
+      "expected": { "status": "merged", "targets": ["GEN 36:39", "GEN 36:40-43"] }
+    },
+    {
+      "id": "ot-bridge.htb.gen36.v43",
+      "category": "verse_bridge",
+      "source": "yvp-111-niv11",
+      "sourceRef": "GEN 36:43",
+      "target": "yvp-75-htb",
+      "expected": { "status": "merged", "targets": ["GEN 36:40-43"] }
+    },
+    {
+      "id": "ot-bridge.jcb.gen36.v43",
+      "category": "verse_bridge",
+      "source": "yvp-111-niv11",
+      "sourceRef": "GEN 36:43",
+      "target": "yvp-83-jcb",
+      "expected": { "status": "merged", "targets": ["GEN 36:40-43"] }
+    }
+  ]
+}

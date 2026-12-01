@@ -33,8 +33,7 @@
     },
     "GEN": {
       "20": 17,
-      "35": 28,
-      "36": 40
+      "35": 28
     },
     "HAG": {
       "1": 14
@@ -52,6 +51,8 @@
   },
   "omissions": [],
   "bridges": [
+    "GEN 36:29-30",
+    "GEN 36:40-43",
     "MRK 9:43-44",
     "MRK 9:45-46",
     "MRK 9:47-48"
@@ -70,5 +71,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:329423f29f4c93c0d82fcc48ced627cb0acb7d5a7fa4a70d3bb846cdecf0a15a"
+  "fingerprint": "sha256:7c15c448e1cb07c398dd027504440669fd1e49d1ba5bdf5b46628ff972a185b6"
 }

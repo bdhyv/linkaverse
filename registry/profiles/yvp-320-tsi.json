@@ -119,7 +119,6 @@
       "17": 26,
       "20": 17,
       "35": 28,
-      "36": 40,
       "41": 56
     },
     "HEB": {
@@ -180,6 +179,14 @@
     "ACT 28:25-29",
     "ACT 8:1-3",
     "ACT 8:36-37",
+    "GEN 36:15-16",
+    "GEN 36:2-3",
+    "GEN 36:20-21",
+    "GEN 36:29-30",
+    "GEN 36:31-39",
+    "GEN 36:4-5",
+    "GEN 36:40-43",
+    "GEN 36:6-8",
     "JHN 5:20-21",
     "JHN 5:5-6",
     "LUK 17:1-2",
@@ -204,5 +211,5 @@
       "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
     }
   ],
-  "fingerprint": "sha256:1817f4ab46ed4d416ca997f4ed897564d13dab99dfac6111e327c7db011d0c33"
+  "fingerprint": "sha256:a268abd1847db0828857267b019303228010adfb818fe3499f5c65138d21c028"
 }

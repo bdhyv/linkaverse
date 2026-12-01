@@ -57,8 +57,7 @@
     "GEN": {
       "15": 19,
       "23": 19,
-      "35": 28,
-      "36": 40
+      "35": 28
     },
     "HEB": {
       "6": 19
@@ -105,6 +104,11 @@
   },
   "omissions": [],
   "bridges": [
+    "GEN 36:10-12",
+    "GEN 36:15-16",
+    "GEN 36:2-3",
+    "GEN 36:20-21",
+    "GEN 36:40-43",
     "MAT 23:35-36",
     "MRK 7:15-16"
   ],
@@ -128,5 +132,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:52b36ff15fe927dfc8bf2d0d9bca7799d858ee9bfeacbdd5f26b6e27a1239f5c"
+  "fingerprint": "sha256:011781458f22287accf91a5b18ee8706caf803d8ca7fea4d2230b2ecf6ae9026"
 }

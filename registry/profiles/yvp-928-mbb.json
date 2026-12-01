@@ -73,8 +73,7 @@
       "36": 37
     },
     "GEN": {
-      "20": 17,
-      "36": 40
+      "20": 17
     },
     "JER": {
       "27": 21
@@ -99,7 +98,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "GEN 36:29-30",
+    "GEN 36:40-43"
+  ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:7ea1c93bee2bc42ba49b35b2dc6dbeaeaa3f2f05683e3baeb4702ade8e6d2698"
+  "fingerprint": "sha256:94828819d06774a7722c7a985187975af22de65a96924306e1e99656f163febe"
 }
