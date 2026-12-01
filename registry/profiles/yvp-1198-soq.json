@@ -48,7 +48,23 @@
     }
   },
   "omissions": [],
-  "bridges": [],
-  "mappingOverrides": [],
+  "bridges": [
+    "1CO 5:12-13",
+    "2CO 13:13-14"
+  ],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14",
+      "target": "3JN 1:14-15",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
+    },
+    {
+      "source": "REV 13:1",
+      "target": "REV 12:18-13:1",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    }
+  ],
   "fingerprint": "sha256:9a7f9ab78aa7c93baddf02d8653a3be4225d8b8b04b72ad74a4530fe8602170d"
 }

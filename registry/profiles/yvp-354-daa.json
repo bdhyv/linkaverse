@@ -26,7 +26,22 @@
     }
   },
   "omissions": [],
-  "bridges": [],
-  "mappingOverrides": [],
+  "bridges": [
+    "1CO 5:12-13"
+  ],
+  "mappingOverrides": [
+    {
+      "source": "2CO 13:12",
+      "target": "2CO 13:12-13",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:12 combines eng 13:12-13."
+    },
+    {
+      "source": "2CO 13:13",
+      "target": "2CO 13:14",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
+    }
+  ],
   "fingerprint": "sha256:4b96f806dcaac97a584fcff3f301f1fdca59c6b2edcb9a12ed5396cc606815d5"
 }

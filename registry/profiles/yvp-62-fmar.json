@@ -61,6 +61,31 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "2CO 13:12",
+      "target": "2CO 13:12-13",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:12 combines eng 13:12-13."
+    },
+    {
+      "source": "2CO 13:13",
+      "target": "2CO 13:14",
+      "kind": "renumber",
+      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
+    },
+    {
+      "source": "3JN 1:14",
+      "target": "3JN 1:14-15",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
+    },
+    {
+      "source": "REV 13:1",
+      "target": "REV 12:18-13:1",
+      "kind": "merge",
+      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    }
+  ],
   "fingerprint": "sha256:462e257b337702d4835ce60ac5ad4cdd0269b5e9a162c8efc201cfbb63cfc588"
 }

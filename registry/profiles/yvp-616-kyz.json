@@ -57,7 +57,12 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "1CO 5:12-13",
+    "2CO 13:13-14",
+    "3JN 1:14-15",
+    "REV 12:17-18"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:61e5cc0286a0ab9e238c0941e2f80dcf453f7b814f14d21e7591f7870a493347"
 }

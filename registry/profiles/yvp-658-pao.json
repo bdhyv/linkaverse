@@ -77,7 +77,10 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "3JN 1:14-15",
+    "REV 12:17-18"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:9961e0cbd4a0e883737ea61f4be69f180b46d3081657cc00edd1ea98b5d9111b"
 }

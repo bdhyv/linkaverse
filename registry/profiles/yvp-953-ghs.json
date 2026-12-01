@@ -84,7 +84,9 @@
     }
   },
   "omissions": [],
-  "bridges": [],
+  "bridges": [
+    "3JN 1:14-15"
+  ],
   "mappingOverrides": [],
   "fingerprint": "sha256:a2981161929050d5da0eb4a0e0618904934211c27cceb4ff8847e12955ca2a3e"
 }
