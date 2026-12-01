@@ -31921,12 +31921,12 @@
     },
     {
       "clusterId": "cluster-767",
-      "fingerprint": "sha256:79bb18500af25a3d82c97886fb9335d0ee8fe8f5cf8612f7e7c5121de36037b5",
+      "fingerprint": "sha256:c019029546953510edc9a30d978968e4129027aa9b3827efca98bfd44063f1cd",
       "representative": "yvp-83-jcb",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "protestant_66",
-      "overrideCount": 99,
+      "overrideCount": 97,
       "sampleOverrides": [
         "1CH 1=51",
         "1CH 6=80",
@@ -31945,7 +31945,7 @@
           "language": "ja",
           "baseScheme": "eng",
           "canonType": "protestant_66",
-          "overrideCount": 99,
+          "overrideCount": 97,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=51",
@@ -36171,12 +36171,12 @@
     },
     {
       "clusterId": "cluster-895",
-      "fingerprint": "sha256:cc7513a6f64ac5100b2216e0e7a99f6342679e41c8c0cdf3dca57c0c2eeaf51f",
+      "fingerprint": "sha256:34b0c5709323b0b63d6c04606e1d461ef5d3ab6db0da72a3f368e7061098ab8a",
       "representative": "yvp-75-htb",
       "memberCount": 1,
       "baseScheme": "org",
       "canonType": "protestant_66",
-      "overrideCount": 123,
+      "overrideCount": 122,
       "sampleOverrides": [
         "1CH 1=51",
         "1CH 4=42",
@@ -36195,7 +36195,7 @@
           "language": "nl",
           "baseScheme": "org",
           "canonType": "protestant_66",
-          "overrideCount": 123,
+          "overrideCount": 122,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=51",
