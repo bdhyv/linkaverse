@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-819-hhbd",
+  "abbreviation": "HHBD",
+  "name": "Hindi Holy Bible",
+  "language": "hi",
+  "externalIds": {
+    "youversion": 819
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "JDG": {
+      "10": 36
+    },
+    "JER": {
+      "29": 33
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [],
+  "fingerprint": "sha256:61d02415031189e12972bc08e8b4ad7e3c7f072536b599d50b210cc440bd6bd5"
+}
