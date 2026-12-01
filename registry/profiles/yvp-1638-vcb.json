@@ -12,7 +12,64 @@
     "type": "protestant_66"
   },
   "maxVerseOverrides": {},
-  "omissions": [],
+  "omissions": [
+    {
+      "ref": "ACT 28:29",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 28:28-30",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "ACT 8:37",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "ACT 8:36-38",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "JHN 5:4",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "JHN 5:3-5",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "LUK 23:17",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "LUK 23:16-18",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 11:26",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 11:25-27",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 7:16",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 7:15-17",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:44",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:43-45",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    },
+    {
+      "ref": "MRK 9:46",
+      "reason": "textual_variant",
+      "inFootnote": false,
+      "fallbackAnchor": "MRK 9:45-47",
+      "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
+    }
+  ],
   "bridges": [],
   "mappingOverrides": [],
   "fingerprint": "sha256:9163486d3a6aa558ce69d07e5b389df7360cb7d7cdcd818924bf0a4bbb538e4c"

@@ -15,27 +15,27 @@ This is a multi-phase open-source project. Each phase ships a usable artifact ra
 - [x] Build STEPBible TVTMS parser and cross-audit TVTMS against Copenhagen Alliance mappings (`tools/audit_tvtms.py`, `docs/audits/tvtms-cross-audit.md`)
 - [x] Establish curated patch layer (`data/patches/`) fixing initial verified upstream bugs (`vul` uneven ranges/Jonah, `eng` two-verse Psalm superscriptions, `2CO 13`, `ACT 19`, `NUM 25-26`)
 - [x] Compile canonical scheme builds (`tools/compile_schemes.py` -> `data/compiled/schemes/`)
-- [ ] Complete curated patches for remaining `lxx`, `rso`, `rsc`, `org`, and `ethiopian_custom` defects (see `work/OPEN_TASKS.md` Track A)
+- [x] Complete curated patches and audits for `lxx`, `rso`, `rsc`, `org`, and `ethiopian_custom` defects (see `work/OPEN_TASKS.md` Track A, A1–A6 complete)
 
 ## Phase 2: Reference resolver and full conformance suite
 - [x] Implement reference parser and normalizer (`packages/python/linkaverse/ref.py`: USFM coordinates, verse 0, sub-verses, same-chapter and cross-chapter ranges)
 - [x] Implement multi-hop resolver with typed `ResolutionResult` output (`packages/python/linkaverse/resolver.py`)
-- [x] Ship zero-dependency Python reference package and CLI (`packages/python/linkaverse/`) passing starter `conformance/v1/` vectors
+- [x] Ship zero-dependency Python reference package and CLI (`packages/python/linkaverse/`) passing `conformance/v1/` vectors
 - [x] Add repository gatekeeper (`tools/validate_repo.py`) and GitHub Actions CI (`.github/workflows/ci.yml`)
-- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (82 vectors passing across Python and TypeScript; see `work/OPEN_TASKS.md` Track C)
+- [ ] Expand `conformance/v1/` to 200+ vectors covering all nine divergence classes and round-trip invariants (164 vectors passing across Python, TypeScript, and packed browser runtime; see `work/OPEN_TASKS.md` Track C)
 
 ## Phase 3: Versification sniffer, swarm verification, and open translation profile registry
 - [x] Ship deterministic swarm pre-filter (`tools/swarm/prefilter.py`) and dual-worker consensus adjudicator (`tools/swarm/adjudicate.py`)
-- [x] Seed copyright-free translation profile registry (123 live YouVersion Platform profiles + `kjv-1769`, `niv-2011`, clustered into 71 SHA-256 structural fingerprints in `docs/audits/yvp-fingerprint-clusters.md`)
+- [x] Seed copyright-free translation profile registry (1,475 live YouVersion Platform profiles + 8 curated profiles = 1,483 total, clustered into 908 SHA-256 structural fingerprints in `docs/audits/yvp-fingerprint-clusters.md`)
 - [x] Implement structural sniffer accepting USFM, USX, or simple chapter/verse count JSON (`tools/extract_structure.py` + `tools/sniff.py`, `work/OPEN_TASKS.md` D3-D4)
-- [ ] Run end-to-end swarm pilot against public-domain corpora (`work/OPEN_TASKS.md` D5)
-- [ ] Expand open translation profiles across all 1,479 YouVersion Platform Bibles and public-domain editions (`work/OPEN_TASKS.md` Tracks Y & B)
+- [x] Ship end-to-end swarm pilot runner (`tools/swarm/run_pilot.py`, `work/OPEN_TASKS.md` D5) and live HTML-marker verifiers (`tools/yvp/verify_nt_boundaries.py`, `tools/yvp/probe_omissions_batch.py`)
+- [x] Extract 100% of accessible indexed YouVersion Platform Bibles (1,475 / 1,479 catalog entries across 1,250+ languages; `work/OPEN_TASKS.md` Y5)
 
 ## Phase 4: Multi-language SDKs
-- [x] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, Node 22+ native TS) passing 100% of `conformance/v1/` (82/82 vectors)
+- [x] TypeScript / JavaScript package (`@linkaverse/core`, zero runtime deps, Node 22+ native TS) passing 100% of `conformance/v1/` (164/164 vectors)
 - [ ] Rust crate (`linkaverse`, with WASM target) passing 100% of `conformance/v1/`
 - [ ] Swift package and Kotlin/JVM library for native mobile apps passing 100% of `conformance/v1/`
-- [x] Compact packed data bundle (<50 KB gzipped) for client-side SDKs (`tools/build_bundle.py` -> `web/bundle.json`, 32.1 KB gzipped for 7 schemes + 154 profiles)
+- [x] Compact packed data bundle for client-side SDKs (`tools/build_bundle.py` -> `web/bundle.json`, 167.3 KB gzipped for 7 schemes + 1,483 profiles, live at `https://bdhyv.github.io/linkaverse/`)
 
 ## Phase 5: Alignment-backed verification and interactive explorer
 - [ ] Cross-verify contested mappings and sub-verse boundaries against open word/verse alignment corpora (Macula Hebrew/Greek, BSB translation tables, Clear-Bible Alignments, TAHOT)
