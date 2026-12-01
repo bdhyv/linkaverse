@@ -1,0 +1,98 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "ruth-4-paraphrase-bridges",
+  "cases": [
+    {
+      "id": "ruth4.yvp-75-htb.last",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "RUT 4:22",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "RUT 4:18-22"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.yvp-75-htb.back",
+      "category": "verse_bridge",
+      "source": "yvp-75-htb",
+      "sourceRef": "RUT 4:18-22",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "RUT 4:18-22"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.yvp-83-jcb.last",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "RUT 4:22",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "RUT 4:18-22"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.yvp-83-jcb.back",
+      "category": "verse_bridge",
+      "source": "yvp-83-jcb",
+      "sourceRef": "RUT 4:18-22",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "RUT 4:18-22"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.jcb.v16",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "RUT 4:16",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "RUT 4:16-17"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.htb.v16",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "RUT 4:16",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "RUT 4:16"
+        ]
+      }
+    },
+    {
+      "id": "ruth4.jcb.two-bridges",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "RUT 4:17-18",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "RUT 4:16-17",
+          "RUT 4:18-22"
+        ]
+      }
+    }
+  ]
+}
