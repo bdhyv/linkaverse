@@ -1,0 +1,85 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "cpdv-psalm-125",
+  "cases": [
+    {
+      "id": "cpdv.ps125.a.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 125:6",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:6a"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps125.a.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 125:6a",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:6"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps125.b.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 125:7",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:6b"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps125.b.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 125:6b",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:7"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps125.whole",
+      "category": "split_merge",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 125:6",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:6-7"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps125.range",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 125:6-7",
+      "target": "vul",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 125:6a",
+          "PSA 125:6b"
+        ]
+      }
+    }
+  ]
+}

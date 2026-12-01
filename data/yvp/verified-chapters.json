@@ -8,10 +8,24 @@
   },
   {
     "profile": "yvp-42-cpdv",
+    "book": "PSA",
+    "chapter": 125,
+    "chapterSignature": "75969ecf32da08b86ea521e7b49db2cfa25c3d13a02ffeeb2179909bc2798c1f",
+    "evidence": "docs/audits/yvp-ezekiel-isaiah-psalm125.md"
+  },
+  {
+    "profile": "yvp-42-cpdv",
     "book": "SIR",
     "chapter": 29,
     "chapterSignature": "d77a792e84dcb4a4bfc2a4f165b70a2ee4312212543c9054018480274d38cec7",
     "evidence": "docs/audits/yvp-42-sirach-29.md"
+  },
+  {
+    "profile": "yvp-75-htb",
+    "book": "EZK",
+    "chapter": 2,
+    "chapterSignature": "c5d9e100b0cc45fc676059fc6b358c97e295d753f56635e0f417b8c8921cec7b",
+    "evidence": "docs/audits/yvp-ezekiel-isaiah-psalm125.md"
   },
   {
     "profile": "yvp-75-htb",
@@ -33,6 +47,20 @@
     "chapter": 147,
     "chapterSignature": "9cca83f75af77809776ff02da10672020e7521aeb04a8bad31eccc54bb947b2f",
     "evidence": "docs/audits/yvp-823-psalm-147.md"
+  },
+  {
+    "profile": "yvp-83-jcb",
+    "book": "EZK",
+    "chapter": 2,
+    "chapterSignature": "b3fda480756efb8961013f272122e182857881aaf611768009c5fac1922c2abe",
+    "evidence": "docs/audits/yvp-ezekiel-isaiah-psalm125.md"
+  },
+  {
+    "profile": "yvp-83-jcb",
+    "book": "ISA",
+    "chapter": 20,
+    "chapterSignature": "f568a4c3385c680e1bd3933501ecfe461a3696a6238a773cca5d040113dbf3f0",
+    "evidence": "docs/audits/yvp-ezekiel-isaiah-psalm125.md"
   },
   {
     "profile": "yvp-83-jcb",

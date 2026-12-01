@@ -1,0 +1,113 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-83-jcb-printed-ot-bridges",
+  "description": "Dual-worker full chapter check against Platform ASV. See docs/audits/yvp-ezekiel-isaiah-psalm125.md.",
+  "cases": [
+    {
+      "id": "yvp-83-jcb.ezk-2.v9",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:9",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.ezk-2.v10",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:10",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.ezk-2.boundary",
+      "category": "range_mapping",
+      "source": "yvp-12-asv",
+      "sourceRef": "EZK 2:8-9",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 2:8",
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.ezk-2.return",
+      "category": "range_mapping",
+      "source": "yvp-83-jcb",
+      "sourceRef": "EZK 2:9-10",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "EZK 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.isa-20.v5",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "ISA 20:5",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ISA 20:5-6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.isa-20.v6",
+      "category": "verse_bridge",
+      "source": "yvp-12-asv",
+      "sourceRef": "ISA 20:6",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ISA 20:5-6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.isa-20.boundary",
+      "category": "range_mapping",
+      "source": "yvp-12-asv",
+      "sourceRef": "ISA 20:4-5",
+      "target": "yvp-83-jcb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ISA 20:4",
+          "ISA 20:5-6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-83-jcb.isa-20.return",
+      "category": "range_mapping",
+      "source": "yvp-83-jcb",
+      "sourceRef": "ISA 20:5-6",
+      "target": "yvp-12-asv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ISA 20:5-6"
+        ]
+      }
+    }
+  ]
+}

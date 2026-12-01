@@ -87,7 +87,6 @@
     },
     "EZK": {
       "1": 27,
-      "2": 9,
       "7": 26,
       "20": 49,
       "21": 32,
@@ -194,6 +193,7 @@
   },
   "omissions": [],
   "bridges": [
+    "EZK 2:9-10",
     "RUT 4:18-22"
   ],
   "mappingOverrides": [
@@ -282,5 +282,5 @@
       "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:cc7513a6f64ac5100b2216e0e7a99f6342679e41c8c0cdf3dca57c0c2eeaf51f"
+  "fingerprint": "sha256:34b0c5709323b0b63d6c04606e1d461ef5d3ab6db0da72a3f368e7061098ab8a"
 }
