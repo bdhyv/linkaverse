@@ -1,0 +1,189 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "cpdv-psalms-15-92",
+  "description": "Chapter verification evidence: docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md.",
+  "cases": [
+    {
+      "id": "cpdv.psa15.a.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 15:10",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:10a"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa15.a.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 15:10a",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:10"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa15.b.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 15:11",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:10b"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa15.b.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 15:10b",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:11"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa15.whole",
+      "category": "split_merge",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 15:10",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:10-11"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.a.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 92:1",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1a"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.a.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 92:1a",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.b.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 92:2",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1b"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.b.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 92:1b",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:2"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.c.out",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 92:3",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1c"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.c.back",
+      "category": "subverse",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 92:1c",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:3"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.whole",
+      "category": "split_merge",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 92:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1-3"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.remaining",
+      "category": "range_mapping",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 92:4-7",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 92:2-5"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.psa92.remaining.back",
+      "category": "range_mapping",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 92:2-5",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 92:4-7"
+        ]
+      }
+    }
+  ]
+}

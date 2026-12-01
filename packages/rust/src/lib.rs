@@ -99,32 +99,46 @@ impl Effects {
 }
 
 impl Direction {
-    fn carry_part(&self, p: &Point) -> Option<&Mapping> {
-        if p.part.is_empty() {
+    fn whole_renumber(&self, point: &Point, reverse: &Direction) -> Option<&Mapping> {
+        let entry = self.direct.get(point)?;
+        let [target] = entry.points.as_slice() else {
+            return None;
+        };
+        if !matches!(entry.kind.as_str(), "renumber" | "renumbered") || !target.part.is_empty() {
             return None;
         }
-        self.direct
-            .get(&p.whole())
-            .filter(|m| m.points.len() == 1 && m.points[0].part.is_empty())
+        let back = reverse.direct.get(target)?;
+        (matches!(back.kind.as_str(), "renumber" | "renumbered")
+            && back.points.as_slice() == std::slice::from_ref(point))
+        .then_some(entry)
     }
 
-    fn translate(&self, points: Vec<Point>, effects: &mut Effects) -> Vec<Point> {
+    fn translate(
+        &self,
+        reverse: &Direction,
+        points: Vec<Point>,
+        effects: &mut Effects,
+    ) -> Vec<Point> {
         let mut next = Vec::new();
         for p in points {
             if let Some(m) = self.direct.get(&p) {
                 effects.observe(m);
                 next.extend_from_slice(&m.points);
-            } else if let Some(m) = self.carry_part(&p) {
-                // Move a labeled part through a one-to-one whole-verse rule, keeping its label.
-                effects.observe(m);
-                next.push(Point {
-                    part: p.part.clone(),
-                    ..m.points[0].clone()
-                });
             } else if let Some(parts) = self.parts.get(&p) {
                 for m in parts {
                     effects.observe(m);
                     next.extend_from_slice(&m.points);
+                }
+            } else if !p.part.is_empty() {
+                if let Some(m) = self.whole_renumber(&p.whole(), reverse) {
+                    effects.observe(m);
+                    effects.partial = true;
+                    next.push(Point {
+                        part: p.part,
+                        ..m.points[0].clone()
+                    });
+                } else {
+                    next.push(p);
                 }
             } else {
                 next.push(p);
@@ -138,6 +152,7 @@ struct Step<'a> {
     from: &'a str,
     to: &'a str,
     index: &'a Direction,
+    reverse: &'a Direction,
 }
 
 /// In-memory, immutable resolver, shared by all lookups on this catalog.
@@ -183,6 +198,7 @@ impl Engine {
                 from: pair[0],
                 to: pair[1],
                 index: &self.nodes[pair[0]].forward,
+                reverse: &self.nodes[pair[0]].inverse,
             });
         }
         let below = down.iter().position(|&id| id == common).unwrap();
@@ -191,6 +207,7 @@ impl Engine {
                 from: pair[1],
                 to: pair[0],
                 index: &self.nodes[pair[0]].inverse,
+                reverse: &self.nodes[pair[0]].forward,
             });
         }
         Ok(steps)
@@ -224,15 +241,16 @@ impl Engine {
             && span.start != span.end
         {
             points.clear();
+            let mut whole = span.start.whole();
             for step in &steps {
                 let labels: Vec<_> = step
                     .index
                     .direct
                     .keys()
                     .filter(|p| {
-                        p.book == span.start.book
-                            && p.chapter == span.start.chapter
-                            && p.verse == span.start.verse
+                        p.book == whole.book
+                            && p.chapter == whole.chapter
+                            && p.verse == whole.verse
                             && !p.part.is_empty()
                     })
                     .collect();
@@ -241,10 +259,19 @@ impl Engine {
                         labels
                             .into_iter()
                             .filter(|p| span.start.part <= p.part && p.part <= span.end.part)
-                            .cloned(),
+                            .map(|p| Point {
+                                part: p.part.clone(),
+                                ..span.start.clone()
+                            }),
                     );
                     points.sort_unstable();
                     break;
+                }
+                if step.index.direct.contains_key(&whole) {
+                    let Some(mapping) = step.index.whole_renumber(&whole, step.reverse) else {
+                        break;
+                    };
+                    whole = mapping.points[0].clone();
                 }
             }
             if points.first() != Some(&span.start) || points.last() != Some(&span.end) {
@@ -254,7 +281,7 @@ impl Engine {
         let source_count = points.len();
         let mut effects = Effects::default();
         for step in steps {
-            points = step.index.translate(points, &mut effects);
+            points = step.index.translate(step.reverse, points, &mut effects);
             result.hops.push(Hop {
                 from: step.from.into(),
                 to: step.to.into(),

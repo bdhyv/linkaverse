@@ -52,14 +52,6 @@ function basePointKey(pt) {
   return `${pt.book} ${pt.chapter}:${pt.verse}`;
 }
 
-// Move a labeled part through a one-to-one whole-verse rule, keeping its label.
-function carryPart(index, pt) {
-  if (!pt.part) return undefined;
-  const entry = index.get(basePointKey(pt));
-  if (!entry || entry.points.length !== 1 || entry.points[0].part) return undefined;
-  return { ...entry, points: [{ ...entry.points[0], part: pt.part }] };
-}
-
 export function formatSpan(s) {
   const start = `${s.book} ${s.startChapter}:${s.startVerse}${s.startPart ?? ""}`;
   if (isSingleVerse(s)) return start;
@@ -169,6 +161,22 @@ export function parseLinkUri(uri) {
     if (!ID_RE.test(target)) throw new Error(`Invalid target ID: ${target}`);
   }
   return target ? { version: 1, source, sourceRef, target } : { version: 1, source, sourceRef };
+}
+
+// Transport a part label only along a reciprocal whole-verse renumbering.
+function wholeRenumber(wholeKey, direct, reverse) {
+  const m = direct.get(wholeKey);
+  if (!m || !["renumber", "renumbered"].includes(m.kind) || m.points.length !== 1 || m.points[0].part) return;
+  const back = reverse.get(formatPoint(m.points[0]));
+  if (back && ["renumber", "renumbered"].includes(back.kind) &&
+      back.points.length === 1 && formatPoint(back.points[0]) === wholeKey) return m;
+}
+
+function pointEntry(pt, direct, reverse) {
+  const explicit = direct.get(formatPoint(pt));
+  if (explicit || !pt.part) return explicit;
+  const whole = wholeRenumber(basePointKey(pt), direct, reverse);
+  if (whole) return { points: [{ ...whole.points[0], part: pt.part }], kind: "partial", note: whole.note };
 }
 
 class NodeIndex {
@@ -319,16 +327,24 @@ export class LinkaverseBundleEngine {
     const { startPart, endPart } = srcSpan;
     if (srcSpan.startChapter === srcSpan.endChapter && srcSpan.startVerse === srcSpan.endVerse &&
         startPart && endPart && startPart !== endPart) {
-      const prefix = `${srcSpan.book} ${srcSpan.startChapter}:${srcSpan.startVerse}`;
-      const indices = [...up.map(id => this.nodes.get(id).forward), ...down.map(id => this.nodes.get(id).inverse)];
+      let prefix = `${srcSpan.book} ${srcSpan.startChapter}:${srcSpan.startVerse}`;
+      const edges = [
+        ...up.map(id => [this.nodes.get(id).forward, this.nodes.get(id).inverse]),
+        ...down.map(id => [this.nodes.get(id).inverse, this.nodes.get(id).forward]),
+      ];
       points = [];
-      for (const index of indices) {
-        const labels = [...index.keys()].filter(ref => ref.startsWith(prefix))
+      for (const [direct, reverse] of edges) {
+        const labels = [...direct.keys()].filter(ref => ref.startsWith(prefix))
           .map(ref => ref.slice(prefix.length)).filter(label => /^[a-z]+$/.test(label)).sort();
         if (labels.length) {
           points = labels.filter(label => startPart <= label && label <= endPart)
             .map(part => ({ book: srcSpan.book, chapter: srcSpan.startChapter, verse: srcSpan.startVerse, part }));
           break;
+        }
+        if (direct.has(prefix)) {
+          const mapping = wholeRenumber(prefix, direct, reverse);
+          if (!mapping) break;
+          prefix = basePointKey(mapping.points[0]);
         }
       }
       if (!points.length || points[0].part !== startPart || points[points.length - 1].part !== endPart) {
@@ -344,16 +360,11 @@ export class LinkaverseBundleEngine {
       const node = this.nodes.get(nid);
       const next = [];
       for (const pt of currentPoints) {
-        const entry = node.forward.get(formatPoint(pt));
-        let carried;
+        const entry = pointEntry(pt, node.forward, node.inverse);
         if (entry) {
           next.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
-        } else if ((carried = carryPart(node.forward, pt))) {
-          next.push(...carried.points);
-          observedKinds.add(carried.kind);
-          if (carried.note) notes.push(carried.note);
         } else if (!pt.part && node.forwardParts.has(basePointKey(pt))) {
           for (const pe of node.forwardParts.get(basePointKey(pt))) {
             next.push(...pe.points);
@@ -374,16 +385,11 @@ export class LinkaverseBundleEngine {
       const node = this.nodes.get(nid);
       const next = [];
       for (const pt of currentPoints) {
-        const entry = node.inverse.get(formatPoint(pt));
-        let carried;
+        const entry = pointEntry(pt, node.inverse, node.forward);
         if (entry) {
           next.push(...entry.points);
           observedKinds.add(entry.kind);
           if (entry.note) notes.push(entry.note);
-        } else if ((carried = carryPart(node.inverse, pt))) {
-          next.push(...carried.points);
-          observedKinds.add(carried.kind);
-          if (carried.note) notes.push(carried.note);
         } else if (!pt.part && node.inverseParts.has(basePointKey(pt))) {
           for (const pe of node.inverseParts.get(basePointKey(pt))) {
             next.push(...pe.points);

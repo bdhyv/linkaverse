@@ -168,6 +168,42 @@
       "target": "PSA 125:6b",
       "kind": "partial",
       "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-ezekiel-isaiah-psalm125.md."
+    },
+    {
+      "source": "PSA 15:10",
+      "target": "PSA 15:10a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 15:11",
+      "target": "PSA 15:10b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 92:1",
+      "target": "PSA 92:1a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 92:2",
+      "target": "PSA 92:1b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 92:3",
+      "target": "PSA 92:1c",
+      "kind": "partial",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 92:4-7",
+      "target": "PSA 92:2-5",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
     }
   ],
   "fingerprint": "sha256:76be3292651d69c5ed263e80fb9e8d3c66a2a159a78e4fceb31e0ac332f24183"

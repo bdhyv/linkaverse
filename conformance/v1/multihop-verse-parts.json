@@ -1,0 +1,96 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "multihop-verse-parts",
+  "description": "Chapter verification evidence: docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md.",
+  "cases": [
+    {
+      "id": "cpdv.ps15.renumbered-part",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 15:11",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 16:11b"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps15.renumbered-part.back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 16:11b",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 15:11"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps92.renumbered-part",
+      "category": "subverse",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 92:2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 93:1b"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps92.renumbered-part.back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 93:1b",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:2"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps92.part-window",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 93:1a-1c",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:1-3"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps92.part-window-subset",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 93:1b-1c",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "PSA 92:2-3"
+        ]
+      }
+    },
+    {
+      "id": "cpdv.ps92.part-window-unknown",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 93:1c-1d",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    }
+  ]
+}

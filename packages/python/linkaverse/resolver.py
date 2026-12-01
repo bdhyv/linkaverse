@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -25,15 +26,27 @@ from .ref import coalesce_points, expand_span_points, parse_span
 EdgeEntry = tuple[tuple[VersePoint, ...], str, str | None]
 
 
-def _carry_part(index: dict[VersePoint, EdgeEntry], pt: VersePoint) -> EdgeEntry | None:
-    """Move a labeled part through a one-to-one whole-verse rule, keeping its label."""
-    if pt.part is None:
+def _whole_renumber(point: VersePoint, direct: dict[VersePoint, EdgeEntry],
+                    reverse: dict[VersePoint, EdgeEntry]) -> EdgeEntry | None:
+    entry = direct.get(point)
+    if not entry:
         return None
-    entry = index.get(VersePoint(pt.book, pt.chapter, pt.verse))
-    if entry is None or len(entry[0]) != 1 or entry[0][0].part is not None:
+    targets, kind, _ = entry
+    if kind not in ("renumber", "renumbered") or len(targets) != 1 or targets[0].part:
         return None
-    whole = entry[0][0]
-    return (VersePoint(whole.book, whole.chapter, whole.verse, pt.part),), entry[1], entry[2]
+    back = reverse.get(targets[0])
+    return entry if back and back[0] == (point,) and back[1] in ("renumber", "renumbered") else None
+
+
+def _point_entry(point: VersePoint, direct: dict[VersePoint, EdgeEntry],
+                 reverse: dict[VersePoint, EdgeEntry]) -> EdgeEntry | None:
+    entry = direct.get(point)
+    if entry or not point.part:
+        return entry
+    whole = _whole_renumber(replace(point, part=None), direct, reverse)
+    if whole:
+        return ((replace(whole[0][0], part=point.part),), "partial", whole[2])
+    return None
 
 
 def _default_repo_root() -> Path:
@@ -309,15 +322,22 @@ class LinkaverseEngine:
         # Expand from the first applicable mapping edge rather than guessing a sequence.
         if (src_span.start_chapter == src_span.end_chapter and src_span.start_verse == src_span.end_verse
                 and src_span.start_part and src_span.end_part and src_span.start_part != src_span.end_part):
-            indices = [self._nodes[n].forward for n in up] + [self._nodes[n].inverse for n in down]
+            edges = [(self._nodes[n].forward, self._nodes[n].inverse) for n in up]
+            edges.extend((self._nodes[n].inverse, self._nodes[n].forward) for n in down)
+            whole = replace(src_span.start_point, part=None)
             points = []
-            for index in indices:
-                labeled = sorted((p for p in index if p.book == src_span.book and
-                                  p.chapter == src_span.start_chapter and p.verse == src_span.start_verse
-                                  and p.part), key=lambda p: p.part)
-                if labeled:
-                    points = [p for p in labeled if src_span.start_part <= p.part <= src_span.end_part]
+            for direct, reverse in edges:
+                labels = sorted(p.part for p in direct if p.part and p.book == whole.book
+                                and p.chapter == whole.chapter and p.verse == whole.verse)
+                if labels:
+                    points = [replace(src_span.start_point, part=label) for label in labels
+                              if src_span.start_part <= label <= src_span.end_part]
                     break
+                if whole in direct:
+                    mapping = _whole_renumber(whole, direct, reverse)
+                    if not mapping:
+                        break
+                    whole = mapping[0][0]
             if not points or points[0] != src_span.start_point or points[-1] != src_span.end_point:
                 return ResolutionResult(source=source_id, source_ref=norm_src, target=target_id,
                                         status="unmapped", targets=())
@@ -331,14 +351,9 @@ class LinkaverseEngine:
             node = self._nodes[node_id]
             next_points: list[VersePoint] = []
             for pt in current_points:
-                if pt in node.forward:
-                    mapped, kind, note = node.forward[pt]
-                    next_points.extend(mapped)
-                    observed_kinds.add(kind)
-                    if note:
-                        notes.append(note)
-                elif (carried := _carry_part(node.forward, pt)) is not None:
-                    mapped, kind, note = carried
+                entry = _point_entry(pt, node.forward, node.inverse)
+                if entry:
+                    mapped, kind, note = entry
                     next_points.extend(mapped)
                     observed_kinds.add(kind)
                     if note:
@@ -367,14 +382,9 @@ class LinkaverseEngine:
             node = self._nodes[node_id]
             next_points = []
             for pt in current_points:
-                if pt in node.inverse:
-                    mapped, kind, note = node.inverse[pt]
-                    next_points.extend(mapped)
-                    observed_kinds.add(kind)
-                    if note:
-                        notes.append(note)
-                elif (carried := _carry_part(node.inverse, pt)) is not None:
-                    mapped, kind, note = carried
+                entry = _point_entry(pt, node.inverse, node.forward)
+                if entry:
+                    mapped, kind, note = entry
                     next_points.extend(mapped)
                     observed_kinds.add(kind)
                     if note:
