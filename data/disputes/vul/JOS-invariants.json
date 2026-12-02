@@ -3,8 +3,8 @@
   "id": "vul/JOS-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'vul' book JOS, are the 4 round-trip and 1 target-order invariant findings (for example JOS 4:24) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -16,34 +16,32 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "target-order": 1
-    },
-    "totalFindings": 1,
-    "sampleRefs": [
-      "JOS 21:38-40"
-    ],
+    "checks": {},
+    "totalFindings": 0,
+    "sampleRefs": [],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
   "alternativesConsidered": [
     {
       "id": "patch_upstream_scheme",
       "label": "Patch vul JOS mappings",
-      "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in JOS, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "summary": "Typed untyped verse merges in JOS and replaced vul JOS 21:36 -> 21:37 and 21:37 -> 21:39 with split rules 21:36 -> 21:36-37 and 21:37 -> 21:38-39, verified against live yvp-823-vulg and yvp-12-asv.",
+      "outcome": "accepted",
+      "rationale": "Live yvp-823-vulg vs yvp-12-asv confirms JOS 21:36 combines org 21:36-37 and JOS 21:37 combines org 21:38-39; typing both splits clears vul/JOS invariant findings (1 -> 0)."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in vul JOS reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip",
           "target-order"
         ],
         "reason": "Pending scholarly/alignment verification of vul JOS."
-      }
+      },
+      "rationale": "Rejected: live yvp-823-vulg confirms JOS 21:36-37 combine Reuben's and Gad's four cities (org 21:36-37 and 21:38-39)."
     }
   ],
   "witnesses": [
@@ -58,6 +56,12 @@
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
       "note": "Automated invariant audit (4 round-trip and 1 target-order findings in vul JOS)."
+    },
+    {
+      "id": "yvp-823-vulg",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-823-vulg.json",
+      "note": "Live Vulgata latina witness confirming JOS 21:36 = org 21:36-37 and JOS 21:37 = org 21:38-39."
     }
   ],
   "history": [
@@ -79,6 +83,38 @@
       "evidenceTier": "deterministic_check",
       "summary": "Patched untyped verse merges in vul JOS (data/patches/vul/untyped-verse-merges-deuterocanon.json), reducing remaining findings to 1.",
       "prOrCommit": "fix/untyped-merges-batch-2-and-dispute-closures"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Typed vul JOS 21:36 -> 21:36-37 and 21:37 -> 21:38-39 as split rules after live yvp-823-vulg verification, reducing vul/JOS invariant findings to 0.",
+      "rationale": "Live yvp-823-vulg confirms JOS 21:36 = org 21:36-37 and JOS 21:37 = org 21:38-39.",
+      "prOrCommit": "fix/vul-live-verified-jon-exo-jos-mic"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Replaced vul JOS 21:36 -> 21:37 and 21:37 -> 21:39 with split rules 21:36 -> 21:36-37 and 21:37 -> 21:38-39 in data/patches/vul/live-verified-splits-and-jonah.json after live yvp-823-vulg verification, reducing vul/JOS invariant findings from 1 to 0.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "witnesses": [
+      "yvp-823-vulg",
+      "data/patches/vul/live-verified-splits-and-jonah.json"
+    ],
+    "evidence": "data/patches/vul/live-verified-splits-and-jonah.json",
+    "independentChecks": [
+      "check_invariants-vul-JOS-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "merge.vul.jos-21-36-to-org",
+      "merge.vul.jos-21-37-to-org"
+    ]
+  }
 }

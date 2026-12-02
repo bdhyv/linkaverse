@@ -102,13 +102,13 @@
     {
       "id": "cross.vul-to-org-jon-2-1",
       "category": "chapter_boundary",
-      "description": "Vulgate JON 2:1 aligns with English JON 2:1 and renumbers to org JON 2:2.",
+      "description": "Vulgate JON 2:1 matches Original JON 2:1 (English JON 1:17), verified against yvp-823-vulg and yvp-42-cpdv.",
       "source": "vul",
       "sourceRef": "JON 2:1",
       "target": "org",
       "expected": {
-        "status": "renumbered",
-        "targets": ["JON 2:2"]
+        "status": "exact",
+        "targets": ["JON 2:1"]
       }
     },
     {

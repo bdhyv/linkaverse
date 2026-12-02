@@ -326,6 +326,42 @@
       "sourceRef": "ESG 5:12",
       "target": "org",
       "expected": { "status": "merged", "targets": ["ESG 5:2"] }
+    },
+    {
+      "id": "merge.vul.exo-40-13-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Exodus 40:13 splits across Original Exodus 40:13-15.",
+      "source": "vul",
+      "sourceRef": "EXO 40:13",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["EXO 40:13-15"] }
+    },
+    {
+      "id": "merge.vul.jos-21-36-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Joshua 21:36 splits across Original Joshua 21:36-37.",
+      "source": "vul",
+      "sourceRef": "JOS 21:36",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["JOS 21:36-37"] }
+    },
+    {
+      "id": "merge.vul.jos-21-37-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Joshua 21:37 splits across Original Joshua 21:38-39.",
+      "source": "vul",
+      "sourceRef": "JOS 21:37",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["JOS 21:38-39"] }
+    },
+    {
+      "id": "merge.vul.mic-5-11-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Micah 5:11 splits across Original Micah 5:10-11.",
+      "source": "vul",
+      "sourceRef": "MIC 5:11",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["MIC 5:10-11"] }
     }
   ]
 }

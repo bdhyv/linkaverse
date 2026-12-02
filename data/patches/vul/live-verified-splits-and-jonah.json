@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "live-verified-splits-and-jonah",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Live YouVersion Platform witness verification on yvp-823-vulg (Vulgata latina) and yvp-42-cpdv (CPDV) against yvp-12-asv and yvp-130-tojb2011: JON 1-2 matches org [16, 11, 10, 11] with JON 2:1 = org 2:1; EXO 40:13 condenses org 40:13-15; JOS 21:36 covers org 21:36-37 and JOS 21:37 covers org 21:38-39; MIC 5:11 combines org 5:10-11",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "JON 2:1-10",
+    "EXO 40:13",
+    "JOS 21:36",
+    "JOS 21:37",
+    "MIC 5:11"
+  ],
+  "add": [
+    {
+      "source": "EXO 40:13",
+      "target": "EXO 40:13-15",
+      "kind": "split",
+      "note": "Vulgate Exodus 40:13 condenses Original Exodus 40:13-15 (verified against yvp-823-vulg and yvp-130-tojb2011).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    },
+    {
+      "source": "JOS 21:36",
+      "target": "JOS 21:36-37",
+      "kind": "split",
+      "note": "Vulgate Joshua 21:36 combines Original Joshua 21:36-37 (Reuben's four cities; verified against yvp-823-vulg and yvp-12-asv).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    },
+    {
+      "source": "JOS 21:37",
+      "target": "JOS 21:38-39",
+      "kind": "split",
+      "note": "Vulgate Joshua 21:37 combines Original Joshua 21:38-39 (Gad's four cities; verified against yvp-823-vulg and yvp-12-asv).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    },
+    {
+      "source": "MIC 5:11",
+      "target": "MIC 5:10-11",
+      "kind": "split",
+      "note": "Vulgate Micah 5:11 combines Original Micah 5:10-11 (verified against yvp-823-vulg and yvp-130-tojb2011).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    }
+  ]
+}
