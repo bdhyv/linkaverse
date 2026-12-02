@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "susanna-verse-64",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Mechanical verse-count parity: ethiopian_custom maxVerses[DAG][12] = 64 and org maxVerses[SUS][0] = 64; Copenhagen Alliance DAG 13:1-63 -> SUS 1:1-63 truncated verse 64",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "DAG 13:1-63"
+  ],
+  "add": [
+    {
+      "source": "DAG 13:1-64",
+      "target": "SUS 1:1-64",
+      "kind": "cross_book",
+      "note": "Extend DAG 13 -> SUS 1 cross-book rule to include verse 64 (both ethiopian_custom DAG 13 and org SUS 1 have 64 verses).",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-bounds"
+    }
+  ]
+}

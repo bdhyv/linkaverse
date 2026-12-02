@@ -12,21 +12,16 @@
     "anchor": "org",
     "book": "WIS",
     "refs": [
-      "WIS 5:23-6:1",
-      "WIS 19:20-22",
-      "WIS 19:21-22"
+      "WIS 5:23-6:1"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 1,
-      "target-order": 2
+      "round-trip": 1
     },
-    "totalFindings": 3,
+    "totalFindings": 1,
     "sampleRefs": [
-      "WIS 5:23-6:1",
-      "WIS 19:20-22",
-      "WIS 19:21-22"
+      "WIS 5:23-6:1"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -47,7 +42,7 @@
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of vul WIS."
+        "reason": "Pending scholarly/alignment verification of vul WIS 6:1 (Latin-only verse)."
       }
     }
   ],
@@ -63,6 +58,12 @@
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
       "note": "Automated invariant audit (9 round-trip and 2 target-order findings in vul WIS)."
+    },
+    {
+      "id": "yvp-823-vulg",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-823-vulg.json",
+      "note": "Live Vulgata latina witness confirming WIS 19:20 = org WIS 19:21-22 and WIS 6:1 is a Latin-only verse preceding org WIS 6:1 (= vul WIS 6:2)."
     }
   ],
   "history": [
@@ -84,6 +85,16 @@
       "evidenceTier": "deterministic_check",
       "summary": "Patched untyped verse merges in vul WIS (data/patches/vul/untyped-verse-merges-deuterocanon.json), reducing remaining findings to 3.",
       "prOrCommit": "fix/untyped-merges-batch-2-and-dispute-closures"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Typed vul WIS 19:20 -> WIS 19:21-22 as split after live verification on yvp-823-vulg, yvp-42-cpdv, and yvp-206-engwebus (data/patches/vul/wis-19-20-split.json), reducing remaining findings from 3 to 1 (Latin-only WIS 6:1).",
+      "prOrCommit": "fix/sus-dag-64-and-vul-wis-19"
     }
   ]
 }

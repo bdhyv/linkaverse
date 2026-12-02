@@ -64,6 +64,14 @@
     {
       "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-19-20-split.json): Live YouVersion Platform witness verification on yvp-823-vulg (Vulgata latina) and yvp-42-cpdv (CPDV) against yvp-206-engwebus (WEBUS): Vulgate WIS 19:20 combines Greek/org WIS 19:21-22",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-19-20-split.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -3342,12 +3350,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "WIS 19:20",
-      "target": "WIS 19:22",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "BAR 6:1-72",
       "target": "LJE 1:1-72",
       "kind": "cross_book",
@@ -4606,6 +4608,13 @@
       "kind": "partial",
       "note": "Vulgate John 6:52 corresponds to the second part of Original 6:51.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 19:20",
+      "target": "WIS 19:21-22",
+      "kind": "split",
+      "note": "Vulgate Wisdom 19:20 combines Original Wisdom 19:21-22 (verified against yvp-823-vulg, yvp-42-cpdv, and yvp-206-engwebus).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
     }
   ]
 }
