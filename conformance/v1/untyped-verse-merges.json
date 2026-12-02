@@ -218,6 +218,42 @@
       "sourceRef": "1ES 5:60",
       "target": "org",
       "expected": { "status": "partial", "targets": ["1ES 5:57c"] }
+    },
+    {
+      "id": "merge.vul.psa-2-13-to-org",
+      "category": "subverse",
+      "description": "Vulgate Psalm 2:13 maps to the second part of Original 2:12.",
+      "source": "vul",
+      "sourceRef": "PSA 2:13",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 2:12b"] }
+    },
+    {
+      "id": "merge.vul.psa-4-10-to-org",
+      "category": "subverse",
+      "description": "Vulgate Psalm 4:10 maps to the second part of Original 4:9.",
+      "source": "vul",
+      "sourceRef": "PSA 4:10",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 4:9b"] }
+    },
+    {
+      "id": "merge.vul.psa-10-2-to-org",
+      "category": "subverse",
+      "description": "Vulgate Psalm 10:2 maps to the second part of Original 11:1.",
+      "source": "vul",
+      "sourceRef": "PSA 10:2",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 11:1b"] }
+    },
+    {
+      "id": "merge.vul.psa-12-3-to-org",
+      "category": "subverse",
+      "description": "Vulgate Psalm 12:3 maps to the second part of Original 13:3.",
+      "source": "vul",
+      "sourceRef": "PSA 12:3",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["PSA 13:3b"] }
     }
   ]
 }

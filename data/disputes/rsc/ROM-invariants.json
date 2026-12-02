@@ -3,8 +3,8 @@
   "id": "rsc/ROM-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "wontfix_intentional",
+  "decision": "wontfix_intentional",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'rsc' book ROM, are the 2 target-order invariant findings (for example ROM 14:25-15:1) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -38,19 +38,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch rsc ROM mappings",
       "summary": "Add a cited patch under data/patches/rsc/ repairing colliding, out-of-bounds, or non-bijective upstream rules in ROM, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "rejected",
+      "rationale": "Reordering these rules would corrupt alignment against the actual ancient witness text."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in rsc ROM reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "invariantWaiver": {
         "checks": [
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of rsc ROM."
-      }
+        "reason": "Russian Protestant Synodal (rsc) follows the Byzantine/Majority Text in placing the Romans closing doxology at ROM 14:24-26 rather than ROM 16:25-27. The mapping is 100% bijective (0 round-trip failures); non-monotonic target order across chapter 14-16 is an intentional witness transposition."
+      },
+      "rationale": "Russian Protestant Synodal (rsc) follows the Byzantine/Majority Text in placing the Romans closing doxology at ROM 14:24-26 rather than ROM 16:25-27. The mapping is 100% bijective (0 round-trip failures); non-monotonic target order across chapter 14-16 is an intentional witness transposition."
     }
   ],
   "witnesses": [
@@ -76,6 +78,38 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 2 invariant findings (2 target-order) in rsc ROM."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "wontfix_intentional",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "scholar_reviewed",
+      "summary": "Confirmed bijective ancient-witness transposition (0 round-trip failures); closed as wontfix_intentional.",
+      "rationale": "Russian Protestant Synodal (rsc) follows the Byzantine/Majority Text in placing the Romans closing doxology at ROM 14:24-26 rather than ROM 16:25-27. The mapping is 100% bijective (0 round-trip failures); non-monotonic target order across chapter 14-16 is an intentional witness transposition.",
+      "prOrCommit": "fix/vul-psa-merges-and-intentional-transpositions"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "wontfix_intentional_witness_order",
+    "rationale": "Russian Protestant Synodal (rsc) follows the Byzantine/Majority Text in placing the Romans closing doxology at ROM 14:24-26 rather than ROM 16:25-27. The mapping is 100% bijective (0 round-trip failures); non-monotonic target order across chapter 14-16 is an intentional witness transposition.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "scholar_reviewed",
+    "witnesses": [
+      "copenhagen-alliance:rsc",
+      "stepbible:tvtms",
+      "byzantine-majority-text:ROM-14-24-26"
+    ],
+    "evidence": "docs/audits/resolver-invariants.md",
+    "independentChecks": [
+      "check_invariants-zero-round-trip-failures",
+      "bijective-transposition-confirmed"
+    ],
+    "conformanceVectorIds": [
+      "nt.rom.16.25-27.eng-to-rso"
+    ]
+  }
 }
