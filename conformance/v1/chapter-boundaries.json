@@ -229,10 +229,10 @@
       "expected": { "status": "renumbered", "targets": ["ZEC 2:1"] }
     },
     {
-      "id": "dag.14.1-42.vul-to-org",
+      "id": "dag.14.1-42.eng-to-org",
       "category": "canon_deuterocanon",
-      "description": "Greek Daniel chapter 14 maps to Bel and the Dragon chapter 1 across all 42 verses.",
-      "source": "vul",
+      "description": "English Greek Daniel chapter 14 maps to Bel and the Dragon chapter 1 across all 42 verses.",
+      "source": "eng",
       "sourceRef": "DAG 14:1-42",
       "target": "org",
       "expected": { "status": "renumbered", "targets": ["BEL 1:1-42"] }

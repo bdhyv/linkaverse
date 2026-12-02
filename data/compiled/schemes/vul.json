@@ -50,6 +50,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (remove-dag-duplicate-book.json): Copenhagen Alliance standard-mappings/vul.json and vul.vrs: upstream vul defines both DAN (14 chapters, Vulgate/Catholic canon) and DAG (14 chapters, Greek Daniel), mapping DAG chapters 1, 2, 4, 5, 7, 8, 9, 10, 12 onto org DAN.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (remove-dag-duplicate-book.json): Linkaverse registry audit (yvp-823-vulg, yvp-42-cpdv, yvp-25-bhnt): zero vul-based profiles use DAG; every Catholic/Vulgate profile uses DAN. Having DAG in vul overwrote vul.inverse for org DAN, causing eng DAN -> yvp-823-vulg/yvp-42-cpdv to return absent_canon across 9 of 12 chapters.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (remove-dag-duplicate-book.json): Removing duplicate DAG from vul restores clean bijective DAN <-> org DAN/S3Y/SUS/BEL mapping across all 14 Vulgate chapters and eliminates all 257 vul/DAG and 7 of 10 vul/DAN invariant failures.",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (untyped-verse-merges-1es-isa.json): Copenhagen Alliance vul.json: 23 colliding duplicate-target renumber groups in 1ES plus ISA 8:22/9:1 and ISA 63:19/64:1",
       "license": "CC-BY-4.0"
     },
@@ -1665,22 +1677,6 @@
     "6EZ": [
       63,
       78
-    ],
-    "DAG": [
-      21,
-      49,
-      97,
-      37,
-      31,
-      28,
-      28,
-      27,
-      27,
-      21,
-      45,
-      13,
-      64,
-      42
     ],
     "LAO": [
       20
@@ -3602,146 +3598,11 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 1:1-21",
-      "target": "DAN 1:1-21",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 2:1-49",
-      "target": "DAN 2:1-49",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:24-52",
-      "target": "S3Y 1:1-29",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:54",
-      "target": "S3Y 1:33",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:55",
-      "target": "S3Y 1:32",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:56-57",
-      "target": "S3Y 1:34-35",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:58",
-      "target": "S3Y 1:37",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:59",
-      "target": "S3Y 1:36",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:60-90",
-      "target": "S3Y 1:38-68",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 3:91-97",
-      "target": "DAN 3:24-30",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 4:1-3",
-      "target": "DAN 3:31-33",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 4:4-37",
-      "target": "DAN 4:1-34",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 5:1-31",
-      "target": "DAN 5:1-31",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 6:1-28",
-      "target": "DAN 6:1-28",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 7:1-28",
-      "target": "DAN 7:1-28",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 8:1-27",
-      "target": "DAN 8:1-27",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 9:1-27",
-      "target": "DAN 9:1-27",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 10:1-21",
-      "target": "DAN 10:1-21",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "DAG 12:1-13",
-      "target": "DAN 12:1-13",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAN 14:1-41",
       "target": "BEL 1:2-42",
       "kind": "cross_book",
       "note": "Vulgate Daniel 14:1-41 maps 1:1 to Original Bel and the Dragon 1:2-42 (after DAN 13:65 -> BEL 1:1), verified against yvp-823-vulg and yvp-42-cpdv.",
       "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
-    },
-    {
-      "source": "DAG 3:52-53",
-      "target": "S3Y 1:30-31",
-      "kind": "cross_book",
-      "note": "Fixes reversed-range typo 'DAG 3:52-23' in upstream vul.json.",
-      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
-    },
-    {
-      "source": "DAG 13:1-63",
-      "target": "SUS 1:1-63",
-      "kind": "cross_book",
-      "note": "Fixes truncated target 'SUS 1:63' in upstream vul.json (matches eng.json DAG 13:1-63 -> SUS 1:1-63).",
-      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
-    },
-    {
-      "source": "DAG 14:1-42",
-      "target": "BEL 1:1-42",
-      "kind": "cross_book",
-      "note": "Fixes truncated target 'BEL 1:42' in upstream vul.json (matches eng.json DAG 14:1-42 -> BEL 1:1-42).",
-      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
     },
     {
       "source": "EXO 40:13",

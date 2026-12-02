@@ -3,25 +3,81 @@
   "name": "s3y-root",
   "cases": [
     {
-      "id": "s3y-root.dag.3.54",
+      "id": "s3y-root.dan.3.24",
       "category": "canon_deuterocanon",
-      "description": "Compiled vul rule projects the embedded addition into standalone org S3Y.",
+      "description": "Compiled vul DAN 3:24 projects the start of the embedded Song of the Three into standalone org S3Y 1:1.",
       "source": "vul",
-      "sourceRef": "DAG 3:54",
+      "sourceRef": "DAN 3:24",
       "target": "org",
       "expected": {
         "status": "renumbered",
         "targets": [
-          "S3Y 1:33"
+          "S3Y 1:1"
         ]
       }
     },
     {
       "id": "s3y-root.dan.3.90",
       "category": "canon_deuterocanon",
-      "description": "Compiled vul rule projects the embedded addition into standalone org S3Y.",
+      "description": "Compiled vul DAN 3:90 projects the end of the embedded Song of the Three into standalone org S3Y 1:67.",
       "source": "vul",
       "sourceRef": "DAN 3:90",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:67"
+        ]
+      }
+    },
+    {
+      "id": "s3y-root.eng-dan-1-to-vulg",
+      "category": "canon_deuterocanon",
+      "description": "Removing duplicate DAG from vul restores org DAN -> vul DAN inversion for Vulgata latina across all 12 chapters.",
+      "source": "eng",
+      "sourceRef": "DAN 1:1",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "DAN 1:1"
+        ]
+      }
+    },
+    {
+      "id": "s3y-root.eng-dan-12-to-cpdv",
+      "category": "canon_deuterocanon",
+      "description": "Removing duplicate DAG from vul restores org DAN -> vul DAN inversion for CPDV chapter 12.",
+      "source": "eng",
+      "sourceRef": "DAN 12:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "DAN 12:1"
+        ]
+      }
+    },
+    {
+      "id": "s3y-root.eth-dag-3.24",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom DAG 3:24 resolves cleanly to org S3Y 1:1 (fixing previously unindexed uneven 30->31 range).",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 3:24",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:1"
+        ]
+      }
+    },
+    {
+      "id": "s3y-root.eth-dag-3.90",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom DAG 3:90 resolves cleanly to org S3Y 1:67 (fixing previously out-of-bounds S3Y 1:68).",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 3:90",
       "target": "org",
       "expected": {
         "status": "renumbered",

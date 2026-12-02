@@ -94,6 +94,7 @@ def compile_scheme(
 
     # Collect patches sequentially so later patches can supersede earlier patch rules
     remove_keys: set[str] = set()
+    removed_books: set[str] = set()
     added_rules: list[dict[str, Any]] = []
     scheme_patch_dir = patches_dir / scheme_id
     if scheme_patch_dir.exists():
@@ -101,10 +102,17 @@ def compile_scheme(
             patch = json.loads(patch_file.read_text(encoding="utf-8"))
             if patch.get("scheme") != scheme_id:
                 raise ValueError(f"Patch {patch_file} scheme mismatch: {patch.get('scheme')}")
+            patch_removed_books = set(patch.get("removeBooks", []))
             for book in patch.get("removeBooks", []):
                 if book not in max_verses:
                     raise ValueError(f"{patch_file}: removeBooks references absent book {book}")
                 max_verses.pop(book)
+            if patch_removed_books:
+                removed_books.update(patch_removed_books)
+                added_rules = [
+                    r for r in added_rules
+                    if r["source"].strip().split()[0] not in patch_removed_books
+                ]
             for book, counts in patch.get("replaceMaxVerses", {}).items():
                 if book not in max_verses or not isinstance(counts, list) or not counts:
                     raise ValueError(f"{patch_file}: expected chapter maxima for an existing book")
@@ -133,7 +141,7 @@ def compile_scheme(
             raise ValueError(f"{scheme_id}: root has no parent; review outgoing mappings in a root patch")
     else:
         for src_raw, dst_raw in upstream.get("mappedVerses", {}).items():
-            if src_raw in remove_keys:
+            if src_raw in remove_keys or src_raw.strip().split()[0] in removed_books:
                 continue
             mappings.append(
                 {

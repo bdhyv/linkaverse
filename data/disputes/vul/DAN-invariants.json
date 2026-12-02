@@ -3,8 +3,8 @@
   "id": "vul/DAN-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "wontfix_intentional",
+  "decision": "wontfix_intentional",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'vul' book DAN, are the 7 round-trip and 6 target-order invariant findings (for example DAN 12:13-13:2) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -12,25 +12,20 @@
     "anchor": "org",
     "book": "DAN",
     "refs": [
-      "DAN 12:13-13:2",
       "DAN 3:34-100",
       "DAN 3:89-91",
-      "DAN 3:90-92",
-      "DAN 3:99-4:1"
+      "DAN 3:90-92"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 4,
-      "target-order": 6
+      "target-order": 3
     },
-    "totalFindings": 10,
+    "totalFindings": 3,
     "sampleRefs": [
-      "DAN 12:13-13:2",
       "DAN 3:34-100",
       "DAN 3:89-91",
-      "DAN 3:90-92",
-      "DAN 3:99-4:1"
+      "DAN 3:90-92"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -39,20 +34,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch vul DAN mappings",
       "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in DAN, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "rejected",
+      "rationale": "All mechanical bugs (DAN 14 BEL offset and duplicate vul DAG inverse hijack) are now patched; the remaining 3 target-order alerts are the canonical Vulgate DAN 3 / S3Y book crossing."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in vul DAN reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "invariantWaiver": {
         "checks": [
-          "round-trip",
           "target-order"
         ],
-        "reason": "Blocked on resolving vul DAN/DAG inverse hijack (4 RT + 3 TO); remaining 3 TO (DAN 3:34-100, 3:89-91, 3:90-92) will then qualify for wontfix_intentional matching rso/DAN-invariants."
-      }
+        "reason": "After patching DAN 14 -> BEL 1:2-42 and removing duplicate vul DAG, vul DAN has 0 round-trip failures and 100% bijective mappings across all 14 chapters. The remaining 3 target-order alerts (DAN 3:34-100, 3:89-91, 3:90-92) reflect the genuine Vulgate embedding of S3Y 1:1-67 inside DAN 3:24-90 before resuming DAN 3:24-33 at DAN 3:91-100 (identical to rso/DAN-invariants)."
+      },
+      "rationale": "After patching DAN 14 -> BEL 1:2-42 and removing duplicate vul DAG, vul DAN has 0 round-trip failures and 100% bijective mappings across all 14 chapters. The remaining 3 target-order alerts (DAN 3:34-100, 3:89-91, 3:90-92) reflect the genuine Vulgate embedding of S3Y 1:1-67 inside DAN 3:24-90 before resuming DAN 3:24-33 at DAN 3:91-100 (identical to rso/DAN-invariants)."
     }
   ],
   "witnesses": [
@@ -72,13 +68,13 @@
       "id": "yvp-823-vulg",
       "kind": "yvp_edition",
       "ref": "registry/profiles/yvp-823-vulg.json",
-      "note": "Live Vulgata latina witness confirming DAN 13:65 = BEL 1:1 and DAN 14:1-41 = BEL 1:2-42."
+      "note": "Live Vulgata latina witness confirming DAN 3:24-90 = S3Y 1:1-67, DAN 13:65 = BEL 1:1, and DAN 14:1-41 = BEL 1:2-42."
     },
     {
       "id": "yvp-42-cpdv",
       "kind": "yvp_edition",
       "ref": "registry/profiles/yvp-42-cpdv.json",
-      "note": "Live CPDV witness corroborating DAN 13:65 = BEL 1:1 and DAN 14:1-41 = BEL 1:2-42."
+      "note": "Live CPDV witness corroborating DAN 3:24-90 = S3Y 1:1-67, DAN 13:65 = BEL 1:1, and DAN 14:1-41 = BEL 1:2-42."
     }
   ],
   "history": [
@@ -110,6 +106,39 @@
       "evidenceTier": "deterministic_check",
       "summary": "Synced live count after PR #41 (actually 4 RT + 6 TO = 10 total): 4 RT and 3 org->vul TO are caused by vul DAG hijacking vul.inverse, while the remaining 3 vul->org TO are canonical DAN 3 / S3Y crossings.",
       "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-02",
+      "event": "wontfix_intentional",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "scholar_reviewed",
+      "summary": "Removing duplicate vul DAG eliminated all 4 round-trip and 3 org->vul target-order failures; closed remaining 3 canonical DAN 3 / S3Y target-order crossings (DAN 3:34-100, 3:89-91, 3:90-92) as wontfix_intentional matching rso/DAN-invariants.",
+      "rationale": "All 14 chapters of vul DAN are now 100% bijective (0 round-trip failures); the 3 target-order crossings reflect the genuine Vulgate embedding of S3Y 1:1-67 inside DAN 3:24-90.",
+      "prOrCommit": "fix/vul-dan-remove-dag-and-eth-s3y"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "wontfix_intentional_witness_order",
+    "rationale": "All mechanical bugs in vul DAN (DAN 14 BEL offset and duplicate vul DAG inverse hijack) are patched, leaving 0 round-trip failures and 3 canonical target-order crossings (DAN 3:34-100, 3:89-91, 3:90-92) for the embedded Song of the Three Young Men (matching rso/DAN-invariants).",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "scholar_reviewed",
+    "witnesses": [
+      "yvp-823-vulg",
+      "yvp-42-cpdv",
+      "data/patches/vul/remove-dag-duplicate-book.json"
+    ],
+    "evidence": "data/patches/vul/remove-dag-duplicate-book.json",
+    "independentChecks": [
+      "check_invariants-vul-DAN-zero-round-trip",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "s3y-root.dan.3.24",
+      "s3y-root.dan.3.90"
+    ]
+  }
 }
