@@ -1,6 +1,6 @@
 # French Old Testament dispute rulings
 
-On 2026-12-02 the repository owner handed the rulings on four open disputes to the agent (Claude Opus 5.5) and asked it to test them with adversarial review. This page records the evidence, the rulings, and their limits. Anyone with stronger evidence can challenge a ruling by appending a `challenged` event to the dispute's history (see [DISPUTES.md](../DISPUTES.md)).
+On 2026-12-02 the repository owner handed the rulings on five open disputes to the agent (Claude Opus 5.5) and asked it to test them with adversarial review. This page records the evidence, the rulings, and their limits. Anyone with stronger evidence can challenge a ruling by appending a `challenged` event to the dispute's history (see [DISPUTES.md](../DISPUTES.md)).
 
 | Dispute | Ruling |
 |---|---|
@@ -8,6 +8,7 @@ On 2026-12-02 the repository owner handed the rulings on four open disputes to t
 | [`yvp-131-ost/LEV-6`](../../data/disputes/yvp-131-ost/LEV-6.json) | Split Ostervald 6:29–30 with subverse rules |
 | [`yvp-93-lsg/DEU-29`](../../data/disputes/yvp-93-lsg/DEU-29.json) | Split Louis Segond 29:22–23 with subverse rules |
 | [`yvp-131-ost/GEN-32`](../../data/disputes/yvp-131-ost/GEN-32.json) | Split Ostervald 32:7–8 with subverse rules |
+| [`cross-edition/lsg-1910-ot-sync`](../../data/disputes/cross-edition/lsg-1910-ot-sync.json) | Copy the 42 missing Old Testament rules from `yvp-93-lsg` into `lsg-1910` |
 
 ## Method
 
@@ -19,7 +20,7 @@ Each disputed chapter was read in six witnesses:
 - the American Standard Version (Platform 12), with English numbering;
 - the other French edition.
 
-Four fact-checkers, one per chapter, were told the proposed rules came from a careless author and that only real, cited errors counted. Each read the Hebrew and reported where every verse in the window starts and ends. A policy reviewer then argued against each tentative ruling, including a first draft that kept Genesis 32 whole, and compared both rule sets in the resolver. Verse text stayed in the ignored `.cache/` folder and was deleted after review.
+Four fact-checkers, one per chapter, were told the proposed rules came from a careless author and that only real, cited errors counted. Each read the Hebrew and reported where every verse in the window starts and ends. A policy reviewer then argued against each tentative ruling, including a first draft that kept Genesis 32 whole, and compared both rule sets in the resolver. A third reviewer argued against the `lsg-1910` sync. Verse text stayed in the ignored `.cache/` folder and was deleted after review.
 
 ## What moves
 
@@ -70,12 +71,20 @@ The whole-verse rules were replaced:
 
 `LEV 6:1-7 -> LEV 5:20-26` and `DEU 29:1 -> DEU 28:69` are unchanged, and their notes now record the review. The partial rows are labeled `dispute_resolved`, and the ranges `tier_1_llm_verified`.
 
+## `lsg-1910` sync
+
+Before the sync, `lsg-1910` mapped 34 French chapters as if they had Original numbering. It sent Louis Segond NUM 16:40 to Original NUM 16:40, a verse that does not exist because Original Numbers 16 has 35 verses. It sent 1CH 6:1 to English 1CH 6:16 and ZEC 2:1 to English ZEC 1:18. The profile declared the French chapter counts but mapped the verses as identities, so its own data contradicted itself.
+
+In every chapter the 42 rules touch, eBible `fraLSG` and Platform 93 have the same verse counts and start all 1,015 verses at the same first three words. The only differences at verse ends are eBible's cross-reference markers and page footers. A text that divides its verses the same way inherits the same mappings, so the rules were copied in `yvp-93-lsg` order. Each note keeps the source note and adds the comparison. Deuteronomy 29 copies the split above. After the sync, `lsg-1910` and `yvp-93-lsg` return the same status and targets for all 8,160 lookups from every verse of the 34 chapters to Original and to English.
+
+This overrides the [profile audit](lsg-1910-profile.md)'s rule that chapter counts alone are not evidence. The same-start check is stronger than a count, but it is not a verse-by-verse reading. These chapters have had no dual-worker review in `yvp-93-lsg`: 1CH 6, 1KI 4, 2CH 2, 2KI 11–12, 2SA 18, DAN 5, DEU 12–13, DEU 22, HOS 13–14, NEH 4, NUM 16, NUM 26, and ZEC 1–2. Any clause-level shift found there later, like Nehemiah 10, has to be fixed in both profiles.
+
 ## Limits
 
-- These are agent rulings, not a scholar's. [`spec/dispute-policy.json`](../../spec/dispute-policy.json) marks all three classes `human_required`. The owner waived that for these four disputes.
+- These are agent rulings, not a scholar's. [`spec/dispute-policy.json`](../../spec/dispute-policy.json) marks all three classes `human_required`. The owner waived that for these five disputes.
 - Every reviewer was a Claude model, so the review does not meet the policy's distinct-model-family bar.
 - The eBible copies are probably the same digitizations as the Platform texts, not separate printings.
 
 ## Verification
 
-[`conformance/v1/yvp-french-ot-dispute-rulings.json`](../../conformance/v1/yvp-french-ot-dispute-rulings.json) holds 27 vectors for the four chapters. They cover each edition verse to Original and to English, and back. `check_invariants.py` reports no failures for `yvp-131-ost` and `yvp-93-lsg`.
+[`conformance/v1/yvp-french-ot-dispute-rulings.json`](../../conformance/v1/yvp-french-ot-dispute-rulings.json) holds 27 vectors for the four chapters. They cover each edition verse to Original and to English, and back. [`conformance/v1/lsg-1910.json`](../../conformance/v1/lsg-1910.json) adds 21 vectors for the sync. `check_invariants.py` reports no failures for `yvp-131-ost`, `yvp-93-lsg`, and `lsg-1910`.

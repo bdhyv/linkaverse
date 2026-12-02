@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**55 open**: 3 edition chapters, 1 cross-edition policy, 51 base-scheme clusters; **5 closed**).
+Total disputes: **60** (**54 open**: 3 edition chapters, 0 cross-edition policy, 51 base-scheme clusters; **6 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -35,11 +35,9 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | [`yvp-42-cpdv/PSA-147`](../data/disputes/yvp-42-cpdv/PSA-147.json) | `yvp-42-cpdv` | PSA 147 | `acclamation_or_heading` | `class_c_interpretive` | In CPDV Psalm 147:1-9 -> ASV Psalm 147:12-20, should the opening acclamation prefixed to 147:1 be modeled as a partial match or whole-verse renumbering? |
 | [`yvp-823-vulg/PSA-115`](../data/disputes/yvp-823-vulg/PSA-115.json) | `yvp-823-vulg` | PSA 115 | `acclamation_or_heading` | `class_c_interpretive` | In Vulgata latina Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or kept as whole-verse Vulgate renumbering? |
 
-## Open cross-edition policy disputes (1)
+## Open cross-edition policy disputes (0)
 
-| Dispute | Target | Category | Policy class | Question |
-|---|---|---|---|---|
-| [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `lsg-1910` | `edition_policy` | `class_c_interpretive` | Should curated profile lsg-1910 (25 rules) adopt the 34 verified OT chapter-shift rules present in yvp-93-lsg (59 rules), given that eBible fraLSG and Platform 93 share matching chapter counts and verse boundaries across all 13 chapters checked? |
+None.
 
 ## Open base-scheme scholarly and invariant disputes (51 clusters, 721 findings)
 
@@ -97,10 +95,11 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | [`vul/JDG-invariants`](../data/disputes/vul/JDG-invariants.json) | `vul` | `JDG` | 1 | 1 round-trip | `JDG 5:32` |
 | [`vul/MIC-invariants`](../data/disputes/vul/MIC-invariants.json) | `vul` | `MIC` | 1 | 1 round-trip | `MIC 5:10-12` |
 
-## Closed disputes (5)
+## Closed disputes (6)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
+| [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `resolved` | `sync_verified_ot_rules` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`yvp-131-ost/DEU-23`](../data/disputes/yvp-131-ost/DEU-23.json) | `resolved` | `subverse_split_deu23` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/GEN-32`](../data/disputes/yvp-131-ost/GEN-32.json) | `resolved` | `subverse_split_gen32` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/LEV-6`](../data/disputes/yvp-131-ost/LEV-6.json) | `resolved` | `subverse_split_lev6` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
