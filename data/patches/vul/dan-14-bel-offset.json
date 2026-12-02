@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "dan-14-bel-offset",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Live YouVersion Platform witness verification on yvp-823-vulg (Vulgata latina) and yvp-42-cpdv (CPDV): DAN 13:65 is BEL 1:1 (Astyages/Cyrus), DAN 14:1 is BEL 1:2 (Daniel companion of the king), and DAN 14:2-41 is BEL 1:3-42 (Bel idol through lions' den), fixing Copenhagen Alliance's DAN 13:65 / DAN 14:1 collision on BEL 1:1 and dropped BEL 1:42",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "DAN 14:1",
+    "DAN 14:2-41"
+  ],
+  "add": [
+    {
+      "source": "DAN 14:1-41",
+      "target": "BEL 1:2-42",
+      "kind": "cross_book",
+      "note": "Vulgate Daniel 14:1-41 maps 1:1 to Original Bel and the Dragon 1:2-42 (after DAN 13:65 -> BEL 1:1), verified against yvp-823-vulg and yvp-42-cpdv.",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    }
+  ]
+}

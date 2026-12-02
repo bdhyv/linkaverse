@@ -13,9 +13,6 @@
     "book": "DAN",
     "refs": [
       "DAN 12:13-13:2",
-      "DAN 14:1",
-      "DAN 14:1-3",
-      "DAN 14:1-41",
       "DAN 3:34-100",
       "DAN 3:89-91",
       "DAN 3:90-92",
@@ -24,15 +21,12 @@
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 7,
+      "round-trip": 5,
       "target-order": 6
     },
-    "totalFindings": 13,
+    "totalFindings": 11,
     "sampleRefs": [
       "DAN 12:13-13:2",
-      "DAN 14:1",
-      "DAN 14:1-3",
-      "DAN 14:1-41",
       "DAN 3:34-100",
       "DAN 3:89-91",
       "DAN 3:90-92",
@@ -73,6 +67,18 @@
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
       "note": "Automated invariant audit (7 round-trip and 6 target-order findings in vul DAN)."
+    },
+    {
+      "id": "yvp-823-vulg",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-823-vulg.json",
+      "note": "Live Vulgata latina witness confirming DAN 13:65 = BEL 1:1 and DAN 14:1-41 = BEL 1:2-42."
+    },
+    {
+      "id": "yvp-42-cpdv",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-42-cpdv.json",
+      "note": "Live CPDV witness corroborating DAN 13:65 = BEL 1:1 and DAN 14:1-41 = BEL 1:2-42."
     }
   ],
   "history": [
@@ -84,6 +90,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 13 invariant findings (7 round-trip and 6 target-order) in vul DAN."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Fixed vul DAN 14:1-41 -> BEL 1:2-42 off-by-one collision with DAN 13:65 -> BEL 1:1 (data/patches/vul/dan-14-bel-offset.json), verified against live yvp-823-vulg and yvp-42-cpdv, reducing vul/DAN invariant findings from 13 to 11.",
+      "prOrCommit": "fix/vul-dan-14-bel-offset"
     }
   ]
 }

@@ -389,6 +389,24 @@
       "sourceRef": "WIS 19:20",
       "target": "org",
       "expected": { "status": "split", "targets": ["WIS 19:21-22"] }
+    },
+    {
+      "id": "merge.vul.dan-13-65-to-bel-1-1",
+      "category": "canon_deuterocanon",
+      "description": "Vulgate Daniel 13:65 maps to Original Bel and the Dragon 1:1.",
+      "source": "vul",
+      "sourceRef": "DAN 13:65",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["BEL 1:1"] }
+    },
+    {
+      "id": "merge.vul.dan-14-1-41-to-bel-1-2-42",
+      "category": "canon_deuterocanon",
+      "description": "Vulgate Daniel 14:1-41 maps 1:1 to Original Bel and the Dragon 1:2-42 without colliding on BEL 1:1.",
+      "source": "vul",
+      "sourceRef": "DAN 14:1-41",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["BEL 1:2-42"] }
     }
   ]
 }
