@@ -36,6 +36,14 @@
     {
       "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0) and data/patches/lxx/psalm-heading-dedup.json / data/patches/rsc/psalm-dedup-and-splits.json: removes five colliding Psalm heading/boundary duplicates (PSA 9:22, 86:2, 113:9, 115:0, 147:0).",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance rso.json: colliding duplicate-target renumber rules in NEH 7:67-68",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1900,18 +1908,6 @@
       "source": "NEH 4:7-23",
       "target": "NEH 4:1-17",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:67",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:68",
-      "target": "NEH 7:67",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3780,6 +3776,20 @@
       "kind": "cross_book",
       "note": "Replaces absent org target DAG 3:24-90 with standalone org S3Y 1:1-67 (67 verses, matching vul DAN 3:24-90 -> S3Y 1:1-67).",
       "provenance": "tier_0_mechanical:copenhagen-alliance-audit"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
   ]
 }

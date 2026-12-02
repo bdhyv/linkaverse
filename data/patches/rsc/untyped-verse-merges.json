@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rsc",
+  "topic": "untyped-verse-merges",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance rsc.json: colliding duplicate-target renumber rules in NEH 7:67-68 and ISA 63:19/64:1",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "NEH 7:67",
+    "NEH 7:68",
+    "ISA 63:19",
+    "ISA 64:1"
+  ],
+  "add": [
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Russian Protestant Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Russian Protestant Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Russian Protestant Isaiah 63:19 corresponds to the first part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Russian Protestant Isaiah 64:1 corresponds to the second part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

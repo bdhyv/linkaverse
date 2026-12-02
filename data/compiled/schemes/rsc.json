@@ -12,6 +12,14 @@
     {
       "name": "Linkaverse patch (psalm-dedup-and-splits.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings, removes colliding verse-0 boundary rules PSA 115:0 and PSA 147:0 (matching lxx/psalm-heading-dedup.json), and types 2 explicit Psalm split/merge rules in rsc.json",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance rsc.json: colliding duplicate-target renumber rules in NEH 7:67-68 and ISA 63:19/64:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1597,18 +1605,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NEH 7:67",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:68",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NEH 7:69-73",
       "target": "NEH 7:68-72",
       "kind": "parallel_range",
@@ -2521,18 +2517,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "ISA 63:19",
-      "target": "ISA 63:19",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 64:1",
-      "target": "ISA 63:19",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "ISA 64:2-12",
       "target": "ISA 64:1-11",
       "kind": "parallel_range",
@@ -2697,6 +2681,34 @@
       "kind": "split",
       "note": "Russian Synodal Psalm 141 title corresponds to Hebrew (org) Psalm 142:0-1.",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Russian Protestant Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Russian Protestant Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Russian Protestant Isaiah 63:19 corresponds to the first part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Russian Protestant Isaiah 64:1 corresponds to the second part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
   ]
 }

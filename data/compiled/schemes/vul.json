@@ -24,6 +24,14 @@
     {
       "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0): removes two verse-0 heading rules that collide with verse-1 boundaries of Psalms 10 and 115",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance vul.json: colliding duplicate-target renumber rules in NUM 20:28-29, JDG 5:31-32, NEH 7:67-68, JOB 16:4-5, HOS 2:23-24, AMO 6:10-11, and JHN 6:51-52",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1724,18 +1732,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NUM 20:28",
-      "target": "NUM 20:28",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NUM 20:29",
-      "target": "NUM 20:28",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NUM 20:30",
       "target": "NUM 20:29",
       "kind": "renumber",
@@ -1835,18 +1831,6 @@
       "source": "JOS 21:38-43",
       "target": "JOS 21:40-45",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JDG 5:31",
-      "target": "JDG 5:31",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JDG 5:32",
-      "target": "JDG 5:31",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -1988,18 +1972,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NEH 7:67",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:68",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NEH 7:69-73",
       "target": "NEH 7:68-72",
       "kind": "parallel_range",
@@ -2027,18 +1999,6 @@
       "source": "NEH 12:34-46",
       "target": "NEH 12:35-47",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOB 16:4",
-      "target": "JOB 16:4",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOB 16:5",
-      "target": "JOB 16:4",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3314,18 +3274,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "HOS 2:23",
-      "target": "HOS 2:25",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "HOS 2:24",
-      "target": "HOS 2:25",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "HOS 11:12",
       "target": "HOS 12:1",
       "kind": "renumber",
@@ -3347,18 +3295,6 @@
       "source": "JOL 3:1-21",
       "target": "JOL 4:1-21",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "AMO 6:10",
-      "target": "AMO 6:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "AMO 6:11",
-      "target": "AMO 6:10",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3455,18 +3391,6 @@
       "source": "MRK 9:1-49",
       "target": "MRK 9:2-50",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JHN 6:51",
-      "target": "JHN 6:51",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JHN 6:52",
-      "target": "JHN 6:51",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -4437,6 +4361,104 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream vul.json (matches eng.json DAG 14:1-42 -> BEL 1:1-42).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "NUM 20:28",
+      "target": "NUM 20:28a",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:28 corresponds to the first part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NUM 20:29",
+      "target": "NUM 20:28b",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:29 corresponds to the second part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:31",
+      "target": "JDG 5:31a",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:31 corresponds to the first part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:32",
+      "target": "JDG 5:31b",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:32 corresponds to the second part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:4",
+      "target": "JOB 16:4a",
+      "kind": "partial",
+      "note": "Vulgate Job 16:4 corresponds to the first part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:5",
+      "target": "JOB 16:4b",
+      "kind": "partial",
+      "note": "Vulgate Job 16:5 corresponds to the second part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:23",
+      "target": "HOS 2:25a",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:23 corresponds to the first part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:24",
+      "target": "HOS 2:25b",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:24 corresponds to the second part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:10",
+      "target": "AMO 6:10a",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:10 corresponds to the first part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:11",
+      "target": "AMO 6:10b",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:11 corresponds to the second part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:51",
+      "target": "JHN 6:51a",
+      "kind": "partial",
+      "note": "Vulgate John 6:51 corresponds to the first part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:52",
+      "target": "JHN 6:51b",
+      "kind": "partial",
+      "note": "Vulgate John 6:52 corresponds to the second part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
   ]
 }
