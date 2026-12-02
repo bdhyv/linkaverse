@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**14 open**: 3 edition chapters, 0 cross-edition policy, 11 base-scheme clusters; **46 closed**).
+Total disputes: **60** (**11 open**: 3 edition chapters, 0 cross-edition policy, 8 base-scheme clusters; **49 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -39,31 +39,30 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 
 None.
 
-## Open base-scheme scholarly and invariant disputes (11 clusters, 401 findings)
+## Open base-scheme scholarly and invariant disputes (8 clusters, 361 findings)
 
 | Dispute | Scheme | Book | Findings | Breakdown | Sample ref |
 |---|---|---|---:|---|---|
-| [`vul/DAG-invariants`](../data/disputes/vul/DAG-invariants.json) | `vul` | `DAG` | 256 | 249 round-trip and 7 target-order | `DAG 12:12-13:1` |
-| [`ethiopian_custom/JER-invariants`](../data/disputes/ethiopian_custom/JER-invariants.json) | `ethiopian_custom` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
-| [`lxx/JER-invariants`](../data/disputes/lxx/JER-invariants.json) | `lxx` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
-| [`vul/DAN-invariants`](../data/disputes/vul/DAN-invariants.json) | `vul` | `DAN` | 11 | 5 round-trip and 6 target-order | `DAN 12:13-13:2` |
-| [`ethiopian_custom/DAN-invariants`](../data/disputes/ethiopian_custom/DAN-invariants.json) | `ethiopian_custom` | `DAN` | 9 | 2 round-trip and 7 target-order | `DAN 1:21-23` |
-| [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 9 | 3 round-trip and 6 target-order | `PSA 114:8-115:1` |
-| [`lxx/EZR-invariants`](../data/disputes/lxx/EZR-invariants.json) | `lxx` | `EZR` | 8 | 8 target-order | `EZR 14:1-23` |
+| [`vul/DAG-invariants`](../data/disputes/vul/DAG-invariants.json) | `vul` | `DAG` | 257 | 250 round-trip and 7 target-order | `DAG 12:12-13:1` |
+| [`ethiopian_custom/JER-invariants`](../data/disputes/ethiopian_custom/JER-invariants.json) | `ethiopian_custom` | `JER` | 39 | 8 round-trip and 31 target-order | `JER 28:63-29:1` |
+| [`lxx/JER-invariants`](../data/disputes/lxx/JER-invariants.json) | `lxx` | `JER` | 39 | 8 round-trip and 31 target-order | `JER 28:63-29:1` |
+| [`vul/DAN-invariants`](../data/disputes/vul/DAN-invariants.json) | `vul` | `DAN` | 10 | 4 round-trip and 6 target-order | `DAN 12:13-13:2` |
 | [`rso/2ES-invariants`](../data/disputes/rso/2ES-invariants.json) | `rso` | `2ES` | 7 | 2 round-trip and 5 target-order | `2ES 14:47-15:1` |
 | [`vul/PSA-invariants`](../data/disputes/vul/PSA-invariants.json) | `vul` | `PSA` | 6 | 4 round-trip and 2 target-order (+1 child profile) | `PSA 114:8-115:1` |
-| [`eng/LJE-invariants`](../data/disputes/eng/LJE-invariants.json) | `eng` | `LJE` | 2 | 2 round-trip | `LJE 1:72-73` |
+| [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 2 | 1 round-trip and 1 target-order | `PSA 116:1-3` |
 | [`vul/WIS-invariants`](../data/disputes/vul/WIS-invariants.json) | `vul` | `WIS` | 1 | 1 round-trip | `WIS 5:23-6:1` |
 
-## Closed disputes (46)
+## Closed disputes (49)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
 | [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `resolved` | `sync_verified_ot_rules` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`eng/ESG-invariants`](../data/disputes/eng/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`eng/JON-invariants`](../data/disputes/eng/JON-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`eng/LJE-invariants`](../data/disputes/eng/LJE-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`eng/SUS-invariants`](../data/disputes/eng/SUS-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`ethiopian_custom/DAG-invariants`](../data/disputes/ethiopian_custom/DAG-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
+| [`ethiopian_custom/DAN-invariants`](../data/disputes/ethiopian_custom/DAN-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`ethiopian_custom/ESG-invariants`](../data/disputes/ethiopian_custom/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`ethiopian_custom/EXO-invariants`](../data/disputes/ethiopian_custom/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`ethiopian_custom/S3Y-invariants`](../data/disputes/ethiopian_custom/S3Y-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
@@ -73,6 +72,7 @@ None.
 | [`lxx/DEU-invariants`](../data/disputes/lxx/DEU-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`lxx/ESG-invariants`](../data/disputes/lxx/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`lxx/EXO-invariants`](../data/disputes/lxx/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
+| [`lxx/EZR-invariants`](../data/disputes/lxx/EZR-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `alignment_backed` | 2026-12-02 | 2 |
 | [`rsc/ISA-invariants`](../data/disputes/rsc/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rsc/NEH-invariants`](../data/disputes/rsc/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rsc/ROM-invariants`](../data/disputes/rsc/ROM-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |

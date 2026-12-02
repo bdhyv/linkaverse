@@ -22,6 +22,26 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (ezr-nehemiah-alignment.json): Rahlfs 1935 Septuaginta 2 Esdras 11-23 vs BHS/OSHB Nehemiah 1-13 and STEPBible TVTMS",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (ezr-nehemiah-alignment.json): Upstream Paratext lxx.vrs lines 162 and 357-363 (inflated ghost maxima EZR 14:23 and 19:38 whose -EZR exclusions were dropped during JSON conversion; EZR 17:68 is an LXX plus absent in BHS NEH 7, shifting 17:69-73 to NEH 7:68-72)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (ezr-nehemiah-alignment.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-collisions.json): Upstream Paratext lxx.vrs lines 756-757 and Rahlfs 1935 Septuaginta Jeremiah 25 & 32 vs BHS/OSHB Jeremiah 25 & 49",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-collisions.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md)",
       "license": "CC-BY-4.0"
     },
@@ -476,12 +496,12 @@
       11,
       20,
       37,
-      23,
+      17,
       19,
       19,
       73,
       18,
-      38,
+      37,
       40,
       36,
       47,
@@ -2892,18 +2912,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "JER 25:14-19",
-      "target": "JER 49:34-39",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JER 25:20",
-      "target": "JER 49:34",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "JER 26:1-28",
       "target": "JER 46:1-28",
       "kind": "parallel_range",
@@ -2955,12 +2963,6 @@
       "source": "JER 31:1-44",
       "target": "JER 48:1-44",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JER 32:13",
-      "target": "JER 25:13",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3144,12 +3146,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "EZR 17:1-72",
-      "target": "NEH 7:1-72",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "EZR 18:1-18",
       "target": "NEH 8:1-18",
       "kind": "cross_book",
@@ -3269,6 +3265,69 @@
       "kind": "parallel_range",
       "note": "Septuagint 1 Kings 20 (Naboth's vineyard, 29 verses) corresponds to Original 1 Kings 21:1-29.",
       "provenance": "tier_3_scholar_reviewed:rahlfs-lxx"
+    },
+    {
+      "source": "EZR 17:1-66",
+      "target": "NEH 7:1-66",
+      "kind": "cross_book",
+      "note": "Rahlfs 2 Esdras 17:1-66 aligns 1:1 with Original Nehemiah 7:1-66.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "EZR 17:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Rahlfs 2 Esdras 17:67 aligns with Original Nehemiah 7:67; anchored as 7:67a alongside LXX plus 17:68 -> 7:67b per Linkaverse vul/rso/rsc convention.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "EZR 17:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Rahlfs 2 Esdras 17:68 (horses/mules verse absent in BHS/org NEH 7) anchored to NEH 7:67b per Linkaverse vul/rso/rsc convention.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "EZR 17:69-73",
+      "target": "NEH 7:68-72",
+      "kind": "cross_book",
+      "note": "Fixes 5-verse off-by-one shift and dropped verse 17:73: Rahlfs 2 Esdras 17:69-73 aligns 1:1 with Original Nehemiah 7:68-72.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:13",
+      "target": "JER 25:13a",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:13 holds the opening clause of Original Jeremiah 25:13.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 32:13",
+      "target": "JER 25:13b",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 32:13 resumes the closing clause of Original Jeremiah 25:13 after the OAN block, resolving the untyped org JER 25:13 collision.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:14",
+      "target": "JER 49:34a",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:14 bridges from 25:13b into the Elam oracle title (org JER 49:34a; lxx.vrs L756).",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:15-19",
+      "target": "JER 49:35-39",
+      "kind": "parallel_range",
+      "note": "Rahlfs Jeremiah 25:15-19 maps 1:1 to Original Jeremiah 49:35-39.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:20",
+      "target": "JER 49:34b",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:20 places the chronological Elam superscription as a colophon (org JER 49:34b; lxx.vrs L757), resolving the untyped org JER 49:34 collision.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
     }
   ],
   "partialVerses": {

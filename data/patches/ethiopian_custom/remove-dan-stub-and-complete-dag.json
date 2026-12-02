@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "remove-dan-stub-and-complete-dag",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Upstream Paratext ethiopian_custom.vrs lines 22, 44, 73-74, 312, 333: removes corrupted 2-chapter sparse DAN stub ([97, 37]) matching lxx, restores missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 and REP 5:1-27, and aligns DAG 5:31 / 6:1-28 per vrs line 73 and TVTMS $Dan.5:31--6:28",
+    "docs/audits/ethiopian-custom-source-bounds.md",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "removeBooks": [
+    "DAN"
+  ],
+  "remove": [
+    "DAG 6:1-28"
+  ],
+  "add": [
+    {
+      "source": "DAG 3:1-23",
+      "target": "DAN 3:1-23",
+      "kind": "cross_book",
+      "note": "Restore missing DAG 3:1-23 -> DAN 3:1-23 cross-book rule omitted from ethiopian_custom.vrs.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-lxx-parity"
+    },
+    {
+      "source": "DAG 5:31",
+      "target": "DAN 6:1",
+      "kind": "cross_book",
+      "note": "Align DAG 5:31 (ethiopian_custom.vrs L73 ch 5=31, ch 6=28) with Aramaic/Original DAN 6:1 per TVTMS $Dan.5:31--6:28.",
+      "provenance": "tier_0_mechanical:tvtms-dan-5-31"
+    },
+    {
+      "source": "DAG 6:1-28",
+      "target": "DAN 6:2-29",
+      "kind": "cross_book",
+      "note": "Align DAG 6:1-28 with Aramaic/Original DAN 6:2-29 per TVTMS $Dan.5:31--6:28.",
+      "provenance": "tier_0_mechanical:tvtms-dan-5-31"
+    },
+    {
+      "source": "DAG 11:1-45",
+      "target": "DAN 11:1-45",
+      "kind": "cross_book",
+      "note": "Restore ethiopian_custom.vrs L312 (DAG 11:1-45 = DAN 11:1-45) silently dropped due to trailing space during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
+    },
+    {
+      "source": "REP 5:1-27",
+      "target": "PRO 29:1-27",
+      "kind": "cross_book",
+      "note": "Restore ethiopian_custom.vrs L333 (REP 5:1-27 = PRO 29:1-27) silently dropped due to trailing space during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
+    }
+  ]
+}

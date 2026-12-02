@@ -470,6 +470,60 @@
       "sourceRef": "WIS 19:12",
       "target": "org",
       "expected": { "status": "split", "targets": ["WIS 19:12-13"] }
+    },
+    {
+      "id": "merge.eng.bar-6-43-to-lje",
+      "category": "split_merge",
+      "description": "English Baruch 6:43 splits across Original Letter of Jeremiah 1:42-43.",
+      "source": "eng",
+      "sourceRef": "BAR 6:43",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["LJE 1:42-43"] }
+    },
+    {
+      "id": "merge.eng.bar-6-50-51-to-lje",
+      "category": "split_merge",
+      "description": "English Baruch 6:50-51 merges into Original Letter of Jeremiah 1:50.",
+      "source": "eng",
+      "sourceRef": "BAR 6:50",
+      "target": "org",
+      "expected": { "status": "merged", "targets": ["LJE 1:50"] }
+    },
+    {
+      "id": "merge.lxx.ezr-17-69-73-to-neh",
+      "category": "canon_deuterocanon",
+      "description": "Septuagint 2 Esdras 17:69-73 aligns 1:1 with Original Nehemiah 7:68-72.",
+      "source": "lxx",
+      "sourceRef": "EZR 17:73",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["NEH 7:72"] }
+    },
+    {
+      "id": "merge.lxx.jer-25-20-to-org",
+      "category": "subverse",
+      "description": "Septuagint Jeremiah 25:20 maps cleanly to Original Jeremiah 49:34b without colliding with 25:14.",
+      "source": "lxx",
+      "sourceRef": "JER 25:20",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JER 49:34b"] }
+    },
+    {
+      "id": "merge.eth.dag-11-1-45-to-dan",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom DAG 11:1-45 maps cleanly to Original DAN 11:1-45 after recovering trailing-space drop.",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 11:45",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["DAN 11:45"] }
+    },
+    {
+      "id": "merge.eth.psa-115-1-10-to-org",
+      "category": "psalm_superscription",
+      "description": "Ethiopian Custom PSA 115:1-10 maps cleanly to Original PSA 116:10-19 after recovering trailing-tab drop.",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 115:10",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:19"] }
     }
   ]
 }

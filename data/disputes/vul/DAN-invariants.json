@@ -21,10 +21,10 @@
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 5,
+      "round-trip": 4,
       "target-order": 6
     },
-    "totalFindings": 11,
+    "totalFindings": 10,
     "sampleRefs": [
       "DAN 12:13-13:2",
       "DAN 3:34-100",
@@ -51,7 +51,7 @@
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of vul DAN."
+        "reason": "Blocked on resolving vul DAN/DAG inverse hijack (4 RT + 3 TO); remaining 3 TO (DAN 3:34-100, 3:89-91, 3:90-92) will then qualify for wontfix_intentional matching rso/DAN-invariants."
       }
     }
   ],
@@ -100,6 +100,16 @@
       "evidenceTier": "witness_verified",
       "summary": "Fixed vul DAN 14:1-41 -> BEL 1:2-42 off-by-one collision with DAN 13:65 -> BEL 1:1 (data/patches/vul/dan-14-bel-offset.json), verified against live yvp-823-vulg and yvp-42-cpdv, reducing vul/DAN invariant findings from 13 to 11.",
       "prOrCommit": "fix/vul-dan-14-bel-offset"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Synced live count after PR #41 (actually 4 RT + 6 TO = 10 total): 4 RT and 3 org->vul TO are caused by vul DAG hijacking vul.inverse, while the remaining 3 vul->org TO are canonical DAN 3 / S3Y crossings.",
+      "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
     }
   ]
 }

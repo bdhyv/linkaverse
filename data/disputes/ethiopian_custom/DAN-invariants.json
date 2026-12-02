@@ -3,8 +3,8 @@
   "id": "ethiopian_custom/DAN-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'ethiopian_custom' book DAN, are the 2 round-trip and 7 target-order invariant findings (for example DAN 1:21-23) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -23,42 +23,32 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 2,
-      "target-order": 7
-    },
-    "totalFindings": 9,
-    "sampleRefs": [
-      "DAN 1:21-23",
-      "DAN 1:96-2:1",
-      "DAN 10:20-11:1",
-      "DAN 10:21-11:2",
-      "DAN 2:48-3:1",
-      "DAN 2:49-3:2",
-      "DAN 6:1-29",
-      "DAN 6:27-29"
-    ],
+    "checks": {},
+    "totalFindings": 0,
+    "sampleRefs": [],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
   "alternativesConsidered": [
     {
       "id": "patch_upstream_scheme",
-      "label": "Patch ethiopian_custom DAN mappings",
-      "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in DAN, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "label": "Remove duplicate sparse DAN stub and complete DAG -> DAN mappings",
+      "summary": "Remove the corrupted 2-chapter sparse DAN stub ([97, 37]) from ethiopian_custom (matching lxx and ethiopian_custom.vrs L22/L74), restore missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 (plus REP 5:1-27), and fix DAG 5:31 / 6:1-28 alignment per vrs L73 and TVTMS $Dan.5:31--6:28.",
+      "outcome": "accepted",
+      "rationale": "All 9 ethiopian_custom/DAN findings were mechanical upstream/patch bugs (corrupted 2-chapter stub DAN=[97,37], missing DAG 3:1-23, trailing-space dropped DAG 11:1-45, and DAG 5-6 off-by-one). Fixing all four reduces ethiopian_custom/DAN findings from 9 to 0."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in ethiopian_custom DAN reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip",
           "target-order"
         ],
         "reason": "Pending scholarly/alignment verification of ethiopian_custom DAN."
-      }
+      },
+      "rationale": "Rejected: zero of the 9 findings were transpositions; all 9 stemmed from corrupted sparse DAN maxima and missing DAG rules."
     }
   ],
   "witnesses": [
@@ -66,7 +56,7 @@
       "id": "copenhagen-alliance:ethiopian_custom",
       "kind": "copenhagen_alliance",
       "ref": "data/compiled/schemes/ethiopian_custom.json",
-      "note": "Compiled ethiopian_custom scheme mappings for DAN."
+      "note": "Compiled ethiopian_custom scheme mappings for DAG/DAN."
     },
     {
       "id": "resolver-invariants-audit",
@@ -90,6 +80,37 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 9 invariant findings (2 round-trip and 7 target-order) in ethiopian_custom DAN."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Removed corrupted sparse DAN stub ([97, 37]), restored missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 (plus REP 5:1-27), and aligned DAG 5:31 / 6:1-28 -> DAN 6:1-29 per ethiopian_custom.vrs L73 and TVTMS (data/patches/ethiopian_custom/remove-dan-stub-and-complete-dag.json), reducing ethiopian_custom/DAN findings from 9 to 0.",
+      "rationale": "Eliminated all 9 mechanical upstream/patch defects in ethiopian_custom Daniel.",
+      "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Removed corrupted 2-chapter sparse DAN stub ([97, 37]) and completed DAG 3:1-23, 5:31, 6:1-28, and 11:1-45 mappings (data/patches/ethiopian_custom/remove-dan-stub-and-complete-dag.json), reducing ethiopian_custom/DAN invariant findings from 9 to 0.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "witnesses": [
+      "copenhagen-alliance:ethiopian_custom",
+      "data/patches/ethiopian_custom/remove-dan-stub-and-complete-dag.json"
+    ],
+    "evidence": "data/patches/ethiopian_custom/remove-dan-stub-and-complete-dag.json",
+    "independentChecks": [
+      "check_invariants-ethiopian_custom-DAN-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "merge.eth.dag-11-1-45-to-dan"
+    ]
+  }
 }
