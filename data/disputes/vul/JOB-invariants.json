@@ -3,8 +3,8 @@
   "id": "vul/JOB-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'vul' book JOB, are the 2 round-trip invariant findings (for example JOB 16:5) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -17,10 +17,8 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 2
-    },
-    "totalFindings": 2,
+    "checks": {},
+    "totalFindings": 0,
     "sampleRefs": [
       "JOB 16:5",
       "JOB 16:5-7"
@@ -32,19 +30,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch vul JOB mappings",
       "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in JOB, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "accepted",
+      "rationale": "Patched colliding upstream Copenhagen Alliance rules in data/patches/vul/untyped-verse-merges.json; all vul JOB invariant checks now report 0 findings."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in vul JOB reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip"
         ],
         "reason": "Pending scholarly/alignment verification of vul JOB."
-      }
+      },
+      "rationale": "Findings were caused by untyped colliding upstream rules rather than an intentional textual transposition."
     }
   ],
   "witnesses": [
@@ -70,6 +70,37 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 2 invariant findings (2 round-trip) in vul JOB."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Patched colliding upstream rules in data/patches/vul/untyped-verse-merges.json, recompiled vul, added conformance vectors, and verified 0 remaining invariant findings in vul JOB.",
+      "rationale": "Mechanical upstream rule collisions in vul JOB replaced with typed partial/parallel rules.",
+      "prOrCommit": "PR #33 (98963ce)"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Replaced colliding upstream Copenhagen Alliance rules in data/patches/vul/untyped-verse-merges.json with typed partial/parallel rules; vul JOB invariant checks dropped to 0 findings.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "witnesses": [
+      "copenhagen-alliance:vul",
+      "data/patches/vul/untyped-verse-merges.json"
+    ],
+    "evidence": "data/patches/vul/untyped-verse-merges.json",
+    "independentChecks": [
+      "check_invariants-vul-JOB-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "merge.vul.job-16-5-to-org"
+    ]
+  }
 }

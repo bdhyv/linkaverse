@@ -110,6 +110,78 @@
       "sourceRef": "ISA 64:1",
       "target": "org",
       "expected": { "status": "partial", "targets": ["ISA 63:19b"] }
+    },
+    {
+      "id": "merge.rso.isa-3-20-to-org",
+      "category": "chapter_boundary",
+      "description": "Russian Orthodox Isaiah 3:20 maps to Original Isaiah 3:21 after repairing the upstream 3:16-21 typo.",
+      "source": "rso",
+      "sourceRef": "ISA 3:20",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["ISA 3:21"] }
+    },
+    {
+      "id": "merge.rso.isa-64-1-to-org",
+      "category": "subverse",
+      "description": "Russian Orthodox Isaiah 64:1 maps to the second part of Original Isaiah 63:19.",
+      "source": "rso",
+      "sourceRef": "ISA 64:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 63:19b"] }
+    },
+    {
+      "id": "merge.vul.sng-1-1-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Song of Songs 1:1 splits across Original 1:1 and 1:2.",
+      "source": "vul",
+      "sourceRef": "SNG 1:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["SNG 1:1-2"] }
+    },
+    {
+      "id": "merge.vul.sng-1-2-to-org",
+      "category": "chapter_boundary",
+      "description": "Vulgate Song of Songs 1:2 shifts to Original 1:3.",
+      "source": "vul",
+      "sourceRef": "SNG 1:2",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["SNG 1:3"] }
+    },
+    {
+      "id": "merge.vul.1ma-1-32-to-org",
+      "category": "subverse",
+      "description": "Vulgate 1 Maccabees 1:32 maps to the second part of Original 1:30.",
+      "source": "vul",
+      "sourceRef": "1MA 1:32",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1MA 1:30b"] }
+    },
+    {
+      "id": "merge.vul.2ma-12-46-to-org",
+      "category": "subverse",
+      "description": "Vulgate 2 Maccabees 12:46 maps to the second part of Original 12:45.",
+      "source": "vul",
+      "sourceRef": "2MA 12:46",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["2MA 12:45b"] }
+    },
+    {
+      "id": "merge.vul.jos-4-24-to-org",
+      "category": "subverse",
+      "description": "Vulgate Joshua 4:24 maps to the second part of Original 4:23.",
+      "source": "vul",
+      "sourceRef": "JOS 4:24",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JOS 4:23b"] }
+    },
+    {
+      "id": "merge.vul.wis-11-6-to-org",
+      "category": "subverse",
+      "description": "Vulgate Wisdom 11:6 maps to the second part of Original 11:5.",
+      "source": "vul",
+      "sourceRef": "WIS 11:6",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["WIS 11:5b"] }
     }
   ]
 }
