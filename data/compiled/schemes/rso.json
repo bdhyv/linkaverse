@@ -54,6 +54,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (manasseh-splits.json): Upstream Paratext rso.vrs lines 167-186 (duplicate-LHS splits clobbered during JSON conversion): 2CH 37:2 covers MAN 1:2-5a and 2CH 37:11 covers MAN 1:12-15a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (manasseh-splits.json): Verified against 1876 Russian Synodal Prayer of Manasseh (12 verses) vs open-licensed WEB MAN 1:1-15",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (manasseh-splits.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, rso Duplicate source references).",
       "license": "CC-BY-4.0"
     },
@@ -3730,20 +3742,6 @@
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
-      "source": "2CH 37:2",
-      "target": "MAN 1:5a",
-      "kind": "partial",
-      "note": "Russian Orthodox 2 Chronicles 37:2 corresponds to the first part of Prayer of Manasseh 1:5.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "2CH 37:3",
-      "target": "MAN 1:5b",
-      "kind": "partial",
-      "note": "Russian Orthodox 2 Chronicles 37:3 corresponds to the second part of Prayer of Manasseh 1:5.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
       "source": "2CH 37:8",
       "target": "MAN 1:10a",
       "kind": "partial",
@@ -3758,18 +3756,74 @@
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
-      "source": "2CH 37:11",
+      "source": "2CH 37:2a",
+      "target": "MAN 1:2",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:2 begins with Original MAN 1:2 (rso.vrs L168).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:2b",
+      "target": "MAN 1:3",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:2 continues with Original MAN 1:3 (rso.vrs L169).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:2c",
+      "target": "MAN 1:4",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:2 continues with Original MAN 1:4 (rso.vrs L170).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:2d",
+      "target": "MAN 1:5a",
+      "kind": "partial",
+      "note": "End of Russian Synodal 2CH 37:2 corresponds to first part of Original MAN 1:5 (rso.vrs L171).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:3",
+      "target": "MAN 1:5b",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:3 corresponds to second part of Original MAN 1:5 (rso.vrs L172).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:11a",
+      "target": "MAN 1:12",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:11 begins with Original MAN 1:12 (rso.vrs L182).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:11b",
+      "target": "MAN 1:13",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:11 continues with Original MAN 1:13 (rso.vrs L183).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:11c",
+      "target": "MAN 1:14",
+      "kind": "partial",
+      "note": "Russian Synodal 2CH 37:11 continues with Original MAN 1:14 (rso.vrs L184).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
+    },
+    {
+      "source": "2CH 37:11d",
       "target": "MAN 1:15a",
       "kind": "partial",
-      "note": "Russian Orthodox 2 Chronicles 37:11 corresponds to the first part of Prayer of Manasseh 1:15.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+      "note": "End of Russian Synodal 2CH 37:11 corresponds to first part of Original MAN 1:15 (rso.vrs L185).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
     },
     {
       "source": "2CH 37:12",
       "target": "MAN 1:15b",
       "kind": "partial",
-      "note": "Russian Orthodox 2 Chronicles 37:12 corresponds to the second part of Prayer of Manasseh 1:15.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+      "note": "Russian Synodal 2CH 37:12 corresponds to second part of Original MAN 1:15 (rso.vrs L186).",
+      "provenance": "tier_1_llm_verified:synodal-1876-rso-vrs"
     },
     {
       "source": "PSA 89:0-1",

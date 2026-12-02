@@ -74,6 +74,34 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (vul-1es-clobbered-splits.json): Upstream Paratext vul.vrs 1ES lines 663-775 (restoring 11 duplicate-LHS splits silently clobbered during Copenhagen Alliance JSON conversion)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (vul-1es-clobbered-splits.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (vul-psa-clobbered-splits.json): Upstream Paratext vul.vrs lines 338-340 (PSA 15:10 = 16:10 & 16:11), 369-371 (PSA 43:22 = 44:22 & 44:23), 385-387 (PSA 55:11 = 56:11 & 56:12)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (vul-psa-clobbered-splits.json): Live YouVersion Platform witness verification on yvp-823-vulg, yvp-42-cpdv, and yvp-130-tojb2011 confirming PSA 15:10a = org PSA 16:10 and PSA 15:10b = org PSA 16:11",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (vul-psa-clobbered-splits.json): STEPBible TVTMS L1436-1437 and L1586-1587",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-19-12-split.json): Upstream Paratext vul.vrs lines 616-618 (WIS 19:12 = WIS 19:12 & 19:13, clobbered during Copenhagen Alliance JSON conversion)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-19-12-split.json): Live YouVersion Platform witness verification on yvp-823-vulg vs yvp-206-engwebus confirming Vulgate WIS 19:12 combines Greek/Original WIS 19:12-13",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (wis-19-20-split.json): Live YouVersion Platform witness verification on yvp-823-vulg (Vulgata latina) and yvp-42-cpdv (CPDV) against yvp-206-engwebus (WEBUS): Vulgate WIS 19:20 combines Greek/org WIS 19:21-22",
       "license": "CC-BY-4.0"
     },
@@ -2158,12 +2186,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 15:10",
-      "target": "PSA 16:11",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 16:0-15",
       "target": "PSA 17:0-15",
       "kind": "parallel_range",
@@ -2332,12 +2354,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 43:22",
-      "target": "PSA 44:23",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 43:23-26",
       "target": "PSA 44:24-27",
       "kind": "parallel_range",
@@ -2413,12 +2429,6 @@
       "source": "PSA 55:0-10",
       "target": "PSA 56:0-10",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 55:11",
-      "target": "PSA 56:12",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3334,12 +3344,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "WIS 19:12",
-      "target": "WIS 19:13",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "WIS 19:13-19",
       "target": "WIS 19:14-20",
       "kind": "parallel_range",
@@ -3400,12 +3404,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 1:10",
-      "target": "1ES 1:11",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 1:11",
       "target": "1ES 1:12",
       "kind": "renumber",
@@ -3454,12 +3452,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 2:13",
-      "target": "1ES 2:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 2:16-19",
       "target": "1ES 2:12-15",
       "kind": "parallel_range",
@@ -3478,18 +3470,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 2:26",
-      "target": "1ES 2:21",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:27",
-      "target": "1ES 2:22",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 2:28",
       "target": "1ES 2:23",
       "kind": "renumber",
@@ -3502,26 +3482,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 2:30",
-      "target": "1ES 2:26",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 3:16",
       "target": "1ES 3:15",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 3:17",
-      "target": "1ES 3:17",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 4:33",
-      "target": "1ES 4:34",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3559,12 +3521,6 @@
       "source": "1ES 5:61-72",
       "target": "1ES 5:58-69",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:73",
-      "target": "1ES 5:71",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3613,12 +3569,6 @@
       "source": "1ES 8:45-49",
       "target": "1ES 8:44-48",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:50",
-      "target": "1ES 8:50",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -4102,20 +4052,6 @@
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
-      "source": "1ES 4:10",
-      "target": "1ES 4:11a",
-      "kind": "partial",
-      "note": "Vulgate 1ES 4:10 corresponds to part a of Original 1ES 4:11.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 4:11",
-      "target": "1ES 4:11b",
-      "kind": "partial",
-      "note": "Vulgate 1ES 4:11 corresponds to part b of Original 1ES 4:11.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
       "source": "1ES 5:41",
       "target": "1ES 5:41a",
       "kind": "partial",
@@ -4141,27 +4077,6 @@
       "target": "1ES 5:53b",
       "kind": "partial",
       "note": "Vulgate 1ES 5:55 corresponds to part b of Original 1ES 5:53.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 5:58",
-      "target": "1ES 5:57a",
-      "kind": "partial",
-      "note": "Vulgate 1ES 5:58 corresponds to part a of Original 1ES 5:57.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 5:59",
-      "target": "1ES 5:57b",
-      "kind": "partial",
-      "note": "Vulgate 1ES 5:59 corresponds to part b of Original 1ES 5:57.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 5:60",
-      "target": "1ES 5:57c",
-      "kind": "partial",
-      "note": "Vulgate 1ES 5:60 corresponds to part c of Original 1ES 5:57.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
@@ -4232,20 +4147,6 @@
       "target": "1ES 8:63b",
       "kind": "partial",
       "note": "Vulgate 1ES 8:66 corresponds to part b of Original 1ES 8:63.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 8:86",
-      "target": "1ES 8:84a",
-      "kind": "partial",
-      "note": "Vulgate 1ES 8:86 corresponds to part a of Original 1ES 8:84.",
-      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
-    },
-    {
-      "source": "1ES 8:87",
-      "target": "1ES 8:84b",
-      "kind": "partial",
-      "note": "Vulgate 1ES 8:87 corresponds to part b of Original 1ES 8:84.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
@@ -4611,6 +4512,188 @@
       "kind": "partial",
       "note": "Vulgate John 6:52 corresponds to the second part of Original 6:51.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:10",
+      "target": "1ES 1:10-11",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs split 1ES 1:10 = 1:10 & 1:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:13",
+      "target": "1ES 2:9-10",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L697-698 split 1ES 2:13 = 2:9 & 2:10.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:26a",
+      "target": "1ES 2:20",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs L708-709 split 1ES 2:26 = 2:20 & 2:21.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:26b",
+      "target": "1ES 2:21a",
+      "kind": "partial",
+      "note": "Second part of 1ES 2:26 maps to first part of org 1ES 2:21 (vul.vrs L709).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:27a",
+      "target": "1ES 2:21b",
+      "kind": "partial",
+      "note": "First part of 1ES 2:27 maps to second part of org 1ES 2:21 (vul.vrs L710).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:27b",
+      "target": "1ES 2:22",
+      "kind": "partial",
+      "note": "Second part of 1ES 2:27 maps to org 1ES 2:22 (vul.vrs L711).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:30",
+      "target": "1ES 2:25-26",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L714-715 split 1ES 2:30 = 2:25 & 2:26.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 3:17",
+      "target": "1ES 3:16-17",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L719-720 split 1ES 3:17 = 3:16 & 3:17.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:10a",
+      "target": "1ES 4:10",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs split 1ES 4:10 = 4:10 & 4:11a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:10b",
+      "target": "1ES 4:11a",
+      "kind": "partial",
+      "note": "Second part of 1ES 4:10 maps to first part of org 1ES 4:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:11",
+      "target": "1ES 4:11b",
+      "kind": "partial",
+      "note": "1ES 4:11 maps to second part of org 1ES 4:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:33",
+      "target": "1ES 4:33-34",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs split 1ES 4:33 = 4:33 & 4:34.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:58a",
+      "target": "1ES 5:56",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs split 1ES 5:58 = 5:56 & 5:57a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:58b",
+      "target": "1ES 5:57a",
+      "kind": "partial",
+      "note": "Second part of 1ES 5:58 maps to first part of org 1ES 5:57.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:59",
+      "target": "1ES 5:57b",
+      "kind": "partial",
+      "note": "1ES 5:59 maps to second part of org 1ES 5:57.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:60",
+      "target": "1ES 5:57c",
+      "kind": "partial",
+      "note": "1ES 5:60 maps to third part of org 1ES 5:57 (re-added in strict part order after 5:58b and 5:59).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:73",
+      "target": "1ES 5:70-71",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L741-742 split 1ES 5:73 = 5:70 & 5:71.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:50",
+      "target": "1ES 8:49-50",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L758-759 split 1ES 8:50 = 8:49 & 8:50.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:86a",
+      "target": "1ES 8:83",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs L768-770 split 1ES 8:86 = 8:83 & 8:84a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:86b",
+      "target": "1ES 8:84a",
+      "kind": "partial",
+      "note": "Second part of 1ES 8:86 maps to first part of org 1ES 8:84.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:87",
+      "target": "1ES 8:84b",
+      "kind": "partial",
+      "note": "1ES 8:87 maps to second part of org 1ES 8:84.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "PSA 15:10a",
+      "target": "PSA 16:10",
+      "kind": "partial",
+      "note": "First half of Vulgate Psalm 15:10 corresponds to Original Psalm 16:10; keeps yvp-42-cpdv PSA 15:10 -> org PSA 16:10 exact.",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-cpdv-witness"
+    },
+    {
+      "source": "PSA 15:10b",
+      "target": "PSA 16:11",
+      "kind": "partial",
+      "note": "Second half of Vulgate Psalm 15:10 corresponds to Original Psalm 16:11; keeps yvp-42-cpdv PSA 15:11 -> org PSA 16:11 exact.",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-cpdv-witness"
+    },
+    {
+      "source": "PSA 43:22",
+      "target": "PSA 44:22-23",
+      "kind": "split",
+      "note": "Vulgate Psalm 43:22 combines Original Psalm 44:22-23 (vul.vrs L369-371).",
+      "provenance": "tier_1_llm_verified:paratext-vul-vrs"
+    },
+    {
+      "source": "PSA 55:11",
+      "target": "PSA 56:11-12",
+      "kind": "split",
+      "note": "Vulgate Psalm 55:11 combines Original Psalm 56:11-12 (vul.vrs L385-387).",
+      "provenance": "tier_1_llm_verified:paratext-vul-vrs"
+    },
+    {
+      "source": "WIS 19:12",
+      "target": "WIS 19:12-13",
+      "kind": "split",
+      "note": "Vulgate Wisdom 19:12 combines Original Wisdom 19:12-13 (verified against yvp-823-vulg and yvp-206-engwebus).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
     },
     {
       "source": "WIS 19:20",

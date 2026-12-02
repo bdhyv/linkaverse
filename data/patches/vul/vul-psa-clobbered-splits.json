@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "vul-psa-clobbered-splits",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Upstream Paratext vul.vrs lines 338-340 (PSA 15:10 = 16:10 & 16:11), 369-371 (PSA 43:22 = 44:22 & 44:23), 385-387 (PSA 55:11 = 56:11 & 56:12)",
+    "Live YouVersion Platform witness verification on yvp-823-vulg, yvp-42-cpdv, and yvp-130-tojb2011 confirming PSA 15:10a = org PSA 16:10 and PSA 15:10b = org PSA 16:11",
+    "STEPBible TVTMS L1436-1437 and L1586-1587"
+  ],
+  "remove": [
+    "PSA 15:10",
+    "PSA 43:22",
+    "PSA 55:11"
+  ],
+  "add": [
+    {
+      "source": "PSA 15:10a",
+      "target": "PSA 16:10",
+      "kind": "partial",
+      "note": "First half of Vulgate Psalm 15:10 corresponds to Original Psalm 16:10; keeps yvp-42-cpdv PSA 15:10 -> org PSA 16:10 exact.",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-cpdv-witness"
+    },
+    {
+      "source": "PSA 15:10b",
+      "target": "PSA 16:11",
+      "kind": "partial",
+      "note": "Second half of Vulgate Psalm 15:10 corresponds to Original Psalm 16:11; keeps yvp-42-cpdv PSA 15:11 -> org PSA 16:11 exact.",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-cpdv-witness"
+    },
+    {
+      "source": "PSA 43:22",
+      "target": "PSA 44:22-23",
+      "kind": "split",
+      "note": "Vulgate Psalm 43:22 combines Original Psalm 44:22-23 (vul.vrs L369-371).",
+      "provenance": "tier_1_llm_verified:paratext-vul-vrs"
+    },
+    {
+      "source": "PSA 55:11",
+      "target": "PSA 56:11-12",
+      "kind": "split",
+      "note": "Vulgate Psalm 55:11 combines Original Psalm 56:11-12 (vul.vrs L385-387).",
+      "provenance": "tier_1_llm_verified:paratext-vul-vrs"
+    }
+  ]
+}

@@ -1928,13 +1928,6 @@
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
     },
     {
-      "source": "DAG 13:1-63",
-      "target": "SUS 1:1-63",
-      "kind": "cross_book",
-      "note": "Fixes truncated target 'SUS 1:63' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
-      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
-    },
-    {
       "source": "DAG 14:1-42",
       "target": "BEL 1:1-42",
       "kind": "cross_book",

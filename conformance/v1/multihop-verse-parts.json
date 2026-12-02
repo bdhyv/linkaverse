@@ -12,7 +12,7 @@
       "expected": {
         "status": "partial",
         "targets": [
-          "PSA 16:11b"
+          "PSA 16:11"
         ]
       }
     },
@@ -20,7 +20,7 @@
       "id": "cpdv.ps15.renumbered-part.back",
       "category": "subverse",
       "source": "org",
-      "sourceRef": "PSA 16:11b",
+      "sourceRef": "PSA 16:11",
       "target": "yvp-42-cpdv",
       "expected": {
         "status": "partial",

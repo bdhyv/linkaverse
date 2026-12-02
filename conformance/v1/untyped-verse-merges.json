@@ -407,6 +407,51 @@
       "sourceRef": "DAN 14:1-41",
       "target": "org",
       "expected": { "status": "renumbered", "targets": ["BEL 1:2-42"] }
+    },
+    {
+      "id": "merge.rso.2ch-37-2-to-man",
+      "category": "canon_deuterocanon",
+      "description": "Russian Synodal 2CH 37:2 covers Original MAN 1:2-5a.",
+      "source": "rso",
+      "sourceRef": "2CH 37:2",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["MAN 1:2-4", "MAN 1:5a"] }
+    },
+    {
+      "id": "merge.vul.1es-2-13-to-org",
+      "category": "split_merge",
+      "description": "Vulgate 1 Esdras 2:13 splits across Original 1 Esdras 2:9-10.",
+      "source": "vul",
+      "sourceRef": "1ES 2:13",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["1ES 2:9-10"] }
+    },
+    {
+      "id": "merge.vul.psa-43-22-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Psalm 43:22 splits across Original Psalm 44:22-23.",
+      "source": "vul",
+      "sourceRef": "PSA 43:22",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 44:22-23"] }
+    },
+    {
+      "id": "merge.vul.psa-55-11-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Psalm 55:11 splits across Original Psalm 56:11-12.",
+      "source": "vul",
+      "sourceRef": "PSA 55:11",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 56:11-12"] }
+    },
+    {
+      "id": "merge.vul.wis-19-12-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Wisdom 19:12 splits across Original Wisdom 19:12-13.",
+      "source": "vul",
+      "sourceRef": "WIS 19:12",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["WIS 19:12-13"] }
     }
   ]
 }

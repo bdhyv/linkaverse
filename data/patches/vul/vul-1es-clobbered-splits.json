@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "vul-1es-clobbered-splits",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Upstream Paratext vul.vrs 1ES lines 663-775 (restoring 11 duplicate-LHS splits silently clobbered during Copenhagen Alliance JSON conversion)",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "1ES 1:10",
+    "1ES 2:13",
+    "1ES 2:26",
+    "1ES 2:27",
+    "1ES 2:30",
+    "1ES 3:17",
+    "1ES 4:10",
+    "1ES 4:11",
+    "1ES 4:33",
+    "1ES 5:58",
+    "1ES 5:59",
+    "1ES 5:60",
+    "1ES 5:73",
+    "1ES 8:50",
+    "1ES 8:86",
+    "1ES 8:87"
+  ],
+  "add": [
+    {
+      "source": "1ES 1:10",
+      "target": "1ES 1:10-11",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs split 1ES 1:10 = 1:10 & 1:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:13",
+      "target": "1ES 2:9-10",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L697-698 split 1ES 2:13 = 2:9 & 2:10.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:26a",
+      "target": "1ES 2:20",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs L708-709 split 1ES 2:26 = 2:20 & 2:21.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:26b",
+      "target": "1ES 2:21a",
+      "kind": "partial",
+      "note": "Second part of 1ES 2:26 maps to first part of org 1ES 2:21 (vul.vrs L709).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:27a",
+      "target": "1ES 2:21b",
+      "kind": "partial",
+      "note": "First part of 1ES 2:27 maps to second part of org 1ES 2:21 (vul.vrs L710).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:27b",
+      "target": "1ES 2:22",
+      "kind": "partial",
+      "note": "Second part of 1ES 2:27 maps to org 1ES 2:22 (vul.vrs L711).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 2:30",
+      "target": "1ES 2:25-26",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L714-715 split 1ES 2:30 = 2:25 & 2:26.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 3:17",
+      "target": "1ES 3:16-17",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L719-720 split 1ES 3:17 = 3:16 & 3:17.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:10a",
+      "target": "1ES 4:10",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs split 1ES 4:10 = 4:10 & 4:11a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:10b",
+      "target": "1ES 4:11a",
+      "kind": "partial",
+      "note": "Second part of 1ES 4:10 maps to first part of org 1ES 4:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:11",
+      "target": "1ES 4:11b",
+      "kind": "partial",
+      "note": "1ES 4:11 maps to second part of org 1ES 4:11.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 4:33",
+      "target": "1ES 4:33-34",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs split 1ES 4:33 = 4:33 & 4:34.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:58a",
+      "target": "1ES 5:56",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs split 1ES 5:58 = 5:56 & 5:57a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:58b",
+      "target": "1ES 5:57a",
+      "kind": "partial",
+      "note": "Second part of 1ES 5:58 maps to first part of org 1ES 5:57.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:59",
+      "target": "1ES 5:57b",
+      "kind": "partial",
+      "note": "1ES 5:59 maps to second part of org 1ES 5:57.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:60",
+      "target": "1ES 5:57c",
+      "kind": "partial",
+      "note": "1ES 5:60 maps to third part of org 1ES 5:57 (re-added in strict part order after 5:58b and 5:59).",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 5:73",
+      "target": "1ES 5:70-71",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L741-742 split 1ES 5:73 = 5:70 & 5:71.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:50",
+      "target": "1ES 8:49-50",
+      "kind": "split",
+      "note": "Restore clobbered vul.vrs L758-759 split 1ES 8:50 = 8:49 & 8:50.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:86a",
+      "target": "1ES 8:83",
+      "kind": "partial",
+      "note": "Restore clobbered vul.vrs L768-770 split 1ES 8:86 = 8:83 & 8:84a.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:86b",
+      "target": "1ES 8:84a",
+      "kind": "partial",
+      "note": "Second part of 1ES 8:86 maps to first part of org 1ES 8:84.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    },
+    {
+      "source": "1ES 8:87",
+      "target": "1ES 8:84b",
+      "kind": "partial",
+      "note": "1ES 8:87 maps to second part of org 1ES 8:84.",
+      "provenance": "tier_0_mechanical:paratext-vul-vrs"
+    }
+  ]
+}

@@ -92,7 +92,7 @@ def compile_scheme(
     for book, counts in upstream.get("maxVerses", {}).items():
         max_verses[book] = [int(c) for c in counts]
 
-    # Collect patches
+    # Collect patches sequentially so later patches can supersede earlier patch rules
     remove_keys: set[str] = set()
     added_rules: list[dict[str, Any]] = []
     scheme_patch_dir = patches_dir / scheme_id
@@ -101,13 +101,22 @@ def compile_scheme(
             patch = json.loads(patch_file.read_text(encoding="utf-8"))
             if patch.get("scheme") != scheme_id:
                 raise ValueError(f"Patch {patch_file} scheme mismatch: {patch.get('scheme')}")
+            for book in patch.get("removeBooks", []):
+                if book not in max_verses:
+                    raise ValueError(f"{patch_file}: removeBooks references absent book {book}")
+                max_verses.pop(book)
             for book, counts in patch.get("replaceMaxVerses", {}).items():
                 if book not in max_verses or not isinstance(counts, list) or not counts:
                     raise ValueError(f"{patch_file}: expected chapter maxima for an existing book")
                 if any(type(n) is not int or n < 1 for n in counts):
                     raise ValueError(f"{patch_file}: invalid chapter maximum for {book}")
                 max_verses[book] = counts
-            remove_keys.update(patch.get("remove", []))
+            patch_removes = {k.strip() for k in patch.get("remove", [])}
+            remove_keys.update(patch_removes)
+            if patch_removes:
+                added_rules = [
+                    r for r in added_rules if r["source"].strip() not in patch_removes
+                ]
             added_rules.extend(patch.get("add", []))
             for src_note in patch.get("sources", []):
                 sources.append(
