@@ -66,6 +66,12 @@
       "packetSha256": "3548883f6ba707532cc893b4c66727b44db40cc2e4e823e8c003887420402115"
     },
     {
+      "id": "ebible:fra_fob",
+      "kind": "ebible",
+      "ref": "LEV 6:1-30",
+      "note": "eBible archive of Ostervald (public domain), compared with Platform 131 on 2026-12-02."
+    },
+    {
       "id": "yvp-130-tojb2011",
       "kind": "yvp_edition",
       "ref": "LEV 5:20-6:23"
@@ -86,6 +92,17 @@
       "evidenceTier": "witness_verified",
       "summary": "Both workers agreed LEV 6:29 is partial to Original 6:22 and 6:30 splits across 6:22-23, and both flagged boundaryCheck ambiguous; no second Ostervald witness checked yet.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code)",
+      "evidenceTier": "witness_verified",
+      "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 30 verses in both, every verse starts at the same word, and verses 28-30 have identical word counts and closing words. fra_fob verse 30 shows one extra token, which is the page navigation, not text.",
+      "rationale": "The verse 29/30 division belongs to the Ostervald text, so the stated condition for keep_whole_verse_shift (a Platform-only formatting artifact) is not met. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Only one Original-numbered anchor (yvp-130-tojb2011) is cited, and class_a_multi_witness asks for two; yvp-12-asv is the natural second anchor. Closing still needs human approval.",
+      "prOrCommit": "PR #32"
     }
   ],
   "profile": "yvp-131-ost",

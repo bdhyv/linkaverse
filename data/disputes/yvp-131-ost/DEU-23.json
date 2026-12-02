@@ -66,6 +66,12 @@
       "packetSha256": "58d6d528cf5ecb3b6ee938b92f060a8588d753584c4ea475caefd3c9ea7ef9fe"
     },
     {
+      "id": "ebible:fra_fob",
+      "kind": "ebible",
+      "ref": "DEU 23:1-25",
+      "note": "eBible archive of Ostervald (public domain), compared with Platform 131 on 2026-12-02."
+    },
+    {
       "id": "yvp-130-tojb2011",
       "kind": "yvp_edition",
       "ref": "DEU 23:1-26"
@@ -91,6 +97,17 @@
       "evidenceTier": "witness_verified",
       "summary": "Both workers agreed DEU 23:12 splits across Original 23:13-14 and 23:13 is partial to 23:14, and both flagged boundaryCheck ambiguous; no second Ostervald witness checked yet.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code)",
+      "evidenceTier": "witness_verified",
+      "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 25 verses in both, every verse starts at the same word, and verses 11-14 have identical word counts and closing words.",
+      "rationale": "The verse 12/13 division belongs to the Ostervald text, so the stated condition for keep_whole_verse_shift (a Platform-only formatting artifact) is not met. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Closing still needs human approval.",
+      "prOrCommit": "PR #32"
     }
   ],
   "profile": "yvp-131-ost",

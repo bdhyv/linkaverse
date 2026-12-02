@@ -47,7 +47,9 @@ Each record in `data/disputes/` keeps the runner's output and a recommended rule
 | Ostervald, Leviticus 6 | Verse 29 holds only the first clause of Original 6:22. Verse 30 begins with its second clause and continues through 6:23. | Both chose the same partial and split rows. Both marked the boundary ambiguous. |
 | Louis Segond, Deuteronomy 29 | Verse 22 ends partway into the list that opens Original verse 22, and verse 23 holds the rest. eBible `fraLSG` divides it the same way. Ostervald breaks where the Original does. | Worker A chose split and partial rows. Worker B chose whole-verse coordinates. |
 
-In Genesis 32 only a speech tag moves. A reviewer may prefer to keep the whole-verse rule there and record the difference in the note. In the other three chapters a full clause moves, and the recommended subverse rules follow the Numbers 17 pattern above. No second Ostervald witness was checked.
+In Genesis 32 only a speech tag moves. A reviewer may prefer to keep the whole-verse rule there and record the difference in the note. In the other three chapters a full clause moves, and the recommended subverse rules follow the Numbers 17 pattern above.
+
+On 2026-12-02 eBible's public-domain Ostervald (`fra_fob`) was compared with Platform 131 in all three Ostervald chapters. It has the same number of verses, starts every verse at the same word, and has the same word counts and closing words in the disputed verses. The divisions belong to the Ostervald text and are not Platform formatting. The two texts match word for word, so `fra_fob` is probably the same digitization, not an independent printing. Each Ostervald dispute record carries this as an `evidence_added` history entry.
 
 ## Verification evidence
 

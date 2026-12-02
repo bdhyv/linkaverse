@@ -66,6 +66,12 @@
       "packetSha256": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014"
     },
     {
+      "id": "ebible:fra_fob",
+      "kind": "ebible",
+      "ref": "GEN 32:1-32",
+      "note": "eBible archive of Ostervald (public domain), compared with Platform 131 on 2026-12-02."
+    },
+    {
       "id": "yvp-130-tojb2011",
       "kind": "yvp_edition",
       "ref": "GEN 32:1-33"
@@ -91,6 +97,17 @@
       "evidenceTier": "witness_verified",
       "summary": "Both workers selected whole-verse rows GEN 32:7->32:8 and 32:8->32:9, but Worker A flagged boundaryCheck as ambiguous on the moved two-word speech tag.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code)",
+      "evidenceTier": "witness_verified",
+      "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 32 verses in both, every verse starts at the same word, and verses 6-9 have identical word counts and closing words. Verse 7 ends with the same two-word speech introduction in both.",
+      "rationale": "The moved speech introduction belongs to the Ostervald text, not to Platform formatting. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Choosing between the subverse split and the whole-verse shift is still an interpretive call for a human reviewer.",
+      "prOrCommit": "PR #32"
     }
   ],
   "profile": "yvp-131-ost",
