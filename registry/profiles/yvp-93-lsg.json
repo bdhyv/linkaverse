@@ -372,13 +372,37 @@
       "source": "DEU 29:1",
       "target": "DEU 28:69",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match eng with zero bridges."
+      "note": "tier_1_llm_verified: unanimous dual-worker coordinates, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), with verse boundaries rechecked against the Westminster Leningrad Codex (eBible hboWLC), 2026-12-02. See docs/audits/yvp-french-ot-dispute-rulings.md."
     },
     {
-      "source": "DEU 29:2-29",
-      "target": "DEU 29:1-28",
+      "source": "DEU 29:2-21",
+      "target": "DEU 29:1-20",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (DEU 28-29): exact contiguous verse counts match eng with zero bridges."
+      "note": "tier_1_llm_verified: unanimous dual-worker coordinates, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), with verse boundaries rechecked against the Westminster Leningrad Codex (eBible hboWLC), 2026-12-02. See docs/audits/yvp-french-ot-dispute-rulings.md."
+    },
+    {
+      "source": "DEU 29:22a",
+      "target": "DEU 29:21",
+      "kind": "partial",
+      "note": "dispute_resolved: agent ruling under owner delegation, 2026-12-02, after dual-worker review and adversarial witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against the Westminster Leningrad Codex (eBible hboWLC), Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version). See docs/audits/yvp-french-ot-dispute-rulings.md."
+    },
+    {
+      "source": "DEU 29:22b",
+      "target": "DEU 29:22a",
+      "kind": "partial",
+      "note": "dispute_resolved: agent ruling under owner delegation, 2026-12-02, after dual-worker review and adversarial witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against the Westminster Leningrad Codex (eBible hboWLC), Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version). See docs/audits/yvp-french-ot-dispute-rulings.md."
+    },
+    {
+      "source": "DEU 29:23",
+      "target": "DEU 29:22b",
+      "kind": "partial",
+      "note": "dispute_resolved: agent ruling under owner delegation, 2026-12-02, after dual-worker review and adversarial witness review of Platform 93 (Louis Segond 1910) and eBible fraLSG against the Westminster Leningrad Codex (eBible hboWLC), Platform 130 (Orthodox Jewish Bible, Original numbering) and 12 (American Standard Version). See docs/audits/yvp-french-ot-dispute-rulings.md."
+    },
+    {
+      "source": "DEU 29:24-29",
+      "target": "DEU 29:23-28",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified: unanimous dual-worker coordinates, Platform 93 (Louis Segond 1910) against 130 (Orthodox Jewish Bible, Original numbering), with verse boundaries rechecked against the Westminster Leningrad Codex (eBible hboWLC), 2026-12-02. See docs/audits/yvp-french-ot-dispute-rulings.md."
     },
     {
       "source": "EXO 22:1",

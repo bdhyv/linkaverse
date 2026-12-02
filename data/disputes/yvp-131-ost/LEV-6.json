@@ -3,8 +3,8 @@
   "id": "yvp-131-ost/LEV-6",
   "scope": "edition_chapter",
   "category": "clause_boundary",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_a_multi_witness",
   "question": "In Ostervald Leviticus 6:29-30, where verse 30 absorbs the second clause of Original 6:22 plus 6:23, should we apply subverse split rules (confirming with a second Ostervald witness)?",
   "subject": {
@@ -22,7 +22,7 @@
       "id": "subverse_split_lev6",
       "label": "Split LEV 6:29-30 across Original 6:22a/6:22b and 6:23",
       "summary": "Apply judgeReview.recommendedRules (29->22a, 30a->22b, 30b->23) after verifying against an independent Ostervald witness.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "rules": [
         {
           "source": "LEV 6:1-7",
@@ -55,7 +55,7 @@
       "id": "keep_whole_verse_shift",
       "label": "Keep whole-verse shift LEV 6:8-30 -> LEV 6:1-23",
       "summary": "Retain whole-verse alignment if a second Ostervald witness shows the clause shift is a Platform-only formatting artifact.",
-      "outcome": "candidate"
+      "outcome": "rejected"
     }
   ],
   "witnesses": [
@@ -80,6 +80,21 @@
       "id": "yvp-french-ot-renumbering-2",
       "kind": "audit_doc",
       "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    },
+    {
+      "id": "ebible:hboWLC",
+      "kind": "ebible",
+      "note": "Westminster Leningrad Codex Hebrew, which defines the Original numbering; checked 2026-12-02."
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "note": "English numbering; divides like the Hebrew here. Checked 2026-12-02."
+    },
+    {
+      "id": "yvp-french-ot-dispute-rulings",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-dispute-rulings.md"
     }
   ],
   "history": [
@@ -103,11 +118,80 @@
       "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 30 verses in both, every verse starts at the same word, and verses 28-30 have identical word counts and closing words. fra_fob verse 30 shows one extra token, which is the page navigation, not text.",
       "rationale": "The verse 29/30 division belongs to the Ostervald text, so the stated condition for keep_whole_verse_shift (a Platform-only formatting artifact) is not met. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Only one Original-numbered anchor (yvp-130-tojb2011) is cited, and class_a_multi_witness asks for two; yvp-12-asv is the natural second anchor. Closing still needs human approval.",
       "prOrCommit": "PR #32"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Applied subverse split rules for Ostervald 6:29-30 after adversarial witness review against the Hebrew; the repository owner delegated the ruling to the agent.",
+      "rationale": "Ostervald 6:29 stops before the closing clause of Original 6:22 (3 Hebrew words after the atnach), and Ostervald 6:30 opens with that clause before continuing through Original 6:23. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV (the second anchor the policy asks for) and the Orthodox Jewish Bible keep the clause in Original 6:22. The clause is a stock formula but a full clause with its own subject and predicate, so subverse rules apply. An adversarial fact-check against the Hebrew found no error in these rules (confidence 95).",
+      "prOrCommit": "PR #32"
     }
   ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "rules": [
+      {
+        "source": "LEV 6:8-28",
+        "target": "LEV 6:1-21",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "LEV 6:29",
+        "target": "LEV 6:22a",
+        "kind": "partial"
+      },
+      {
+        "source": "LEV 6:30a",
+        "target": "LEV 6:22b",
+        "kind": "partial"
+      },
+      {
+        "source": "LEV 6:30b",
+        "target": "LEV 6:23",
+        "kind": "partial"
+      }
+    ],
+    "profiles": [
+      "yvp-131-ost"
+    ],
+    "witnesses": [
+      "yvp-131-ost",
+      "ebible:fra_fob",
+      "yvp-130-tojb2011",
+      "ebible:hboWLC",
+      "yvp-12-asv"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md",
+    "acceptedAlternativeId": "subverse_split_lev6",
+    "rationale": "Ostervald 6:29 stops before the closing clause of Original 6:22 (3 Hebrew words after the atnach), and Ostervald 6:30 opens with that clause before continuing through Original 6:23. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV (the second anchor the policy asks for) and the Orthodox Jewish Bible keep the clause in Original 6:22. The clause is a stock formula but a full clause with its own subject and predicate, so subverse rules apply. An adversarial fact-check against the Hebrew found no error in these rules (confidence 95).",
+    "actorType": "agent",
+    "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+    "evidenceTier": "witness_verified",
+    "independentChecks": [
+      "dual-worker-chapter-pilot-rubric-v2",
+      "second-edition-witness-ebible",
+      "adversarial-fact-check-against-wlc-hebrew",
+      "adversarial-policy-review",
+      "conformance-all-four-runtimes",
+      "invariants-zero-failures"
+    ],
+    "conformanceVectorIds": [
+      "yvp-french-ot-rulings.ost.lev-6-28",
+      "yvp-french-ot-rulings.ost.lev-6-29",
+      "yvp-french-ot-rulings.ost.lev-6-30",
+      "yvp-french-ot-rulings.ost.lev-6-org-22-back",
+      "yvp-french-ot-rulings.ost.lev-6-30-to-eng",
+      "yvp-french-ot-rulings.ost.lev-6-1"
+    ]
+  },
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
+  "adjudicatorDecision": "dispute",
   "packetId": "3548883f6ba707532cc893b4c66727b44db40cc2e4e823e8c003887420402115",
   "flag": {
     "book": "LEV",

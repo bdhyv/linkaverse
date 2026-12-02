@@ -3,8 +3,8 @@
   "id": "yvp-93-lsg/DEU-29",
   "scope": "edition_chapter",
   "category": "clause_boundary",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_a_multi_witness",
   "question": "In Louis Segond 1910 Deuteronomy 29:22-23, where verse 22 runs partway into Original 29:22 in both Platform 93 and eBible fraLSG, should we apply subverse split rules?",
   "subject": {
@@ -22,7 +22,7 @@
       "id": "subverse_split_deu29",
       "label": "Split DEU 29:22-23 across Original 29:21 and 29:22a/29:22b",
       "summary": "Apply judgeReview.recommendedRules (22a->21, 22b->22a, 23->22b) matching both Platform 93 and eBible fraLSG.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "rules": [
         {
           "source": "DEU 29:1",
@@ -60,7 +60,7 @@
       "id": "keep_whole_verse_shift",
       "label": "Keep whole-verse shift DEU 29:2-29 -> DEU 29:1-28",
       "summary": "Follow Worker B's whole-verse coordinates and leave the moved list clause unsplit.",
-      "outcome": "candidate"
+      "outcome": "rejected"
     }
   ],
   "witnesses": [
@@ -90,6 +90,21 @@
       "id": "yvp-french-ot-renumbering-2",
       "kind": "audit_doc",
       "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    },
+    {
+      "id": "ebible:hboWLC",
+      "kind": "ebible",
+      "note": "Westminster Leningrad Codex Hebrew, which defines the Original numbering; checked 2026-12-02."
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "note": "English numbering; divides like the Hebrew here. Checked 2026-12-02."
+    },
+    {
+      "id": "yvp-french-ot-dispute-rulings",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-dispute-rulings.md"
     }
   ],
   "history": [
@@ -102,11 +117,94 @@
       "evidenceTier": "witness_verified",
       "summary": "Worker A proposed splitting DEU 29:22-23 across Original 29:21-22 (matching eBible fraLSG); Worker B chose whole-verse coordinates.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Applied subverse split rules for Louis Segond 29:22-23 after adversarial witness review against the Hebrew; the repository owner delegated the ruling to the agent.",
+      "rationale": "Louis Segond 29:22 ends with the first two words of Original 29:22, two content nouns, and Louis Segond 29:23 holds the rest of 29:22. Platform 93 and eBible fraLSG divide identically; the Hebrew, Ostervald, the ASV and the Orthodox Jewish Bible keep both words in Original 29:22. Worker B's whole-verse coordinates were an approximation. The moved words carry content, so subverse rules apply. An adversarial fact-check against the Hebrew found no error in these rules (confidence 93). The same rules go to lsg-1910 through the cross-edition sync.",
+      "prOrCommit": "PR #32"
     }
   ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "rules": [
+      {
+        "source": "DEU 29:1",
+        "target": "DEU 28:69",
+        "kind": "renumber"
+      },
+      {
+        "source": "DEU 29:2-21",
+        "target": "DEU 29:1-20",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "DEU 29:22a",
+        "target": "DEU 29:21",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:22b",
+        "target": "DEU 29:22a",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:23",
+        "target": "DEU 29:22b",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 29:24-29",
+        "target": "DEU 29:23-28",
+        "kind": "parallel_range"
+      }
+    ],
+    "profiles": [
+      "yvp-93-lsg",
+      "lsg-1910"
+    ],
+    "witnesses": [
+      "yvp-93-lsg",
+      "ebible:fraLSG",
+      "yvp-130-tojb2011",
+      "yvp-131-ost",
+      "ebible:hboWLC",
+      "yvp-12-asv"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md",
+    "acceptedAlternativeId": "subverse_split_deu29",
+    "rationale": "Louis Segond 29:22 ends with the first two words of Original 29:22, two content nouns, and Louis Segond 29:23 holds the rest of 29:22. Platform 93 and eBible fraLSG divide identically; the Hebrew, Ostervald, the ASV and the Orthodox Jewish Bible keep both words in Original 29:22. Worker B's whole-verse coordinates were an approximation. The moved words carry content, so subverse rules apply. An adversarial fact-check against the Hebrew found no error in these rules (confidence 93). The same rules go to lsg-1910 through the cross-edition sync.",
+    "actorType": "agent",
+    "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+    "evidenceTier": "witness_verified",
+    "independentChecks": [
+      "dual-worker-chapter-pilot-rubric-v2",
+      "second-edition-witness-ebible",
+      "adversarial-fact-check-against-wlc-hebrew",
+      "adversarial-policy-review",
+      "conformance-all-four-runtimes",
+      "invariants-zero-failures"
+    ],
+    "conformanceVectorIds": [
+      "yvp-french-ot-rulings.lsg.deu-29-1",
+      "yvp-french-ot-rulings.lsg.deu-29-21",
+      "yvp-french-ot-rulings.lsg.deu-29-22",
+      "yvp-french-ot-rulings.lsg.deu-29-23",
+      "yvp-french-ot-rulings.lsg.deu-29-24",
+      "yvp-french-ot-rulings.lsg.deu-29-org-22-back",
+      "yvp-french-ot-rulings.lsg.deu-29-22-to-eng",
+      "yvp-french-ot-rulings.lsg.deu-29-eng-23-back"
+    ]
+  },
   "profile": "yvp-93-lsg",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
+  "adjudicatorDecision": "dispute",
   "packetId": "644917d457fc19ceada9cc16c479c22cdd82eadb1b9442ab576c289c89b27ecb",
   "flag": {
     "book": "DEU",
