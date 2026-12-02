@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "jer-collisions",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Mirrors data/patches/lxx/jer-collisions.json to repair the two colliding duplicate-target Jeremiah rules copied verbatim from lxx.vrs into ethiopian_custom.vrs (org JER 25:13 and org JER 49:34)",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "JER 25:14-19",
+    "JER 25:20",
+    "JER 32:13"
+  ],
+  "add": [
+    {
+      "source": "JER 25:13",
+      "target": "JER 25:13a",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 25:13 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 32:13",
+      "target": "JER 25:13b",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 25:13 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:14",
+      "target": "JER 49:34a",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 49:34 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:15-19",
+      "target": "JER 49:35-39",
+      "kind": "parallel_range",
+      "note": "Maps JER 25:15-19 1:1 to org JER 49:35-39.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:20",
+      "target": "JER 49:34b",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 49:34 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    }
+  ]
+}

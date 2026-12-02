@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "jer-collisions",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Upstream Paratext lxx.vrs lines 756-757 and Rahlfs 1935 Septuaginta Jeremiah 25 & 32 vs BHS/OSHB Jeremiah 25 & 49",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "JER 25:14-19",
+    "JER 25:20",
+    "JER 32:13"
+  ],
+  "add": [
+    {
+      "source": "JER 25:13",
+      "target": "JER 25:13a",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:13 holds the opening clause of Original Jeremiah 25:13.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 32:13",
+      "target": "JER 25:13b",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 32:13 resumes the closing clause of Original Jeremiah 25:13 after the OAN block, resolving the untyped org JER 25:13 collision.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:14",
+      "target": "JER 49:34a",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:14 bridges from 25:13b into the Elam oracle title (org JER 49:34a; lxx.vrs L756).",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:15-19",
+      "target": "JER 49:35-39",
+      "kind": "parallel_range",
+      "note": "Rahlfs Jeremiah 25:15-19 maps 1:1 to Original Jeremiah 49:35-39.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "JER 25:20",
+      "target": "JER 49:34b",
+      "kind": "partial",
+      "note": "Rahlfs Jeremiah 25:20 places the chronological Elam superscription as a colophon (org JER 49:34b; lxx.vrs L757), resolving the untyped org JER 49:34 collision.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    }
+  ]
+}

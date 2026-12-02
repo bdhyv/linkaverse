@@ -24,10 +24,10 @@
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 249,
+      "round-trip": 250,
       "target-order": 7
     },
-    "totalFindings": 256,
+    "totalFindings": 257,
     "sampleRefs": [
       "DAG 12:12-13:1",
       "DAG 12:13-13:2",
@@ -57,7 +57,7 @@
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of vul DAG."
+        "reason": "Blocked on scheme/resolver design decision for dual-book vul DAN/DAG overlap (which currently breaks 9/12 Daniel chapters into absent_canon on vul YVP profiles) and org S3Y 67v vs 68v canonical alignment."
       }
     }
   ],
@@ -84,6 +84,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 256 invariant findings (249 round-trip and 7 target-order) in vul DAG."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Synced live count after PR #41 (256 -> 257: 250 RT, 7 TO) and documented that vul DAG hijacks vul.inverse for 9/12 Daniel chapters (causing absent_canon on vul YVP profiles), requiring either non-inverting alias rules or deprecating vul DAG in favor of vul DAN.",
+      "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
     }
   ]
 }

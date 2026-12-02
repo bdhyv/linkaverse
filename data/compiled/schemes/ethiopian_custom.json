@@ -10,11 +10,43 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "name": "Linkaverse patch (jer-collisions.json): Mirrors data/patches/lxx/jer-collisions.json to repair the two colliding duplicate-target Jeremiah rules copied verbatim from lxx.vrs into ethiopian_custom.vrs (org JER 25:13 and org JER 49:34)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-collisions.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psa-115-and-13-catena.json): Upstream Paratext ethiopian_custom.vrs line 224 (PSA 115:1-10 = PSA 116:10-19 silently dropped due to trailing tab during JSON conversion; dedup colliding PSA 115:0 = PSA 116:10)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psa-115-and-13-catena.json): Verified on Amharic Psalm 14 (= LXX/Ethiopian PSA 13, 10 verses): vv. 4-6 split the Romans 3:13-18 catena appended to LXX PSA 13:3, shifting PSA 13:7-10 to org PSA 14:4-7",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psa-115-and-13-catena.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-and-daniel-fixes.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, ethiopian_custom Uneven ranges, Target out of bounds, and Duplicate source references).",
       "license": "CC-BY-4.0"
     },
     {
       "name": "Linkaverse patch (psalm-and-daniel-fixes.json): Mirrors data/patches/lxx/psalm-heading-dedup.json (PSA 9:22, 113:9, 147:0), data/patches/lxx/daniel-dedup.json (DAG 5 max 30), and data/patches/vul/deuterocanon-and-jonah-fixes.json (DAG 13 -> SUS 1:1-63, DAG 14 -> BEL 1:1-42).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (remove-dan-stub-and-complete-dag.json): Upstream Paratext ethiopian_custom.vrs lines 22, 44, 73-74, 312, 333: removes corrupted 2-chapter sparse DAN stub ([97, 37]) matching lxx, restores missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 and REP 5:1-27, and aligns DAG 5:31 / 6:1-28 per vrs line 73 and TVTMS $Dan.5:31--6:28",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (remove-dan-stub-and-complete-dag.json): docs/audits/ethiopian-custom-source-bounds.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (remove-dan-stub-and-complete-dag.json): docs/audits/resolver-invariants.md",
       "license": "CC-BY-4.0"
     },
     {
@@ -349,10 +381,6 @@
       13,
       35,
       34
-    ],
-    "DAN": [
-      97,
-      37
     ],
     "ESG": [
       22,
@@ -747,12 +775,6 @@
     {
       "source": "PSA 12:0-6",
       "target": "PSA 13:0-6",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 13:0-7",
-      "target": "PSA 14:0-7",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1369,12 +1391,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 115:0",
-      "target": "PSA 116:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 116:0-2",
       "target": "PSA 117:0-2",
       "kind": "parallel_range",
@@ -1573,18 +1589,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "JER 25:14-19",
-      "target": "JER 49:34-39",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JER 25:20",
-      "target": "JER 49:34",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "JER 26:1-28",
       "target": "JER 46:1-28",
       "kind": "parallel_range",
@@ -1636,12 +1640,6 @@
       "source": "JER 31:1-44",
       "target": "JER 48:1-44",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JER 32:13",
-      "target": "JER 25:13",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -1807,12 +1805,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 6:1-28",
-      "target": "DAN 6:1-28",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAG 7:1-28",
       "target": "DAN 7:1-28",
       "kind": "cross_book",
@@ -1921,6 +1913,90 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
+      "source": "JER 25:13",
+      "target": "JER 25:13a",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 25:13 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 32:13",
+      "target": "JER 25:13b",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 25:13 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:14",
+      "target": "JER 49:34a",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 49:34 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:15-19",
+      "target": "JER 49:35-39",
+      "kind": "parallel_range",
+      "note": "Maps JER 25:15-19 1:1 to org JER 49:35-39.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "JER 25:20",
+      "target": "JER 49:34b",
+      "kind": "partial",
+      "note": "Resolves untyped org JER 49:34 collision copied from lxx.vrs.",
+      "provenance": "tier_0_mechanical:lxx-vrs-parity"
+    },
+    {
+      "source": "PSA 115:1-10",
+      "target": "PSA 116:10-19",
+      "kind": "parallel_range",
+      "note": "Restore ethiopian_custom.vrs L224 (PSA 115:1-10 = PSA 116:10-19) silently dropped due to trailing tab during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
+    },
+    {
+      "source": "PSA 13:0-2",
+      "target": "PSA 14:0-2",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 13:0-2 aligns 1:1 with Original Psalm 14:0-2.",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:3",
+      "target": "PSA 14:3a",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:3 corresponds to Original Psalm 14:3 (base verse preceding the 3-verse Romans 3:13-18 catena in vv. 4-6).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:4",
+      "target": "PSA 14:3b",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:4 (first verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:5",
+      "target": "PSA 14:3c",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:5 (second verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:6",
+      "target": "PSA 14:3d",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:6 (third verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:7-10",
+      "target": "PSA 14:4-7",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 13:7-10 aligns 1:1 with Original Psalm 14:4-7 after the 3-verse catena.",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
       "source": "DAG 5:1-30",
       "target": "DAN 5:1-30",
       "kind": "cross_book",
@@ -1933,6 +2009,41 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 3:1-23",
+      "target": "DAN 3:1-23",
+      "kind": "cross_book",
+      "note": "Restore missing DAG 3:1-23 -> DAN 3:1-23 cross-book rule omitted from ethiopian_custom.vrs.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-lxx-parity"
+    },
+    {
+      "source": "DAG 5:31",
+      "target": "DAN 6:1",
+      "kind": "cross_book",
+      "note": "Align DAG 5:31 (ethiopian_custom.vrs L73 ch 5=31, ch 6=28) with Aramaic/Original DAN 6:1 per TVTMS $Dan.5:31--6:28.",
+      "provenance": "tier_0_mechanical:tvtms-dan-5-31"
+    },
+    {
+      "source": "DAG 6:1-28",
+      "target": "DAN 6:2-29",
+      "kind": "cross_book",
+      "note": "Align DAG 6:1-28 with Aramaic/Original DAN 6:2-29 per TVTMS $Dan.5:31--6:28.",
+      "provenance": "tier_0_mechanical:tvtms-dan-5-31"
+    },
+    {
+      "source": "DAG 11:1-45",
+      "target": "DAN 11:1-45",
+      "kind": "cross_book",
+      "note": "Restore ethiopian_custom.vrs L312 (DAG 11:1-45 = DAN 11:1-45) silently dropped due to trailing space during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
+    },
+    {
+      "source": "REP 5:1-27",
+      "target": "PRO 29:1-27",
+      "kind": "cross_book",
+      "note": "Restore ethiopian_custom.vrs L333 (REP 5:1-27 = PRO 29:1-27) silently dropped due to trailing space during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
     },
     {
       "source": "DAG 13:1-64",

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "psa-115-and-13-catena",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Upstream Paratext ethiopian_custom.vrs line 224 (PSA 115:1-10 = PSA 116:10-19 silently dropped due to trailing tab during JSON conversion; dedup colliding PSA 115:0 = PSA 116:10)",
+    "Verified on Amharic Psalm 14 (= LXX/Ethiopian PSA 13, 10 verses): vv. 4-6 split the Romans 3:13-18 catena appended to LXX PSA 13:3, shifting PSA 13:7-10 to org PSA 14:4-7",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "PSA 115:0",
+    "PSA 13:0-7"
+  ],
+  "add": [
+    {
+      "source": "PSA 115:1-10",
+      "target": "PSA 116:10-19",
+      "kind": "parallel_range",
+      "note": "Restore ethiopian_custom.vrs L224 (PSA 115:1-10 = PSA 116:10-19) silently dropped due to trailing tab during JSON conversion.",
+      "provenance": "tier_0_mechanical:paratext-ethiopian-custom-vrs"
+    },
+    {
+      "source": "PSA 13:0-2",
+      "target": "PSA 14:0-2",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 13:0-2 aligns 1:1 with Original Psalm 14:0-2.",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:3",
+      "target": "PSA 14:3a",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:3 corresponds to Original Psalm 14:3 (base verse preceding the 3-verse Romans 3:13-18 catena in vv. 4-6).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:4",
+      "target": "PSA 14:3b",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:4 (first verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:5",
+      "target": "PSA 14:3c",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:5 (second verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:6",
+      "target": "PSA 14:3d",
+      "kind": "partial",
+      "note": "Ethiopian Psalm 13:6 (third verse of LXX Romans 3:13-18 catena appended to LXX Psalm 13:3).",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    },
+    {
+      "source": "PSA 13:7-10",
+      "target": "PSA 14:4-7",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 13:7-10 aligns 1:1 with Original Psalm 14:4-7 after the 3-verse catena.",
+      "provenance": "tier_1_llm_verified:amharic-psa-14-witness"
+    }
+  ]
+}

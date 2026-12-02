@@ -12,27 +12,17 @@
     "anchor": "org",
     "book": "PSA",
     "refs": [
-      "PSA 114:8-115:1",
-      "PSA 115:0-1",
-      "PSA 116:1-3",
-      "PSA 13:6-8",
-      "PSA 13:7-10",
-      "PSA 116:18-117:1"
+      "PSA 116:1-3"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 3,
-      "target-order": 6
+      "round-trip": 1,
+      "target-order": 1
     },
-    "totalFindings": 9,
+    "totalFindings": 2,
     "sampleRefs": [
-      "PSA 114:8-115:1",
-      "PSA 115:0-1",
-      "PSA 116:1-3",
-      "PSA 13:6-8",
-      "PSA 13:7-10",
-      "PSA 116:18-117:1"
+      "PSA 116:1-3"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -53,7 +43,7 @@
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of ethiopian_custom PSA."
+        "reason": "Pending Ge'ez/EOTC Psalter verification of PSA 116 (6 verses vs 2 verses)."
       }
     }
   ],
@@ -86,6 +76,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 9 invariant findings (3 round-trip and 6 target-order) in ethiopian_custom PSA."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Restored trailing-tab dropped PSA 115:1-10 -> 116:10-19 (deduping colliding 115:0) and fixed PSA 13 Romans-3 catena alignment (data/patches/ethiopian_custom/psa-115-and-13-catena.json), reducing ethiopian_custom/PSA findings from 9 to 2 (solely PSA 116:6 vs 116:0-2, awaiting Ge'ez Psalter witness).",
+      "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
     }
   ]
 }

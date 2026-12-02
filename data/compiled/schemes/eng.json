@@ -10,6 +10,14 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "name": "Linkaverse patch (bar-6-lje-alignment.json): Live YouVersion Platform witness verification on yvp-206-engwebus (BAR 6:1-73) vs yvp-823-vulg (BAR 6:1-72) and open-licensed KJV/WEB vs Rahlfs LJE 1:1-72: BAR 6:1 is the letter superscription, 6:43 combines org LJE 1:42-43, and 6:50-51 splits org LJE 1:50",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (bar-6-lje-alignment.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (esg-5-11-12-merge.json): Copenhagen Alliance eng.json: colliding ESG 5:11 -> ESG 5:2 and ESG 5:12 -> ESG 5:2 renumber rules typed as explicit merge",
       "license": "CC-BY-4.0"
     },
@@ -1505,7 +1513,7 @@
       73
     ],
     "LJE": [
-      73
+      72
     ],
     "S3Y": [
       68
@@ -2538,12 +2546,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "BAR 6:1-73",
-      "target": "LJE 1:1-73",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAG 14:1-42",
       "target": "BEL 1:1-42",
       "kind": "cross_book",
@@ -3196,6 +3198,55 @@
       "target": "ESG 10:3l",
       "kind": "partial",
       "provenance": "tier_0_upstream:copenhagen-alliance"
+    },
+    {
+      "source": "BAR 6:1",
+      "target": "LJE 1:1a",
+      "kind": "partial",
+      "note": "English Baruch 6:1 is the Letter of Jeremiah superscription (unnumbered in Rahlfs/org LJE 1); anchored alongside 6:2 -> 1:1b.",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:2",
+      "target": "LJE 1:1b",
+      "kind": "partial",
+      "note": "English Baruch 6:2 corresponds to Original Letter of Jeremiah 1:1.",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:3-42",
+      "target": "LJE 1:2-41",
+      "kind": "cross_book",
+      "note": "English Baruch 6:3-42 shifts -1 relative to Original Letter of Jeremiah 1:2-41.",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:43",
+      "target": "LJE 1:42-43",
+      "kind": "split",
+      "note": "English Baruch 6:43 combines Original Letter of Jeremiah 1:42-43 (verified on yvp-206-engwebus vs yvp-823-vulg).",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:44-49",
+      "target": "LJE 1:44-49",
+      "kind": "cross_book",
+      "note": "English Baruch 6:44-49 aligns 1:1 with Original Letter of Jeremiah 1:44-49.",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:50-51",
+      "target": "LJE 1:50",
+      "kind": "merge",
+      "note": "English Baruch 6:50-51 splits Original Letter of Jeremiah 1:50 (verified on yvp-206-engwebus vs yvp-823-vulg).",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
+    },
+    {
+      "source": "BAR 6:52-73",
+      "target": "LJE 1:51-72",
+      "kind": "cross_book",
+      "note": "English Baruch 6:52-73 shifts -1 relative to Original Letter of Jeremiah 1:51-72, eliminating the OOB target LJE 1:73.",
+      "provenance": "tier_1_llm_verified:yvp-206-engwebus-vulg-witness"
     },
     {
       "source": "ESG 5:11-12",
