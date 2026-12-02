@@ -3,8 +3,8 @@
   "id": "yvp-131-ost/GEN-32",
   "scope": "edition_chapter",
   "category": "clause_boundary",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_c_interpretive",
   "question": "In Ostervald Genesis 32, where verse 7 ends with a two-word speech introduction opening Original 32:9, should we split 32:7-8 with subverse rules or keep the whole-verse +1 shift?",
   "subject": {
@@ -22,7 +22,7 @@
       "id": "subverse_split_gen32",
       "label": "Split GEN 32:7-8 with subverse rules (7a->8, 7b->9a, 8->9b)",
       "summary": "Apply judgeReview.recommendedRules to track the two-word speech tag moving across the verse boundary.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "rules": [
         {
           "source": "GEN 32:1-6",
@@ -55,7 +55,7 @@
       "id": "keep_whole_verse_shift",
       "label": "Keep whole-verse shift GEN 32:1-32 -> GEN 32:2-33 with a note",
       "summary": "Both workers chose whole-verse coordinates; treat the two-word speech tag as too minor to warrant subverse splitting without a second Ostervald witness.",
-      "outcome": "candidate"
+      "outcome": "rejected"
     }
   ],
   "witnesses": [
@@ -64,6 +64,12 @@
       "kind": "yvp_edition",
       "ref": "GEN 32:1-32",
       "packetSha256": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014"
+    },
+    {
+      "id": "ebible:fra_fob",
+      "kind": "ebible",
+      "ref": "GEN 32:1-32",
+      "note": "eBible archive of Ostervald (public domain), compared with Platform 131 on 2026-12-02."
     },
     {
       "id": "yvp-130-tojb2011",
@@ -79,6 +85,21 @@
       "id": "yvp-french-ot-renumbering-2",
       "kind": "audit_doc",
       "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    },
+    {
+      "id": "ebible:hboWLC",
+      "kind": "ebible",
+      "note": "Westminster Leningrad Codex Hebrew, which defines the Original numbering; checked 2026-12-02."
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "note": "English numbering; divides like the Hebrew here. Checked 2026-12-02."
+    },
+    {
+      "id": "yvp-french-ot-dispute-rulings",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-dispute-rulings.md"
     }
   ],
   "history": [
@@ -91,11 +112,99 @@
       "evidenceTier": "witness_verified",
       "summary": "Both workers selected whole-verse rows GEN 32:7->32:8 and 32:8->32:9, but Worker A flagged boundaryCheck as ambiguous on the moved two-word speech tag.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code)",
+      "evidenceTier": "witness_verified",
+      "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 32 verses in both, every verse starts at the same word, and verses 6-9 have identical word counts and closing words. Verse 7 ends with the same speech introduction (one Hebrew word) in both.",
+      "rationale": "The moved speech introduction belongs to the Ostervald text, not to Platform formatting. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Choosing between the subverse split and the whole-verse shift is still an interpretive call for a human reviewer.",
+      "prOrCommit": "PR #32"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Applied subverse split rules for Ostervald 32:7-8 after adversarial witness review against the Hebrew; the repository owner delegated the ruling to the agent.",
+      "rationale": "Ostervald 32:7 ends with the single Hebrew word that introduces the speech in Original 32:9, and Ostervald 32:8 holds the rest of 32:9; nothing else in the chapter moves. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV and the Orthodox Jewish Bible keep the word in Original 32:9. As in Nehemiah 10, an edition-level move gets subverse rules whatever its size. The whole-verse rule would report Ostervald 32:8 as an exact match for Original 32:9 although it lacks that word, and spec/link-format.md already tells readers to show partial results as a wider selection. An adversarial fact-check against the Hebrew found no error in these rules (confidence 95). The question and the opening entry call the moved material a two-word tag; it is one Hebrew word, rendered with three French words.",
+      "prOrCommit": "PR #32",
+      "dissent": "Both workers chose whole-verse coordinates, and the policy reviewer upheld the whole-verse rule (confidence 65) because a reader that highlights whole verses shows an extra verse to supply one word. It proposed exempting bare speech introductions from subverse rules; that exemption was not adopted."
     }
   ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "rules": [
+      {
+        "source": "GEN 32:1-6",
+        "target": "GEN 32:2-7",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "GEN 32:7a",
+        "target": "GEN 32:8",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:7b",
+        "target": "GEN 32:9a",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:8",
+        "target": "GEN 32:9b",
+        "kind": "partial"
+      },
+      {
+        "source": "GEN 32:9-32",
+        "target": "GEN 32:10-33",
+        "kind": "parallel_range"
+      }
+    ],
+    "profiles": [
+      "yvp-131-ost"
+    ],
+    "witnesses": [
+      "yvp-131-ost",
+      "ebible:fra_fob",
+      "yvp-130-tojb2011",
+      "yvp-93-lsg",
+      "ebible:hboWLC",
+      "yvp-12-asv"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md",
+    "acceptedAlternativeId": "subverse_split_gen32",
+    "rationale": "Ostervald 32:7 ends with the single Hebrew word that introduces the speech in Original 32:9, and Ostervald 32:8 holds the rest of 32:9; nothing else in the chapter moves. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV and the Orthodox Jewish Bible keep the word in Original 32:9. As in Nehemiah 10, an edition-level move gets subverse rules whatever its size. The whole-verse rule would report Ostervald 32:8 as an exact match for Original 32:9 although it lacks that word, and spec/link-format.md already tells readers to show partial results as a wider selection. An adversarial fact-check against the Hebrew found no error in these rules (confidence 95). The question and the opening entry call the moved material a two-word tag; it is one Hebrew word, rendered with three French words.",
+    "actorType": "agent",
+    "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+    "evidenceTier": "witness_verified",
+    "independentChecks": [
+      "dual-worker-chapter-pilot-rubric-v2",
+      "second-edition-witness-ebible",
+      "adversarial-fact-check-against-wlc-hebrew",
+      "adversarial-policy-review",
+      "conformance-all-four-runtimes",
+      "invariants-zero-failures"
+    ],
+    "conformanceVectorIds": [
+      "yvp-french-ot-rulings.ost.gen-32-6",
+      "yvp-french-ot-rulings.ost.gen-32-7",
+      "yvp-french-ot-rulings.ost.gen-32-8",
+      "yvp-french-ot-rulings.ost.gen-32-9",
+      "yvp-french-ot-rulings.ost.gen-32-org-9-back",
+      "yvp-french-ot-rulings.ost.gen-32-eng-8-back"
+    ],
+    "dissent": "Both workers chose whole-verse coordinates, and the policy reviewer upheld the whole-verse rule (confidence 65) because a reader that highlights whole verses shows an extra verse to supply one word. It proposed exempting bare speech introductions from subverse rules; that exemption was not adopted."
+  },
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
+  "adjudicatorDecision": "dispute",
   "packetId": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014",
   "flag": {
     "book": "GEN",

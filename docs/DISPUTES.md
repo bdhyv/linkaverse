@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**45 open**: 7 edition chapters, 1 cross-edition policy, 37 base-scheme clusters; **15 closed**).
+Total disputes: **60** (**40 open**: 3 edition chapters, 0 cross-edition policy, 37 base-scheme clusters; **20 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -27,23 +27,17 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | `class_b_alignment_backed` | `human_required` | 2 | swarm_eligible: >= 25 golden cases, >= 95% blind agreement, 0 silent corruptions |
 | `class_c_interpretive` | `human_required` | 2 | supermajority_with_dissent: >= 30 golden cases, >= 95% blind agreement, 0 silent corruptions |
 
-## Open edition-chapter disputes (7)
+## Open edition-chapter disputes (3)
 
 | Dispute | Edition | Ref | Category | Policy class | Question |
 |---|---|---|---|---|---|
-| [`yvp-131-ost/DEU-23`](../data/disputes/yvp-131-ost/DEU-23.json) | `yvp-131-ost` | DEU 23 | `clause_boundary` | `class_a_multi_witness` | In Ostervald Deuteronomy 23:12-13, where verse 12 absorbs the opening clause of Original 23:14, should we apply subverse split rules (confirming with a second Ostervald witness)? |
-| [`yvp-131-ost/GEN-32`](../data/disputes/yvp-131-ost/GEN-32.json) | `yvp-131-ost` | GEN 32 | `clause_boundary` | `class_c_interpretive` | In Ostervald Genesis 32, where verse 7 ends with a two-word speech introduction opening Original 32:9, should we split 32:7-8 with subverse rules or keep the whole-verse +1 shift? |
-| [`yvp-131-ost/LEV-6`](../data/disputes/yvp-131-ost/LEV-6.json) | `yvp-131-ost` | LEV 6 | `clause_boundary` | `class_a_multi_witness` | In Ostervald Leviticus 6:29-30, where verse 30 absorbs the second clause of Original 6:22 plus 6:23, should we apply subverse split rules (confirming with a second Ostervald witness)? |
 | [`yvp-42-cpdv/PSA-115`](../data/disputes/yvp-42-cpdv/PSA-115.json) | `yvp-42-cpdv` | PSA 115 | `acclamation_or_heading` | `class_c_interpretive` | In CPDV Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or whole-verse renumbering? |
 | [`yvp-42-cpdv/PSA-147`](../data/disputes/yvp-42-cpdv/PSA-147.json) | `yvp-42-cpdv` | PSA 147 | `acclamation_or_heading` | `class_c_interpretive` | In CPDV Psalm 147:1-9 -> ASV Psalm 147:12-20, should the opening acclamation prefixed to 147:1 be modeled as a partial match or whole-verse renumbering? |
 | [`yvp-823-vulg/PSA-115`](../data/disputes/yvp-823-vulg/PSA-115.json) | `yvp-823-vulg` | PSA 115 | `acclamation_or_heading` | `class_c_interpretive` | In Vulgata latina Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or kept as whole-verse Vulgate renumbering? |
-| [`yvp-93-lsg/DEU-29`](../data/disputes/yvp-93-lsg/DEU-29.json) | `yvp-93-lsg` | DEU 29 | `clause_boundary` | `class_a_multi_witness` | In Louis Segond 1910 Deuteronomy 29:22-23, where verse 22 runs partway into Original 29:22 in both Platform 93 and eBible fraLSG, should we apply subverse split rules? |
 
-## Open cross-edition policy disputes (1)
+## Open cross-edition policy disputes (0)
 
-| Dispute | Target | Category | Policy class | Question |
-|---|---|---|---|---|
-| [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `lsg-1910` | `edition_policy` | `class_c_interpretive` | Should curated profile lsg-1910 (25 rules) adopt the 34 verified OT chapter-shift rules present in yvp-93-lsg (59 rules), given that eBible fraLSG and Platform 93 share matching chapter counts and verse boundaries across all 13 chapters checked? |
+None.
 
 ## Open base-scheme scholarly and invariant disputes (37 clusters, 659 findings)
 
@@ -87,10 +81,11 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | [`vul/JOS-invariants`](../data/disputes/vul/JOS-invariants.json) | `vul` | `JOS` | 1 | 1 target-order | `JOS 21:38-40` |
 | [`vul/MIC-invariants`](../data/disputes/vul/MIC-invariants.json) | `vul` | `MIC` | 1 | 1 round-trip | `MIC 5:10-12` |
 
-## Closed disputes (15)
+## Closed disputes (20)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
+| [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `resolved` | `sync_verified_ot_rules` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rsc/ISA-invariants`](../data/disputes/rsc/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rsc/NEH-invariants`](../data/disputes/rsc/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rso/ISA-invariants`](../data/disputes/rso/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
@@ -105,4 +100,8 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | [`vul/NEH-invariants`](../data/disputes/vul/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`vul/NUM-invariants`](../data/disputes/vul/NUM-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`vul/SNG-invariants`](../data/disputes/vul/SNG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`yvp-131-ost/DEU-23`](../data/disputes/yvp-131-ost/DEU-23.json) | `resolved` | `subverse_split_deu23` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
+| [`yvp-131-ost/GEN-32`](../data/disputes/yvp-131-ost/GEN-32.json) | `resolved` | `subverse_split_gen32` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
+| [`yvp-131-ost/LEV-6`](../data/disputes/yvp-131-ost/LEV-6.json) | `resolved` | `subverse_split_lev6` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
+| [`yvp-93-lsg/DEU-29`](../data/disputes/yvp-93-lsg/DEU-29.json) | `resolved` | `subverse_split_deu29` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`yvp-93-lsg/NEH-10`](../data/disputes/yvp-93-lsg/NEH-10.json) | `resolved` | `subverse_split_neh10` | `human:bdhyv` | `witness_verified` | 2026-12-01 | 2 |

@@ -3,8 +3,8 @@
   "id": "yvp-131-ost/DEU-23",
   "scope": "edition_chapter",
   "category": "clause_boundary",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_a_multi_witness",
   "question": "In Ostervald Deuteronomy 23:12-13, where verse 12 absorbs the opening clause of Original 23:14, should we apply subverse split rules (confirming with a second Ostervald witness)?",
   "subject": {
@@ -22,7 +22,7 @@
       "id": "subverse_split_deu23",
       "label": "Split DEU 23:12-13 across Original 23:13 and 23:14a/23:14b",
       "summary": "Apply judgeReview.recommendedRules (12a->13, 12b->14a, 13->14b) after verifying against an independent Ostervald witness.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "rules": [
         {
           "source": "DEU 23:1-11",
@@ -55,7 +55,7 @@
       "id": "keep_whole_verse_shift",
       "label": "Keep whole-verse shift DEU 23:1-25 -> DEU 23:2-26",
       "summary": "Retain whole-verse alignment if a second Ostervald witness shows the clause shift is a Platform-only formatting artifact.",
-      "outcome": "candidate"
+      "outcome": "rejected"
     }
   ],
   "witnesses": [
@@ -64,6 +64,12 @@
       "kind": "yvp_edition",
       "ref": "DEU 23:1-25",
       "packetSha256": "58d6d528cf5ecb3b6ee938b92f060a8588d753584c4ea475caefd3c9ea7ef9fe"
+    },
+    {
+      "id": "ebible:fra_fob",
+      "kind": "ebible",
+      "ref": "DEU 23:1-25",
+      "note": "eBible archive of Ostervald (public domain), compared with Platform 131 on 2026-12-02."
     },
     {
       "id": "yvp-130-tojb2011",
@@ -79,6 +85,21 @@
       "id": "yvp-french-ot-renumbering-2",
       "kind": "audit_doc",
       "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    },
+    {
+      "id": "ebible:hboWLC",
+      "kind": "ebible",
+      "note": "Westminster Leningrad Codex Hebrew, which defines the Original numbering; checked 2026-12-02."
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "note": "English numbering; divides like the Hebrew here. Checked 2026-12-02."
+    },
+    {
+      "id": "yvp-french-ot-dispute-rulings",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-dispute-rulings.md"
     }
   ],
   "history": [
@@ -91,11 +112,98 @@
       "evidenceTier": "witness_verified",
       "summary": "Both workers agreed DEU 23:12 splits across Original 23:13-14 and 23:13 is partial to 23:14, and both flagged boundaryCheck ambiguous; no second Ostervald witness checked yet.",
       "prOrCommit": "PR #30 (caa0fef)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code)",
+      "evidenceTier": "witness_verified",
+      "summary": "eBible fra_fob (Ostervald) divides the chapter exactly as Platform 131: 25 verses in both, every verse starts at the same word, and verses 11-14 have identical word counts and closing words.",
+      "rationale": "The verse 12/13 division belongs to the Ostervald text, so the stated condition for keep_whole_verse_shift (a Platform-only formatting artifact) is not met. The two texts match word for word, so fra_fob is probably the same digitization as Platform 131 rather than an independent printing. Closing still needs human approval.",
+      "prOrCommit": "PR #32"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Applied subverse split rules for Ostervald 23:12-13 after adversarial witness review against the Hebrew; the repository owner delegated the ruling to the agent.",
+      "rationale": "Ostervald 23:12 runs on into the first clause of Original 23:14 (4 Hebrew words, ending at the atnach), and Ostervald 23:13 holds the rest of 23:14 and refers back to it. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV and the Orthodox Jewish Bible keep the clause in Original 23:14. The moved clause carries content, so subverse rules apply, as in Nehemiah 10 and Numbers 17. An adversarial fact-check against the Hebrew found no error in these rules (confidence 97).",
+      "prOrCommit": "PR #32"
     }
   ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "rules": [
+      {
+        "source": "DEU 23:1-11",
+        "target": "DEU 23:2-12",
+        "kind": "parallel_range"
+      },
+      {
+        "source": "DEU 23:12a",
+        "target": "DEU 23:13",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 23:12b",
+        "target": "DEU 23:14a",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 23:13",
+        "target": "DEU 23:14b",
+        "kind": "partial"
+      },
+      {
+        "source": "DEU 23:14-25",
+        "target": "DEU 23:15-26",
+        "kind": "parallel_range"
+      }
+    ],
+    "profiles": [
+      "yvp-131-ost"
+    ],
+    "witnesses": [
+      "yvp-131-ost",
+      "ebible:fra_fob",
+      "yvp-130-tojb2011",
+      "yvp-93-lsg",
+      "ebible:hboWLC",
+      "yvp-12-asv"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md",
+    "acceptedAlternativeId": "subverse_split_deu23",
+    "rationale": "Ostervald 23:12 runs on into the first clause of Original 23:14 (4 Hebrew words, ending at the atnach), and Ostervald 23:13 holds the rest of 23:14 and refers back to it. Platform 131 and eBible fra_fob divide identically; the Hebrew, Louis Segond, the ASV and the Orthodox Jewish Bible keep the clause in Original 23:14. The moved clause carries content, so subverse rules apply, as in Nehemiah 10 and Numbers 17. An adversarial fact-check against the Hebrew found no error in these rules (confidence 97).",
+    "actorType": "agent",
+    "actor": "Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv",
+    "evidenceTier": "witness_verified",
+    "independentChecks": [
+      "dual-worker-chapter-pilot-rubric-v2",
+      "second-edition-witness-ebible",
+      "adversarial-fact-check-against-wlc-hebrew",
+      "adversarial-policy-review",
+      "conformance-all-four-runtimes",
+      "invariants-zero-failures"
+    ],
+    "conformanceVectorIds": [
+      "yvp-french-ot-rulings.ost.deu-23-11",
+      "yvp-french-ot-rulings.ost.deu-23-12",
+      "yvp-french-ot-rulings.ost.deu-23-13",
+      "yvp-french-ot-rulings.ost.deu-23-14",
+      "yvp-french-ot-rulings.ost.deu-23-org-14-back",
+      "yvp-french-ot-rulings.ost.deu-23-12-to-eng",
+      "yvp-french-ot-rulings.ost.deu-23-eng-13-back"
+    ]
+  },
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
+  "adjudicatorDecision": "dispute",
   "packetId": "58d6d528cf5ecb3b6ee938b92f060a8588d753584c4ea475caefd3c9ea7ef9fe",
   "flag": {
     "book": "DEU",

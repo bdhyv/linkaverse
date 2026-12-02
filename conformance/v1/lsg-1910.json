@@ -41,6 +41,281 @@
           "ECC 11:9-10"
         ]
       }
+    },
+    {
+      "id": "lsg-1910.ot-sync.num-16-40",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "NUM 16:40",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:5"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.num-17-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "NUM 17:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:16"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.num-17-org-16-back",
+      "category": "chapter_boundary",
+      "source": "org",
+      "sourceRef": "NUM 17:16",
+      "target": "lsg-1910",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:1"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.num-26-1",
+      "category": "subverse",
+      "source": "lsg-1910",
+      "sourceRef": "NUM 26:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 25:19",
+          "NUM 26:1"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.1ch-6-1-to-eng",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "1CH 6:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "1CH 6:1"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.1ch-6-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "1CH 6:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1CH 5:27"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.1ki-5-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "1KI 5:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1KI 5:15"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.2ch-2-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "2CH 2:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2CH 1:18"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.2ki-12-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "2KI 12:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2KI 12:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.2sa-19-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "2SA 19:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2SA 19:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.dan-4-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "DAN 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:31"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.dan-6-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "DAN 6:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 6:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.deu-13-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "DEU 13:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 13:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.deu-23-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "DEU 23:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 23:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.deu-29-22",
+      "category": "subverse",
+      "source": "lsg-1910",
+      "sourceRef": "DEU 29:22",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:21",
+          "DEU 29:22a"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.exo-22-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "EXO 22:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:37"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.hos-14-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "HOS 14:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "HOS 14:2"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.jer-9-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "JER 9:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 8:23"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.neh-4-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "NEH 4:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NEH 3:33"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.zec-2-1",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "ZEC 2:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ZEC 2:5"
+        ]
+      }
+    },
+    {
+      "id": "lsg-1910.ot-sync.zec-2-1-to-eng",
+      "category": "chapter_boundary",
+      "source": "lsg-1910",
+      "sourceRef": "ZEC 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ZEC 2:1"
+        ]
+      }
     }
   ]
 }

@@ -243,5 +243,33 @@
     "chapter": 17,
     "chapterSignature": "a1de84670fe6df70ba54cdb101f3b575f7fb69106cb4833bd3885e0c14fefceb",
     "evidence": "docs/audits/yvp-french-ot-renumbering-2.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "DEU",
+    "chapter": 23,
+    "chapterSignature": "d2da98b00bac39596b4ec39ee215c2557e49bc78071efcc4c9b4272f80ce33f4",
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "GEN",
+    "chapter": 32,
+    "chapterSignature": "a7802dbc46bd7ddd0a9974f1b3db8c8e29f73afd352263b5a9672ee60c08ff15",
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md"
+  },
+  {
+    "profile": "yvp-131-ost",
+    "book": "LEV",
+    "chapter": 6,
+    "chapterSignature": "92b5bbe32d385d3af7bab5f22fdfac023185d55c20ef34553c7d0c13f532c44f",
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md"
+  },
+  {
+    "profile": "yvp-93-lsg",
+    "book": "DEU",
+    "chapter": 29,
+    "chapterSignature": "cbd1340e072b78097276267cf87037c9e526952ea3c505e6617a5420026533ed",
+    "evidence": "docs/audits/yvp-french-ot-dispute-rulings.md"
   }
 ]

@@ -1,0 +1,372 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-french-ot-dispute-rulings",
+  "description": "Ostervald (yvp-131-ost) Deuteronomy 23, Leviticus 6 and Genesis 32 and Louis Segond 1910 (yvp-93-lsg) Deuteronomy 29 after the 2026-12-02 dispute rulings. See docs/audits/yvp-french-ot-dispute-rulings.md.",
+  "cases": [
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-11",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DEU 23:11",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 23:12"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-12",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "DEU 23:12",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 23:13",
+          "DEU 23:14a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-13",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "DEU 23:13",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 23:14b"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-14",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "DEU 23:14",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 23:15"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-org-14-back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "DEU 23:14",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 23:12b",
+          "DEU 23:13"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-12-to-eng",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "DEU 23:12",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 23:12",
+          "DEU 23:13a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.deu-23-eng-13-back",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "DEU 23:13",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 23:12b",
+          "DEU 23:13"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-28",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "LEV 6:28",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LEV 6:21"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-29",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "LEV 6:29",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "LEV 6:22a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-30",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "LEV 6:30",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "LEV 6:22b",
+          "LEV 6:23"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-org-22-back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "LEV 6:22",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "LEV 6:29",
+          "LEV 6:30a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-30-to-eng",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "LEV 6:30",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "LEV 6:29b",
+          "LEV 6:30"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.lev-6-1",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "LEV 6:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LEV 5:20"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-1",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 28:69"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-21",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:21",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 29:20"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-22",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:22",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:21",
+          "DEU 29:22a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-23",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:23",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:22b"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-24",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:24",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 29:23"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-org-22-back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "DEU 29:22",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:22b",
+          "DEU 29:23"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-22-to-eng",
+      "category": "subverse",
+      "source": "yvp-93-lsg",
+      "sourceRef": "DEU 29:22",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:22",
+          "DEU 29:23a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.lsg.deu-29-eng-23-back",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "DEU 29:23",
+      "target": "yvp-93-lsg",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "DEU 29:22b",
+          "DEU 29:23"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-6",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "GEN 32:6",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "GEN 32:7"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-7",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "GEN 32:7",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "GEN 32:8",
+          "GEN 32:9a"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-8",
+      "category": "subverse",
+      "source": "yvp-131-ost",
+      "sourceRef": "GEN 32:8",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "GEN 32:9b"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-9",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost",
+      "sourceRef": "GEN 32:9",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "GEN 32:10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-org-9-back",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "GEN 32:9",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "GEN 32:7b",
+          "GEN 32:8"
+        ]
+      }
+    },
+    {
+      "id": "yvp-french-ot-rulings.ost.gen-32-eng-8-back",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "GEN 32:8",
+      "target": "yvp-131-ost",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "GEN 32:7b",
+          "GEN 32:8"
+        ]
+      }
+    }
+  ]
+}
