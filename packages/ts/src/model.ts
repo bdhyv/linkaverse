@@ -56,6 +56,9 @@ export interface Scheme {
   readonly basedOn: string | null;
   readonly maxVerses: Readonly<Record<string, readonly number[]>>;
   readonly mappings: readonly MappingRule[];
+  readonly excludedVerses?: readonly VerseSpan[];
+  readonly absentInParent?: readonly VerseSpan[];
+  readonly omittedParentVerses?: readonly VerseSpan[];
 }
 
 export interface Omission {

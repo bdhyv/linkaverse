@@ -3,8 +3,8 @@
   "id": "vul/PSA-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'vul' book PSA, are the 16 round-trip and 6 target-order invariant findings (for example PSA 10:2) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -22,17 +22,9 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 4,
-      "target-order": 2
-    },
-    "totalFindings": 6,
-    "sampleRefs": [
-      "PSA 114:8-115:1",
-      "PSA 115:9-11",
-      "PSA 146:10-147:1",
-      "PSA 147:11-13"
-    ],
+    "checks": {},
+    "totalFindings": 0,
+    "sampleRefs": [],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
   "alternativesConsidered": [
@@ -40,20 +32,22 @@
       "id": "patch_upstream_scheme",
       "label": "Patch vul PSA mappings",
       "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in PSA, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "accepted",
+      "rationale": "Patched untyped merges, restored clobbered vul.vrs splits, and enforced Stuttgart Vulgate excludedVerses (PSA 115:1-9, PSA 147:1-11) across all four runtimes via data/patches/vul/psa-115-147-excluded.json, reducing vul/PSA and all vul child profiles to 0 findings."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in vul PSA reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending runtime enforcement of excludedVerses for Stuttgart Vulgate non-starting-at-1 chapters PSA 115:1-9 and PSA 147:1-11."
-      }
+        "reason": "Rejected: runtime excludedVerses enforcement eliminates all 6 Stuttgart phantom-verse findings cleanly."
+      },
+      "rationale": "Rejected: restoring Paratext vul.vrs exclusions eliminates all remaining vul/PSA invariant failures without waiving any checks."
     }
   ],
   "witnesses": [
@@ -74,6 +68,12 @@
       "kind": "yvp_edition",
       "ref": "registry/profiles/yvp-42-cpdv.json",
       "note": "Live CPDV witness confirming PSA 15:10 = org PSA 16:10 and PSA 15:11 = org PSA 16:11."
+    },
+    {
+      "id": "stepbible:tvtms",
+      "kind": "tvtms",
+      "ref": "PSA 116 / PSA 147 Latin columns",
+      "note": "STEPBible TVTMS confirming Stuttgart Vulgate Psalms 115 (vv. 10-19) and 147 (vv. 12-20) do not start at verse 1."
     }
   ],
   "history": [
@@ -105,6 +105,41 @@
       "evidenceTier": "witness_verified",
       "summary": "Restored clobbered vul.vrs splits for PSA 15:10a/b (partial, keeping CPDV 15:10-11 -> org 16:10-11 exact), PSA 43:22 -> 44:22-23, and PSA 55:11 -> 56:11-12 (data/patches/vul/vul-psa-clobbered-splits.json), reducing vul/PSA findings from 14 to 6 (solely Stuttgart non-starting-at-1 phantom verses PSA 115:1-9 and PSA 147:1-11, awaiting runtime excludedVerses support).",
       "prOrCommit": "fix/compiler-dedup-and-clobbered-splits"
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Wired scheme-level excludedVerses across all four runtimes (including LCA endpoint filtering) and restored Paratext vul.vrs exclusions PSA 115:1-9 and PSA 147:1-11 in data/patches/vul/psa-115-147-excluded.json, reducing vul/PSA and all vul descendant profiles to 0 findings.",
+      "rationale": "Stuttgart Vulgate Psalms 115 and 147 begin at verses 10 and 12 respectively; enforcing excludedVerses prevents non-existent verse gaps from leaking as identity mappings.",
+      "prOrCommit": "feat/scheme-excluded-verses-and-omissions"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Restored Paratext vul.vrs excludedVerses (PSA 115:1-9, PSA 147:1-11) in data/patches/vul/psa-115-147-excluded.json with runtime enforcement across Python, TypeScript, browser JS, and Rust, bringing vul/PSA from 22 findings to 0 (and 0 across all vul profiles).",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "alignment_backed",
+    "witnesses": [
+      "stepbible:tvtms",
+      "data/patches/vul/psa-115-147-excluded.json"
+    ],
+    "evidence": "data/patches/vul/psa-115-147-excluded.json",
+    "independentChecks": [
+      "check_invariants-vul-PSA-zero-findings",
+      "check_invariants-all-vul-profiles-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "exclusions.vul-psa-115-1-to-org",
+      "exclusions.vul-psa-147-11-13-to-org",
+      "exclusions.vul-psa-147-10-20-to-vulg",
+      "exclusions.org-psa-147-1-11-to-vul"
+    ]
+  }
 }

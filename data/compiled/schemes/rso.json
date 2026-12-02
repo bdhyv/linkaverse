@@ -22,6 +22,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (2es-missing-fragment-omission.json): Russian Synodal 1876 3 Ezra (2ES) chapter 7 (70 verses, omitting the 70-verse Latin Missing Fragment 2ES 7:36-105)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (2es-missing-fragment-omission.json): Upstream Paratext rso.vrs (2ES 7:1-35 -> EZA 5:1-35 and 2ES 7:36-70 -> 2ES 7:106-140)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (2es-missing-fragment-omission.json): docs/audits/rso-source-bounds.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (dan-3-s3y-target.json): Copenhagen Alliance standard-mappings/rso.json and org.json, audited in docs/audits/copenhagen-alliance-audit.md (rso Target out of bounds: DAN 3:24-90 -> DAG 3:24-90, org has no DAG).",
       "license": "CC-BY-4.0"
     },
@@ -3230,5 +3242,8 @@
       "note": "Russian Orthodox Nehemiah 7:68 corresponds to the second part of Original 7:67.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
+  ],
+  "omittedParentVerses": [
+    "2ES 7:36-105"
   ]
 }

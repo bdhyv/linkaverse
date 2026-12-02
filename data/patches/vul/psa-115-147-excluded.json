@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "psa-115-147-excluded",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Stuttgart Vulgate (Weber-Gryson) Psalms 115 (begins at v. 10) and 147 (begins at v. 12)",
+    "Upstream Paratext vul.vrs (-PSA 115:1-9 and -PSA 147:1-11 exclusions stripped during Copenhagen Alliance JSON conversion)",
+    "STEPBible TVTMS Psalm 116 and Psalm 147 Latin columns"
+  ],
+  "excludedVerses": [
+    "PSA 115:1-9",
+    "PSA 147:1-11"
+  ],
+  "remove": [],
+  "add": []
+}

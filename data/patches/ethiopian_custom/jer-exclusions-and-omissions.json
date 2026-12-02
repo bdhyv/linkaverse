@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "jer-exclusions-and-omissions",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Copenhagen Alliance ethiopian_custom.json (identical Jeremiah ch 25-52 structure and mappings to lxx.vrs)",
+    "Rahlfs 1935 Septuaginta Jeremiah / Ge'ez Old Testament Jeremiah tradition and STEPBible TVTMS ($Jer.25:15-38, $Jer.33:1-33:26, $Jer.39:1-18, $Jer.48:1-48:47)"
+  ],
+  "excludedVerses": [
+    "JER 32:1-12",
+    "JER 32:14",
+    "JER 46:4-13"
+  ],
+  "omittedParentVerses": [
+    "JER 25:14",
+    "JER 33:14-26",
+    "JER 39:4-13",
+    "JER 48:45-47"
+  ],
+  "remove": [],
+  "add": []
+}

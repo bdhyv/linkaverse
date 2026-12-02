@@ -180,7 +180,7 @@ function pointEntry(pt, direct, reverse) {
 }
 
 class NodeIndex {
-  constructor(nodeId, parentId, maxVerses, rules, profile = null, parentMaxVerses = null) {
+  constructor(nodeId, parentId, maxVerses, rules, profile = null, parentMaxVerses = null, excludedVerses = [], absentInParent = [], omittedParentVerses = []) {
     this.nodeId = nodeId;
     this.parentId = parentId;
     this.maxVerses = maxVerses;
@@ -190,8 +190,29 @@ class NodeIndex {
     this.inverse = new Map();
     this.forwardParts = new Map();
     this.inverseParts = new Map();
+    this.excluded = new Set();
+    this.absentInParent = new Set();
+    this.omittedParent = new Set();
     for (const r of rules) this._indexRule(r);
+    for (const ref of excludedVerses) {
+      for (const pt of expandSpanPoints(parseSpan(ref), this.maxVerses)) this.excluded.add(formatPoint(pt));
+    }
+    for (const ref of absentInParent) {
+      for (const pt of expandSpanPoints(parseSpan(ref), this.maxVerses)) this.absentInParent.add(formatPoint(pt));
+    }
+    for (const ref of omittedParentVerses) {
+      for (const pt of expandSpanPoints(parseSpan(ref), this.parentMaxVerses)) this.omittedParent.add(formatPoint(pt));
+    }
   }
+
+  _inSet(pt, set) {
+    if (set.size === 0) return false;
+    return set.has(formatPoint(pt)) || (Boolean(pt.part) && set.has(basePointKey(pt)));
+  }
+
+  isExcluded(pt) { return this._inSet(pt, this.excluded); }
+  isAbsentInParent(pt) { return this._inSet(pt, this.absentInParent); }
+  isOmittedParent(pt) { return this._inSet(pt, this.omittedParent); }
 
   _indexRule(r) {
     let srcPts;
@@ -251,7 +272,17 @@ export class LinkaverseBundleEngine {
     const schemes = bundle.schemes || {};
     for (const [sid, sch] of Object.entries(schemes)) {
       const parentMv = sch.basedOn && schemes[sch.basedOn] ? schemes[sch.basedOn].maxVerses : sch.maxVerses;
-      this.nodes.set(sid, new NodeIndex(sid, sch.basedOn || null, sch.maxVerses, sch.mappings || [], null, parentMv));
+      this.nodes.set(sid, new NodeIndex(
+        sid,
+        sch.basedOn || null,
+        sch.maxVerses,
+        sch.mappings || [],
+        null,
+        parentMv,
+        sch.ex || [],
+        sch.ap || [],
+        sch.op || [],
+      ));
     }
     for (const [pid, raw] of Object.entries(bundle.profiles || {})) {
       const base = schemes[raw.base];
@@ -355,6 +386,13 @@ export class LinkaverseBundleEngine {
     const hops = [];
     const notes = [];
     const observedKinds = new Set();
+    let droppedAbsent = false;
+
+    if (srcNode.excluded.size > 0) {
+      const filtered = currentPoints.filter(pt => !srcNode.isExcluded(pt));
+      if (filtered.length !== currentPoints.length) observedKinds.add("partial");
+      currentPoints = filtered;
+    }
 
     for (const nid of up) {
       const node = this.nodes.get(nid);
@@ -371,6 +409,11 @@ export class LinkaverseBundleEngine {
             observedKinds.add(pe.kind);
             if (pe.note) notes.push(pe.note);
           }
+        } else if (node.isExcluded(pt)) {
+          observedKinds.add("partial");
+        } else if (node.isAbsentInParent(pt)) {
+          observedKinds.add("partial");
+          droppedAbsent = true;
         } else {
           next.push(pt);
         }
@@ -396,6 +439,9 @@ export class LinkaverseBundleEngine {
             observedKinds.add(pe.kind);
             if (pe.note) notes.push(pe.note);
           }
+        } else if (node.isOmittedParent(pt) || node.isExcluded(pt)) {
+          observedKinds.add("partial");
+          droppedAbsent = true;
         } else {
           next.push(pt);
         }
@@ -404,6 +450,27 @@ export class LinkaverseBundleEngine {
       if (node.parentId) {
         hops.push({ from: node.parentId, to: nid, ref: coalescePoints(currentPoints).map(formatSpan).join(", ") });
       }
+    }
+
+    if (targetNode.excluded.size > 0) {
+      const filtered = currentPoints.filter(pt => !targetNode.isExcluded(pt));
+      if (filtered.length !== currentPoints.length) {
+        observedKinds.add("partial");
+        droppedAbsent = true;
+      }
+      currentPoints = filtered;
+    }
+
+    if (currentPoints.length === 0) {
+      return {
+        source: sourceId,
+        sourceRef: normSrc,
+        target: targetId,
+        status: droppedAbsent ? "absent_textual_variant" : "unmapped",
+        targets: [],
+        hops,
+        note: notes[0],
+      };
     }
 
     if (currentPoints.every((pt) => !this._bookInNode(targetId, pt.book))) {

@@ -73,12 +73,29 @@ pub(crate) struct Node {
     pub maxima: Maxima,
     pub forward: Direction,
     pub inverse: Direction,
+    pub excluded: HashSet<Point>,
+    pub absent_in_parent: HashSet<Point>,
+    pub omitted_parent: HashSet<Point>,
     pub canon: Option<HashSet<String>>,
     pub bridges: Vec<Span>,
     pub omissions: HashMap<String, Omission>,
 }
 
 impl Node {
+    fn expand_list(rows: &[Value], maxima: &Maxima) -> Result<HashSet<Point>> {
+        let mut pts = HashSet::new();
+        for v in rows {
+            for pt in Span::parse(v.text()?)?.expand(maxima)? {
+                pts.insert(pt);
+            }
+        }
+        Ok(pts)
+    }
+
+    pub fn contains_point(set: &HashSet<Point>, p: &Point) -> bool {
+        !set.is_empty() && (set.contains(p) || (!p.part.is_empty() && set.contains(&p.whole())))
+    }
+
     fn index(&mut self, rows: &[Value], parent: &Maxima) -> Result<()> {
         for r in rows {
             let src = Span::parse(r.get("s")?.text()?)?.expand(&self.maxima)?;
@@ -146,10 +163,11 @@ impl Engine {
                 .ok_or_else(|| Error::new(format!("unknown parent {parent}")))?
                 .maxima
                 .clone();
-            nodes
-                .get_mut(id)
-                .unwrap()
-                .index(raw.list("mappings")?, &maxima)?;
+            let node = nodes.get_mut(id).unwrap();
+            node.index(raw.list("mappings")?, &maxima)?;
+            node.excluded = Node::expand_list(raw.list("ex")?, &node.maxima)?;
+            node.absent_in_parent = Node::expand_list(raw.list("ap")?, &node.maxima)?;
+            node.omitted_parent = Node::expand_list(raw.list("op")?, &maxima)?;
         }
         for (id, raw) in bundle.get("profiles")?.object()? {
             let base = raw.get("base")?.text()?;

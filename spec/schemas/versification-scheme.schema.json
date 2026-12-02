@@ -74,6 +74,17 @@
     },
     "excludedVerses": {
       "type": "array",
+      "description": "Verse coordinates (gaps below maxVerses) that do not exist in this scheme.",
+      "items": { "$ref": "#/$defs/verseRef" }
+    },
+    "absentInParent": {
+      "type": "array",
+      "description": "Verse coordinates existing in this scheme that have no counterpart in the parent (basedOn) scheme.",
+      "items": { "$ref": "#/$defs/verseRef" }
+    },
+    "omittedParentVerses": {
+      "type": "array",
+      "description": "Verse coordinates existing in the parent (basedOn) scheme that have no counterpart in this scheme.",
       "items": { "$ref": "#/$defs/verseRef" }
     }
   },

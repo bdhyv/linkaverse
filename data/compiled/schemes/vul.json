@@ -34,6 +34,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (psa-115-147-excluded.json): Stuttgart Vulgate (Weber-Gryson) Psalms 115 (begins at v. 10) and 147 (begins at v. 12)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psa-115-147-excluded.json): Upstream Paratext vul.vrs (-PSA 115:1-9 and -PSA 147:1-11 exclusions stripped during Copenhagen Alliance JSON conversion)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psa-115-147-excluded.json): STEPBible TVTMS Psalm 116 and Psalm 147 Latin columns",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md)",
       "license": "CC-BY-4.0"
     },
@@ -119,6 +131,18 @@
     },
     {
       "name": "Linkaverse patch (wis-19-20-split.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-6-1-latin-only.json): Stuttgart Vulgate (Weber-Gryson) Wisdom 6:1-27 vs Rahlfs Septuaginta / org Wisdom 6:1-25",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-6-1-latin-only.json): Live YVP witness verification on yvp-823-vulg (VULG), yvp-42-cpdv (CPDV), and yvp-206-engwebus (WEBUS)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (wis-6-1-latin-only.json): Upstream Paratext vul.vrs (WIS 6:2-21 = 6:1-20, 6:22 = 6:21a, 6:23 = 6:21b, 6:24-27 = 6:22-25, leaving Latin-only 6:1 unmapped)",
       "license": "CC-BY-4.0"
     }
   ],
@@ -4563,5 +4587,12 @@
       "note": "Vulgate Wisdom 19:20 combines Original Wisdom 19:21-22 (verified against yvp-823-vulg, yvp-42-cpdv, and yvp-206-engwebus).",
       "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
     }
+  ],
+  "excludedVerses": [
+    "PSA 115:1-9",
+    "PSA 147:1-11"
+  ],
+  "absentInParent": [
+    "WIS 6:1"
   ]
 }

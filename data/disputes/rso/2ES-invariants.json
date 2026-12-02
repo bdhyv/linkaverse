@@ -15,26 +15,20 @@
       "2ES 14:47-15:1",
       "2ES 7:34-36",
       "2ES 7:35-37",
-      "2ES 7:105-107",
-      "2ES 7:139-8:1",
-      "2ES 7:70-72",
-      "2ES 7:71-140"
+      "2ES 7:139-8:1"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 2,
-      "target-order": 5
+      "round-trip": 1,
+      "target-order": 3
     },
-    "totalFindings": 7,
+    "totalFindings": 4,
     "sampleRefs": [
       "2ES 14:47-15:1",
       "2ES 7:34-36",
       "2ES 7:35-37",
-      "2ES 7:105-107",
-      "2ES 7:139-8:1",
-      "2ES 7:70-72",
-      "2ES 7:71-140"
+      "2ES 7:139-8:1"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -55,7 +49,7 @@
           "round-trip",
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of rso 2ES."
+        "reason": "After declaring omittedParentVerses 2ES 7:36-105 (Missing Fragment), remaining 4 findings (3 cross-book EZA/2ES TO + 1 org 2ES 7:139-8:1 RT) reflect the org dual-book 2ES/EZA split locked by conformance/v1/rso-source-bounds.json."
       }
     }
   ],
@@ -98,6 +92,16 @@
       "evidenceTier": "witness_verified",
       "summary": "Removed colliding 2ES 10:59-60 rules in data/patches/rso/manasseh-and-2es-dedup.json, reducing rso 2ES findings from 12 to 7.",
       "prOrCommit": "fix/scheme-bugs-rso-psa-2ch-2es-lxx-1ki-vul-jon"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Declared omittedParentVerses 2ES 7:36-105 (70-verse Latin Missing Fragment absent in Russian Synodal 3 Ezra ch 7) in data/patches/rso/2es-missing-fragment-omission.json, reducing rso/2ES findings from 7 to 4 (3 canonical cross-book EZA/2ES TO + 1 org 2ES 7:139-8:1 RT caused by the org dual-book 2ES/EZA split locked by conformance/v1/rso-source-bounds.json).",
+      "prOrCommit": "feat/scheme-excluded-verses-and-omissions"
     }
   ]
 }

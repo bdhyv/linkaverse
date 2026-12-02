@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "ezr-13-38-omission",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Rahlfs 1935 Septuaginta 2 Esdras 13:1-37 vs BHS/OSHB Nehemiah 3:1-38",
+    "STEPBible TVTMS ($Neh.3:30--4:23: Hebrew Neh.3:38 = English Neh.4:6 is Absent in Greek LXX, where Neh.3:37 is last)"
+  ],
+  "omittedParentVerses": [
+    "NEH 3:38"
+  ],
+  "remove": [
+    "EZR 13:1-38"
+  ],
+  "add": [
+    {
+      "source": "EZR 13:1-37",
+      "target": "NEH 3:1-37",
+      "kind": "cross_book",
+      "note": "Rahlfs 2 Esdras 13:1-37 aligns 1:1 with Original Nehemiah 3:1-37; org NEH 3:38 is absent in LXX.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-tvtms"
+    }
+  ]
+}
