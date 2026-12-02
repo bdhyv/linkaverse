@@ -1,8 +1,96 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-131-ost/LEV-6",
+  "scope": "edition_chapter",
+  "category": "clause_boundary",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_a_multi_witness",
+  "question": "In Ostervald Leviticus 6:29-30, where verse 30 absorbs the second clause of Original 6:22 plus 6:23, should we apply subverse split rules (confirming with a second Ostervald witness)?",
+  "subject": {
+    "target": "yvp-131-ost",
+    "anchor": "yvp-130-tojb2011",
+    "book": "LEV",
+    "chapter": 6,
+    "refs": [
+      "LEV 6:29",
+      "LEV 6:30"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "subverse_split_lev6",
+      "label": "Split LEV 6:29-30 across Original 6:22a/6:22b and 6:23",
+      "summary": "Apply judgeReview.recommendedRules (29->22a, 30a->22b, 30b->23) after verifying against an independent Ostervald witness.",
+      "outcome": "candidate",
+      "rules": [
+        {
+          "source": "LEV 6:1-7",
+          "target": "LEV 5:20-26",
+          "kind": "parallel_range"
+        },
+        {
+          "source": "LEV 6:8-28",
+          "target": "LEV 6:1-21",
+          "kind": "parallel_range"
+        },
+        {
+          "source": "LEV 6:29",
+          "target": "LEV 6:22a",
+          "kind": "partial"
+        },
+        {
+          "source": "LEV 6:30a",
+          "target": "LEV 6:22b",
+          "kind": "partial"
+        },
+        {
+          "source": "LEV 6:30b",
+          "target": "LEV 6:23",
+          "kind": "partial"
+        }
+      ]
+    },
+    {
+      "id": "keep_whole_verse_shift",
+      "label": "Keep whole-verse shift LEV 6:8-30 -> LEV 6:1-23",
+      "summary": "Retain whole-verse alignment if a second Ostervald witness shows the clause shift is a Platform-only formatting artifact.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-131-ost",
+      "kind": "yvp_edition",
+      "ref": "LEV 6:1-30",
+      "packetSha256": "3548883f6ba707532cc893b4c66727b44db40cc2e4e823e8c003887420402115"
+    },
+    {
+      "id": "yvp-130-tojb2011",
+      "kind": "yvp_edition",
+      "ref": "LEV 5:20-6:23"
+    },
+    {
+      "id": "yvp-french-ot-renumbering-2",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (Opus + Sonnet)",
+      "evidenceTier": "witness_verified",
+      "summary": "Both workers agreed LEV 6:29 is partial to Original 6:22 and 6:30 splits across 6:22-23, and both flagged boundaryCheck ambiguous; no second Ostervald witness checked yet.",
+      "prOrCommit": "PR #30 (caa0fef)"
+    }
+  ],
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
   "packetId": "3548883f6ba707532cc893b4c66727b44db40cc2e4e823e8c003887420402115",
   "flag": {
     "book": "LEV",

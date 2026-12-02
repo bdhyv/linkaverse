@@ -7,7 +7,8 @@ Validates:
 3. Compiled schemes conform to required schema fields.
 4. Translation profiles conform to required fields and contain zero Scripture text fields.
 5. Conformance suite files conform to allowed categories and statuses.
-6. Python reference resolver unit tests and conformance vectors pass 100%.
+6. Scholarly dispute files, dispute policy, and rendered docs/DISPUTES.md are valid.
+7. Python reference resolver unit tests and conformance vectors pass 100%.
 
 Zero external dependencies (Python 3.9+ stdlib only).
 """
@@ -20,6 +21,10 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+from disputes import validate_disputes_dir
 
 VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
 VALID_STATUSES = {
@@ -127,6 +132,9 @@ def main() -> int:
             exp = case.get("expected", {})
             if exp.get("status") not in VALID_STATUSES:
                 errors.append(f"{rel} ({cid}): invalid expected status {exp.get('status')!r}")
+
+    # 6. Validate scholarly disputes registry, policy, and rendered docs/DISPUTES.md
+    errors.extend(validate_disputes_dir(REPO_ROOT, check_rendered=True))
 
     if errors:
         sys.stderr.write("Validation failed:\n" + "\n".join(f"  - {e}" for e in errors) + "\n")

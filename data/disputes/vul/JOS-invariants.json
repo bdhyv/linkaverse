@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vul/JOS-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'vul' book JOS, are the 4 round-trip and 1 target-order invariant findings (for example JOS 4:24) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "vul",
+    "anchor": "org",
+    "book": "JOS",
+    "refs": [
+      "JOS 4:24",
+      "JOS 4:24-5:1",
+      "JOS 5:15",
+      "JOS 5:15-6:1",
+      "JOS 21:38-40"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 4,
+      "target-order": 1
+    },
+    "totalFindings": 5,
+    "sampleRefs": [
+      "JOS 4:24",
+      "JOS 4:24-5:1",
+      "JOS 5:15",
+      "JOS 5:15-6:1",
+      "JOS 21:38-40"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch vul JOS mappings",
+      "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in JOS, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in vul JOS reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip",
+          "target-order"
+        ],
+        "reason": "Pending scholarly/alignment verification of vul JOS."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:vul",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/vul.json",
+      "note": "Compiled vul scheme mappings for JOS."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (4 round-trip and 1 target-order findings in vul JOS)."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 5 invariant findings (4 round-trip and 1 target-order) in vul JOS."
+    }
+  ]
+}

@@ -1,8 +1,101 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-131-ost/GEN-32",
+  "scope": "edition_chapter",
+  "category": "clause_boundary",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_c_interpretive",
+  "question": "In Ostervald Genesis 32, where verse 7 ends with a two-word speech introduction opening Original 32:9, should we split 32:7-8 with subverse rules or keep the whole-verse +1 shift?",
+  "subject": {
+    "target": "yvp-131-ost",
+    "anchor": "yvp-130-tojb2011",
+    "book": "GEN",
+    "chapter": 32,
+    "refs": [
+      "GEN 32:7",
+      "GEN 32:8"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "subverse_split_gen32",
+      "label": "Split GEN 32:7-8 with subverse rules (7a->8, 7b->9a, 8->9b)",
+      "summary": "Apply judgeReview.recommendedRules to track the two-word speech tag moving across the verse boundary.",
+      "outcome": "candidate",
+      "rules": [
+        {
+          "source": "GEN 32:1-6",
+          "target": "GEN 32:2-7",
+          "kind": "parallel_range"
+        },
+        {
+          "source": "GEN 32:7a",
+          "target": "GEN 32:8",
+          "kind": "partial"
+        },
+        {
+          "source": "GEN 32:7b",
+          "target": "GEN 32:9a",
+          "kind": "partial"
+        },
+        {
+          "source": "GEN 32:8",
+          "target": "GEN 32:9b",
+          "kind": "partial"
+        },
+        {
+          "source": "GEN 32:9-32",
+          "target": "GEN 32:10-33",
+          "kind": "parallel_range"
+        }
+      ]
+    },
+    {
+      "id": "keep_whole_verse_shift",
+      "label": "Keep whole-verse shift GEN 32:1-32 -> GEN 32:2-33 with a note",
+      "summary": "Both workers chose whole-verse coordinates; treat the two-word speech tag as too minor to warrant subverse splitting without a second Ostervald witness.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-131-ost",
+      "kind": "yvp_edition",
+      "ref": "GEN 32:1-32",
+      "packetSha256": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014"
+    },
+    {
+      "id": "yvp-130-tojb2011",
+      "kind": "yvp_edition",
+      "ref": "GEN 32:1-33"
+    },
+    {
+      "id": "yvp-93-lsg",
+      "kind": "yvp_edition",
+      "ref": "GEN 32:1-32"
+    },
+    {
+      "id": "yvp-french-ot-renumbering-2",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (Opus + Sonnet)",
+      "evidenceTier": "witness_verified",
+      "summary": "Both workers selected whole-verse rows GEN 32:7->32:8 and 32:8->32:9, but Worker A flagged boundaryCheck as ambiguous on the moved two-word speech tag.",
+      "prOrCommit": "PR #30 (caa0fef)"
+    }
+  ],
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
   "packetId": "bd2add72ccb51c472a6fe37fbc47ea0f242c0a946adcac08a3f37686f13c5014",
   "flag": {
     "book": "GEN",

@@ -1,8 +1,94 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-42-cpdv/PSA-115",
+  "scope": "edition_chapter",
+  "category": "acclamation_or_heading",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_c_interpretive",
+  "question": "In CPDV Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or whole-verse renumbering?",
+  "subject": {
+    "target": "yvp-42-cpdv",
+    "anchor": "yvp-12-asv",
+    "book": "PSA",
+    "chapter": 115,
+    "refs": [
+      "PSA 115:1"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "partial_opening_and_closing",
+      "label": "Mark PSA 115:1 and 115:10 as partial against ASV 116:10 and 116:19",
+      "summary": "Follow the MACULA WLC lexical check and judge recommendation: classify source verses 1 and 10 as partial and 2-9 as parallel_range.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "whole_verse_renumber",
+      "label": "Keep whole-verse Vulgate base mapping (PSA 115:1-10 -> 116:10-19)",
+      "summary": "Treat repeated liturgical acclamations as edition-level framing rather than subverse boundaries, preserving exact Vulgate-to-Original base rules.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-42-cpdv",
+      "kind": "yvp_edition",
+      "ref": "PSA 115:1-10",
+      "packetSha256": "9581863b921eb6105286cb393ff1ca0273f501fdfddcd6f34e57dd8fce9d8bf0"
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "ref": "PSA 116:10-19"
+    },
+    {
+      "id": "macula-hebrew:PSA-116",
+      "kind": "macula",
+      "ref": "WLC/lowfat/19-Psa-116-lowfat.xml",
+      "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+      "wordIds": [
+        "o191160100011",
+        "o191160190061",
+        "o191160190071"
+      ]
+    },
+    {
+      "id": "stepbible:tvtms",
+      "kind": "tvtms",
+      "ref": "PSA 115 / 116 Latin-English"
+    },
+    {
+      "id": "yvp-vulgate-psalm-acclamations",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-vulgate-psalm-acclamations.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (dual-worker)",
+      "evidenceTier": "witness_verified",
+      "summary": "Workers agreed on all 10 verse destinations (116:10-19) but disagreed on kind for PSA 115:1 (renumbered vs partial).",
+      "prOrCommit": "PR #21"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-01",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "lexical-judge (MACULA WLC)",
+      "evidenceTier": "alignment_backed",
+      "summary": "MACULA WLC check confirmed Hebrew 116:10 lacks the opening acclamation and 116:19 ends with the two-word acclamation; origin of the repeated formula remains open for scholarly review.",
+      "prOrCommit": "PR #21"
+    }
+  ],
   "profile": "yvp-42-cpdv",
   "anchor": "yvp-12-asv",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
   "packetId": "9581863b921eb6105286cb393ff1ca0273f501fdfddcd6f34e57dd8fce9d8bf0",
   "flag": {
     "book": "PSA",

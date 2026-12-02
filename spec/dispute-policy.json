@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Evidence-based governance policy for resolving and appealing scholarly versification disputes. Humans, single agents, and multi-model swarms submit the same structured evidence format; auto-resolution authority graduates only when measurable calibration criteria are met.",
+  "classes": {
+    "class_a_multi_witness": {
+      "name": "Multi-witness edition clause or verse boundary",
+      "description": "Edition-level clause splits or boundary shifts where two independent witnesses of the edition agree against at least two anchor witnesses (for example Platform + eBible against Original and English anchors).",
+      "currentAuthority": "human_required",
+      "minimumWitnesses": 3,
+      "requiredEvidenceTiers": ["witness_verified", "alignment_backed", "swarm_adjudicated", "scholar_reviewed"],
+      "requiredDeterministicGates": [
+        "validate_repo",
+        "disputes_check",
+        "conformance_all_runtimes",
+        "invariants_zero_regressions"
+      ],
+      "swarmGraduation": {
+        "targetAuthority": "swarm_eligible",
+        "minGoldenSetCases": 20,
+        "minBlindAgreementRate": 0.95,
+        "maxSilentCorruptionCount": 0,
+        "maxAppealReversalRate": 0.02,
+        "minDistinctModelFamilies": 2
+      }
+    },
+    "class_b_alignment_backed": {
+      "name": "Alignment-backed base-scheme or subverse dispute",
+      "description": "Base-scheme invariant conflicts (upstream bug vs intentional transposition) or subverse splits verifiable against word-level original-language alignment corpora (MACULA Hebrew/Greek, TAHOT, BSB tables, Clear-Bible Alignments) or STEPBible TVTMS.",
+      "currentAuthority": "human_required",
+      "minimumWitnesses": 2,
+      "requiredEvidenceTiers": ["alignment_backed", "scholar_reviewed"],
+      "requiredDeterministicGates": [
+        "validate_repo",
+        "disputes_check",
+        "conformance_all_runtimes",
+        "invariants_zero_regressions"
+      ],
+      "swarmGraduation": {
+        "targetAuthority": "swarm_eligible",
+        "minGoldenSetCases": 25,
+        "minBlindAgreementRate": 0.95,
+        "maxSilentCorruptionCount": 0,
+        "maxAppealReversalRate": 0.02,
+        "minDistinctModelFamilies": 2,
+        "requiresMechanicalCorpusCitationCheck": true
+      }
+    },
+    "class_c_interpretive": {
+      "name": "Interpretive, liturgical, or cross-edition policy dispute",
+      "description": "Questions where witnesses alone do not uniquely force a single mapping (such as repeated liturgical acclamations with ambiguous origin, or cross-edition registry synchronization policy).",
+      "currentAuthority": "human_required",
+      "minimumWitnesses": 2,
+      "requiredEvidenceTiers": ["scholar_reviewed", "alignment_backed", "witness_verified"],
+      "requiredDeterministicGates": [
+        "validate_repo",
+        "disputes_check",
+        "conformance_all_runtimes"
+      ],
+      "swarmGraduation": {
+        "targetAuthority": "supermajority_with_dissent",
+        "minGoldenSetCases": 30,
+        "minBlindAgreementRate": 0.95,
+        "maxSilentCorruptionCount": 0,
+        "maxAppealReversalRate": 0.02,
+        "minDistinctModelFamilies": 3,
+        "preserveDissentRequired": true
+      }
+    }
+  },
+  "appeals": {
+    "symmetric": true,
+    "description": "Any human scholar or higher-capability agent/swarm with new or stronger witness evidence may open a PR appending a 'challenged' or 'reopened' event to history[] on any resolved or wontfix_intentional dispute. Prior history entries remain immutable so the full deliberation log stays auditable in git."
+  }
+}

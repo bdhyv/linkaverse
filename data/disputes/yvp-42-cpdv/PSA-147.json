@@ -1,8 +1,93 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-42-cpdv/PSA-147",
+  "scope": "edition_chapter",
+  "category": "acclamation_or_heading",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_c_interpretive",
+  "question": "In CPDV Psalm 147:1-9 -> ASV Psalm 147:12-20, should the opening acclamation prefixed to 147:1 be modeled as a partial match or whole-verse renumbering?",
+  "subject": {
+    "target": "yvp-42-cpdv",
+    "anchor": "yvp-12-asv",
+    "book": "PSA",
+    "chapter": 147,
+    "refs": [
+      "PSA 147:1"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "partial_opening",
+      "label": "Mark PSA 147:1 as partial against ASV 147:12",
+      "summary": "Follow the MACULA WLC lexical check and judge recommendation: classify 147:1 as partial and 147:2-9 as parallel_range to 147:13-20.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "whole_verse_renumber",
+      "label": "Keep whole-verse Vulgate mapping (PSA 147:1-9 -> 147:12-20)",
+      "summary": "Treat the repeated opening acclamation as liturgical framing rather than a subverse split, matching Vulgata latina Psalm 147.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-42-cpdv",
+      "kind": "yvp_edition",
+      "ref": "PSA 147:1-9",
+      "packetSha256": "5cf8b6afc22a12dd3670edceca9db333597882a2eaa2003b1841d1521fa78f20"
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "ref": "PSA 147:12-20"
+    },
+    {
+      "id": "macula-hebrew:PSA-147",
+      "kind": "macula",
+      "ref": "WLC/lowfat/19-Psa-147-lowfat.xml",
+      "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+      "wordIds": [
+        "o191470120011",
+        "o191470120051"
+      ]
+    },
+    {
+      "id": "stepbible:tvtms",
+      "kind": "tvtms",
+      "ref": "PSA 147 Latin-English"
+    },
+    {
+      "id": "yvp-vulgate-psalm-acclamations",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-vulgate-psalm-acclamations.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (dual-worker)",
+      "evidenceTier": "witness_verified",
+      "summary": "Workers agreed on all 9 verse destinations (147:12-20) but disagreed on kind for PSA 147:1 (renumbered vs partial).",
+      "prOrCommit": "PR #21"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-01",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "lexical-judge (MACULA WLC)",
+      "evidenceTier": "alignment_backed",
+      "summary": "MACULA WLC check confirmed Hebrew 147:12 begins with two singular imperatives without an opening acclamation; origin of the repeated formula remains open for scholarly review.",
+      "prOrCommit": "PR #21"
+    }
+  ],
   "profile": "yvp-42-cpdv",
   "anchor": "yvp-12-asv",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
   "packetId": "5cf8b6afc22a12dd3670edceca9db333597882a2eaa2003b1841d1521fa78f20",
   "flag": {
     "book": "PSA",

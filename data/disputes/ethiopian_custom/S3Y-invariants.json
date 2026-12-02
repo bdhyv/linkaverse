@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ethiopian_custom/S3Y-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'ethiopian_custom' book S3Y, are the 4 target-order invariant findings (for example S3Y 1:31-33) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "ethiopian_custom",
+    "anchor": "org",
+    "book": "S3Y",
+    "refs": [
+      "S3Y 1:31-33",
+      "S3Y 1:32-34",
+      "S3Y 1:35-37",
+      "S3Y 1:36-38"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "target-order": 4
+    },
+    "totalFindings": 4,
+    "sampleRefs": [
+      "S3Y 1:31-33",
+      "S3Y 1:32-34",
+      "S3Y 1:35-37",
+      "S3Y 1:36-38"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch ethiopian_custom S3Y mappings",
+      "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in S3Y, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in ethiopian_custom S3Y reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "target-order"
+        ],
+        "reason": "Pending scholarly/alignment verification of ethiopian_custom S3Y."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:ethiopian_custom",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/ethiopian_custom.json",
+      "note": "Compiled ethiopian_custom scheme mappings for S3Y."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (4 target-order findings in ethiopian_custom S3Y)."
+    },
+    {
+      "id": "ethiopian_custom-source-bounds-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/ethiopian-custom-source-bounds.md",
+      "note": "Scheme-specific upstream audit for ethiopian_custom."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 4 invariant findings (4 target-order) in ethiopian_custom S3Y."
+    }
+  ]
+}

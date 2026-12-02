@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vul/2MA-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'vul' book 2MA, are the 5 round-trip invariant findings (for example 2MA 12:46) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "vul",
+    "anchor": "org",
+    "book": "2MA",
+    "refs": [
+      "2MA 12:46",
+      "2MA 15:37",
+      "2MA 15:37-39",
+      "2MA 2:19",
+      "2MA 2:19-21"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 5
+    },
+    "totalFindings": 5,
+    "sampleRefs": [
+      "2MA 12:46",
+      "2MA 15:37",
+      "2MA 15:37-39",
+      "2MA 2:19",
+      "2MA 2:19-21"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch vul 2MA mappings",
+      "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in 2MA, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in vul 2MA reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip"
+        ],
+        "reason": "Pending scholarly/alignment verification of vul 2MA."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:vul",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/vul.json",
+      "note": "Compiled vul scheme mappings for 2MA."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (5 round-trip findings in vul 2MA)."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 5 invariant findings (5 round-trip) in vul 2MA."
+    }
+  ]
+}

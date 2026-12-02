@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vul/DAN-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'vul' book DAN, are the 7 round-trip and 6 target-order invariant findings (for example DAN 12:13-13:2) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "vul",
+    "anchor": "org",
+    "book": "DAN",
+    "refs": [
+      "DAN 12:13-13:2",
+      "DAN 14:1",
+      "DAN 14:1-3",
+      "DAN 14:1-41",
+      "DAN 3:34-100",
+      "DAN 3:89-91",
+      "DAN 3:90-92",
+      "DAN 3:99-4:1"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 7,
+      "target-order": 6
+    },
+    "totalFindings": 13,
+    "sampleRefs": [
+      "DAN 12:13-13:2",
+      "DAN 14:1",
+      "DAN 14:1-3",
+      "DAN 14:1-41",
+      "DAN 3:34-100",
+      "DAN 3:89-91",
+      "DAN 3:90-92",
+      "DAN 3:99-4:1"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch vul DAN mappings",
+      "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in DAN, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in vul DAN reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip",
+          "target-order"
+        ],
+        "reason": "Pending scholarly/alignment verification of vul DAN."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:vul",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/vul.json",
+      "note": "Compiled vul scheme mappings for DAN."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (7 round-trip and 6 target-order findings in vul DAN)."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 13 invariant findings (7 round-trip and 6 target-order) in vul DAN."
+    }
+  ]
+}

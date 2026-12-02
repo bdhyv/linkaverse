@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vul/1MA-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'vul' book 1MA, are the 12 round-trip invariant findings (for example 1MA 12:54) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "vul",
+    "anchor": "org",
+    "book": "1MA",
+    "refs": [
+      "1MA 12:54",
+      "1MA 13:53",
+      "1MA 13:53-14:1",
+      "1MA 1:32",
+      "1MA 1:32-34",
+      "1MA 1:37",
+      "1MA 1:37-39",
+      "1MA 1:48"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 12
+    },
+    "totalFindings": 12,
+    "sampleRefs": [
+      "1MA 12:54",
+      "1MA 13:53",
+      "1MA 13:53-14:1",
+      "1MA 1:32",
+      "1MA 1:32-34",
+      "1MA 1:37",
+      "1MA 1:37-39",
+      "1MA 1:48"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch vul 1MA mappings",
+      "summary": "Add a cited patch under data/patches/vul/ repairing colliding, out-of-bounds, or non-bijective upstream rules in 1MA, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in vul 1MA reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip"
+        ],
+        "reason": "Pending scholarly/alignment verification of vul 1MA."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:vul",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/vul.json",
+      "note": "Compiled vul scheme mappings for 1MA."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (12 round-trip findings in vul 1MA)."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 12 invariant findings (12 round-trip) in vul 1MA."
+    }
+  ]
+}

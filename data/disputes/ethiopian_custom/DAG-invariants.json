@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ethiopian_custom/DAG-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'ethiopian_custom' book DAG, are the 7 target-order invariant findings (for example DAG 3:1-97) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "ethiopian_custom",
+    "anchor": "org",
+    "book": "DAG",
+    "refs": [
+      "DAG 3:1-97",
+      "DAG 3:53-55",
+      "DAG 3:54-56",
+      "DAG 3:57-59",
+      "DAG 3:58-60",
+      "DAG 3:89-91",
+      "DAG 3:90-92"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "target-order": 7
+    },
+    "totalFindings": 7,
+    "sampleRefs": [
+      "DAG 3:1-97",
+      "DAG 3:53-55",
+      "DAG 3:54-56",
+      "DAG 3:57-59",
+      "DAG 3:58-60",
+      "DAG 3:89-91",
+      "DAG 3:90-92"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch ethiopian_custom DAG mappings",
+      "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in DAG, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in ethiopian_custom DAG reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "target-order"
+        ],
+        "reason": "Pending scholarly/alignment verification of ethiopian_custom DAG."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:ethiopian_custom",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/ethiopian_custom.json",
+      "note": "Compiled ethiopian_custom scheme mappings for DAG."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (7 target-order findings in ethiopian_custom DAG)."
+    },
+    {
+      "id": "ethiopian_custom-source-bounds-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/ethiopian-custom-source-bounds.md",
+      "note": "Scheme-specific upstream audit for ethiopian_custom."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 7 invariant findings (7 target-order) in ethiopian_custom DAG."
+    }
+  ]
+}

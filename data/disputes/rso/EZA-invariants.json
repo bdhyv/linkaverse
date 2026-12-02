@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rso/EZA-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'rso' book EZA, are the 3 round-trip invariant findings (for example EZA 8:59) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "rso",
+    "anchor": "org",
+    "book": "EZA",
+    "refs": [
+      "EZA 8:59",
+      "EZA 8:60",
+      "EZA 8:60-9:2"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 3
+    },
+    "totalFindings": 3,
+    "sampleRefs": [
+      "EZA 8:59",
+      "EZA 8:60",
+      "EZA 8:60-9:2"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch rso EZA mappings",
+      "summary": "Add a cited patch under data/patches/rso/ repairing colliding, out-of-bounds, or non-bijective upstream rules in EZA, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in rso EZA reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip"
+        ],
+        "reason": "Pending scholarly/alignment verification of rso EZA."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:rso",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/rso.json",
+      "note": "Compiled rso scheme mappings for EZA."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (3 round-trip findings in rso EZA)."
+    },
+    {
+      "id": "rso-source-bounds-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/rso-source-bounds.md",
+      "note": "Scheme-specific upstream audit for rso."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 3 invariant findings (3 round-trip) in rso EZA."
+    }
+  ]
+}
