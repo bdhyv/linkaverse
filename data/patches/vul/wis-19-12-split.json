@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "wis-19-12-split",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Upstream Paratext vul.vrs lines 616-618 (WIS 19:12 = WIS 19:12 & 19:13, clobbered during Copenhagen Alliance JSON conversion)",
+    "Live YouVersion Platform witness verification on yvp-823-vulg vs yvp-206-engwebus confirming Vulgate WIS 19:12 combines Greek/Original WIS 19:12-13"
+  ],
+  "remove": [
+    "WIS 19:12"
+  ],
+  "add": [
+    {
+      "source": "WIS 19:12",
+      "target": "WIS 19:12-13",
+      "kind": "split",
+      "note": "Vulgate Wisdom 19:12 combines Original Wisdom 19:12-13 (verified against yvp-823-vulg and yvp-206-engwebus).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    }
+  ]
+}
