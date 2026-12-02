@@ -39,7 +39,7 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 
 None.
 
-## Open base-scheme scholarly and invariant disputes (17 clusters, 501 findings)
+## Open base-scheme scholarly and invariant disputes (17 clusters, 499 findings)
 
 | Dispute | Scheme | Book | Findings | Breakdown | Sample ref |
 |---|---|---|---:|---|---|
@@ -48,10 +48,10 @@ None.
 | [`ethiopian_custom/JER-invariants`](../data/disputes/ethiopian_custom/JER-invariants.json) | `ethiopian_custom` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
 | [`lxx/JER-invariants`](../data/disputes/lxx/JER-invariants.json) | `lxx` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
 | [`vul/PSA-invariants`](../data/disputes/vul/PSA-invariants.json) | `vul` | `PSA` | 14 | 8 round-trip and 6 target-order (+1 child profile) | `PSA 114:8-115:1` |
-| [`vul/DAN-invariants`](../data/disputes/vul/DAN-invariants.json) | `vul` | `DAN` | 13 | 7 round-trip and 6 target-order | `DAN 12:13-13:2` |
 | [`vul/1ES-invariants`](../data/disputes/vul/1ES-invariants.json) | `vul` | `1ES` | 12 | 7 round-trip and 5 target-order | `1ES 2:18-20` |
 | [`ethiopian_custom/ESG-invariants`](../data/disputes/ethiopian_custom/ESG-invariants.json) | `ethiopian_custom` | `ESG` | 11 | 11 round-trip | `ESG 10:3-5` |
 | [`lxx/ESG-invariants`](../data/disputes/lxx/ESG-invariants.json) | `lxx` | `ESG` | 11 | 11 round-trip | `ESG 10:3-5` |
+| [`vul/DAN-invariants`](../data/disputes/vul/DAN-invariants.json) | `vul` | `DAN` | 11 | 5 round-trip and 6 target-order | `DAN 12:13-13:2` |
 | [`ethiopian_custom/DAN-invariants`](../data/disputes/ethiopian_custom/DAN-invariants.json) | `ethiopian_custom` | `DAN` | 9 | 2 round-trip and 7 target-order | `DAN 1:21-23` |
 | [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 9 | 3 round-trip and 6 target-order | `PSA 114:8-115:1` |
 | [`lxx/EZR-invariants`](../data/disputes/lxx/EZR-invariants.json) | `lxx` | `EZR` | 8 | 8 target-order | `EZR 14:1-23` |
