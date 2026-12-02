@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/dispute.schema.json",
+  "title": "Linkaverse Scholarly Dispute Record",
+  "description": "Structured, text-free record of a versification dispute, alternatives considered, verifiable witness citations, and append-only resolution history. Shared by humans, single agents, and multi-model swarms.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "scope",
+    "category",
+    "status",
+    "decision",
+    "policyClass",
+    "question",
+    "subject",
+    "alternativesConsidered",
+    "witnesses",
+    "history"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*/[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "description": "Relative dispute identifier matching data/disputes/<id>.json (for example: yvp-93-lsg/NEH-10 or vul/DAG-invariants)."
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["edition_chapter", "base_scheme", "cross_edition"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "clause_boundary",
+        "acclamation_or_heading",
+        "subverse_split",
+        "upstream_bug_vs_transposition",
+        "canon_alignment",
+        "edition_policy"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "resolved", "wontfix_intentional", "superseded"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["dispute", "resolved", "wontfix_intentional", "superseded"],
+      "description": "Kept synchronized with status (open <-> dispute) for compatibility with tools/swarm/triage.py."
+    },
+    "policyClass": {
+      "type": "string",
+      "enum": [
+        "class_a_multi_witness",
+        "class_b_alignment_backed",
+        "class_c_interpretive"
+      ],
+      "description": "Governance tier from spec/dispute-policy.json."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One-sentence plain-English statement of the versification question to resolve."
+    },
+    "subject": {
+      "type": "object",
+      "required": ["target"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Primary scheme id, profile id, or cross-edition target."
+        },
+        "anchor": {
+          "type": "string",
+          "description": "Comparison anchor scheme or profile id, if applicable."
+        },
+        "book": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3}$"
+        },
+        "chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "relatedProfiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "alternativesConsidered": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Candidate rulings considered. Closing a dispute requires at least two concrete options with one marked accepted.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "summary", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "label": { "type": "string" },
+          "summary": { "type": "string" },
+          "outcome": {
+            "type": "string",
+            "enum": ["candidate", "accepted", "rejected"]
+          },
+          "rationale": { "type": "string" },
+          "rules": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/mappingRule" }
+          },
+          "patchFile": { "type": "string" },
+          "invariantWaiver": {
+            "type": "object",
+            "properties": {
+              "checks": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "witnesses": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Verifiable text-free witness citations (edition IDs, packet digests, alignment word IDs, upstream specs, audit docs).",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "yvp_edition",
+              "ebible",
+              "macula",
+              "tvtms",
+              "paratext_vrs",
+              "copenhagen_alliance",
+              "audit_doc",
+              "other"
+            ]
+          },
+          "ref": { "type": "string" },
+          "commit": { "type": "string" },
+          "packetSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "wordIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Append-only audit trail. Prior entries must never be modified or deleted.",
+      "items": {
+        "type": "object",
+        "required": ["seq", "date", "event", "actorType", "actor", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "seq": { "type": "integer", "minimum": 1 },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "opened",
+              "evidence_added",
+              "proposal_submitted",
+              "resolved",
+              "wontfix_intentional",
+              "challenged",
+              "reopened",
+              "superseded"
+            ]
+          },
+          "actorType": {
+            "type": "string",
+            "enum": ["human", "agent", "swarm", "deterministic_audit"]
+          },
+          "actor": { "type": "string", "minLength": 1 },
+          "evidenceTier": {
+            "type": "string",
+            "enum": [
+              "deterministic_check",
+              "witness_verified",
+              "alignment_backed",
+              "swarm_adjudicated",
+              "scholar_reviewed"
+            ]
+          },
+          "summary": { "type": "string", "minLength": 5 },
+          "rationale": { "type": "string" },
+          "prOrCommit": { "type": "string" },
+          "dissent": { "type": "string" }
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "resolvedOn",
+        "acceptedAlternativeId",
+        "rationale",
+        "actorType",
+        "actor",
+        "evidenceTier",
+        "independentChecks",
+        "witnesses",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resolvedOn": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "acceptedAlternativeId": { "type": "string" },
+        "rationale": { "type": "string", "minLength": 10 },
+        "actorType": {
+          "type": "string",
+          "enum": ["human", "agent", "swarm"]
+        },
+        "actor": { "type": "string", "minLength": 1 },
+        "evidenceTier": {
+          "type": "string",
+          "enum": [
+            "witness_verified",
+            "alignment_backed",
+            "swarm_adjudicated",
+            "scholar_reviewed"
+          ]
+        },
+        "independentChecks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "dissent": { "type": "string" },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mappingRule" }
+        },
+        "profiles": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "patchFile": { "type": "string" },
+        "invariantWaiver": {
+          "type": "object",
+          "properties": {
+            "checks": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "reason": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "conformanceVectorIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "witnesses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "evidence": { "type": "string" }
+      }
+    },
+    "invariantSummary": {
+      "type": "object",
+      "required": ["checks", "totalFindings", "sampleRefs", "sourceAudit"],
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "totalFindings": { "type": "integer", "minimum": 1 },
+        "sampleRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "sourceAudit": { "type": "string" }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "description": "Optional golden-set metadata for blind agent/swarm judge calibration.",
+      "properties": {
+        "inGoldenSet": { "type": "boolean" },
+        "difficulty": { "type": "string", "enum": ["routine", "subtle", "contested"] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "profile": { "type": "string" },
+    "anchor": { "type": "string" },
+    "checkedOn": { "type": "string" },
+    "adjudicatorDecision": { "type": "string" },
+    "packetId": { "type": "string" },
+    "flag": { "type": "object" },
+    "targetCount": { "type": "integer", "minimum": 0 },
+    "anchorCount": { "type": "integer", "minimum": 0 },
+    "tier": { "type": ["string", "null"] },
+    "disputeCount": { "type": "integer", "minimum": 0 },
+    "disputes": { "type": "array" },
+    "judgeReview": { "type": "object" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mappingRule": {
+      "type": "object",
+      "required": ["source", "target", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["renumber", "parallel_range", "split", "merge", "partial", "cross_book"]
+        },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cross-edition/lsg-1910-ot-sync",
+  "scope": "cross_edition",
+  "category": "edition_policy",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_c_interpretive",
+  "question": "Should curated profile lsg-1910 (25 rules) adopt the 34 verified OT chapter-shift rules present in yvp-93-lsg (59 rules), given that eBible fraLSG and Platform 93 share matching chapter counts and verse boundaries across all 13 chapters checked?",
+  "subject": {
+    "target": "lsg-1910",
+    "anchor": "yvp-93-lsg",
+    "refs": [
+      "NUM 17:1-13",
+      "DAN 6:1-28",
+      "1KI 5:1-18",
+      "EXO 22:1-31",
+      "JER 9:1-26"
+    ],
+    "relatedProfiles": [
+      "lsg-1910",
+      "yvp-93-lsg"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "sync_verified_ot_rules",
+      "label": "Sync verified OT shift rules from yvp-93-lsg into lsg-1910",
+      "summary": "Add the 34 missing OT chapter-shift rules to lsg-1910 (starting with chapters verified against eBible fraLSG, such as NUM 17 and DAN 6) so lsg-1910 stops mapping NUM 17:1 to Original 17:1.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "require_full_ebible_chapter_pilot",
+      "label": "Hold lsg-1910 until every remaining chapter passes dual-worker eBible verification",
+      "summary": "Keep lsg-1910 restricted to chapters independently verified against eBible fraLSG text rather than inheriting YVP-verified rules.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ebible:fraLSG",
+      "kind": "ebible",
+      "note": "Source archive for registry/profiles/lsg-1910.json."
+    },
+    {
+      "id": "yvp-93-lsg",
+      "kind": "yvp_edition",
+      "note": "Live YouVersion Platform Louis Segond 1910 profile (59 mapping overrides)."
+    },
+    {
+      "id": "lsg-1910-profile-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/lsg-1910-profile.md"
+    },
+    {
+      "id": "yvp-french-ot-renumbering-2",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "agent",
+      "actor": "PR #30 (y1-french-ot-batch-2)",
+      "evidenceTier": "witness_verified",
+      "summary": "Identified 34 OT chapter-shift rules present in yvp-93-lsg but omitted from lsg-1910, causing lsg-1910 NUM 17:1 and DAN 6:1 to resolve without shift.",
+      "prOrCommit": "PR #30 (ce146d5)"
+    }
+  ]
+}

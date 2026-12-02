@@ -1,8 +1,182 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-93-lsg/NEH-10",
+  "scope": "edition_chapter",
+  "category": "clause_boundary",
+  "status": "resolved",
+  "decision": "resolved",
+  "policyClass": "class_a_multi_witness",
+  "question": "Does Louis Segond 1910 Nehemiah 10:1-2 divide Original 10:2 before the second signatory, requiring subverse rules instead of a whole-verse +1 shift?",
+  "subject": {
+    "target": "yvp-93-lsg",
+    "anchor": "yvp-130-tojb2011",
+    "book": "NEH",
+    "chapter": 10,
+    "refs": [
+      "NEH 10:1",
+      "NEH 10:2"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "subverse_split_neh10",
+      "label": "Map NEH 10:1-2 with subverse split across Original 10:2a/10:2b and 10:3",
+      "summary": "Replace NEH 10:1-39 -> NEH 10:2-40 with 10:1 -> 10:2a, 10:2a -> 10:2b, 10:2b -> 10:3, and 10:3-39 -> 10:4-40 in yvp-93-lsg and lsg-1910.",
+      "outcome": "accepted",
+      "rationale": "Platform 93 and eBible fraLSG both begin verse 2 with the second signatory, while Ostervald (131), Orthodox Jewish Bible (130), and ASV (12) all keep that signatory at the end of Original 10:2 (English 10:1). Confirmed by direct inspection of live witness text.",
+      "rules": [
+        {
+          "source": "NEH 10:1",
+          "target": "NEH 10:2a",
+          "kind": "partial"
+        },
+        {
+          "source": "NEH 10:2a",
+          "target": "NEH 10:2b",
+          "kind": "partial"
+        },
+        {
+          "source": "NEH 10:2b",
+          "target": "NEH 10:3",
+          "kind": "partial"
+        },
+        {
+          "source": "NEH 10:3-39",
+          "target": "NEH 10:4-40",
+          "kind": "parallel_range"
+        }
+      ]
+    },
+    {
+      "id": "keep_whole_verse_shift",
+      "label": "Keep whole-verse NEH 10:1-39 -> NEH 10:2-40 shift",
+      "summary": "Retain the existing 1:1 whole-verse shift and treat the moved signatory as a minor punctuation/formatting variance.",
+      "outcome": "rejected",
+      "rationale": "Both independent Louis Segond witnesses (Platform 93 and eBible fraLSG) place the boundary identically, proving it is an edition-level versification split rather than a Platform formatting artifact."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-93-lsg",
+      "kind": "yvp_edition",
+      "ref": "NEH 10:1-39",
+      "packetSha256": "84ae2d9a38e05c4552f578a9bfa9902aaa407e78f8b464b199d42913131dabf5"
+    },
+    {
+      "id": "ebible:fraLSG",
+      "kind": "ebible",
+      "ref": "NEH 10:1-39",
+      "note": "Independent eBible archive of Louis Segond 1910 agreeing on the NEH 10:1/10:2 boundary."
+    },
+    {
+      "id": "yvp-131-ost",
+      "kind": "yvp_edition",
+      "ref": "NEH 10:1-39"
+    },
+    {
+      "id": "yvp-130-tojb2011",
+      "kind": "yvp_edition",
+      "ref": "NEH 10:1-40",
+      "note": "Original-numbered anchor edition."
+    },
+    {
+      "id": "yvp-12-asv",
+      "kind": "yvp_edition",
+      "ref": "NEH 10:1-39"
+    },
+    {
+      "id": "yvp-french-ot-renumbering",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-renumbering.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (dual-worker)",
+      "evidenceTier": "witness_verified",
+      "summary": "Both workers agreed LSG splits Original NEH 10:2 across 10:1 and 10:2; Worker B flagged boundaryCheck as ambiguous on rows 1-2.",
+      "prOrCommit": "2caff73d29cc792ec3ae8a53162f09d3d3c3a1fb"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-01",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv (with live 4-edition witness verification)",
+      "evidenceTier": "witness_verified",
+      "summary": "Approved subverse split rules across yvp-93-lsg and lsg-1910 after confirming live witness boundaries in Platform 93, eBible fraLSG, Ostervald 131, OJB 130, and ASV 12.",
+      "rationale": "Both LSG witnesses start verse 2 with the second signatory, which ends Original 10:2 in OST, OJB, and ASV. Conformance vectors verified across Python, TypeScript, browser, and Rust.",
+      "prOrCommit": "PR #28 (512892f)"
+    }
+  ],
+  "calibration": {
+    "inGoldenSet": true,
+    "difficulty": "subtle",
+    "notes": "Same chapter verse count (39) as English/Ostervald, but internal signatory clause shifts from verse 1 into verse 2."
+  },
+  "resolution": {
+    "resolvedOn": "2026-12-01",
+    "rules": [
+      {
+        "source": "NEH 10:1",
+        "target": "NEH 10:2a",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:2a",
+        "target": "NEH 10:2b",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:2b",
+        "target": "NEH 10:3",
+        "kind": "partial"
+      },
+      {
+        "source": "NEH 10:3-39",
+        "target": "NEH 10:4-40",
+        "kind": "parallel_range"
+      }
+    ],
+    "profiles": [
+      "yvp-93-lsg",
+      "lsg-1910"
+    ],
+    "witnesses": [
+      "yvp-93-lsg",
+      "ebible-fraLSG",
+      "yvp-131-ost",
+      "yvp-130-tojb2011",
+      "yvp-12-asv"
+    ],
+    "evidence": "docs/audits/yvp-french-ot-renumbering.md",
+    "acceptedAlternativeId": "subverse_split_neh10",
+    "rationale": "Platform 93 and eBible fraLSG both begin NEH 10:2 with the second signatory, whereas Ostervald (131), OJB (130), and ASV (12) end Original 10:2 (English 10:1) with that signatory. Applied the four subverse rules to yvp-93-lsg and lsg-1910.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "independentChecks": [
+      "dual-worker-coordinate-agreement",
+      "ebible-fraLSG-cross-witness",
+      "live-yvp-text-review-93-131-130-12",
+      "conformance-all-four-runtimes",
+      "invariants-yvp-93-lsg-and-lsg-1910-zero-failures"
+    ],
+    "conformanceVectorIds": [
+      "yvp-french-ot.lsg.neh-10-first",
+      "yvp-french-ot.lsg.neh-10-second",
+      "yvp-french-ot.lsg.neh-10-first-to-eng",
+      "yvp-french-ot.lsg.neh-10-second-to-eng",
+      "yvp-french-ot.lsg-1910.neh-10-second"
+    ]
+  },
   "profile": "yvp-93-lsg",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
-  "decision": "resolved",
   "adjudicatorDecision": "dispute",
   "packetId": "84ae2d9a38e05c4552f578a9bfa9902aaa407e78f8b464b199d42913131dabf5",
   "flag": {
@@ -52,42 +226,5 @@
         "kind": "split"
       }
     }
-  ],
-  "resolution": {
-    "resolvedOn": "2026-12-01",
-    "rules": [
-      {
-        "source": "NEH 10:1",
-        "target": "NEH 10:2a",
-        "kind": "partial"
-      },
-      {
-        "source": "NEH 10:2a",
-        "target": "NEH 10:2b",
-        "kind": "partial"
-      },
-      {
-        "source": "NEH 10:2b",
-        "target": "NEH 10:3",
-        "kind": "partial"
-      },
-      {
-        "source": "NEH 10:3-39",
-        "target": "NEH 10:4-40",
-        "kind": "parallel_range"
-      }
-    ],
-    "profiles": [
-      "yvp-93-lsg",
-      "lsg-1910"
-    ],
-    "witnesses": [
-      "yvp-93-lsg",
-      "ebible-fraLSG",
-      "yvp-131-ost",
-      "yvp-130-tojb2011",
-      "yvp-12-asv"
-    ],
-    "evidence": "docs/audits/yvp-french-ot-renumbering.md"
-  }
+  ]
 }

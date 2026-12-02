@@ -32,7 +32,7 @@ Keep work sharded into atomic files so many agents can run simultaneously:
 
 - **One file per translation profile:** `registry/profiles/<profile-id>.json`
 - **One file per scheme patch set:** `data/patches/<scheme-id>/<book-or-topic>.json`
-- **One file per verification dispute:** `data/disputes/<scheme-or-profile>/<book>-<chapter>.json`
+- **One file per verification dispute:** `data/disputes/<scheme-or-profile>/<topic>.json` (conforming to `spec/schemas/dispute.schema.json`, governed by `spec/dispute-policy.json`, indexed in `docs/DISPUTES.md`, with an append-only `history[]` audit log)
 - **One file per conformance category:** `conformance/v1/<category>.json`
 
 Never combine unrelated translation profiles or unrelated scheme patches into a single monolithic file or commit.
@@ -52,9 +52,14 @@ See [`work/OPEN_TASKS.md`](work/OPEN_TASKS.md) for the live checklist of atomic,
    ```bash
    python3 tools/compile_schemes.py
    ```
-2. Run the repository gatekeeper (validates JSON, enforces the zero-Scripture-text rule, runs unit tests, and checks `conformance/v1/`):
+2. If you added, updated, or resolved any file under `data/disputes/`, regenerate the dispute index and verify append-only history:
+   ```bash
+   python3 tools/disputes.py render
+   python3 tools/disputes.py check
+   ```
+3. Run the repository gatekeeper (validates JSON, disputes registry, enforces the zero-Scripture-text rule, runs unit tests, and checks `conformance/v1/`):
    ```bash
    python3 tools/validate_repo.py
    ```
-3. Confirm no copyrighted Scripture text, API keys, or local cache files (`.cache/`, `data/raw/`) are staged.
-4. Use conventional commit messages (`feat`, `fix`, `docs`, `data`, `test`, `chore`) with one clear concern per commit.
+4. Confirm no copyrighted Scripture text, API keys, or local cache files (`.cache/`, `data/raw/`) are staged.
+5. Use conventional commit messages (`feat`, `fix`, `docs`, `data`, `test`, `chore`) with one clear concern per commit.

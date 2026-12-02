@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -23,6 +25,10 @@ jobs:
 
       - name: Run Python gatekeeper and conformance suite
         run: python3 tools/validate_repo.py
+
+      - name: Enforce append-only scholarly dispute history against PR base
+        if: github.event_name == 'pull_request'
+        run: python3 tools/disputes.py check --base-ref "origin/${{ github.base_ref }}"
 
       - name: Run TypeScript conformance suite
         run: node --test packages/ts/tests/conformance.test.ts

@@ -1,8 +1,101 @@
 {
+  "schemaVersion": "1.0.0",
+  "id": "yvp-131-ost/DEU-23",
+  "scope": "edition_chapter",
+  "category": "clause_boundary",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_a_multi_witness",
+  "question": "In Ostervald Deuteronomy 23:12-13, where verse 12 absorbs the opening clause of Original 23:14, should we apply subverse split rules (confirming with a second Ostervald witness)?",
+  "subject": {
+    "target": "yvp-131-ost",
+    "anchor": "yvp-130-tojb2011",
+    "book": "DEU",
+    "chapter": 23,
+    "refs": [
+      "DEU 23:12",
+      "DEU 23:13"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "subverse_split_deu23",
+      "label": "Split DEU 23:12-13 across Original 23:13 and 23:14a/23:14b",
+      "summary": "Apply judgeReview.recommendedRules (12a->13, 12b->14a, 13->14b) after verifying against an independent Ostervald witness.",
+      "outcome": "candidate",
+      "rules": [
+        {
+          "source": "DEU 23:1-11",
+          "target": "DEU 23:2-12",
+          "kind": "parallel_range"
+        },
+        {
+          "source": "DEU 23:12a",
+          "target": "DEU 23:13",
+          "kind": "partial"
+        },
+        {
+          "source": "DEU 23:12b",
+          "target": "DEU 23:14a",
+          "kind": "partial"
+        },
+        {
+          "source": "DEU 23:13",
+          "target": "DEU 23:14b",
+          "kind": "partial"
+        },
+        {
+          "source": "DEU 23:14-25",
+          "target": "DEU 23:15-26",
+          "kind": "parallel_range"
+        }
+      ]
+    },
+    {
+      "id": "keep_whole_verse_shift",
+      "label": "Keep whole-verse shift DEU 23:1-25 -> DEU 23:2-26",
+      "summary": "Retain whole-verse alignment if a second Ostervald witness shows the clause shift is a Platform-only formatting artifact.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-131-ost",
+      "kind": "yvp_edition",
+      "ref": "DEU 23:1-25",
+      "packetSha256": "58d6d528cf5ecb3b6ee938b92f060a8588d753584c4ea475caefd3c9ea7ef9fe"
+    },
+    {
+      "id": "yvp-130-tojb2011",
+      "kind": "yvp_edition",
+      "ref": "DEU 23:1-26"
+    },
+    {
+      "id": "yvp-93-lsg",
+      "kind": "yvp_edition",
+      "ref": "DEU 23:1-25"
+    },
+    {
+      "id": "yvp-french-ot-renumbering-2",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-french-ot-renumbering-2.md"
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-01",
+      "event": "opened",
+      "actorType": "swarm",
+      "actor": "chapter-pilot-rubric-v2 (Opus + Sonnet)",
+      "evidenceTier": "witness_verified",
+      "summary": "Both workers agreed DEU 23:12 splits across Original 23:13-14 and 23:13 is partial to 23:14, and both flagged boundaryCheck ambiguous; no second Ostervald witness checked yet.",
+      "prOrCommit": "PR #30 (caa0fef)"
+    }
+  ],
   "profile": "yvp-131-ost",
   "anchor": "yvp-130-tojb2011",
   "checkedOn": "2026-12-01",
-  "decision": "dispute",
   "packetId": "58d6d528cf5ecb3b6ee938b92f060a8588d753584c4ea475caefd3c9ea7ef9fe",
   "flag": {
     "book": "DEU",

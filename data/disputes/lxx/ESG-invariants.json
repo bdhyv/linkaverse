@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lxx/ESG-invariants",
+  "scope": "base_scheme",
+  "category": "upstream_bug_vs_transposition",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_b_alignment_backed",
+  "question": "In scheme 'lxx' book ESG, are the 11 round-trip invariant findings (for example ESG 10:3-5) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
+  "subject": {
+    "target": "lxx",
+    "anchor": "org",
+    "book": "ESG",
+    "refs": [
+      "ESG 10:3-5",
+      "ESG 1:22-24",
+      "ESG 1:38-2:1",
+      "ESG 3:15-17",
+      "ESG 3:21-4:1",
+      "ESG 4:17-19",
+      "ESG 4:46-5:1",
+      "ESG 5:14-16"
+    ]
+  },
+  "invariantSummary": {
+    "checks": {
+      "round-trip": 11
+    },
+    "totalFindings": 11,
+    "sampleRefs": [
+      "ESG 10:3-5",
+      "ESG 1:22-24",
+      "ESG 1:38-2:1",
+      "ESG 3:15-17",
+      "ESG 3:21-4:1",
+      "ESG 4:17-19",
+      "ESG 4:46-5:1",
+      "ESG 5:14-16"
+    ],
+    "sourceAudit": "docs/audits/resolver-invariants.md"
+  },
+  "alternativesConsidered": [
+    {
+      "id": "patch_upstream_scheme",
+      "label": "Patch lxx ESG mappings",
+      "summary": "Add a cited patch under data/patches/lxx/ repairing colliding, out-of-bounds, or non-bijective upstream rules in ESG, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "wontfix_intentional_witness_order",
+      "label": "Preserve as intentional witness ordering",
+      "summary": "Confirm that the non-bijective or reordered mappings in lxx ESG reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
+      "outcome": "candidate",
+      "invariantWaiver": {
+        "checks": [
+          "round-trip"
+        ],
+        "reason": "Pending scholarly/alignment verification of lxx ESG."
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "copenhagen-alliance:lxx",
+      "kind": "copenhagen_alliance",
+      "ref": "data/compiled/schemes/lxx.json",
+      "note": "Compiled lxx scheme mappings for ESG."
+    },
+    {
+      "id": "resolver-invariants-audit",
+      "kind": "audit_doc",
+      "ref": "docs/audits/resolver-invariants.md",
+      "note": "Automated invariant audit (11 round-trip findings in lxx ESG)."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-02",
+      "event": "opened",
+      "actorType": "deterministic_audit",
+      "actor": "tools/check_invariants.py",
+      "evidenceTier": "deterministic_check",
+      "summary": "Enumerated 11 invariant findings (11 round-trip) in lxx ESG."
+    }
+  ]
+}
