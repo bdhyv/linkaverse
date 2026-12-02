@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "suite": "scheme-exclusions-and-omissions",
+  "cases": [
+    {
+      "id": "exclusions.vul-wis-6-1-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Latin-only Vulgate WIS 6:1 resolves as absent_textual_variant against Original (which starts ch 6 at vul 6:2).",
+      "source": "vul",
+      "sourceRef": "WIS 6:1",
+      "target": "org",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-wis-6-1-to-eng",
+      "category": "canon_deuterocanon",
+      "description": "Latin-only Vulgate WIS 6:1 resolves as absent_textual_variant across vul -> org -> eng.",
+      "source": "vul",
+      "sourceRef": "WIS 6:1",
+      "target": "eng",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-wis-5-23-6-1-to-org",
+      "category": "range_mapping",
+      "description": "Range vul WIS 5:23-6:1 (5:23-24 + Latin-only 6:1) drops 6:1 and maps 5:23-24 to Original WIS 5:22-23 as partial.",
+      "source": "vul",
+      "sourceRef": "WIS 5:23-6:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["WIS 5:22-23"]
+      }
+    },
+    {
+      "id": "exclusions.vul-wis-6-1-2-to-org",
+      "category": "range_mapping",
+      "description": "Range WIS 6:1-2 in Vulgate drops Latin-only 6:1 and maps 6:2 to Original WIS 6:1 as partial.",
+      "source": "vul",
+      "sourceRef": "WIS 6:1-2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["WIS 6:1"]
+      }
+    },
+    {
+      "id": "exclusions.vulg-wis-6-1-to-cpdv",
+      "category": "canon_deuterocanon",
+      "description": "Sibling Vulgate profiles (VULG -> CPDV) resolve WIS 6:1 exactly via LCA=vul without crossing vul -> org.",
+      "source": "yvp-823-vulg",
+      "sourceRef": "WIS 6:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "exact",
+        "targets": ["WIS 6:1"]
+      }
+    },
+    {
+      "id": "exclusions.vulg-wis-6-1-to-eng",
+      "category": "canon_deuterocanon",
+      "description": "Vulgata latina WIS 6:1 resolves as absent_textual_variant when crossing vul -> org -> eng.",
+      "source": "yvp-823-vulg",
+      "sourceRef": "WIS 6:1",
+      "target": "eng",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-115-1-to-org",
+      "category": "psalm_numbering",
+      "description": "Excluded Stuttgart Vulgate gap PSA 115:1 (ch 115 begins at v. 10) resolves as unmapped rather than identity.",
+      "source": "vul",
+      "sourceRef": "PSA 115:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-115-9-11-to-org",
+      "category": "psalm_numbering",
+      "description": "Range spanning excluded Vulgate PSA 115:9 into valid 115:10-11 resolves partially to Original PSA 116:10-11.",
+      "source": "vul",
+      "sourceRef": "PSA 115:9-11",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 116:10-11"]
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-147-11-to-org",
+      "category": "psalm_numbering",
+      "description": "Excluded Stuttgart Vulgate gap PSA 147:11 (ch 147 begins at v. 12) resolves as unmapped.",
+      "source": "vul",
+      "sourceRef": "PSA 147:11",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-147-11-13-to-org",
+      "category": "psalm_numbering",
+      "description": "Range spanning excluded Vulgate PSA 147:11 into valid 147:12-13 resolves partially to Original PSA 147:12-13.",
+      "source": "vul",
+      "sourceRef": "PSA 147:11-13",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 147:12-13"]
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-147-9-11-to-vulg",
+      "category": "psalm_numbering",
+      "description": "Parent-to-child resolution from excluded vul PSA 147:9-11 to yvp-823-vulg filters excluded source points even when vul is the LCA.",
+      "source": "vul",
+      "sourceRef": "PSA 147:9-11",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.vul-psa-147-10-20-to-vulg",
+      "category": "psalm_numbering",
+      "description": "Range vul PSA 147:10-20 -> yvp-823-vulg drops excluded 147:10-11 and maps 147:12-20 to 147:1-9 as partial.",
+      "source": "vul",
+      "sourceRef": "PSA 147:10-20",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 147:1-9"]
+      }
+    },
+    {
+      "id": "exclusions.org-psa-147-1-11-to-vul",
+      "category": "psalm_numbering",
+      "description": "Explicit inverse rule org PSA 147:1-11 -> vul PSA 146:1-11 takes precedence over vul excludedVerses on PSA 147:1-11.",
+      "source": "org",
+      "sourceRef": "PSA 147:1-11",
+      "target": "vul",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 146:1-11"]
+      }
+    },
+    {
+      "id": "exclusions.lxx-jer-32-1-to-org",
+      "category": "textual_variant",
+      "description": "Excluded LXX gap JER 32:1 resolves as unmapped against Original.",
+      "source": "lxx",
+      "sourceRef": "JER 32:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.lxx-jer-32-14-16-to-org",
+      "category": "range_mapping",
+      "description": "Range lxx JER 32:14-16 drops excluded 32:14 and maps 32:15-16 to Original JER 25:15-16 as partial.",
+      "source": "lxx",
+      "sourceRef": "JER 32:14-16",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["JER 25:15-16"]
+      }
+    },
+    {
+      "id": "exclusions.lxx-jer-46-4-13-to-org",
+      "category": "textual_variant",
+      "description": "Excluded LXX gap JER 46:4-13 resolves as unmapped against Original.",
+      "source": "lxx",
+      "sourceRef": "JER 46:4-13",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-25-14-to-lxx",
+      "category": "textual_variant",
+      "description": "Original JER 25:14 (absent in LXX Jeremiah) resolves as absent_textual_variant in lxx.",
+      "source": "org",
+      "sourceRef": "JER 25:14",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-33-14-26-to-lxx",
+      "category": "textual_variant",
+      "description": "Original JER 33:14-26 (long MT plus absent in LXX Jeremiah) resolves as absent_textual_variant in lxx.",
+      "source": "org",
+      "sourceRef": "JER 33:14-26",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-33-12-14-to-lxx",
+      "category": "range_mapping",
+      "description": "Original JER 33:12-14 -> lxx drops omitted 33:14 and returns partial coverage JER 40:12-13.",
+      "source": "org",
+      "sourceRef": "JER 33:12-14",
+      "target": "lxx",
+      "expected": {
+        "status": "partial",
+        "targets": ["JER 40:12-13"]
+      }
+    },
+    {
+      "id": "exclusions.org-jer-33-14a-to-lxx",
+      "category": "subverse",
+      "description": "Subverse reference on an omitted parent verse (org JER 33:14a -> lxx) inherits whole-verse omission.",
+      "source": "org",
+      "sourceRef": "JER 33:14a",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-39-4-13-to-lxx",
+      "category": "textual_variant",
+      "description": "Original JER 39:4-13 (absent in LXX Jeremiah ch 46) resolves as absent_textual_variant in lxx.",
+      "source": "org",
+      "sourceRef": "JER 39:4-13",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-48-45-47-to-lxx",
+      "category": "textual_variant",
+      "description": "Original JER 48:45-47 (absent in LXX Jeremiah ch 31) resolves as absent_textual_variant in lxx.",
+      "source": "org",
+      "sourceRef": "JER 48:45-47",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-jer-33-14-26-to-eth",
+      "category": "textual_variant",
+      "description": "Original JER 33:14-26 resolves as absent_textual_variant in ethiopian_custom (matching LXX Jeremiah).",
+      "source": "org",
+      "sourceRef": "JER 33:14-26",
+      "target": "ethiopian_custom",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.eth-jer-46-4-13-to-org",
+      "category": "textual_variant",
+      "description": "Excluded ethiopian_custom JER 46:4-13 resolves as unmapped against Original.",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 46:4-13",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-neh-3-38-to-lxx",
+      "category": "textual_variant",
+      "description": "Original NEH 3:38 (absent in Rahlfs 2 Esdras 13 per TVTMS) resolves as absent_textual_variant in lxx.",
+      "source": "org",
+      "sourceRef": "NEH 3:38",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.eng-neh-4-6-to-lxx",
+      "category": "textual_variant",
+      "description": "English NEH 4:6 maps through org NEH 3:38 and resolves as absent_textual_variant in lxx.",
+      "source": "eng",
+      "sourceRef": "NEH 4:6",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-neh-3-37-38-to-lxx",
+      "category": "range_mapping",
+      "description": "Original NEH 3:37-38 -> lxx drops omitted NEH 3:38 and returns partial EZR 13:37.",
+      "source": "org",
+      "sourceRef": "NEH 3:37-38",
+      "target": "lxx",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZR 13:37"]
+      }
+    },
+    {
+      "id": "exclusions.org-2es-7-70-to-rso",
+      "category": "canon_deuterocanon",
+      "description": "Original 2ES 7:70 (inside the 70-verse Latin Missing Fragment 7:36-105) resolves as absent_textual_variant in rso.",
+      "source": "org",
+      "sourceRef": "2ES 7:70",
+      "target": "rso",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-2es-7-36-105-to-rso",
+      "category": "canon_deuterocanon",
+      "description": "Full 70-verse Latin Missing Fragment org 2ES 7:36-105 resolves as absent_textual_variant in rso.",
+      "source": "org",
+      "sourceRef": "2ES 7:36-105",
+      "target": "rso",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "exclusions.org-2es-7-105-107-to-rso",
+      "category": "range_mapping",
+      "description": "Original 2ES 7:105-107 -> rso drops omitted 7:105 and maps 7:106-107 to rso 2ES 7:36-37 as partial.",
+      "source": "org",
+      "sourceRef": "2ES 7:105-107",
+      "target": "rso",
+      "expected": {
+        "status": "partial",
+        "targets": ["2ES 7:36-37"]
+      }
+    }
+  ]
+}

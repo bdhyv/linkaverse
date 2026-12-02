@@ -96,6 +96,9 @@ def compile_scheme(
     remove_keys: set[str] = set()
     removed_books: set[str] = set()
     added_rules: list[dict[str, Any]] = []
+    excluded_verses: list[str] = list(upstream.get("excludedVerses", []))
+    absent_in_parent: list[str] = []
+    omitted_parent_verses: list[str] = []
     scheme_patch_dir = patches_dir / scheme_id
     if scheme_patch_dir.exists():
         for patch_file in sorted(scheme_patch_dir.glob("*.json")):
@@ -126,6 +129,18 @@ def compile_scheme(
                     r for r in added_rules if r["source"].strip() not in patch_removes
                 ]
             added_rules.extend(patch.get("add", []))
+            for ref in patch.get("excludedVerses", []):
+                norm = ref.strip()
+                if norm and norm not in excluded_verses:
+                    excluded_verses.append(norm)
+            for ref in patch.get("absentInParent", []):
+                norm = ref.strip()
+                if norm and norm not in absent_in_parent:
+                    absent_in_parent.append(norm)
+            for ref in patch.get("omittedParentVerses", []):
+                norm = ref.strip()
+                if norm and norm not in omitted_parent_verses:
+                    omitted_parent_verses.append(norm)
             for src_note in patch.get("sources", []):
                 sources.append(
                     {
@@ -174,8 +189,12 @@ def compile_scheme(
     }
     if upstream.get("partialVerses"):
         out["partialVerses"] = upstream["partialVerses"]
-    if upstream.get("excludedVerses"):
-        out["excludedVerses"] = upstream["excludedVerses"]
+    if excluded_verses:
+        out["excludedVerses"] = excluded_verses
+    if absent_in_parent:
+        out["absentInParent"] = absent_in_parent
+    if omitted_parent_verses:
+        out["omittedParentVerses"] = omitted_parent_verses
     return out
 
 

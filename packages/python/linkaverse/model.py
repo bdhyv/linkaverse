@@ -114,6 +114,9 @@ class Scheme:
     based_on: str | None
     max_verses: dict[str, list[int]]
     mappings: tuple[MappingRule, ...]
+    excluded_verses: tuple[VerseSpan, ...] = ()
+    absent_in_parent: tuple[VerseSpan, ...] = ()
+    omitted_parent_verses: tuple[VerseSpan, ...] = ()
 
 
 @dataclass(frozen=True)

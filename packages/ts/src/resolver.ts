@@ -62,6 +62,9 @@ class NodeIndex {
   readonly inverse = new Map<string, EdgeEntry>();
   readonly forwardParts = new Map<string, EdgeEntry[]>();
   readonly inverseParts = new Map<string, EdgeEntry[]>();
+  readonly excluded = new Set<string>();
+  readonly absentInParent = new Set<string>();
+  readonly omittedParent = new Set<string>();
 
   constructor(
     nodeId: string,
@@ -70,6 +73,9 @@ class NodeIndex {
     rules: readonly MappingRule[],
     profile: TranslationProfile | null = null,
     parentMaxVerses?: Readonly<Record<string, readonly number[]>>,
+    excludedVerses: readonly VerseSpan[] = [],
+    absentInParent: readonly VerseSpan[] = [],
+    omittedParentVerses: readonly VerseSpan[] = [],
   ) {
     this.nodeId = nodeId;
     this.parentId = parentId;
@@ -79,6 +85,32 @@ class NodeIndex {
     for (const rule of rules) {
       this.indexRule(rule);
     }
+    for (const span of excludedVerses) {
+      for (const pt of expandSpanPoints(span, this.maxVerses)) this.excluded.add(pointKey(pt));
+    }
+    for (const span of absentInParent) {
+      for (const pt of expandSpanPoints(span, this.maxVerses)) this.absentInParent.add(pointKey(pt));
+    }
+    for (const span of omittedParentVerses) {
+      for (const pt of expandSpanPoints(span, this.parentMaxVerses)) this.omittedParent.add(pointKey(pt));
+    }
+  }
+
+  private inSet(pt: VersePoint, set: ReadonlySet<string>): boolean {
+    if (set.size === 0) return false;
+    return set.has(pointKey(pt)) || (pt.part !== undefined && set.has(basePointKey(pt)));
+  }
+
+  isExcluded(pt: VersePoint): boolean {
+    return this.inSet(pt, this.excluded);
+  }
+
+  isAbsentInParent(pt: VersePoint): boolean {
+    return this.inSet(pt, this.absentInParent);
+  }
+
+  isOmittedParent(pt: VersePoint): boolean {
+    return this.inSet(pt, this.omittedParent);
   }
 
   private indexRule(rule: MappingRule): void {
@@ -159,6 +191,9 @@ interface RawSchemeJson {
     note?: string;
     provenance?: string;
   }>;
+  excludedVerses?: string[];
+  absentInParent?: string[];
+  omittedParentVerses?: string[];
 }
 
 interface RawProfileJson {
@@ -203,7 +238,17 @@ export class LinkaverseEngine {
           : scheme.maxVerses;
       this.nodes.set(
         sid,
-        new NodeIndex(sid, scheme.basedOn, scheme.maxVerses, scheme.mappings, null, parentMv),
+        new NodeIndex(
+          sid,
+          scheme.basedOn,
+          scheme.maxVerses,
+          scheme.mappings,
+          null,
+          parentMv,
+          scheme.excludedVerses ?? [],
+          scheme.absentInParent ?? [],
+          scheme.omittedParentVerses ?? [],
+        ),
       );
     }
 
@@ -258,7 +303,11 @@ export class LinkaverseEngine {
     const expandRule = (rule: { s: string; t: string; k: MappingKind; n?: string }) =>
       ({ source: rule.s, target: rule.t, kind: rule.k, note: rule.n });
     const schemes = Object.values(packed.schemes).map(s => ({
-      ...s, mappings: s.mappings.map(expandRule),
+      ...s,
+      mappings: s.mappings.map(expandRule),
+      excludedVerses: s.ex,
+      absentInParent: s.ap,
+      omittedParentVerses: s.op,
     }));
     const profiles = Object.values(packed.profiles).map(p => ({
       id: p.id, abbreviation: p.abbr, language: p.lang, baseScheme: p.base, canon: p.canon,
@@ -290,6 +339,9 @@ export class LinkaverseEngine {
         basedOn: raw.basedOn ?? null,
         maxVerses: raw.maxVerses,
         mappings: rules,
+        excludedVerses: (raw.excludedVerses ?? []).map(parseSpan),
+        absentInParent: (raw.absentInParent ?? []).map(parseSpan),
+        omittedParentVerses: (raw.omittedParentVerses ?? []).map(parseSpan),
       });
     }
 
@@ -446,6 +498,13 @@ export class LinkaverseEngine {
     const hops: Hop[] = [];
     const notes: string[] = [];
     const observedKinds = new Set<string>();
+    let droppedAbsent = false;
+
+    if (srcNode.excluded.size > 0) {
+      const filtered = currentPoints.filter((pt) => !srcNode.isExcluded(pt));
+      if (filtered.length !== currentPoints.length) observedKinds.add("partial");
+      currentPoints = filtered;
+    }
 
     // Upward hops: child -> parent
     for (const nodeId of up) {
@@ -463,6 +522,11 @@ export class LinkaverseEngine {
             observedKinds.add(partEntry.kind);
             if (partEntry.note) notes.push(partEntry.note);
           }
+        } else if (node.isExcluded(pt)) {
+          observedKinds.add("partial");
+        } else if (node.isAbsentInParent(pt)) {
+          observedKinds.add("partial");
+          droppedAbsent = true;
         } else {
           nextPoints.push(pt);
         }
@@ -494,6 +558,9 @@ export class LinkaverseEngine {
             observedKinds.add(partEntry.kind);
             if (partEntry.note) notes.push(partEntry.note);
           }
+        } else if (node.isOmittedParent(pt) || node.isExcluded(pt)) {
+          observedKinds.add("partial");
+          droppedAbsent = true;
         } else {
           nextPoints.push(pt);
         }
@@ -507,6 +574,27 @@ export class LinkaverseEngine {
           ref: hopSpans.map(formatSpan).join(", "),
         });
       }
+    }
+
+    if (targetNode.excluded.size > 0) {
+      const filtered = currentPoints.filter((pt) => !targetNode.isExcluded(pt));
+      if (filtered.length !== currentPoints.length) {
+        observedKinds.add("partial");
+        droppedAbsent = true;
+      }
+      currentPoints = filtered;
+    }
+
+    if (currentPoints.length === 0) {
+      return {
+        source: sourceId,
+        sourceRef: normSrc,
+        target: targetId,
+        status: droppedAbsent ? "absent_textual_variant" : "unmapped",
+        targets: [],
+        hops,
+        note: notes[0],
+      };
     }
 
     // Target canon check

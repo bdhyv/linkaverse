@@ -65,6 +65,9 @@ class _NodeIndex:
         rules: tuple[MappingRule, ...],
         profile: TranslationProfile | None = None,
         parent_max_verses: dict[str, list[int]] | None = None,
+        excluded_verses: tuple[VerseSpan, ...] = (),
+        absent_in_parent: tuple[VerseSpan, ...] = (),
+        omitted_parent_verses: tuple[VerseSpan, ...] = (),
     ) -> None:
         self.node_id = node_id
         self.parent_id = parent_id
@@ -75,9 +78,35 @@ class _NodeIndex:
         self.inverse: dict[VersePoint, EdgeEntry] = {}
         self.forward_parts: dict[tuple[str, int, int], list[EdgeEntry]] = defaultdict(list)
         self.inverse_parts: dict[tuple[str, int, int], list[EdgeEntry]] = defaultdict(list)
+        self.excluded: set[VersePoint] = set()
+        self.absent_in_parent: set[VersePoint] = set()
+        self.omitted_parent: set[VersePoint] = set()
 
         for rule in rules:
             self._index_rule(rule)
+        for span in excluded_verses:
+            self.excluded.update(expand_span_points(span, self.max_verses))
+        for span in absent_in_parent:
+            self.absent_in_parent.update(expand_span_points(span, self.max_verses))
+        for span in omitted_parent_verses:
+            self.omitted_parent.update(expand_span_points(span, self.parent_max_verses))
+
+    @staticmethod
+    def _in_set(pt: VersePoint, points: set[VersePoint]) -> bool:
+        if not points:
+            return False
+        if pt in points:
+            return True
+        return pt.part is not None and replace(pt, part=None) in points
+
+    def is_excluded(self, pt: VersePoint) -> bool:
+        return self._in_set(pt, self.excluded)
+
+    def is_absent_in_parent(self, pt: VersePoint) -> bool:
+        return self._in_set(pt, self.absent_in_parent)
+
+    def is_omitted_parent(self, pt: VersePoint) -> bool:
+        return self._in_set(pt, self.omitted_parent)
 
     def _index_rule(self, rule: MappingRule) -> None:
         try:
@@ -142,6 +171,9 @@ class LinkaverseEngine:
                 max_verses=scheme.max_verses,
                 rules=scheme.mappings,
                 parent_max_verses=parent_mv,
+                excluded_verses=scheme.excluded_verses,
+                absent_in_parent=scheme.absent_in_parent,
+                omitted_parent_verses=scheme.omitted_parent_verses,
             )
 
         for pid, profile in profiles.items():
@@ -204,6 +236,9 @@ class LinkaverseEngine:
                 based_on=raw.get("basedOn"),
                 max_verses=raw["maxVerses"],
                 mappings=tuple(rules),
+                excluded_verses=tuple(parse_span(s) for s in raw.get("excludedVerses", [])),
+                absent_in_parent=tuple(parse_span(s) for s in raw.get("absentInParent", [])),
+                omitted_parent_verses=tuple(parse_span(s) for s in raw.get("omittedParentVerses", [])),
             )
 
         profiles: dict[str, TranslationProfile] = {}
@@ -345,6 +380,14 @@ class LinkaverseEngine:
         hops: list[Hop] = []
         notes: list[str] = []
         observed_kinds: set[str] = set()
+        dropped_absent = False
+
+        src_node = self._nodes[source_id]
+        if src_node.excluded:
+            filtered = [pt for pt in current_points if not src_node.is_excluded(pt)]
+            if len(filtered) != len(current_points):
+                observed_kinds.add("partial")
+            current_points = filtered
 
         # Upward hops: node -> node.parent
         for node_id in up:
@@ -364,6 +407,11 @@ class LinkaverseEngine:
                         observed_kinds.add(kind)
                         if note:
                             notes.append(note)
+                elif node.is_excluded(pt):
+                    observed_kinds.add("partial")
+                elif node.is_absent_in_parent(pt):
+                    observed_kinds.add("partial")
+                    dropped_absent = True
                 else:
                     next_points.append(pt)
             current_points = next_points
@@ -395,6 +443,9 @@ class LinkaverseEngine:
                         observed_kinds.add(kind)
                         if note:
                             notes.append(note)
+                elif node.is_omitted_parent(pt) or node.is_excluded(pt):
+                    observed_kinds.add("partial")
+                    dropped_absent = True
                 else:
                     next_points.append(pt)
             current_points = next_points
@@ -407,6 +458,25 @@ class LinkaverseEngine:
                         ref=", ".join(s.format() for s in hop_spans),
                     )
                 )
+
+        target_node = self._nodes[target_id]
+        if target_node.excluded:
+            filtered = [pt for pt in current_points if not target_node.is_excluded(pt)]
+            if len(filtered) != len(current_points):
+                observed_kinds.add("partial")
+                dropped_absent = True
+            current_points = filtered
+
+        if not current_points:
+            return ResolutionResult(
+                source=source_id,
+                source_ref=norm_src,
+                target=target_id,
+                status="absent_textual_variant" if dropped_absent else "unmapped",
+                targets=(),
+                hops=tuple(hops),
+                note=notes[0] if notes else None,
+            )
 
         # Check target canon presence
         if all(not self._book_in_node(target_id, pt.book) for pt in current_points):

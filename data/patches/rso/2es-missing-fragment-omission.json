@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "2es-missing-fragment-omission",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Russian Synodal 1876 3 Ezra (2ES) chapter 7 (70 verses, omitting the 70-verse Latin Missing Fragment 2ES 7:36-105)",
+    "Upstream Paratext rso.vrs (2ES 7:1-35 -> EZA 5:1-35 and 2ES 7:36-70 -> 2ES 7:106-140)",
+    "docs/audits/rso-source-bounds.md"
+  ],
+  "omittedParentVerses": [
+    "2ES 7:36-105"
+  ],
+  "remove": [],
+  "add": []
+}

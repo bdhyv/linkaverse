@@ -22,6 +22,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (ezr-13-38-omission.json): Rahlfs 1935 Septuaginta 2 Esdras 13:1-37 vs BHS/OSHB Nehemiah 3:1-38",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (ezr-13-38-omission.json): STEPBible TVTMS ($Neh.3:30--4:23: Hebrew Neh.3:38 = English Neh.4:6 is Absent in Greek LXX, where Neh.3:37 is last)",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (ezr-nehemiah-alignment.json): Rahlfs 1935 Septuaginta 2 Esdras 11-23 vs BHS/OSHB Nehemiah 1-13 and STEPBible TVTMS",
       "license": "CC-BY-4.0"
     },
@@ -39,6 +47,18 @@
     },
     {
       "name": "Linkaverse patch (jer-collisions.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-exclusions-and-omissions.json): Rahlfs 1935 Septuaginta Jeremiah chapters 25-52 vs BHS/OSHB Jeremiah",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-exclusions-and-omissions.json): STEPBible TVTMS ($Jer.25:15-38, $Jer.33:1-33:26, $Jer.39:1-18, $Jer.48:1-48:47)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (jer-exclusions-and-omissions.json): Upstream Paratext lxx.vrs (-JER 32:1-12, -JER 32:14, -JER 46:4-13 exclusions stripped during Copenhagen Alliance JSON conversion)",
       "license": "CC-BY-4.0"
     },
     {
@@ -3122,12 +3142,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "EZR 13:1-38",
-      "target": "NEH 3:1-38",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "EZR 14:1-17",
       "target": "NEH 4:1-17",
       "kind": "cross_book",
@@ -3265,6 +3279,13 @@
       "kind": "parallel_range",
       "note": "Septuagint 1 Kings 20 (Naboth's vineyard, 29 verses) corresponds to Original 1 Kings 21:1-29.",
       "provenance": "tier_3_scholar_reviewed:rahlfs-lxx"
+    },
+    {
+      "source": "EZR 13:1-37",
+      "target": "NEH 3:1-37",
+      "kind": "cross_book",
+      "note": "Rahlfs 2 Esdras 13:1-37 aligns 1:1 with Original Nehemiah 3:1-37; org NEH 3:38 is absent in LXX.",
+      "provenance": "tier_2_alignment_backed:rahlfs-1935-tvtms"
     },
     {
       "source": "EZR 17:1-66",
@@ -3817,5 +3838,17 @@
       "g",
       "h "
     ]
-  }
+  },
+  "excludedVerses": [
+    "JER 32:1-12",
+    "JER 32:14",
+    "JER 46:4-13"
+  ],
+  "omittedParentVerses": [
+    "NEH 3:38",
+    "JER 25:14",
+    "JER 33:14-26",
+    "JER 39:4-13",
+    "JER 48:45-47"
+  ]
 }

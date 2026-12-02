@@ -25,7 +25,7 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
     schemes: dict[str, Any] = {}
     for path in sorted(schemes_dir.glob("*.json")):
         raw = json.loads(path.read_text(encoding="utf-8"))
-        schemes[raw["id"]] = {
+        entry = {
             "id": raw["id"],
             "name": raw["name"],
             "basedOn": raw.get("basedOn"),
@@ -40,6 +40,13 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
                 for r in raw.get("mappings", [])
             ],
         }
+        if raw.get("excludedVerses"):
+            entry["ex"] = raw["excludedVerses"]
+        if raw.get("absentInParent"):
+            entry["ap"] = raw["absentInParent"]
+        if raw.get("omittedParentVerses"):
+            entry["op"] = raw["omittedParentVerses"]
+        schemes[raw["id"]] = entry
 
     profiles: dict[str, Any] = {}
     for path in sorted(profiles_dir.glob("*.json")):
@@ -120,9 +127,13 @@ def compact_bundle(bundle):
 
     schemes = {}
     for sid, s in bundle["schemes"].items():
-        schemes[sid] = {"name": s["name"], "basedOn": s["basedOn"],
-                        "maxVerses": {b: intern("chapters", v) for b, v in s["maxVerses"].items()},
-                        "mappings": rules(s["mappings"])}
+        row = {"name": s["name"], "basedOn": s["basedOn"],
+               "maxVerses": {b: intern("chapters", v) for b, v in s["maxVerses"].items()},
+               "mappings": rules(s["mappings"])}
+        for field in ("ex", "ap", "op"):
+            if s.get(field):
+                row[field] = s[field]
+        schemes[sid] = row
     profiles = {}
     for pid, p in bundle["profiles"].items():
         row = {k: p[k] for k in ("base", "abbr", "lang")}

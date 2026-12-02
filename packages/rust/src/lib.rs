@@ -81,6 +81,7 @@ struct Effects {
     partial: bool,
     split: bool,
     merged: bool,
+    dropped_absent: bool,
     note: Option<String>,
 }
 
@@ -116,6 +117,8 @@ impl Direction {
     fn translate(
         &self,
         reverse: &Direction,
+        node: &Node,
+        upward: bool,
         points: Vec<Point>,
         effects: &mut Effects,
     ) -> Vec<Point> {
@@ -124,12 +127,16 @@ impl Direction {
             if let Some(m) = self.direct.get(&p) {
                 effects.observe(m);
                 next.extend_from_slice(&m.points);
-            } else if let Some(parts) = self.parts.get(&p) {
+                continue;
+            }
+            if let Some(parts) = self.parts.get(&p) {
                 for m in parts {
                     effects.observe(m);
                     next.extend_from_slice(&m.points);
                 }
-            } else if !p.part.is_empty() {
+                continue;
+            }
+            if !p.part.is_empty() {
                 if let Some(m) = self.whole_renumber(&p.whole(), reverse) {
                     effects.observe(m);
                     effects.partial = true;
@@ -137,9 +144,20 @@ impl Direction {
                         part: p.part,
                         ..m.points[0].clone()
                     });
-                } else {
-                    next.push(p);
+                    continue;
                 }
+            }
+            if upward && Node::contains_point(&node.excluded, &p) {
+                effects.partial = true;
+            } else if upward && Node::contains_point(&node.absent_in_parent, &p) {
+                effects.partial = true;
+                effects.dropped_absent = true;
+            } else if !upward
+                && (Node::contains_point(&node.omitted_parent, &p)
+                    || Node::contains_point(&node.excluded, &p))
+            {
+                effects.partial = true;
+                effects.dropped_absent = true;
             } else {
                 next.push(p);
             }
@@ -153,6 +171,8 @@ struct Step<'a> {
     to: &'a str,
     index: &'a Direction,
     reverse: &'a Direction,
+    node: &'a Node,
+    upward: bool,
 }
 
 /// In-memory, immutable resolver, shared by all lookups on this catalog.
@@ -194,20 +214,26 @@ impl Engine {
             .ok_or_else(|| Error::new("no common ancestor"))?;
         let mut steps = Vec::new();
         for pair in up.windows(2).take_while(|pair| pair[0] != common) {
+            let node = &self.nodes[pair[0]];
             steps.push(Step {
                 from: pair[0],
                 to: pair[1],
-                index: &self.nodes[pair[0]].forward,
-                reverse: &self.nodes[pair[0]].inverse,
+                index: &node.forward,
+                reverse: &node.inverse,
+                node,
+                upward: true,
             });
         }
         let below = down.iter().position(|&id| id == common).unwrap();
         for pair in down[..=below].windows(2).rev() {
+            let node = &self.nodes[pair[0]];
             steps.push(Step {
                 from: pair[1],
                 to: pair[0],
-                index: &self.nodes[pair[0]].inverse,
-                reverse: &self.nodes[pair[0]].forward,
+                index: &node.inverse,
+                reverse: &node.forward,
+                node,
+                upward: false,
             });
         }
         Ok(steps)
@@ -280,8 +306,18 @@ impl Engine {
         }
         let source_count = points.len();
         let mut effects = Effects::default();
+        let src_node = &self.nodes[source];
+        if !src_node.excluded.is_empty() {
+            let before = points.len();
+            points.retain(|p| !Node::contains_point(&src_node.excluded, p));
+            if points.len() != before {
+                effects.partial = true;
+            }
+        }
         for step in steps {
-            points = step.index.translate(step.reverse, points, &mut effects);
+            points = step
+                .index
+                .translate(step.reverse, step.node, step.upward, points, &mut effects);
             result.hops.push(Hop {
                 from: step.from.into(),
                 to: step.to.into(),
@@ -289,7 +325,21 @@ impl Engine {
             });
         }
         let node = &self.nodes[target];
+        if !node.excluded.is_empty() {
+            let before = points.len();
+            points.retain(|p| !Node::contains_point(&node.excluded, p));
+            if points.len() != before {
+                effects.partial = true;
+                effects.dropped_absent = true;
+            }
+        }
         if points.is_empty() {
+            result.status = if effects.dropped_absent {
+                Status::AbsentTextualVariant
+            } else {
+                Status::Unmapped
+            };
+            result.note = effects.note;
             return Ok(result);
         }
         if !points.iter().any(|p| node.includes(&p.book)) {

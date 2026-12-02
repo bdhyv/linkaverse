@@ -3,8 +3,8 @@
   "id": "lxx/JER-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "wontfix_intentional",
+  "decision": "wontfix_intentional",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'lxx' book JER, are the 16 round-trip and 30 target-order invariant findings (for example JER 25:13-15) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -12,31 +12,30 @@
     "anchor": "org",
     "book": "JER",
     "refs": [
+      "JER 25:18-20",
       "JER 28:63-29:1",
-      "JER 31:43-32:1",
-      "JER 32:14-16",
-      "JER 33:12-14",
-      "JER 33:24-26",
-      "JER 39:13-15",
-      "JER 46:13-15",
-      "JER 48:46-49:1"
+      "JER 30:15-17",
+      "JER 30:25-33",
+      "JER 45:4-46:1",
+      "JER 49:23-39",
+      "JER 49:32-34",
+      "JER 49:5-7"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 8,
-      "target-order": 31
+      "target-order": 22
     },
-    "totalFindings": 39,
+    "totalFindings": 22,
     "sampleRefs": [
+      "JER 25:18-20",
       "JER 28:63-29:1",
-      "JER 31:43-32:1",
-      "JER 32:14-16",
-      "JER 33:12-14",
-      "JER 33:24-26",
-      "JER 39:13-15",
-      "JER 46:13-15",
-      "JER 48:46-49:1"
+      "JER 30:15-17",
+      "JER 30:25-33",
+      "JER 45:4-46:1",
+      "JER 49:23-39",
+      "JER 49:32-34",
+      "JER 49:5-7"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -45,20 +44,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch lxx JER mappings",
       "summary": "Add a cited patch under data/patches/lxx/ repairing colliding, out-of-bounds, or non-bijective upstream rules in JER, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "rejected",
+      "rationale": "All mechanical bugs (the 2 untyped target collisions plus the stripped lxx.vrs exclusions and org omissions) are now patched, bringing lxx/JER to 0 round-trip failures. The remaining 22 target-order findings are genuine Septuagint Oracles Against the Nations transpositions."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in lxx JER reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "invariantWaiver": {
         "checks": [
-          "round-trip",
           "target-order"
         ],
-        "reason": "Remaining 8 RT and 9 non-OAN TO findings stem from stripped lxx.vrs -JER exclusions and unmodeled org omissions (25:14, 33:14-26, 39:4-13, 48:45-47); keep open until runtime supports scheme-level excludedVerses/omissions, after which only pure bijective OAN transpositions remain."
-      }
+        "reason": "After patching target collisions (jer-collisions.json) and declaring excludedVerses (JER 32:1-12, 32:14, 46:4-13) and omittedParentVerses (JER 25:14, 33:14-26, 39:4-13, 48:45-47), lxx/JER has 0 round-trip failures across all 52 chapters. All 22 remaining target-order findings are canonical LXX Oracles Against the Nations chapter/oracle transpositions confirmed by Rahlfs 1935 and STEPBible TVTMS."
+      },
+      "rationale": "All 52 chapters of lxx JER now have 0 round-trip failures; the remaining 22 target-order alerts are pure Septuagint Oracles Against the Nations transpositions confirmed by Rahlfs 1935 and STEPBible TVTMS."
     }
   ],
   "witnesses": [
@@ -73,6 +73,12 @@
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
       "note": "Automated invariant audit (16 round-trip and 30 target-order findings in lxx JER)."
+    },
+    {
+      "id": "stepbible:tvtms",
+      "kind": "tvtms",
+      "ref": "$Jer.25:15-38, $Jer.33:1-33:26, $Jer.39:1-18, $Jer.48:1-48:47, $Jer.49:1-49:39",
+      "note": "STEPBible TVTMS confirming all four LXX Jeremiah omissions and the complete Oracles Against the Nations transposition order."
     }
   ],
   "history": [
@@ -94,6 +100,42 @@
       "evidenceTier": "alignment_backed",
       "summary": "Resolved the two untyped target collisions (org JER 25:13 and org JER 49:34) in data/patches/lxx/jer-collisions.json, verified against Rahlfs 1935 and OSHB, cutting lxx/JER round-trip failures in half (16 -> 8; total 46 -> 39). Remaining 8 RT failures require scheme-level excludedVerses/omissions runtime support.",
       "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "wontfix_intentional",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Added data/patches/lxx/jer-exclusions-and-omissions.json (excludedVerses JER 32:1-12, 32:14, 46:4-13; omittedParentVerses JER 25:14, 33:14-26, 39:4-13, 48:45-47) verified against Rahlfs 1935 and STEPBible TVTMS, eliminating all remaining 8 round-trip and 9 non-OAN target-order failures (39 -> 22 TO, 0 RT). Closed the remaining 22 canonical OAN transpositions as wontfix_intentional.",
+      "rationale": "All 52 chapters of lxx JER now have 0 round-trip failures; all 22 remaining target-order alerts reflect genuine Septuagint Oracles Against the Nations transpositions confirmed by Rahlfs 1935 and STEPBible TVTMS.",
+      "prOrCommit": "feat/scheme-excluded-verses-and-omissions"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "wontfix_intentional_witness_order",
+    "rationale": "Patched target collisions (jer-collisions.json) and restored stripped exclusions and MT-plus omissions (jer-exclusions-and-omissions.json), reducing lxx/JER to 0 round-trip failures and 22 pure canonical LXX Oracles Against the Nations target-order transpositions confirmed by Rahlfs 1935 and STEPBible TVTMS.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "alignment_backed",
+    "witnesses": [
+      "stepbible:tvtms",
+      "data/patches/lxx/jer-collisions.json",
+      "data/patches/lxx/jer-exclusions-and-omissions.json"
+    ],
+    "evidence": "data/patches/lxx/jer-exclusions-and-omissions.json",
+    "independentChecks": [
+      "check_invariants-lxx-JER-zero-round-trip",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "exclusions.lxx-jer-32-14-16-to-org",
+      "exclusions.org-jer-25-14-to-lxx",
+      "exclusions.org-jer-33-14-26-to-lxx",
+      "exclusions.org-jer-39-4-13-to-lxx",
+      "exclusions.org-jer-48-45-47-to-lxx"
+    ]
+  }
 }

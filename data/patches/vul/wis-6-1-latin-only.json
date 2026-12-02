@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "wis-6-1-latin-only",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Stuttgart Vulgate (Weber-Gryson) Wisdom 6:1-27 vs Rahlfs Septuaginta / org Wisdom 6:1-25",
+    "Live YVP witness verification on yvp-823-vulg (VULG), yvp-42-cpdv (CPDV), and yvp-206-engwebus (WEBUS)",
+    "Upstream Paratext vul.vrs (WIS 6:2-21 = 6:1-20, 6:22 = 6:21a, 6:23 = 6:21b, 6:24-27 = 6:22-25, leaving Latin-only 6:1 unmapped)"
+  ],
+  "absentInParent": [
+    "WIS 6:1"
+  ],
+  "remove": [],
+  "add": []
+}
