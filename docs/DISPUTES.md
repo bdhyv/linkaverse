@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**54 open**: 3 edition chapters, 0 cross-edition policy, 51 base-scheme clusters; **6 closed**).
+Total disputes: **60** (**40 open**: 3 edition chapters, 0 cross-edition policy, 37 base-scheme clusters; **20 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -39,7 +39,7 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 
 None.
 
-## Open base-scheme scholarly and invariant disputes (51 clusters, 721 findings)
+## Open base-scheme scholarly and invariant disputes (37 clusters, 659 findings)
 
 | Dispute | Scheme | Book | Findings | Breakdown | Sample ref |
 |---|---|---|---:|---|---|
@@ -51,13 +51,10 @@ None.
 | [`rso/PSA-invariants`](../data/disputes/rso/PSA-invariants.json) | `rso` | `PSA` | 29 | 24 round-trip and 5 target-order | `PSA 88:53-89:2` |
 | [`vul/PSA-invariants`](../data/disputes/vul/PSA-invariants.json) | `vul` | `PSA` | 22 | 16 round-trip and 6 target-order (+1 child profile) | `PSA 10:2` |
 | [`lxx/EXO-invariants`](../data/disputes/lxx/EXO-invariants.json) | `lxx` | `EXO` | 13 | 13 target-order | `EXO 20:13-15` |
-| [`rso/ISA-invariants`](../data/disputes/rso/ISA-invariants.json) | `rso` | `ISA` | 13 | 8 round-trip and 5 target-order | `ISA 3:18-20` |
 | [`vul/DAN-invariants`](../data/disputes/vul/DAN-invariants.json) | `vul` | `DAN` | 13 | 7 round-trip and 6 target-order | `DAN 12:13-13:2` |
 | [`rso/2ES-invariants`](../data/disputes/rso/2ES-invariants.json) | `rso` | `2ES` | 12 | 5 round-trip and 7 target-order | `2ES 10:1-60` |
-| [`vul/1MA-invariants`](../data/disputes/vul/1MA-invariants.json) | `vul` | `1MA` | 12 | 12 round-trip | `1MA 12:54` |
 | [`ethiopian_custom/ESG-invariants`](../data/disputes/ethiopian_custom/ESG-invariants.json) | `ethiopian_custom` | `ESG` | 11 | 11 round-trip | `ESG 10:3-5` |
 | [`lxx/ESG-invariants`](../data/disputes/lxx/ESG-invariants.json) | `lxx` | `ESG` | 11 | 11 round-trip | `ESG 10:3-5` |
-| [`vul/WIS-invariants`](../data/disputes/vul/WIS-invariants.json) | `vul` | `WIS` | 11 | 9 round-trip and 2 target-order | `WIS 11:6` |
 | [`ethiopian_custom/DAN-invariants`](../data/disputes/ethiopian_custom/DAN-invariants.json) | `ethiopian_custom` | `DAN` | 9 | 2 round-trip and 7 target-order | `DAN 1:21-23` |
 | [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 9 | 3 round-trip and 6 target-order | `PSA 114:8-115:1` |
 | [`lxx/EZR-invariants`](../data/disputes/lxx/EZR-invariants.json) | `lxx` | `EZR` | 8 | 8 target-order | `EZR 14:1-23` |
@@ -65,41 +62,44 @@ None.
 | [`eng/ESG-invariants`](../data/disputes/eng/ESG-invariants.json) | `eng` | `ESG` | 6 | 2 round-trip and 4 target-order | `ESG 5:12` |
 | [`ethiopian_custom/EXO-invariants`](../data/disputes/ethiopian_custom/EXO-invariants.json) | `ethiopian_custom` | `EXO` | 5 | 5 target-order | `EXO 21:15-17` |
 | [`rso/2CH-invariants`](../data/disputes/rso/2CH-invariants.json) | `rso` | `2CH` | 5 | 5 round-trip | `2CH 37:12` |
-| [`vul/2MA-invariants`](../data/disputes/vul/2MA-invariants.json) | `vul` | `2MA` | 5 | 5 round-trip | `2MA 12:46` |
-| [`vul/JOS-invariants`](../data/disputes/vul/JOS-invariants.json) | `vul` | `JOS` | 5 | 4 round-trip and 1 target-order | `JOS 4:24` |
 | [`ethiopian_custom/S3Y-invariants`](../data/disputes/ethiopian_custom/S3Y-invariants.json) | `ethiopian_custom` | `S3Y` | 4 | 4 target-order | `S3Y 1:31-33` |
 | [`lxx/1KI-invariants`](../data/disputes/lxx/1KI-invariants.json) | `lxx` | `1KI` | 4 | 2 round-trip and 2 target-order | `1KI 20:29-21:2` |
 | [`lxx/DEU-invariants`](../data/disputes/lxx/DEU-invariants.json) | `lxx` | `DEU` | 4 | 4 target-order | `DEU 5:16-18` |
 | [`vul/ISA-invariants`](../data/disputes/vul/ISA-invariants.json) | `vul` | `ISA` | 4 | 4 round-trip | `ISA 64:1` |
 | [`rso/DAN-invariants`](../data/disputes/rso/DAN-invariants.json) | `rso` | `DAN` | 3 | 3 target-order | `DAN 3:34-100` |
 | [`rso/EZA-invariants`](../data/disputes/rso/EZA-invariants.json) | `rso` | `EZA` | 3 | 3 round-trip | `EZA 8:59` |
+| [`vul/WIS-invariants`](../data/disputes/vul/WIS-invariants.json) | `vul` | `WIS` | 3 | 1 round-trip and 2 target-order | `WIS 5:23-6:1` |
 | [`eng/LJE-invariants`](../data/disputes/eng/LJE-invariants.json) | `eng` | `LJE` | 2 | 2 round-trip | `LJE 1:72-73` |
 | [`ethiopian_custom/SUS-invariants`](../data/disputes/ethiopian_custom/SUS-invariants.json) | `ethiopian_custom` | `SUS` | 2 | 2 target-order | `SUS 1:62-64` |
 | [`lxx/2ES-invariants`](../data/disputes/lxx/2ES-invariants.json) | `lxx` | `2ES` | 2 | 2 target-order | `2ES 14:47-15:1` |
-| [`rsc/ISA-invariants`](../data/disputes/rsc/ISA-invariants.json) | `rsc` | `ISA` | 2 | 2 round-trip | `ISA 64:1` |
-| [`rsc/NEH-invariants`](../data/disputes/rsc/NEH-invariants.json) | `rsc` | `NEH` | 2 | 2 round-trip | `NEH 7:68` |
 | [`rsc/ROM-invariants`](../data/disputes/rsc/ROM-invariants.json) | `rsc` | `ROM` | 2 | 2 target-order (+4 child profiles) | `ROM 14:25-15:1` |
 | [`rso/MAN-invariants`](../data/disputes/rso/MAN-invariants.json) | `rso` | `MAN` | 2 | 2 target-order | `MAN 1:14-15` |
-| [`rso/NEH-invariants`](../data/disputes/rso/NEH-invariants.json) | `rso` | `NEH` | 2 | 2 round-trip | `NEH 7:68` |
 | [`rso/ROM-invariants`](../data/disputes/rso/ROM-invariants.json) | `rso` | `ROM` | 2 | 2 target-order | `ROM 14:25-15:1` |
-| [`vul/AMO-invariants`](../data/disputes/vul/AMO-invariants.json) | `vul` | `AMO` | 2 | 2 round-trip | `AMO 6:11` |
-| [`vul/JHN-invariants`](../data/disputes/vul/JHN-invariants.json) | `vul` | `JHN` | 2 | 2 round-trip | `JHN 6:52` |
-| [`vul/JOB-invariants`](../data/disputes/vul/JOB-invariants.json) | `vul` | `JOB` | 2 | 2 round-trip | `JOB 16:5` |
-| [`vul/NEH-invariants`](../data/disputes/vul/NEH-invariants.json) | `vul` | `NEH` | 2 | 2 round-trip | `NEH 7:68` |
-| [`vul/NUM-invariants`](../data/disputes/vul/NUM-invariants.json) | `vul` | `NUM` | 2 | 2 round-trip | `NUM 20:29` |
-| [`vul/SNG-invariants`](../data/disputes/vul/SNG-invariants.json) | `vul` | `SNG` | 2 | 2 round-trip | `SNG 1:2` |
 | [`eng/JON-invariants`](../data/disputes/eng/JON-invariants.json) | `eng` | `JON` | 1 | 1 round-trip | `JON 1:17` |
 | [`eng/SUS-invariants`](../data/disputes/eng/SUS-invariants.json) | `eng` | `SUS` | 1 | 1 target-order | `SUS 1:62-64` |
 | [`vul/EXO-invariants`](../data/disputes/vul/EXO-invariants.json) | `vul` | `EXO` | 1 | 1 target-order | `EXO 40:14-16` |
-| [`vul/HOS-invariants`](../data/disputes/vul/HOS-invariants.json) | `vul` | `HOS` | 1 | 1 round-trip | `HOS 2:24` |
-| [`vul/JDG-invariants`](../data/disputes/vul/JDG-invariants.json) | `vul` | `JDG` | 1 | 1 round-trip | `JDG 5:32` |
+| [`vul/JOS-invariants`](../data/disputes/vul/JOS-invariants.json) | `vul` | `JOS` | 1 | 1 target-order | `JOS 21:38-40` |
 | [`vul/MIC-invariants`](../data/disputes/vul/MIC-invariants.json) | `vul` | `MIC` | 1 | 1 round-trip | `MIC 5:10-12` |
 
-## Closed disputes (6)
+## Closed disputes (20)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
 | [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `resolved` | `sync_verified_ot_rules` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rsc/ISA-invariants`](../data/disputes/rsc/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rsc/NEH-invariants`](../data/disputes/rsc/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rso/ISA-invariants`](../data/disputes/rso/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rso/NEH-invariants`](../data/disputes/rso/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/1MA-invariants`](../data/disputes/vul/1MA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/2MA-invariants`](../data/disputes/vul/2MA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/AMO-invariants`](../data/disputes/vul/AMO-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/HOS-invariants`](../data/disputes/vul/HOS-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/JDG-invariants`](../data/disputes/vul/JDG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/JHN-invariants`](../data/disputes/vul/JHN-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/JOB-invariants`](../data/disputes/vul/JOB-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/NEH-invariants`](../data/disputes/vul/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/NUM-invariants`](../data/disputes/vul/NUM-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`vul/SNG-invariants`](../data/disputes/vul/SNG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`yvp-131-ost/DEU-23`](../data/disputes/yvp-131-ost/DEU-23.json) | `resolved` | `subverse_split_deu23` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/GEN-32`](../data/disputes/yvp-131-ost/GEN-32.json) | `resolved` | `subverse_split_gen32` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/LEV-6`](../data/disputes/yvp-131-ost/LEV-6.json) | `resolved` | `subverse_split_lev6` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |

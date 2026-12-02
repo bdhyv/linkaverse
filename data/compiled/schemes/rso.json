@@ -30,11 +30,27 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (isaiah-typo-and-merge.json): Copenhagen Alliance rso.json vs rsc.json: rso ISA 3:20-25 erroneously targeted ISA 3:16-21 instead of ISA 3:21-26 (colliding with 3:16-20); ISA 63:19 and 64:1 collided on ISA 63:19",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (isaiah-typo-and-merge.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-heading-dedup.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md, rso Duplicate source references).",
       "license": "CC-BY-4.0"
     },
     {
       "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0) and data/patches/lxx/psalm-heading-dedup.json / data/patches/rsc/psalm-dedup-and-splits.json: removes five colliding Psalm heading/boundary duplicates (PSA 9:22, 86:2, 113:9, 115:0, 147:0).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance rso.json: colliding duplicate-target renumber rules in NEH 7:67-68",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
       "license": "CC-BY-4.0"
     }
   ],
@@ -1903,18 +1919,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NEH 7:67",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:68",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NEH 7:69-73",
       "target": "NEH 7:68-72",
       "kind": "parallel_range",
@@ -2851,12 +2855,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "ISA 3:20-25",
-      "target": "ISA 3:16-21",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "ISA 9:1",
       "target": "ISA 8:23",
       "kind": "renumber",
@@ -2866,18 +2864,6 @@
       "source": "ISA 9:2-21",
       "target": "ISA 9:1-20",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 63:19",
-      "target": "ISA 63:19",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 64:1",
-      "target": "ISA 63:19",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3780,6 +3766,41 @@
       "kind": "cross_book",
       "note": "Replaces absent org target DAG 3:24-90 with standalone org S3Y 1:1-67 (67 verses, matching vul DAN 3:24-90 -> S3Y 1:1-67).",
       "provenance": "tier_0_mechanical:copenhagen-alliance-audit"
+    },
+    {
+      "source": "ISA 3:20-25",
+      "target": "ISA 3:21-26",
+      "kind": "parallel_range",
+      "note": "Repairs upstream typo in rso.json (3:16-21 -> 3:21-26), matching rsc.json and Russian Synodal Isaiah 3.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-typo-fix"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Russian Orthodox Isaiah 63:19 corresponds to the first part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Russian Orthodox Isaiah 64:1 corresponds to the second part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
   ]
 }

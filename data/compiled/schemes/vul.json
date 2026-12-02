@@ -24,6 +24,22 @@
     {
       "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0): removes two verse-0 heading rules that collide with verse-1 boundaries of Psalms 10 and 115",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges-deuterocanon.json): Copenhagen Alliance vul.json: colliding duplicate-target renumber rules and overlapping SNG 1:1 split in JOS, SNG, WIS, 1MA, and 2MA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges-deuterocanon.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance vul.json: colliding duplicate-target renumber rules in NUM 20:28-29, JDG 5:31-32, NEH 7:67-68, JOB 16:4-5, HOS 2:23-24, AMO 6:10-11, and JHN 6:51-52",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1724,18 +1740,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NUM 20:28",
-      "target": "NUM 20:28",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NUM 20:29",
-      "target": "NUM 20:28",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NUM 20:30",
       "target": "NUM 20:29",
       "kind": "renumber",
@@ -1784,32 +1788,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "JOS 4:23",
-      "target": "JOS 4:23",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOS 4:24",
-      "target": "JOS 4:23",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "JOS 4:25",
       "target": "JOS 4:24",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOS 5:14",
-      "target": "JOS 5:14",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOS 5:15",
-      "target": "JOS 5:14",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1835,18 +1815,6 @@
       "source": "JOS 21:38-43",
       "target": "JOS 21:40-45",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JDG 5:31",
-      "target": "JDG 5:31",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JDG 5:32",
-      "target": "JDG 5:31",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -1988,18 +1956,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NEH 7:67",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NEH 7:68",
-      "target": "NEH 7:67",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "NEH 7:69-73",
       "target": "NEH 7:68-72",
       "kind": "parallel_range",
@@ -2027,18 +1983,6 @@
       "source": "NEH 12:34-46",
       "target": "NEH 12:35-47",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOB 16:4",
-      "target": "JOB 16:4",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JOB 16:5",
-      "target": "JOB 16:4",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3122,18 +3066,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "SNG 1:1",
-      "target": "SNG 1:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "SNG 1:1-16",
-      "target": "SNG 1:2-17",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "SNG 5:17",
       "target": "SNG 6:1",
       "kind": "renumber",
@@ -3314,18 +3246,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "HOS 2:23",
-      "target": "HOS 2:25",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "HOS 2:24",
-      "target": "HOS 2:25",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "HOS 11:12",
       "target": "HOS 12:1",
       "kind": "renumber",
@@ -3347,18 +3267,6 @@
       "source": "JOL 3:1-21",
       "target": "JOL 4:1-21",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "AMO 6:10",
-      "target": "AMO 6:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "AMO 6:11",
-      "target": "AMO 6:10",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3458,18 +3366,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "JHN 6:51",
-      "target": "JHN 6:51",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "JHN 6:52",
-      "target": "JHN 6:51",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "JHN 6:53-72",
       "target": "JHN 6:52-71",
       "kind": "parallel_range",
@@ -3500,30 +3396,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "WIS 2:24",
-      "target": "WIS 2:24",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 2:25",
-      "target": "WIS 2:24",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 5:13",
-      "target": "WIS 5:13",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 5:14",
-      "target": "WIS 5:13",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "WIS 5:15-24",
       "target": "WIS 5:14-23",
       "kind": "parallel_range",
@@ -3536,45 +3408,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "WIS 6:22",
-      "target": "WIS 6:21",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 6:23",
-      "target": "WIS 6:21",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "WIS 6:24-27",
       "target": "WIS 6:22-25",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 9:18",
-      "target": "WIS 9:18",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 9:19",
-      "target": "WIS 9:18",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 11:5",
-      "target": "WIS 11:5",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "WIS 11:6",
-      "target": "WIS 11:5",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3608,51 +3444,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1MA 1:4",
-      "target": "1MA 1:4",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:5",
-      "target": "1MA 1:4",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:6-31",
-      "target": "1MA 1:5-30",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:31",
-      "target": "1MA 1:30",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:32",
-      "target": "1MA 1:30",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1MA 1:33-35",
       "target": "1MA 1:31-33",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:36",
-      "target": "1MA 1:35",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:37",
-      "target": "1MA 1:35",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3662,45 +3456,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1MA 1:47",
-      "target": "1MA 1:45",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 1:48",
-      "target": "1MA 1:45",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1MA 1:49-67",
       "target": "1MA 1:46-64",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 12:53",
-      "target": "1MA 12:53",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 12:54",
-      "target": "1MA 12:53",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 13:52",
-      "target": "1MA 13:52",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1MA 13:53",
-      "target": "1MA 13:52",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3710,45 +3468,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "2MA 2:18",
-      "target": "2MA 2:18",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2MA 2:19",
-      "target": "2MA 2:18",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "2MA 2:20-33",
       "target": "2MA 2:19-32",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2MA 12:45",
-      "target": "2MA 12:45",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2MA 12:46",
-      "target": "2MA 12:45",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2MA 15:36",
-      "target": "2MA 15:36",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2MA 15:37",
-      "target": "2MA 15:36",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -4437,6 +4159,356 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream vul.json (matches eng.json DAG 14:1-42 -> BEL 1:1-42).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "JOS 4:23",
+      "target": "JOS 4:23a",
+      "kind": "partial",
+      "note": "Vulgate Joshua 4:23 corresponds to the first part of Original 4:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 4:24",
+      "target": "JOS 4:23b",
+      "kind": "partial",
+      "note": "Vulgate Joshua 4:24 corresponds to the second part of Original 4:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 5:14",
+      "target": "JOS 5:14a",
+      "kind": "partial",
+      "note": "Vulgate Joshua 5:14 corresponds to the first part of Original 5:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 5:15",
+      "target": "JOS 5:14b",
+      "kind": "partial",
+      "note": "Vulgate Joshua 5:15 corresponds to the second part of Original 5:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:1a",
+      "target": "SNG 1:1",
+      "kind": "partial",
+      "note": "First part of Vulgate Song of Songs 1:1 corresponds to Original 1:1.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:1b",
+      "target": "SNG 1:2",
+      "kind": "partial",
+      "note": "Second part of Vulgate Song of Songs 1:1 corresponds to Original 1:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:2-16",
+      "target": "SNG 1:3-17",
+      "kind": "parallel_range",
+      "note": "Remaining verses of Vulgate Song of Songs 1 shift by +1 in Original.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 2:24",
+      "target": "WIS 2:24a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 2:24 corresponds to the first part of Original 2:24.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 2:25",
+      "target": "WIS 2:24b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 2:25 corresponds to the second part of Original 2:24.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 5:13",
+      "target": "WIS 5:13a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 5:13 corresponds to the first part of Original 5:13.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 5:14",
+      "target": "WIS 5:13b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 5:14 corresponds to the second part of Original 5:13.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 6:22",
+      "target": "WIS 6:21a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 6:22 corresponds to the first part of Original 6:21.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 6:23",
+      "target": "WIS 6:21b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 6:23 corresponds to the second part of Original 6:21.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 9:18",
+      "target": "WIS 9:18a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 9:18 corresponds to the first part of Original 9:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 9:19",
+      "target": "WIS 9:18b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 9:19 corresponds to the second part of Original 9:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 11:5",
+      "target": "WIS 11:5a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 11:5 corresponds to the first part of Original 11:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 11:6",
+      "target": "WIS 11:5b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 11:6 corresponds to the second part of Original 11:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:4",
+      "target": "1MA 1:4a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:4 corresponds to the first part of Original 1:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:5",
+      "target": "1MA 1:4b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:5 corresponds to the second part of Original 1:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:6-30",
+      "target": "1MA 1:5-29",
+      "kind": "parallel_range",
+      "note": "Trims overlapping 1MA 1:31 endpoint before the 1:31-32 merge.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:31",
+      "target": "1MA 1:30a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:31 corresponds to the first part of Original 1:30.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:32",
+      "target": "1MA 1:30b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:32 corresponds to the second part of Original 1:30.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:36",
+      "target": "1MA 1:35a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:36 corresponds to the first part of Original 1:35.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:37",
+      "target": "1MA 1:35b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:37 corresponds to the second part of Original 1:35.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:47",
+      "target": "1MA 1:45a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:47 corresponds to the first part of Original 1:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:48",
+      "target": "1MA 1:45b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:48 corresponds to the second part of Original 1:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 12:53",
+      "target": "1MA 12:53a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 12:53 corresponds to the first part of Original 12:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 12:54",
+      "target": "1MA 12:53b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 12:54 corresponds to the second part of Original 12:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 13:52",
+      "target": "1MA 13:52a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 13:52 corresponds to the first part of Original 13:52.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 13:53",
+      "target": "1MA 13:52b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 13:53 corresponds to the second part of Original 13:52.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 2:18",
+      "target": "2MA 2:18a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 2:18 corresponds to the first part of Original 2:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 2:19",
+      "target": "2MA 2:18b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 2:19 corresponds to the second part of Original 2:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 12:45",
+      "target": "2MA 12:45a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 12:45 corresponds to the first part of Original 12:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 12:46",
+      "target": "2MA 12:45b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 12:46 corresponds to the second part of Original 12:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 15:36",
+      "target": "2MA 15:36a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 15:36 corresponds to the first part of Original 15:36.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 15:37",
+      "target": "2MA 15:36b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 15:37 corresponds to the second part of Original 15:36.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NUM 20:28",
+      "target": "NUM 20:28a",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:28 corresponds to the first part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NUM 20:29",
+      "target": "NUM 20:28b",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:29 corresponds to the second part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:31",
+      "target": "JDG 5:31a",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:31 corresponds to the first part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:32",
+      "target": "JDG 5:31b",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:32 corresponds to the second part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:4",
+      "target": "JOB 16:4a",
+      "kind": "partial",
+      "note": "Vulgate Job 16:4 corresponds to the first part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:5",
+      "target": "JOB 16:4b",
+      "kind": "partial",
+      "note": "Vulgate Job 16:5 corresponds to the second part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:23",
+      "target": "HOS 2:25a",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:23 corresponds to the first part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:24",
+      "target": "HOS 2:25b",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:24 corresponds to the second part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:10",
+      "target": "AMO 6:10a",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:10 corresponds to the first part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:11",
+      "target": "AMO 6:10b",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:11 corresponds to the second part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:51",
+      "target": "JHN 6:51a",
+      "kind": "partial",
+      "note": "Vulgate John 6:51 corresponds to the first part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:52",
+      "target": "JHN 6:51b",
+      "kind": "partial",
+      "note": "Vulgate John 6:52 corresponds to the second part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     }
   ]
 }

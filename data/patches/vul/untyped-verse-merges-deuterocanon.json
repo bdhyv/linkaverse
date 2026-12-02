@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "untyped-verse-merges-deuterocanon",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance vul.json: colliding duplicate-target renumber rules and overlapping SNG 1:1 split in JOS, SNG, WIS, 1MA, and 2MA",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "JOS 4:23",
+    "JOS 4:24",
+    "JOS 5:14",
+    "JOS 5:15",
+    "SNG 1:1",
+    "SNG 1:1-16",
+    "WIS 2:24",
+    "WIS 2:25",
+    "WIS 5:13",
+    "WIS 5:14",
+    "WIS 6:22",
+    "WIS 6:23",
+    "WIS 9:18",
+    "WIS 9:19",
+    "WIS 11:5",
+    "WIS 11:6",
+    "1MA 1:4",
+    "1MA 1:5",
+    "1MA 1:6-31",
+    "1MA 1:31",
+    "1MA 1:32",
+    "1MA 1:36",
+    "1MA 1:37",
+    "1MA 1:47",
+    "1MA 1:48",
+    "1MA 12:53",
+    "1MA 12:54",
+    "1MA 13:52",
+    "1MA 13:53",
+    "2MA 2:18",
+    "2MA 2:19",
+    "2MA 12:45",
+    "2MA 12:46",
+    "2MA 15:36",
+    "2MA 15:37"
+  ],
+  "add": [
+    {
+      "source": "JOS 4:23",
+      "target": "JOS 4:23a",
+      "kind": "partial",
+      "note": "Vulgate Joshua 4:23 corresponds to the first part of Original 4:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 4:24",
+      "target": "JOS 4:23b",
+      "kind": "partial",
+      "note": "Vulgate Joshua 4:24 corresponds to the second part of Original 4:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 5:14",
+      "target": "JOS 5:14a",
+      "kind": "partial",
+      "note": "Vulgate Joshua 5:14 corresponds to the first part of Original 5:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOS 5:15",
+      "target": "JOS 5:14b",
+      "kind": "partial",
+      "note": "Vulgate Joshua 5:15 corresponds to the second part of Original 5:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:1a",
+      "target": "SNG 1:1",
+      "kind": "partial",
+      "note": "First part of Vulgate Song of Songs 1:1 corresponds to Original 1:1.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:1b",
+      "target": "SNG 1:2",
+      "kind": "partial",
+      "note": "Second part of Vulgate Song of Songs 1:1 corresponds to Original 1:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "SNG 1:2-16",
+      "target": "SNG 1:3-17",
+      "kind": "parallel_range",
+      "note": "Remaining verses of Vulgate Song of Songs 1 shift by +1 in Original.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 2:24",
+      "target": "WIS 2:24a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 2:24 corresponds to the first part of Original 2:24.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 2:25",
+      "target": "WIS 2:24b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 2:25 corresponds to the second part of Original 2:24.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 5:13",
+      "target": "WIS 5:13a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 5:13 corresponds to the first part of Original 5:13.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 5:14",
+      "target": "WIS 5:13b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 5:14 corresponds to the second part of Original 5:13.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 6:22",
+      "target": "WIS 6:21a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 6:22 corresponds to the first part of Original 6:21.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 6:23",
+      "target": "WIS 6:21b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 6:23 corresponds to the second part of Original 6:21.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 9:18",
+      "target": "WIS 9:18a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 9:18 corresponds to the first part of Original 9:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 9:19",
+      "target": "WIS 9:18b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 9:19 corresponds to the second part of Original 9:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 11:5",
+      "target": "WIS 11:5a",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 11:5 corresponds to the first part of Original 11:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "WIS 11:6",
+      "target": "WIS 11:5b",
+      "kind": "partial",
+      "note": "Vulgate Wisdom 11:6 corresponds to the second part of Original 11:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:4",
+      "target": "1MA 1:4a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:4 corresponds to the first part of Original 1:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:5",
+      "target": "1MA 1:4b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:5 corresponds to the second part of Original 1:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:6-30",
+      "target": "1MA 1:5-29",
+      "kind": "parallel_range",
+      "note": "Trims overlapping 1MA 1:31 endpoint before the 1:31-32 merge.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:31",
+      "target": "1MA 1:30a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:31 corresponds to the first part of Original 1:30.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:32",
+      "target": "1MA 1:30b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:32 corresponds to the second part of Original 1:30.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:36",
+      "target": "1MA 1:35a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:36 corresponds to the first part of Original 1:35.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:37",
+      "target": "1MA 1:35b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:37 corresponds to the second part of Original 1:35.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:47",
+      "target": "1MA 1:45a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:47 corresponds to the first part of Original 1:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 1:48",
+      "target": "1MA 1:45b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 1:48 corresponds to the second part of Original 1:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 12:53",
+      "target": "1MA 12:53a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 12:53 corresponds to the first part of Original 12:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 12:54",
+      "target": "1MA 12:53b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 12:54 corresponds to the second part of Original 12:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 13:52",
+      "target": "1MA 13:52a",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 13:52 corresponds to the first part of Original 13:52.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1MA 13:53",
+      "target": "1MA 13:52b",
+      "kind": "partial",
+      "note": "Vulgate 1 Maccabees 13:53 corresponds to the second part of Original 13:52.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 2:18",
+      "target": "2MA 2:18a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 2:18 corresponds to the first part of Original 2:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 2:19",
+      "target": "2MA 2:18b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 2:19 corresponds to the second part of Original 2:18.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 12:45",
+      "target": "2MA 12:45a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 12:45 corresponds to the first part of Original 12:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 12:46",
+      "target": "2MA 12:45b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 12:46 corresponds to the second part of Original 12:45.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 15:36",
+      "target": "2MA 15:36a",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 15:36 corresponds to the first part of Original 15:36.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2MA 15:37",
+      "target": "2MA 15:36b",
+      "kind": "partial",
+      "note": "Vulgate 2 Maccabees 15:37 corresponds to the second part of Original 15:36.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

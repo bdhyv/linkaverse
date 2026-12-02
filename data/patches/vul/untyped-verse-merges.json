@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "untyped-verse-merges",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance vul.json: colliding duplicate-target renumber rules in NUM 20:28-29, JDG 5:31-32, NEH 7:67-68, JOB 16:4-5, HOS 2:23-24, AMO 6:10-11, and JHN 6:51-52",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "NUM 20:28",
+    "NUM 20:29",
+    "JDG 5:31",
+    "JDG 5:32",
+    "NEH 7:67",
+    "NEH 7:68",
+    "JOB 16:4",
+    "JOB 16:5",
+    "HOS 2:23",
+    "HOS 2:24",
+    "AMO 6:10",
+    "AMO 6:11",
+    "JHN 6:51",
+    "JHN 6:52"
+  ],
+  "add": [
+    {
+      "source": "NUM 20:28",
+      "target": "NUM 20:28a",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:28 corresponds to the first part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NUM 20:29",
+      "target": "NUM 20:28b",
+      "kind": "partial",
+      "note": "Vulgate Numbers 20:29 corresponds to the second part of Original 20:28.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:31",
+      "target": "JDG 5:31a",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:31 corresponds to the first part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JDG 5:32",
+      "target": "JDG 5:31b",
+      "kind": "partial",
+      "note": "Vulgate Judges 5:32 corresponds to the second part of Original 5:31.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Vulgate Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:4",
+      "target": "JOB 16:4a",
+      "kind": "partial",
+      "note": "Vulgate Job 16:4 corresponds to the first part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JOB 16:5",
+      "target": "JOB 16:4b",
+      "kind": "partial",
+      "note": "Vulgate Job 16:5 corresponds to the second part of Original 16:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:23",
+      "target": "HOS 2:25a",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:23 corresponds to the first part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "HOS 2:24",
+      "target": "HOS 2:25b",
+      "kind": "partial",
+      "note": "Vulgate Hosea 2:24 corresponds to the second part of Original 2:25.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:10",
+      "target": "AMO 6:10a",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:10 corresponds to the first part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "AMO 6:11",
+      "target": "AMO 6:10b",
+      "kind": "partial",
+      "note": "Vulgate Amos 6:11 corresponds to the second part of Original 6:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:51",
+      "target": "JHN 6:51a",
+      "kind": "partial",
+      "note": "Vulgate John 6:51 corresponds to the first part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "JHN 6:52",
+      "target": "JHN 6:51b",
+      "kind": "partial",
+      "note": "Vulgate John 6:52 corresponds to the second part of Original 6:51.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

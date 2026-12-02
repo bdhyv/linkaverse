@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "untyped-verse-merges",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance rso.json: colliding duplicate-target renumber rules in NEH 7:67-68",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "NEH 7:67",
+    "NEH 7:68"
+  ],
+  "add": [
+    {
+      "source": "NEH 7:67",
+      "target": "NEH 7:67a",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:67 corresponds to the first part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NEH 7:68",
+      "target": "NEH 7:67b",
+      "kind": "partial",
+      "note": "Russian Orthodox Nehemiah 7:68 corresponds to the second part of Original 7:67.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}
