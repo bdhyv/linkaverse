@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "isaiah-typo-and-merge",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance rso.json vs rsc.json: rso ISA 3:20-25 erroneously targeted ISA 3:16-21 instead of ISA 3:21-26 (colliding with 3:16-20); ISA 63:19 and 64:1 collided on ISA 63:19",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "ISA 3:20-25",
+    "ISA 63:19",
+    "ISA 64:1"
+  ],
+  "add": [
+    {
+      "source": "ISA 3:20-25",
+      "target": "ISA 3:21-26",
+      "kind": "parallel_range",
+      "note": "Repairs upstream typo in rso.json (3:16-21 -> 3:21-26), matching rsc.json and Russian Synodal Isaiah 3.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-typo-fix"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Russian Orthodox Isaiah 63:19 corresponds to the first part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Russian Orthodox Isaiah 64:1 corresponds to the second part of Original 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

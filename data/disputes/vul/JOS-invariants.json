@@ -12,24 +12,15 @@
     "anchor": "org",
     "book": "JOS",
     "refs": [
-      "JOS 4:24",
-      "JOS 4:24-5:1",
-      "JOS 5:15",
-      "JOS 5:15-6:1",
       "JOS 21:38-40"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 4,
       "target-order": 1
     },
-    "totalFindings": 5,
+    "totalFindings": 1,
     "sampleRefs": [
-      "JOS 4:24",
-      "JOS 4:24-5:1",
-      "JOS 5:15",
-      "JOS 5:15-6:1",
       "JOS 21:38-40"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
@@ -78,6 +69,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 5 invariant findings (4 round-trip and 1 target-order) in vul JOS."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "deterministic_check",
+      "summary": "Patched untyped verse merges in vul JOS (data/patches/vul/untyped-verse-merges-deuterocanon.json), reducing remaining findings to 1.",
+      "prOrCommit": "fix/untyped-merges-batch-2-and-dispute-closures"
     }
   ]
 }
