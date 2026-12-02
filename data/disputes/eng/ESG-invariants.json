@@ -12,7 +12,6 @@
     "anchor": "org",
     "book": "ESG",
     "refs": [
-      "ESG 5:12",
       "ESG 1:21-23",
       "ESG 3:14-16",
       "ESG 5:13-15",
@@ -21,12 +20,11 @@
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 2,
+      "round-trip": 1,
       "target-order": 4
     },
-    "totalFindings": 6,
+    "totalFindings": 5,
     "sampleRefs": [
-      "ESG 5:12",
       "ESG 1:21-23",
       "ESG 3:14-16",
       "ESG 5:13-15",
@@ -78,6 +76,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 6 invariant findings (2 round-trip and 4 target-order) in eng ESG."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Typed colliding ESG 5:11-12 -> ESG 5:2 as an explicit merge in data/patches/eng/esg-5-11-12-merge.json, reducing eng ESG findings to 5.",
+      "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
     }
   ]
 }

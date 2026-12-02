@@ -308,6 +308,24 @@
       "sourceRef": "1KI 20:1",
       "target": "org",
       "expected": { "status": "renumbered", "targets": ["1KI 21:1"] }
+    },
+    {
+      "id": "merge.eng.esg-5-11-12-to-org",
+      "category": "split_merge",
+      "description": "English Greek Esther 5:11-12 merges cleanly into Original ESG 5:2.",
+      "source": "eng",
+      "sourceRef": "ESG 5:12",
+      "target": "org",
+      "expected": { "status": "merged", "targets": ["ESG 5:2"] }
+    },
+    {
+      "id": "merge.rso.esg-5-11-12-to-org",
+      "category": "split_merge",
+      "description": "Russian Orthodox Greek Esther 5:11-12 merges cleanly into Original ESG 5:2.",
+      "source": "rso",
+      "sourceRef": "ESG 5:12",
+      "target": "org",
+      "expected": { "status": "merged", "targets": ["ESG 5:2"] }
     }
   ]
 }

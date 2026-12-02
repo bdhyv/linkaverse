@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "eng",
+  "topic": "esg-5-11-12-merge",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance eng.json: colliding ESG 5:11 -> ESG 5:2 and ESG 5:12 -> ESG 5:2 renumber rules typed as explicit merge",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "ESG 5:11",
+    "ESG 5:12"
+  ],
+  "add": [
+    {
+      "source": "ESG 5:11-12",
+      "target": "ESG 5:2",
+      "kind": "merge",
+      "note": "English Greek Esther 5:11-12 merges into Original ESG 5:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

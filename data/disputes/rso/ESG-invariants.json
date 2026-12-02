@@ -12,31 +12,31 @@
     "anchor": "org",
     "book": "ESG",
     "refs": [
-      "ESG 5:12",
       "ESG 1:21-23",
       "ESG 1:22-24",
       "ESG 1:23",
       "ESG 1:23-39",
       "ESG 1:24",
       "ESG 1:25",
-      "ESG 1:26"
+      "ESG 1:26",
+      "ESG 1:27"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 42,
+      "round-trip": 41,
       "target-order": 8
     },
-    "totalFindings": 50,
+    "totalFindings": 49,
     "sampleRefs": [
-      "ESG 5:12",
       "ESG 1:21-23",
       "ESG 1:22-24",
       "ESG 1:23",
       "ESG 1:23-39",
       "ESG 1:24",
       "ESG 1:25",
-      "ESG 1:26"
+      "ESG 1:26",
+      "ESG 1:27"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -90,6 +90,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 50 invariant findings (42 round-trip and 8 target-order) in rso ESG."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Typed colliding ESG 5:11-12 -> ESG 5:2 as an explicit merge in data/patches/rso/esg-5-11-12-merge.json, reducing rso ESG findings to 49.",
+      "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
     }
   ]
 }

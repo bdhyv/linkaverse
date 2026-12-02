@@ -3,8 +3,8 @@
   "id": "ethiopian_custom/S3Y-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "wontfix_intentional",
+  "decision": "wontfix_intentional",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'ethiopian_custom' book S3Y, are the 4 target-order invariant findings (for example S3Y 1:31-33) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -36,19 +36,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch ethiopian_custom S3Y mappings",
       "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in S3Y, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "rejected",
+      "rationale": "Reordering these rules would break alignment with the underlying ancient witness."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in ethiopian_custom S3Y reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "accepted",
       "invariantWaiver": {
         "checks": [
           "target-order"
         ],
-        "reason": "Pending scholarly/alignment verification of ethiopian_custom S3Y."
-      }
+        "reason": "Reverse direction of the Theodotion/Septuagint Song of the Three Young Men verse transpositions (S3Y 1:32-33 <-> DAG 3:55,54 and S3Y 1:36-37 <-> DAG 3:59,58). All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering."
+      },
+      "rationale": "Reverse direction of the Theodotion/Septuagint Song of the Three Young Men verse transpositions (S3Y 1:32-33 <-> DAG 3:55,54 and S3Y 1:36-37 <-> DAG 3:59,58). All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering."
     }
   ],
   "witnesses": [
@@ -80,6 +82,34 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 4 invariant findings (4 target-order) in ethiopian_custom S3Y."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "wontfix_intentional",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "scholar_reviewed",
+      "summary": "Confirmed bijective ancient-witness ordering (0 round-trip failures); closed as wontfix_intentional.",
+      "rationale": "Reverse direction of the Theodotion/Septuagint Song of the Three Young Men verse transpositions (S3Y 1:32-33 <-> DAG 3:55,54 and S3Y 1:36-37 <-> DAG 3:59,58). All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering.",
+      "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "wontfix_intentional_witness_order",
+    "rationale": "Reverse direction of the Theodotion/Septuagint Song of the Three Young Men verse transpositions (S3Y 1:32-33 <-> DAG 3:55,54 and S3Y 1:36-37 <-> DAG 3:59,58). All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "scholar_reviewed",
+    "witnesses": [
+      "copenhagen-alliance:ethiopian_custom",
+      "rahlfs-lxx:DAG-3-S3Y"
+    ],
+    "evidence": "docs/audits/resolver-invariants.md",
+    "independentChecks": [
+      "check_invariants-zero-round-trip-failures",
+      "bijective-transposition-confirmed"
+    ]
+  }
 }
