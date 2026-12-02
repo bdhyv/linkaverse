@@ -12,31 +12,29 @@
     "anchor": "org",
     "book": "2ES",
     "refs": [
-      "2ES 10:1-60",
-      "2ES 10:58-60",
-      "2ES 10:60",
-      "2ES 10:60-11:2",
       "2ES 14:47-15:1",
       "2ES 7:34-36",
       "2ES 7:35-37",
-      "2ES 10:58-11:1"
+      "2ES 7:105-107",
+      "2ES 7:139-8:1",
+      "2ES 7:70-72",
+      "2ES 7:71-140"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 5,
-      "target-order": 7
+      "round-trip": 2,
+      "target-order": 5
     },
-    "totalFindings": 12,
+    "totalFindings": 7,
     "sampleRefs": [
-      "2ES 10:1-60",
-      "2ES 10:58-60",
-      "2ES 10:60",
-      "2ES 10:60-11:2",
       "2ES 14:47-15:1",
       "2ES 7:34-36",
       "2ES 7:35-37",
-      "2ES 10:58-11:1"
+      "2ES 7:105-107",
+      "2ES 7:139-8:1",
+      "2ES 7:70-72",
+      "2ES 7:71-140"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -90,6 +88,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 12 invariant findings (5 round-trip and 7 target-order) in rso 2ES."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Removed colliding 2ES 10:59-60 rules in data/patches/rso/manasseh-and-2es-dedup.json, reducing rso 2ES findings from 12 to 7.",
+      "prOrCommit": "fix/scheme-bugs-rso-psa-2ch-2es-lxx-1ki-vul-jon"
     }
   ]
 }

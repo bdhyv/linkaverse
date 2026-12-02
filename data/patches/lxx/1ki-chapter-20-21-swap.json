@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "1ki-chapter-20-21-swap",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Rahlfs Septuagint 1 Kings (3 Kingdoms) 20-21: LXX transposes chapters 20 (29 verses) and 21 (43 verses) relative to MT/Original (ch 20 = 43 verses, ch 21 = 29 verses); Copenhagen Alliance lxx.json mapped 21->20 but omitted 20->21",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [],
+  "add": [
+    {
+      "source": "1KI 20:1-29",
+      "target": "1KI 21:1-29",
+      "kind": "parallel_range",
+      "note": "Septuagint 1 Kings 20 (Naboth's vineyard, 29 verses) corresponds to Original 1 Kings 21:1-29.",
+      "provenance": "tier_3_scholar_reviewed:rahlfs-lxx"
+    }
+  ]
+}
