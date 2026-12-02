@@ -254,6 +254,60 @@
       "sourceRef": "PSA 12:3",
       "target": "org",
       "expected": { "status": "partial", "targets": ["PSA 13:3b"] }
+    },
+    {
+      "id": "merge.rso.psa-89-6-to-org",
+      "category": "split_merge",
+      "description": "Russian Orthodox Psalm 89:6 splits to Original Psalm 90:5-6.",
+      "source": "rso",
+      "sourceRef": "PSA 89:6",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 90:5-6"] }
+    },
+    {
+      "id": "merge.rso.psa-114-8-to-org",
+      "category": "split_merge",
+      "description": "Russian Orthodox Psalm 114:8 splits to Original Psalm 116:8-9.",
+      "source": "rso",
+      "sourceRef": "PSA 114:8",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 116:8-9"] }
+    },
+    {
+      "id": "merge.rso.psa-141-0-to-org",
+      "category": "psalm_superscription",
+      "description": "Russian Orthodox Psalm 141 title splits to Original Psalm 142:0-1.",
+      "source": "rso",
+      "sourceRef": "PSA 141:0",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["PSA 142:0-1"] }
+    },
+    {
+      "id": "merge.rso.2ch-37-3-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Russian Orthodox 2 Chronicles 37:3 maps to the second part of Prayer of Manasseh 1:5.",
+      "source": "rso",
+      "sourceRef": "2CH 37:3",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["MAN 1:5b"] }
+    },
+    {
+      "id": "merge.rso.2es-10-60-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Russian Orthodox 2 Esdras 10:60 maps cleanly to EZA 8:60 after removing colliding 2ES 10:59-60 rules.",
+      "source": "rso",
+      "sourceRef": "2ES 10:60",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["EZA 8:60"] }
+    },
+    {
+      "id": "merge.lxx.1ki-20-1-to-org",
+      "category": "chapter_boundary",
+      "description": "Septuagint 1 Kings 20:1 maps to Original 1 Kings 21:1, completing the bijective chapter 20/21 swap.",
+      "source": "lxx",
+      "sourceRef": "1KI 20:1",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["1KI 21:1"] }
     }
   ]
 }

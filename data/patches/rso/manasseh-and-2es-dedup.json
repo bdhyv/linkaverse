@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "manasseh-and-2es-dedup",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance rso.json: colliding duplicate-target cross_book rules in 2CH 37 -> MAN 1 and stray 2ES 10:59-60 rules colliding with 2ES 10:1-60 -> EZA 8:1-60",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "2CH 37:2",
+    "2CH 37:3",
+    "2CH 37:8",
+    "2CH 37:9",
+    "2CH 37:11",
+    "2CH 37:12",
+    "2ES 10:59",
+    "2ES 10:60"
+  ],
+  "add": [
+    {
+      "source": "2CH 37:2",
+      "target": "MAN 1:5a",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:2 corresponds to the first part of Prayer of Manasseh 1:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2CH 37:3",
+      "target": "MAN 1:5b",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:3 corresponds to the second part of Prayer of Manasseh 1:5.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2CH 37:8",
+      "target": "MAN 1:10a",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:8 corresponds to the first part of Prayer of Manasseh 1:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2CH 37:9",
+      "target": "MAN 1:10b",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:9 corresponds to the second part of Prayer of Manasseh 1:10.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2CH 37:11",
+      "target": "MAN 1:15a",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:11 corresponds to the first part of Prayer of Manasseh 1:15.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "2CH 37:12",
+      "target": "MAN 1:15b",
+      "kind": "partial",
+      "note": "Russian Orthodox 2 Chronicles 37:12 corresponds to the second part of Prayer of Manasseh 1:15.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    }
+  ]
+}

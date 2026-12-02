@@ -3,8 +3,8 @@
   "id": "rso/2CH-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'rso' book 2CH, are the 5 round-trip invariant findings (for example 2CH 37:12) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -20,10 +20,8 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 5
-    },
-    "totalFindings": 5,
+    "checks": {},
+    "totalFindings": 0,
     "sampleRefs": [
       "2CH 37:12",
       "2CH 37:3",
@@ -38,19 +36,21 @@
       "id": "patch_upstream_scheme",
       "label": "Patch rso 2CH mappings",
       "summary": "Add a cited patch under data/patches/rso/ repairing colliding, out-of-bounds, or non-bijective upstream rules in 2CH, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "accepted",
+      "rationale": "Typed the three colliding duplicate-target cross_book pairs in rso 2CH 37 -> MAN 1 as partial rules; all 5 rso 2CH invariant findings dropped to 0."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in rso 2CH reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip"
         ],
         "reason": "Pending scholarly/alignment verification of rso 2CH."
-      }
+      },
+      "rationale": "Findings were caused by mechanical upstream rule errors rather than an intentional textual transposition."
     }
   ],
   "witnesses": [
@@ -82,6 +82,37 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 5 invariant findings (5 round-trip) in rso 2CH."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Typed the three colliding duplicate-target cross_book pairs in rso 2CH 37 -> MAN 1 as partial rules; all 5 rso 2CH invariant findings dropped to 0.",
+      "rationale": "Typed the three colliding duplicate-target cross_book pairs in rso 2CH 37 -> MAN 1 as partial rules; all 5 rso 2CH invariant findings dropped to 0.",
+      "prOrCommit": "fix/scheme-bugs-rso-psa-2ch-2es-lxx-1ki-vul-jon"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Typed the three colliding duplicate-target cross_book pairs in rso 2CH 37 -> MAN 1 as partial rules; all 5 rso 2CH invariant findings dropped to 0.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "witnesses": [
+      "copenhagen-alliance:rso",
+      "data/patches/rso/manasseh-and-2es-dedup.json"
+    ],
+    "evidence": "data/patches/rso/manasseh-and-2es-dedup.json",
+    "independentChecks": [
+      "check_invariants-rso-2CH-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "merge.rso.2ch-37-3-to-org"
+    ]
+  }
 }

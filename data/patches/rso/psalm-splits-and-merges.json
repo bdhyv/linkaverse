@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rso",
+  "topic": "psalm-splits-and-merges",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Matches data/patches/rsc/psalm-dedup-and-splits.json for Russian Synodal PSA 89 and PSA 141, plus types overlapping PSA 114:0-8 / 114:8 split in rso.json",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "PSA 89:0-1",
+    "PSA 89:2-6",
+    "PSA 114:0-8",
+    "PSA 114:8",
+    "PSA 141:0"
+  ],
+  "add": [
+    {
+      "source": "PSA 89:0-1",
+      "target": "PSA 90:0",
+      "kind": "merge",
+      "note": "Russian Orthodox Synodal Psalm 89:0-1 corresponds to Original Psalm 90 title.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:2-5",
+      "target": "PSA 90:1-4",
+      "kind": "parallel_range",
+      "note": "Parallel body verses before the 89:6 split.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 89:6",
+      "target": "PSA 90:5-6",
+      "kind": "split",
+      "note": "Russian Orthodox Synodal Psalm 89:6 covers Original Psalm 90:5-6.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 114:0-7",
+      "target": "PSA 116:0-7",
+      "kind": "parallel_range",
+      "note": "Parallel verses before the 114:8 split.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 114:8",
+      "target": "PSA 116:8-9",
+      "kind": "split",
+      "note": "Russian Orthodox Synodal Psalm 114:8 covers Original Psalm 116:8-9.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 141:0",
+      "target": "PSA 142:0-1",
+      "kind": "split",
+      "note": "Russian Orthodox Synodal Psalm 141 title corresponds to Original Psalm 142:0-1.",
+      "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    }
+  ]
+}
