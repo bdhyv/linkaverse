@@ -30,6 +30,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (esg-5-11-12-merge.json): Copenhagen Alliance rso.json: colliding ESG 5:11 -> ESG 5:2 and ESG 5:12 -> ESG 5:2 renumber rules typed as explicit merge",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (esg-5-11-12-merge.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (isaiah-typo-and-merge.json): Copenhagen Alliance rso.json vs rsc.json: rso ISA 3:20-25 erroneously targeted ISA 3:16-21 instead of ISA 3:21-26 (colliding with 3:16-20); ISA 63:19 and 64:1 collided on ISA 63:19",
       "license": "CC-BY-4.0"
     },
@@ -3441,18 +3449,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "ESG 5:11",
-      "target": "ESG 5:2",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ESG 5:12",
-      "target": "ESG 5:2",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "ESG 5:13",
       "target": "ESG 5:2a",
       "kind": "partial",
@@ -3704,6 +3700,13 @@
       "kind": "cross_book",
       "note": "Replaces absent org target DAG 3:24-90 with standalone org S3Y 1:1-67 (67 verses, matching vul DAN 3:24-90 -> S3Y 1:1-67).",
       "provenance": "tier_0_mechanical:copenhagen-alliance-audit"
+    },
+    {
+      "source": "ESG 5:11-12",
+      "target": "ESG 5:2",
+      "kind": "merge",
+      "note": "Russian Orthodox Greek Esther 5:11-12 merges into Original ESG 5:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
       "source": "ISA 3:20-25",

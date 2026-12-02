@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**29 open**: 3 edition chapters, 0 cross-edition policy, 26 base-scheme clusters; **31 closed**).
+Total disputes: **60** (**26 open**: 3 edition chapters, 0 cross-edition policy, 23 base-scheme clusters; **34 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -39,12 +39,12 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 
 None.
 
-## Open base-scheme scholarly and invariant disputes (26 clusters, 525 findings)
+## Open base-scheme scholarly and invariant disputes (23 clusters, 510 findings)
 
 | Dispute | Scheme | Book | Findings | Breakdown | Sample ref |
 |---|---|---|---:|---|---|
 | [`vul/DAG-invariants`](../data/disputes/vul/DAG-invariants.json) | `vul` | `DAG` | 256 | 249 round-trip and 7 target-order | `DAG 12:12-13:1` |
-| [`rso/ESG-invariants`](../data/disputes/rso/ESG-invariants.json) | `rso` | `ESG` | 50 | 42 round-trip and 8 target-order | `ESG 5:12` |
+| [`rso/ESG-invariants`](../data/disputes/rso/ESG-invariants.json) | `rso` | `ESG` | 49 | 41 round-trip and 8 target-order | `ESG 1:21-23` |
 | [`ethiopian_custom/JER-invariants`](../data/disputes/ethiopian_custom/JER-invariants.json) | `ethiopian_custom` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
 | [`lxx/JER-invariants`](../data/disputes/lxx/JER-invariants.json) | `lxx` | `JER` | 46 | 16 round-trip and 30 target-order | `JER 25:13-15` |
 | [`vul/PSA-invariants`](../data/disputes/vul/PSA-invariants.json) | `vul` | `PSA` | 14 | 8 round-trip and 6 target-order (+1 child profile) | `PSA 114:8-115:1` |
@@ -55,14 +55,11 @@ None.
 | [`ethiopian_custom/DAN-invariants`](../data/disputes/ethiopian_custom/DAN-invariants.json) | `ethiopian_custom` | `DAN` | 9 | 2 round-trip and 7 target-order | `DAN 1:21-23` |
 | [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 9 | 3 round-trip and 6 target-order | `PSA 114:8-115:1` |
 | [`lxx/EZR-invariants`](../data/disputes/lxx/EZR-invariants.json) | `lxx` | `EZR` | 8 | 8 target-order | `EZR 14:1-23` |
-| [`ethiopian_custom/DAG-invariants`](../data/disputes/ethiopian_custom/DAG-invariants.json) | `ethiopian_custom` | `DAG` | 7 | 7 target-order | `DAG 3:1-97` |
 | [`rso/2ES-invariants`](../data/disputes/rso/2ES-invariants.json) | `rso` | `2ES` | 7 | 2 round-trip and 5 target-order | `2ES 14:47-15:1` |
-| [`eng/ESG-invariants`](../data/disputes/eng/ESG-invariants.json) | `eng` | `ESG` | 6 | 2 round-trip and 4 target-order | `ESG 5:12` |
-| [`ethiopian_custom/S3Y-invariants`](../data/disputes/ethiopian_custom/S3Y-invariants.json) | `ethiopian_custom` | `S3Y` | 4 | 4 target-order | `S3Y 1:31-33` |
+| [`eng/ESG-invariants`](../data/disputes/eng/ESG-invariants.json) | `eng` | `ESG` | 5 | 1 round-trip and 4 target-order | `ESG 1:21-23` |
 | [`vul/WIS-invariants`](../data/disputes/vul/WIS-invariants.json) | `vul` | `WIS` | 3 | 1 round-trip and 2 target-order | `WIS 5:23-6:1` |
 | [`eng/LJE-invariants`](../data/disputes/eng/LJE-invariants.json) | `eng` | `LJE` | 2 | 2 round-trip | `LJE 1:72-73` |
 | [`ethiopian_custom/SUS-invariants`](../data/disputes/ethiopian_custom/SUS-invariants.json) | `ethiopian_custom` | `SUS` | 2 | 2 target-order | `SUS 1:62-64` |
-| [`lxx/2ES-invariants`](../data/disputes/lxx/2ES-invariants.json) | `lxx` | `2ES` | 2 | 2 target-order | `2ES 14:47-15:1` |
 | [`rso/MAN-invariants`](../data/disputes/rso/MAN-invariants.json) | `rso` | `MAN` | 2 | 2 target-order | `MAN 1:14-15` |
 | [`eng/JON-invariants`](../data/disputes/eng/JON-invariants.json) | `eng` | `JON` | 1 | 1 round-trip | `JON 1:17` |
 | [`eng/SUS-invariants`](../data/disputes/eng/SUS-invariants.json) | `eng` | `SUS` | 1 | 1 target-order | `SUS 1:62-64` |
@@ -70,13 +67,16 @@ None.
 | [`vul/JOS-invariants`](../data/disputes/vul/JOS-invariants.json) | `vul` | `JOS` | 1 | 1 target-order | `JOS 21:38-40` |
 | [`vul/MIC-invariants`](../data/disputes/vul/MIC-invariants.json) | `vul` | `MIC` | 1 | 1 round-trip | `MIC 5:10-12` |
 
-## Closed disputes (31)
+## Closed disputes (34)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
 | [`cross-edition/lsg-1910-ot-sync`](../data/disputes/cross-edition/lsg-1910-ot-sync.json) | `resolved` | `sync_verified_ot_rules` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`ethiopian_custom/DAG-invariants`](../data/disputes/ethiopian_custom/DAG-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`ethiopian_custom/EXO-invariants`](../data/disputes/ethiopian_custom/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
+| [`ethiopian_custom/S3Y-invariants`](../data/disputes/ethiopian_custom/S3Y-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`lxx/1KI-invariants`](../data/disputes/lxx/1KI-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
+| [`lxx/2ES-invariants`](../data/disputes/lxx/2ES-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`lxx/DEU-invariants`](../data/disputes/lxx/DEU-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`lxx/EXO-invariants`](../data/disputes/lxx/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`rsc/ISA-invariants`](../data/disputes/rsc/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
