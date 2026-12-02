@@ -12,31 +12,31 @@
     "anchor": "org",
     "book": "1ES",
     "refs": [
-      "1ES 1:14",
-      "1ES 1:16",
-      "1ES 1:18",
-      "1ES 1:18-20",
-      "1ES 1:52",
-      "1ES 1:52-54",
-      "1ES 2:12",
-      "1ES 2:12-14"
+      "1ES 2:18-20",
+      "1ES 2:23-25",
+      "1ES 2:25-3:1",
+      "1ES 2:7-9",
+      "1ES 3:16-18",
+      "1ES 5:68-70",
+      "1ES 5:70-6:1",
+      "1ES 8:49-51"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "round-trip": 54,
+      "round-trip": 7,
       "target-order": 5
     },
-    "totalFindings": 59,
+    "totalFindings": 12,
     "sampleRefs": [
-      "1ES 1:14",
-      "1ES 1:16",
-      "1ES 1:18",
-      "1ES 1:18-20",
-      "1ES 1:52",
-      "1ES 1:52-54",
-      "1ES 2:12",
-      "1ES 2:12-14"
+      "1ES 2:18-20",
+      "1ES 2:23-25",
+      "1ES 2:25-3:1",
+      "1ES 2:7-9",
+      "1ES 3:16-18",
+      "1ES 5:68-70",
+      "1ES 5:70-6:1",
+      "1ES 8:49-51"
     ],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
@@ -84,6 +84,16 @@
       "actor": "tools/check_invariants.py",
       "evidenceTier": "deterministic_check",
       "summary": "Enumerated 59 invariant findings (54 round-trip and 5 target-order) in vul 1ES."
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-02",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Patched all 23 colliding duplicate-target renumber groups in vul 1ES (data/patches/vul/untyped-verse-merges-1es-isa.json), reducing findings from 59 to 12.",
+      "prOrCommit": "fix/vul-1es-isa-untyped-merges"
     }
   ]
 }

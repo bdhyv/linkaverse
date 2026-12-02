@@ -182,6 +182,42 @@
       "sourceRef": "WIS 11:6",
       "target": "org",
       "expected": { "status": "partial", "targets": ["WIS 11:5b"] }
+    },
+    {
+      "id": "merge.vul.isa-9-1-to-org",
+      "category": "subverse",
+      "description": "Vulgate Isaiah 9:1 maps to the second part of Original 8:23.",
+      "source": "vul",
+      "sourceRef": "ISA 9:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 8:23b"] }
+    },
+    {
+      "id": "merge.vul.isa-64-1-to-org",
+      "category": "subverse",
+      "description": "Vulgate Isaiah 64:1 maps to the second part of Original 63:19.",
+      "source": "vul",
+      "sourceRef": "ISA 64:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 63:19b"] }
+    },
+    {
+      "id": "merge.vul.1es-1-14-to-org",
+      "category": "subverse",
+      "description": "Vulgate 1 Esdras 1:14 maps to the second part of Original 1:14.",
+      "source": "vul",
+      "sourceRef": "1ES 1:14",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1ES 1:14b"] }
+    },
+    {
+      "id": "merge.vul.1es-5-60-to-org",
+      "category": "subverse",
+      "description": "Vulgate 1 Esdras 5:60 maps to the third part of Original 5:57.",
+      "source": "vul",
+      "sourceRef": "1ES 5:60",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["1ES 5:57c"] }
     }
   ]
 }

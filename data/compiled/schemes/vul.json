@@ -26,6 +26,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (untyped-verse-merges-1es-isa.json): Copenhagen Alliance vul.json: 23 colliding duplicate-target renumber groups in 1ES plus ISA 8:22/9:1 and ISA 63:19/64:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (untyped-verse-merges-1es-isa.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (untyped-verse-merges-deuterocanon.json): Copenhagen Alliance vul.json: colliding duplicate-target renumber rules and overlapping SNG 1:1 split in JOS, SNG, WIS, 1MA, and 2MA",
       "license": "CC-BY-4.0"
     },
@@ -3096,18 +3104,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "ISA 8:22",
-      "target": "ISA 8:23",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 9:1",
-      "target": "ISA 8:23",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "ISA 9:2-21",
       "target": "ISA 9:1-20",
       "kind": "parallel_range",
@@ -3122,18 +3118,6 @@
     {
       "source": "ISA 9:21",
       "target": "ISA 9:20",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 63:19",
-      "target": "ISA 63:19",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "ISA 64:1",
-      "target": "ISA 63:19",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3510,57 +3494,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 1:13",
-      "target": "1ES 1:14",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:14",
-      "target": "1ES 1:14",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:15",
-      "target": "1ES 1:15",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:16",
-      "target": "1ES 1:15",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:17",
-      "target": "1ES 1:16",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:18",
-      "target": "1ES 1:16",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 1:19-50",
       "target": "1ES 1:17-48",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:51",
-      "target": "1ES 1:49",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 1:52",
-      "target": "1ES 1:49",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3570,44 +3506,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 2:1",
-      "target": "1ES 2:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:2",
-      "target": "1ES 2:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:3",
-      "target": "1ES 2:2",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:4",
-      "target": "1ES 2:2",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 2:5",
       "target": "1ES 2:3",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:6",
-      "target": "1ES 2:4",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:7",
-      "target": "1ES 2:4",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3630,32 +3530,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 2:11",
-      "target": "1ES 2:8",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:12",
-      "target": "1ES 2:8",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 2:13",
       "target": "1ES 2:10",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:14",
-      "target": "1ES 2:11",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:15",
-      "target": "1ES 2:11",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3663,30 +3539,6 @@
       "source": "1ES 2:16-19",
       "target": "1ES 2:12-15",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:20",
-      "target": "1ES 2:16",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:21",
-      "target": "1ES 2:16",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:22",
-      "target": "1ES 2:17",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 2:23",
-      "target": "1ES 2:17",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3732,18 +3584,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 3:14",
-      "target": "1ES 3:14",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 3:15",
-      "target": "1ES 3:14",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 3:16",
       "target": "1ES 3:15",
       "kind": "renumber",
@@ -3752,18 +3592,6 @@
     {
       "source": "1ES 3:17",
       "target": "1ES 3:17",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 4:10",
-      "target": "1ES 4:11",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 4:11",
-      "target": "1ES 4:11",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3786,33 +3614,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 5:41",
-      "target": "1ES 5:41",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:42",
-      "target": "1ES 5:41",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 5:43-53",
       "target": "1ES 5:42-52",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:54",
-      "target": "1ES 5:53",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:55",
-      "target": "1ES 5:53",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3828,24 +3632,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 5:58",
-      "target": "1ES 5:57",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:59",
-      "target": "1ES 5:57",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 5:60",
-      "target": "1ES 5:57",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 5:61-72",
       "target": "1ES 5:58-69",
       "kind": "parallel_range",
@@ -3854,18 +3640,6 @@
     {
       "source": "1ES 5:73",
       "target": "1ES 5:71",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 6:8",
-      "target": "1ES 6:8",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 6:9",
-      "target": "1ES 6:8",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3912,18 +3686,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 8:43",
-      "target": "1ES 8:43",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:44",
-      "target": "1ES 8:43",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 8:45-49",
       "target": "1ES 8:44-48",
       "kind": "parallel_range",
@@ -3936,45 +3698,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 8:56",
-      "target": "1ES 8:56",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:57",
-      "target": "1ES 8:56",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 8:58-62",
       "target": "1ES 8:57-61",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:63",
-      "target": "1ES 8:62",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:64",
-      "target": "1ES 8:62",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:65",
-      "target": "1ES 8:63",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:66",
-      "target": "1ES 8:63",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -3984,33 +3710,9 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "1ES 8:86",
-      "target": "1ES 8:84",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:87",
-      "target": "1ES 8:84",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "1ES 8:88-92",
       "target": "1ES 8:85-89",
       "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:93",
-      "target": "1ES 8:90",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "1ES 8:94",
-      "target": "1ES 8:90",
-      "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
@@ -4159,6 +3861,363 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream vul.json (matches eng.json DAG 14:1-42 -> BEL 1:1-42).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "ISA 8:22",
+      "target": "ISA 8:23a",
+      "kind": "partial",
+      "note": "Vulgate ISA 8:22 corresponds to part a of Original ISA 8:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 9:1",
+      "target": "ISA 8:23b",
+      "kind": "partial",
+      "note": "Vulgate ISA 9:1 corresponds to part b of Original ISA 8:23.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 63:19",
+      "target": "ISA 63:19a",
+      "kind": "partial",
+      "note": "Vulgate ISA 63:19 corresponds to part a of Original ISA 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "ISA 64:1",
+      "target": "ISA 63:19b",
+      "kind": "partial",
+      "note": "Vulgate ISA 64:1 corresponds to part b of Original ISA 63:19.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:13",
+      "target": "1ES 1:14a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:13 corresponds to part a of Original 1ES 1:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:14",
+      "target": "1ES 1:14b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:14 corresponds to part b of Original 1ES 1:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:15",
+      "target": "1ES 1:15a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:15 corresponds to part a of Original 1ES 1:15.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:16",
+      "target": "1ES 1:15b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:16 corresponds to part b of Original 1ES 1:15.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:17",
+      "target": "1ES 1:16a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:17 corresponds to part a of Original 1ES 1:16.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:18",
+      "target": "1ES 1:16b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:18 corresponds to part b of Original 1ES 1:16.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:51",
+      "target": "1ES 1:49a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:51 corresponds to part a of Original 1ES 1:49.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 1:52",
+      "target": "1ES 1:49b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 1:52 corresponds to part b of Original 1ES 1:49.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:1",
+      "target": "1ES 2:1a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:1 corresponds to part a of Original 1ES 2:1.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:2",
+      "target": "1ES 2:1b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:2 corresponds to part b of Original 1ES 2:1.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:3",
+      "target": "1ES 2:2a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:3 corresponds to part a of Original 1ES 2:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:4",
+      "target": "1ES 2:2b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:4 corresponds to part b of Original 1ES 2:2.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:6",
+      "target": "1ES 2:4a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:6 corresponds to part a of Original 1ES 2:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:7",
+      "target": "1ES 2:4b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:7 corresponds to part b of Original 1ES 2:4.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:11",
+      "target": "1ES 2:8a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:11 corresponds to part a of Original 1ES 2:8.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:12",
+      "target": "1ES 2:8b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:12 corresponds to part b of Original 1ES 2:8.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:14",
+      "target": "1ES 2:11a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:14 corresponds to part a of Original 1ES 2:11.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:15",
+      "target": "1ES 2:11b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:15 corresponds to part b of Original 1ES 2:11.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:20",
+      "target": "1ES 2:16a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:20 corresponds to part a of Original 1ES 2:16.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:21",
+      "target": "1ES 2:16b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:21 corresponds to part b of Original 1ES 2:16.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:22",
+      "target": "1ES 2:17a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:22 corresponds to part a of Original 1ES 2:17.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 2:23",
+      "target": "1ES 2:17b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 2:23 corresponds to part b of Original 1ES 2:17.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 3:14",
+      "target": "1ES 3:14a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 3:14 corresponds to part a of Original 1ES 3:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 3:15",
+      "target": "1ES 3:14b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 3:15 corresponds to part b of Original 1ES 3:14.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 4:10",
+      "target": "1ES 4:11a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 4:10 corresponds to part a of Original 1ES 4:11.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 4:11",
+      "target": "1ES 4:11b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 4:11 corresponds to part b of Original 1ES 4:11.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:41",
+      "target": "1ES 5:41a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:41 corresponds to part a of Original 1ES 5:41.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:42",
+      "target": "1ES 5:41b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:42 corresponds to part b of Original 1ES 5:41.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:54",
+      "target": "1ES 5:53a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:54 corresponds to part a of Original 1ES 5:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:55",
+      "target": "1ES 5:53b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:55 corresponds to part b of Original 1ES 5:53.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:58",
+      "target": "1ES 5:57a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:58 corresponds to part a of Original 1ES 5:57.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:59",
+      "target": "1ES 5:57b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:59 corresponds to part b of Original 1ES 5:57.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 5:60",
+      "target": "1ES 5:57c",
+      "kind": "partial",
+      "note": "Vulgate 1ES 5:60 corresponds to part c of Original 1ES 5:57.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 6:8",
+      "target": "1ES 6:8a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 6:8 corresponds to part a of Original 1ES 6:8.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 6:9",
+      "target": "1ES 6:8b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 6:9 corresponds to part b of Original 1ES 6:8.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:43",
+      "target": "1ES 8:43a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:43 corresponds to part a of Original 1ES 8:43.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:44",
+      "target": "1ES 8:43b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:44 corresponds to part b of Original 1ES 8:43.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:56",
+      "target": "1ES 8:56a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:56 corresponds to part a of Original 1ES 8:56.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:57",
+      "target": "1ES 8:56b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:57 corresponds to part b of Original 1ES 8:56.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:63",
+      "target": "1ES 8:62a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:63 corresponds to part a of Original 1ES 8:62.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:64",
+      "target": "1ES 8:62b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:64 corresponds to part b of Original 1ES 8:62.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:65",
+      "target": "1ES 8:63a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:65 corresponds to part a of Original 1ES 8:63.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:66",
+      "target": "1ES 8:63b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:66 corresponds to part b of Original 1ES 8:63.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:86",
+      "target": "1ES 8:84a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:86 corresponds to part a of Original 1ES 8:84.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:87",
+      "target": "1ES 8:84b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:87 corresponds to part b of Original 1ES 8:84.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:93",
+      "target": "1ES 8:90a",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:93 corresponds to part a of Original 1ES 8:90.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "1ES 8:94",
+      "target": "1ES 8:90b",
+      "kind": "partial",
+      "note": "Vulgate 1ES 8:94 corresponds to part b of Original 1ES 8:90.",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
     },
     {
       "source": "JOS 4:23",
