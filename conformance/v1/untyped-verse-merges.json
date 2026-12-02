@@ -1,0 +1,115 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "untyped-verse-merges",
+  "description": "Typed subverse-partial rules replacing colliding duplicate-target renumber rules in vul, rsc, and rso.",
+  "cases": [
+    {
+      "id": "merge.vul.jhn-6-51-to-org",
+      "category": "subverse",
+      "description": "Vulgate John 6:51 maps to the first part of Original John 6:51.",
+      "source": "vul",
+      "sourceRef": "JHN 6:51",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JHN 6:51a"] }
+    },
+    {
+      "id": "merge.vul.jhn-6-52-to-org",
+      "category": "subverse",
+      "description": "Vulgate John 6:52 maps to the second part of Original John 6:51.",
+      "source": "vul",
+      "sourceRef": "JHN 6:52",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JHN 6:51b"] }
+    },
+    {
+      "id": "merge.org.jhn-6-51-to-vul",
+      "category": "split_merge",
+      "description": "Original John 6:51 splits across Vulgate John 6:51 and 6:52.",
+      "source": "org",
+      "sourceRef": "JHN 6:51",
+      "target": "vul",
+      "expected": { "status": "partial", "targets": ["JHN 6:51-52"] }
+    },
+    {
+      "id": "merge.vul.num-20-29-to-org",
+      "category": "subverse",
+      "description": "Vulgate Numbers 20:29 maps to the second part of Original Numbers 20:28.",
+      "source": "vul",
+      "sourceRef": "NUM 20:29",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NUM 20:28b"] }
+    },
+    {
+      "id": "merge.vul.jdg-5-32-to-org",
+      "category": "subverse",
+      "description": "Vulgate Judges 5:32 maps to the second part of Original Judges 5:31.",
+      "source": "vul",
+      "sourceRef": "JDG 5:32",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JDG 5:31b"] }
+    },
+    {
+      "id": "merge.vul.job-16-5-to-org",
+      "category": "subverse",
+      "description": "Vulgate Job 16:5 maps to the second part of Original Job 16:4.",
+      "source": "vul",
+      "sourceRef": "JOB 16:5",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["JOB 16:4b"] }
+    },
+    {
+      "id": "merge.vul.hos-2-24-to-org",
+      "category": "subverse",
+      "description": "Vulgate Hosea 2:24 maps to the second part of Original Hosea 2:25.",
+      "source": "vul",
+      "sourceRef": "HOS 2:24",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["HOS 2:25b"] }
+    },
+    {
+      "id": "merge.vul.amo-6-11-to-org",
+      "category": "subverse",
+      "description": "Vulgate Amos 6:11 maps to the second part of Original Amos 6:10.",
+      "source": "vul",
+      "sourceRef": "AMO 6:11",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["AMO 6:10b"] }
+    },
+    {
+      "id": "merge.vul.neh-7-68-to-org",
+      "category": "subverse",
+      "description": "Vulgate Nehemiah 7:68 maps to the second part of Original Nehemiah 7:67.",
+      "source": "vul",
+      "sourceRef": "NEH 7:68",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NEH 7:67b"] }
+    },
+    {
+      "id": "merge.rsc.neh-7-68-to-org",
+      "category": "subverse",
+      "description": "Russian Protestant Nehemiah 7:68 maps to the second part of Original Nehemiah 7:67.",
+      "source": "rsc",
+      "sourceRef": "NEH 7:68",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NEH 7:67b"] }
+    },
+    {
+      "id": "merge.rso.neh-7-68-to-org",
+      "category": "subverse",
+      "description": "Russian Orthodox Nehemiah 7:68 maps to the second part of Original Nehemiah 7:67.",
+      "source": "rso",
+      "sourceRef": "NEH 7:68",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["NEH 7:67b"] }
+    },
+    {
+      "id": "merge.rsc.isa-64-1-to-org",
+      "category": "subverse",
+      "description": "Russian Protestant Isaiah 64:1 maps to the second part of Original Isaiah 63:19.",
+      "source": "rsc",
+      "sourceRef": "ISA 64:1",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ISA 63:19b"] }
+    }
+  ]
+}
