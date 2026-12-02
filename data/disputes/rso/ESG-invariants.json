@@ -3,8 +3,8 @@
   "id": "rso/ESG-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'rso' book ESG, are the 42 round-trip and 8 target-order invariant findings (for example ESG 5:12) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -23,42 +23,32 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 41,
-      "target-order": 8
-    },
-    "totalFindings": 49,
-    "sampleRefs": [
-      "ESG 1:21-23",
-      "ESG 1:22-24",
-      "ESG 1:23",
-      "ESG 1:23-39",
-      "ESG 1:24",
-      "ESG 1:25",
-      "ESG 1:26",
-      "ESG 1:27"
-    ],
+    "checks": {},
+    "totalFindings": 0,
+    "sampleRefs": [],
     "sourceAudit": "docs/audits/resolver-invariants.md"
   },
   "alternativesConsidered": [
     {
       "id": "patch_upstream_scheme",
-      "label": "Patch rso ESG mappings",
-      "summary": "Add a cited patch under data/patches/rso/ repairing colliding, out-of-bounds, or non-bijective upstream rules in ESG, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "label": "Remove copy-pasted Create-Book ESG rules from rso",
+      "summary": "Remove all 110 Create-Book ESG rules copy-pasted from eng.vrs into rso.vrs L421-540 (data/patches/rso/esg-remove-create-book-rules.json) and align org.maxVerses.ESG to Rahlfs maxima, restoring canonical 1:1 Rahlfs/Synodal ESG numbering.",
+      "outcome": "accepted",
+      "rationale": "rso.vrs L38 & L94 declare Rahlfs/Synodal ESG maxima [22,23,15,17,14,14,10,17,32,3]; the copy-pasted eng Create-Book rules produced 72 source-OOB rules and shifted printed Synodal verses by 17 verses. Removing them clears all 49 findings (49 -> 0) and eliminates all 140 dst-OOB resolutions."
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in rso ESG reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip",
           "target-order"
         ],
         "reason": "Pending scholarly/alignment verification of rso ESG."
-      }
+      },
+      "rationale": "Rejected: all 49 findings were caused by upstream copy-paste of sequential Create-Book rules onto Rahlfs Synodal maxima."
     }
   ],
   "witnesses": [
@@ -100,6 +90,38 @@
       "evidenceTier": "witness_verified",
       "summary": "Typed colliding ESG 5:11-12 -> ESG 5:2 as an explicit merge in data/patches/rso/esg-5-11-12-merge.json, reducing rso ESG findings to 49.",
       "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "witness_verified",
+      "summary": "Removed all 110 copy-pasted eng Create-Book ESG rules from rso (data/patches/rso/esg-remove-create-book-rules.json), retracted superseded data/patches/rso/esg-5-11-12-merge.json, and aligned org.maxVerses.ESG to Rahlfs maxima, clearing all 49 rso/ESG invariant findings (49 -> 0) and 72 source-OOB rules.",
+      "rationale": "Printed Russian Synodal Esther uses canonical Rahlfs chapter lengths [22,23,15,17,14,14,10,17,32,3], not sequential Create-Book numbering.",
+      "prOrCommit": "fix/esg-rahlfs-maxima-eng-rso-cleanup"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-02",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Removed all 110 copy-pasted eng Create-Book ESG rules from rso (data/patches/rso/esg-remove-create-book-rules.json) and aligned org.maxVerses.ESG to Rahlfs maxima (data/patches/org/esg-rahlfs-maxima.json), reducing rso/ESG invariant findings from 49 to 0.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "witness_verified",
+    "witnesses": [
+      "copenhagen-alliance:rso",
+      "data/patches/rso/esg-remove-create-book-rules.json",
+      "data/patches/org/esg-rahlfs-maxima.json"
+    ],
+    "evidence": "data/patches/rso/esg-remove-create-book-rules.json",
+    "independentChecks": [
+      "check_invariants-rso-ESG-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "merge.rso.esg-5-12-canonical-exact"
+    ]
+  }
 }

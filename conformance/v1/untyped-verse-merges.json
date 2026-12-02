@@ -319,13 +319,31 @@
       "expected": { "status": "merged", "targets": ["ESG 5:2"] }
     },
     {
-      "id": "merge.rso.esg-5-11-12-to-org",
-      "category": "split_merge",
-      "description": "Russian Orthodox Greek Esther 5:11-12 merges cleanly into Original ESG 5:2.",
+      "id": "merge.rso.esg-5-12-canonical-exact",
+      "category": "canon_deuterocanon",
+      "description": "Russian Orthodox Greek Esther uses canonical Rahlfs numbering (5:1-14); 5:12 maps 1:1 to Original ESG 5:12 after removing copy-pasted Create-Book rules.",
       "source": "rso",
       "sourceRef": "ESG 5:12",
       "target": "org",
-      "expected": { "status": "merged", "targets": ["ESG 5:2"] }
+      "expected": { "status": "exact", "targets": ["ESG 5:12"] }
+    },
+    {
+      "id": "merge.eng.esg-8-41-to-org",
+      "category": "canon_deuterocanon",
+      "description": "English Create-Book ESG 8:41 maps in-bounds to Original Rahlfs ESG 8:17.",
+      "source": "eng",
+      "sourceRef": "ESG 8:41",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["ESG 8:17"] }
+    },
+    {
+      "id": "merge.eng.esg-10-14-to-org",
+      "category": "subverse",
+      "description": "English Create-Book ESG 10:14 maps in-bounds to Original Rahlfs ESG 10:3l.",
+      "source": "eng",
+      "sourceRef": "ESG 10:14",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["ESG 10:3l"] }
     },
     {
       "id": "merge.vul.exo-40-13-to-org",

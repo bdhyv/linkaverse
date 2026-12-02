@@ -18,6 +18,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (esg-ch8-ch10-maxima.json): Upstream Paratext eng.vrs lines 426 and 438 map ESG 8:37-41 -> 8:13-17 and ESG 10:14 -> 10:3l, exceeding eng.vrs line 101 truncated maxima 8:39 and 10:13",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (esg-ch8-ch10-maxima.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (missing-nt-and-numbers-diffs.json): STEPBible TVTMS (CC BY 4.0) Expanded table: 2Co.13:12-14, Act.19:40-41, Num.25:19-26:1",
       "license": "CC-BY-4.0"
     },
@@ -1410,9 +1418,9 @@
       28,
       14,
       10,
-      39,
+      41,
       32,
-      13
+      14
     ],
     "WIS": [
       16,

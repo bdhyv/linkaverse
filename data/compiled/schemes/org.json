@@ -10,6 +10,14 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "name": "Linkaverse patch (esg-rahlfs-maxima.json): Upstream Paratext org.vrs line 128 ('DC texts follow the LXX') and eng.vrs lines 319-438 (all ESG mapping rules target Rahlfs segmented ESG maxima [22,23,15,17,14,14,10,17,32,3], whereas org.vrs line 92 erroneously declared sequential Create-Book maxima)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (esg-rahlfs-maxima.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (s3y-root.json): Copenhagen Alliance standard-mappings/org.json, checked 2026-12-01. maxVerses defines S3Y 1:1-67 and has no DAG book. All eight mappedVerses target DAG 3. See docs/audits/copenhagen-alliance-audit.md, org section.",
       "license": "CC-BY-4.0"
     },
@@ -1375,16 +1383,16 @@
       25
     ],
     "ESG": [
-      39,
-      23,
       22,
-      47,
-      28,
+      23,
+      15,
+      17,
+      14,
       14,
       10,
-      39,
+      17,
       32,
-      13
+      3
     ],
     "WIS": [
       16,

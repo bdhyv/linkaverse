@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "org",
+  "topic": "esg-rahlfs-maxima",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Upstream Paratext org.vrs line 128 ('DC texts follow the LXX') and eng.vrs lines 319-438 (all ESG mapping rules target Rahlfs segmented ESG maxima [22,23,15,17,14,14,10,17,32,3], whereas org.vrs line 92 erroneously declared sequential Create-Book maxima)",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "replaceMaxVerses": {
+    "ESG": [22, 23, 15, 17, 14, 14, 10, 17, 32, 3]
+  },
+  "remove": [],
+  "add": []
+}
