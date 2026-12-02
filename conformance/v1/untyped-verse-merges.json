@@ -362,6 +362,33 @@
       "sourceRef": "MIC 5:11",
       "target": "org",
       "expected": { "status": "split", "targets": ["MIC 5:10-11"] }
+    },
+    {
+      "id": "merge.eng.dag-13-64-to-sus",
+      "category": "canon_deuterocanon",
+      "description": "English Greek Daniel 13:64 maps cleanly to Original Susanna 1:64.",
+      "source": "eng",
+      "sourceRef": "DAG 13:64",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["SUS 1:64"] }
+    },
+    {
+      "id": "merge.eth.dag-13-64-to-sus",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom Greek Daniel 13:64 maps cleanly to Original Susanna 1:64.",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 13:64",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["SUS 1:64"] }
+    },
+    {
+      "id": "merge.vul.wis-19-20-to-org",
+      "category": "split_merge",
+      "description": "Vulgate Wisdom 19:20 splits across Original Wisdom 19:21-22.",
+      "source": "vul",
+      "sourceRef": "WIS 19:20",
+      "target": "org",
+      "expected": { "status": "split", "targets": ["WIS 19:21-22"] }
     }
   ]
 }

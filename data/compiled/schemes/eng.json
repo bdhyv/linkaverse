@@ -36,6 +36,14 @@
     {
       "name": "Linkaverse patch (s3y-root-target.json): Matches data/patches/org/s3y-root.json: org has S3Y (1:1-67) and no DAG book, so eng S3Y -> DAG 3 rules targeted an absent book and broke eng <-> org S3Y resolution.",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (susanna-verse-64.json): Mechanical verse-count parity: eng maxVerses[DAG][12] = 64 and org maxVerses[SUS][0] = 64; Copenhagen Alliance DAG 13:1-63 -> SUS 1:1-63 truncated verse 64",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (susanna-verse-64.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -2528,12 +2536,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "DAG 13:1-63",
-      "target": "SUS 1:1-63",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAG 14:1-42",
       "target": "BEL 1:1-42",
       "kind": "cross_book",
@@ -3347,6 +3349,13 @@
       "kind": "split",
       "note": "English unnumbered Psalm 60 superscription corresponds to Hebrew (org) verses 60:1-2.",
       "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "DAG 13:1-64",
+      "target": "SUS 1:1-64",
+      "kind": "cross_book",
+      "note": "Extend DAG 13 -> SUS 1 cross-book rule to include verse 64 (both eng DAG 13 and org SUS 1 have 64 verses).",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-bounds"
     }
   ]
 }

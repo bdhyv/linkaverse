@@ -24,6 +24,14 @@
     {
       "name": "Linkaverse patch (sparse-chapter-maxima.json): Copenhagen Alliance standard-mappings/org.json supplies unchanged chapters. See docs/audits/ethiopian-custom-source-bounds.md for the row audit and unresolved ranges.",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (susanna-verse-64.json): Mechanical verse-count parity: ethiopian_custom maxVerses[DAG][12] = 64 and org maxVerses[SUS][0] = 64; Copenhagen Alliance DAG 13:1-63 -> SUS 1:1-63 truncated verse 64",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (susanna-verse-64.json): docs/audits/resolver-invariants.md",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1932,6 +1940,13 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "DAG 13:1-64",
+      "target": "SUS 1:1-64",
+      "kind": "cross_book",
+      "note": "Extend DAG 13 -> SUS 1 cross-book rule to include verse 64 (both ethiopian_custom DAG 13 and org SUS 1 have 64 verses).",
+      "provenance": "tier_0_mechanical:copenhagen-alliance-bounds"
     }
   ]
 }

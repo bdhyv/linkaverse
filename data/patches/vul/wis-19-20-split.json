@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "wis-19-20-split",
+  "tier": "tier_1_llm_verified",
+  "sources": [
+    "Live YouVersion Platform witness verification on yvp-823-vulg (Vulgata latina) and yvp-42-cpdv (CPDV) against yvp-206-engwebus (WEBUS): Vulgate WIS 19:20 combines Greek/org WIS 19:21-22",
+    "docs/audits/resolver-invariants.md"
+  ],
+  "remove": [
+    "WIS 19:20"
+  ],
+  "add": [
+    {
+      "source": "WIS 19:20",
+      "target": "WIS 19:21-22",
+      "kind": "split",
+      "note": "Vulgate Wisdom 19:20 combines Original Wisdom 19:21-22 (verified against yvp-823-vulg, yvp-42-cpdv, and yvp-206-engwebus).",
+      "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
+    }
+  ]
+}
