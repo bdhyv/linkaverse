@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "dag-3-s3y-alignment",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Copenhagen Alliance standard-mappings/org.json (maxVerses.S3Y = [67]) and docs/architecture.md: org S3Y is the 67-verse standalone Greek/Latin/Slavonic Song of the Three Young Men (matching vul DAN 3:24-90 -> S3Y 1:1-67 and rso DAN 3:24-90 -> S3Y 1:1-67).",
+    "STEPBible TVTMS (CC BY 4.0) Greek/Latin Dan.3:24-90 alignment and docs/audits/ethiopian-custom-source-bounds.md: upstream ethiopian_custom copied the 68-verse English Apocrypha S3Y split/transposition table onto 67-verse DAG 3:24-90, producing an uneven 30->31 range (DAG 3:24-53 -> S3Y 1:1-31) that was silently dropped by rule indexing (absent_canon) and overflowing org S3Y at 1:68.",
+    "Replacing the 7 corrupted rules with the 67-verse bijection DAG 3:24-90 -> S3Y 1:1-67 restores all 30 dropped Prayer of Azariah verses, eliminates OOB S3Y 1:68, reduces ethiopian_custom/DAG to 3 canonical cross-book boundaries, and brings ethiopian_custom/S3Y to 0 findings."
+  ],
+  "remove": [
+    "DAG 3:24-53",
+    "DAG 3:54",
+    "DAG 3:55",
+    "DAG 3:56-57",
+    "DAG 3:58",
+    "DAG 3:59",
+    "DAG 3:60-90"
+  ],
+  "add": [
+    {
+      "source": "DAG 3:24-90",
+      "target": "S3Y 1:1-67",
+      "kind": "cross_book",
+      "note": "Replaces uneven 30->31 and OOB 1:38-68 S3Y rules with the canonical 67-verse Greek/Latin bijection matching org.maxVerses.S3Y=[67], vul DAN 3:24-90, and rso DAN 3:24-90.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-and-org-s3y-67"
+    }
+  ]
+}

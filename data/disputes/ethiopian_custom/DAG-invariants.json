@@ -13,25 +13,17 @@
     "book": "DAG",
     "refs": [
       "DAG 3:1-97",
-      "DAG 3:53-55",
-      "DAG 3:54-56",
-      "DAG 3:57-59",
-      "DAG 3:58-60",
       "DAG 3:89-91",
       "DAG 3:90-92"
     ]
   },
   "invariantSummary": {
     "checks": {
-      "target-order": 7
+      "target-order": 3
     },
-    "totalFindings": 7,
+    "totalFindings": 3,
     "sampleRefs": [
       "DAG 3:1-97",
-      "DAG 3:53-55",
-      "DAG 3:54-56",
-      "DAG 3:57-59",
-      "DAG 3:58-60",
       "DAG 3:89-91",
       "DAG 3:90-92"
     ],
@@ -43,7 +35,7 @@
       "label": "Patch ethiopian_custom DAG mappings",
       "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in DAG, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
       "outcome": "rejected",
-      "rationale": "Reordering these rules would break alignment with the underlying ancient witness."
+      "rationale": "The uneven DAG 3:24-53 -> S3Y 1:1-31 drop and OOB S3Y 1:68 overflow were patched in data/patches/ethiopian_custom/dag-3-s3y-alignment.json; the remaining 3 target-order crossings are genuine canonical DAG 3 / S3Y book boundaries."
     },
     {
       "id": "wontfix_intentional_witness_order",
@@ -54,9 +46,9 @@
         "checks": [
           "target-order"
         ],
-        "reason": "Ethiopian Greek Daniel (DAG 3) follows the Theodotion/Septuagint Song of the Three Young Men ordering, transposing DAG 3:54-55 <-> S3Y 1:33,32 and DAG 3:58-59 <-> S3Y 1:37,36. All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering."
+        "reason": "After patching the corrupted 68-verse English S3Y copy (DAG 3:24-53 uneven 30->31 and OOB S3Y 1:68) to the canonical 67-verse Greek/Latin bijection DAG 3:24-90 -> S3Y 1:1-67 (data/patches/ethiopian_custom/dag-3-s3y-alignment.json), ethiopian_custom DAG has 0 round-trip failures and only 3 canonical target-order crossings (DAG 3:1-97, 3:89-91, 3:90-92) matching rso/DAN and vul/DAN."
       },
-      "rationale": "Ethiopian Greek Daniel (DAG 3) follows the Theodotion/Septuagint Song of the Three Young Men ordering, transposing DAG 3:54-55 <-> S3Y 1:33,32 and DAG 3:58-59 <-> S3Y 1:37,36. All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering."
+      "rationale": "After patching the corrupted 68-verse English S3Y copy to canonical 67-verse DAG 3:24-90 -> S3Y 1:1-67, all rules are 100% bijective (0 round-trip failures); the 3 remaining target-order crossings reflect the genuine deuterocanonical insertion of S3Y inside DAG 3."
     }
   ],
   "witnesses": [
@@ -76,7 +68,7 @@
       "id": "ethiopian_custom-source-bounds-audit",
       "kind": "audit_doc",
       "ref": "docs/audits/ethiopian-custom-source-bounds.md",
-      "note": "Scheme-specific upstream audit for ethiopian_custom."
+      "note": "Scheme-specific upstream audit for ethiopian_custom noting uneven DAG 3:24-53 -> S3Y 1:1-31."
     }
   ],
   "history": [
@@ -99,23 +91,48 @@
       "summary": "Confirmed bijective ancient-witness ordering (0 round-trip failures); closed as wontfix_intentional.",
       "rationale": "Ethiopian Greek Daniel (DAG 3) follows the Theodotion/Septuagint Song of the Three Young Men ordering, transposing DAG 3:54-55 <-> S3Y 1:33,32 and DAG 3:58-59 <-> S3Y 1:37,36. All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering.",
       "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-02",
+      "event": "reopened",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Adversarial audit found that upstream ethiopian_custom DAG 3:24-53 -> S3Y 1:1-31 (30 vs 31 verses) was silently unindexed (returning absent_canon) and DAG 3:60-90 -> S3Y 1:38-68 overflowed org.maxVerses.S3Y=[67] because it mixed 68-verse English S3Y into 67-verse org S3Y.",
+      "prOrCommit": "fix/vul-dan-remove-dag-and-eth-s3y"
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-02",
+      "event": "wontfix_intentional",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "scholar_reviewed",
+      "summary": "Patched DAG 3:24-90 -> S3Y 1:1-67 (data/patches/ethiopian_custom/dag-3-s3y-alignment.json), restoring all 30 dropped Prayer of Azariah verses, eliminating OOB S3Y 1:68, and reducing target-order findings from 7 to 3 canonical cross-book boundaries (DAG 3:1-97, 3:89-91, 3:90-92).",
+      "rationale": "With all 67 verses of DAG 3:24-90 now bijectively indexed to org S3Y 1:1-67 (matching vul and rso), the 3 remaining target-order alerts are pure canonical cross-book crossings.",
+      "prOrCommit": "fix/vul-dan-remove-dag-and-eth-s3y"
     }
   ],
   "resolution": {
     "resolvedOn": "2026-12-02",
     "acceptedAlternativeId": "wontfix_intentional_witness_order",
-    "rationale": "Ethiopian Greek Daniel (DAG 3) follows the Theodotion/Septuagint Song of the Three Young Men ordering, transposing DAG 3:54-55 <-> S3Y 1:33,32 and DAG 3:58-59 <-> S3Y 1:37,36. All rules are bijective (0 round-trip failures); target-order alerts reflect genuine witness ordering.",
+    "rationale": "Patched corrupted 68-verse S3Y copy (silent absent_canon on DAG 3:24-53 and OOB S3Y 1:68) to the canonical 67-verse Greek/Latin bijection DAG 3:24-90 -> S3Y 1:1-67 (data/patches/ethiopian_custom/dag-3-s3y-alignment.json); remaining 3 target-order alerts (DAG 3:1-97, 3:89-91, 3:90-92) reflect the genuine cross-book insertion of S3Y inside DAG 3.",
     "actorType": "human",
     "actor": "bdhyv",
     "evidenceTier": "scholar_reviewed",
     "witnesses": [
       "copenhagen-alliance:ethiopian_custom",
-      "rahlfs-lxx:DAG-3-S3Y"
+      "data/patches/ethiopian_custom/dag-3-s3y-alignment.json"
     ],
-    "evidence": "docs/audits/resolver-invariants.md",
+    "evidence": "data/patches/ethiopian_custom/dag-3-s3y-alignment.json",
     "independentChecks": [
       "check_invariants-zero-round-trip-failures",
-      "bijective-transposition-confirmed"
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "s3y-root.eth-dag-3.24",
+      "s3y-root.eth-dag-3.90"
     ]
   }
 }

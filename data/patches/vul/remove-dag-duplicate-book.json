@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "vul",
+  "topic": "remove-dag-duplicate-book",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "Copenhagen Alliance standard-mappings/vul.json and vul.vrs: upstream vul defines both DAN (14 chapters, Vulgate/Catholic canon) and DAG (14 chapters, Greek Daniel), mapping DAG chapters 1, 2, 4, 5, 7, 8, 9, 10, 12 onto org DAN.",
+    "Linkaverse registry audit (yvp-823-vulg, yvp-42-cpdv, yvp-25-bhnt): zero vul-based profiles use DAG; every Catholic/Vulgate profile uses DAN. Having DAG in vul overwrote vul.inverse for org DAN, causing eng DAN -> yvp-823-vulg/yvp-42-cpdv to return absent_canon across 9 of 12 chapters.",
+    "Removing duplicate DAG from vul restores clean bijective DAN <-> org DAN/S3Y/SUS/BEL mapping across all 14 Vulgate chapters and eliminates all 257 vul/DAG and 7 of 10 vul/DAN invariant failures."
+  ],
+  "removeBooks": [
+    "DAG"
+  ],
+  "remove": [],
+  "add": []
+}

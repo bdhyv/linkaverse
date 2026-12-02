@@ -197,15 +197,15 @@
       }
     },
     {
-      "id": "dag.13.1-63.vul-to-org",
+      "id": "dan.13.1-64.vul-to-org",
       "category": "canon_deuterocanon",
-      "description": "Greek Daniel chapter 13 maps to Susanna chapter 1 across all 63 verses (catching the upstream vul.json typo).",
+      "description": "Vulgate Daniel chapter 13 (verses 1-64) maps cleanly to Susanna chapter 1 across all 64 verses after removing duplicate vul DAG.",
       "source": "vul",
-      "sourceRef": "DAG 13:1-63",
+      "sourceRef": "DAN 13:1-64",
       "target": "org",
       "expected": {
         "status": "renumbered",
-        "targets": ["SUS 1:1-63"]
+        "targets": ["SUS 1:1-64"]
       }
     },
     {
