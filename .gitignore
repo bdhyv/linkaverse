@@ -22,6 +22,10 @@ target/
 .build/
 .swiftpm/
 
+# Kotlin / Gradle
+.gradle/
+packages/kotlin/build/
+
 # Local caches and raw downloaded corpora
 .cache/
 data/raw/

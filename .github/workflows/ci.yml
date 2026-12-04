@@ -23,6 +23,12 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
       - name: Run Python gatekeeper and conformance suite
         run: python3 tools/validate_repo.py
 
@@ -41,3 +47,6 @@ jobs:
 
       - name: Run Swift conformance suite
         run: swift test --package-path packages/swift
+
+      - name: Run Kotlin conformance suite
+        run: gradle -p packages/kotlin test --no-daemon
