@@ -41,3 +41,6 @@ jobs:
 
       - name: Run Swift conformance suite
         run: swift test --package-path packages/swift
+
+      - name: Run Kotlin conformance suite
+        run: gradle -p packages/kotlin test --no-daemon
