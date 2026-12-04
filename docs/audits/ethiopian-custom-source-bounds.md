@@ -172,3 +172,12 @@ These four mappings remain upstream claims. Individual verse correspondences for
 | `PSA 84:0-14` | `PSA 85:0-14` | 16 | 13 | 1 |
 | `PSA 87:0-19` | `PSA 88:0-19` | 23 | 18 | 1 |
 | `PSA 101:0-29` | `PSA 102:0-29` | 31 | 28 | 1 |
+
+## Resolution update (2026-12-04)
+
+Subsequent scheme patches resolved all remaining `ethiopian_custom` round-trip and source-bound defects:
+
+- **Superscriptions and dropped VRS lines:** Restored trailing-space/tab dropped rules (`DAG 11:1-45`, `PSA 115:1-10 -> 116:10-19`), aligned `PSA 13` Romans-3 catena (`data/patches/ethiopian_custom/psa-115-and-13-catena.json`), and repaired unequal `DAG 3:24-53`, `DAG 13`, `DAG 14`, and `2CH 33:26-38` ranges.
+- **`PSA 116` clerical typo (`6 -> 2`):** Primary Ge'ez and EOTC witnesses unanimously confirm Psalm 116 (= MT 117) has 2 verses: Bible Society of Ethiopia 2000 E.C. (2007 A.D.) Amharic 81-book Bible (YouVersion ID 3200, matching every genuine EOTC chapter divergence in `ethiopian_custom.vrs`), Hiob Ludolf (1701) *Psalterium Davidis Aethiopice et Latine*, Ge'ez *Mazmura Dawit*, STEPBible TVTMS, and line 225 of `ethiopian_custom.vrs` itself (`PSA 116:0-2 = PSA 117:0-2`). Corrected in `data/patches/ethiopian_custom/sparse-chapter-maxima.json`, closing `data/disputes/ethiopian_custom/PSA-invariants.json` (`9 -> 2 -> 0` findings).
+- **`EZA 1-12` hub alignment:** Mapped `EZA 1-12 <-> org 2ES 3-14` (`data/patches/ethiopian_custom/eza-to-2es-alignment.json`), an exact 715-verse bijection connecting Ethiopic Apocalypse of Ezra cleanly to `org`, `eng`, `vul`, `lxx`, and `rso`.
+- **Current status:** `ethiopian_custom` passes `tools/check_invariants.py` with **0 round-trip failures** and **0 declared bijection failures**; remaining target-order alerts are documented ancient transpositions (`DAG 3`, `EXO 21:16-17`, `JER` Oracles Against the Nations).

@@ -30,10 +30,10 @@ The scan on catalog revision `6871b26` exposed a missing NT-only canon check in 
 
 The three engines agree on the following outstanding findings. Counts describe failed checks and can overlap at the same coordinate.
 
-| Invariant | Initial (`6871b26`) | After scheme patches | Example |
-|---|---:|---:|---|
-| Declared one-to-one pair | 133 | 0 | Resolved by patching `eng` `S3Y` root targets and `rso` `DAN 3:24-90 -> S3Y 1:1-67`. |
-| Round trip | 572 | 535 | English `ESG 5:12` goes to Original `ESG 5:2` and returns as English `ESG 5:11`. |
-| Target order | 194 | 197 | Original `ESG 1:21-23` returns English `ESG 1:38-39` followed by `ESG 1:23` (+3 canonical `rso` `DAN 3` -> `S3Y`/`DAN` book-order crossings). |
+| Invariant | Initial (`6871b26`) | After initial patches | Current (`2026-12-04`) | Notes |
+|---|---:|---:|---:|---|
+| Declared one-to-one pair | 133 | 0 | 0 | All declared bijections clean across all 7 schemes and 1,485 profiles. |
+| Round trip | 572 | 535 | 0 | Zero round-trip failures across 299,982 checked round trips (`714,891` forward checks, `378,396` reverse checks, `59,890` declared bijection checks). |
+| Target order | 194 | 197 | 91 | 83 base-scheme alerts plus 8 Russian Protestant `ROM` doxology profile alerts (`yvp-143-nrt`, `yvp-385-cars`, `yvp-840-cars-a`, `yvp-853-cars-t`). Every remaining alert is a verified ancient textual transposition (`DAN`/`DAG` 3 Song of the Three, LXX `EXO` 20-21 and `DEU` 5, LXX `1KI` 20-21, LXX `JER` 25-51, Byzantine `ROM` 14/16 doxology). |
 
-Remaining cases need investigation of mapping overlap, source bounds, target canon and intentional transpositions. Preserve the ordering of the underlying witnesses when assessing a reported reversal. Each mapping change requires its own provenance.
+All 60 scholarly disputes under `data/disputes/` (including every base-scheme invariant dispute) are closed and indexed in [`docs/DISPUTES.md`](../DISPUTES.md). Any contributor or agent with new witness evidence may append a `challenged` or `reopened` event under the symmetric appeal policy in `spec/dispute-policy.json`.

@@ -10,7 +10,7 @@ const engine = new LinkaverseBundleEngine(bundle); // web/engine.js
 const result = engine.resolve("REV 13:1", "yvp-111-niv11", "org");
 ```
 
-The TypeScript package accepts the same object through `LinkaverseEngine.fromBundle(bundle)`. Both entry points also read the original packed format. Use the original bundle for catalog display names, fingerprints and prose notes. Compact results retain the status, precise target spans, fallback metadata and hop trace.
+The TypeScript package (`LinkaverseEngine.fromBundle`), browser runtime (`web/engine.js`), Rust crate (`Engine::from_bundle`), Swift package (`LinkaverseEngine(bundleData:)`), and Kotlin library (`LinkaverseEngine.fromBundle`) all accept both the compact v2 format (`2.0.0`) and the original v1 packed format (`1.0.0`) transparently. Use the original bundle when you need catalog display names, fingerprints, and prose notes. Compact results retain exact parity on status, precise target spans, fallback metadata, and hop traces (~76 KB gzipped across all 7 schemes and 1,485 profiles).
 
 ## Wire version 2.0.0
 
