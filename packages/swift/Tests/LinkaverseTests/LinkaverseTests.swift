@@ -21,32 +21,31 @@ final class LinkaverseTests: XCTestCase {
 
         var count = 0
         for file in files {
-            let data = try Data(contentsOf: file)
-            let suite = try JSONSerialization.jsonObject(with: data) as! [String: Any]
-            let cases = suite["cases"] as! [[String: Any]]
-            for c in cases {
-                let id = c["id"] as! String
-                let srcRef = c["sourceRef"] as! String
-                let src = c["source"] as! String
-                let dst = c["target"] as! String
-                let exp = c["expected"] as! [String: Any]
+            let suite = try parseJSON(try Data(contentsOf: file))
+            for c in try suite.get("cases").array("cases") {
+                let id = try c.get("id").text("id")
+                let srcRef = try c.get("sourceRef").text("sourceRef")
+                let src = try c.get("source").text("source")
+                let dst = try c.get("target").text("target")
+                let exp = try c.get("expected")
 
                 let res = try engine.resolve(srcRef, from: src, to: dst)
-                XCTAssertEqual(res.status.rawValue, exp["status"] as? String, "status mismatch: \(id)")
-                XCTAssertEqual(res.targets, exp["targets"] as? [String], "targets mismatch: \(id)")
+                XCTAssertEqual(res.status.rawValue, try exp.get("status").text("status"), "status mismatch: \(id)")
+                let expectedTargets = try exp.get("targets").array("targets").map { try $0.text("target") }
+                XCTAssertEqual(res.targets, expectedTargets, "targets mismatch: \(id)")
 
-                if let refVal = exp["fallbackRef"] {
-                    if refVal is NSNull {
+                if let refVal = try exp.object()["fallbackRef"] {
+                    if case .null = refVal {
                         XCTAssertNil(res.fallback, "expected nil fallback: \(id)")
                     } else {
-                        XCTAssertEqual(res.fallback?.ref, refVal as? String, "fallbackRef mismatch: \(id)")
+                        XCTAssertEqual(res.fallback?.ref, try refVal.text("fallbackRef"), "fallbackRef mismatch: \(id)")
                     }
                 }
-                if let fb = exp["fallback"] as? [String: Any] {
+                if let fb = try exp.opt("fallback") {
                     XCTAssertNotNil(res.fallback, "missing fallback: \(id)")
-                    XCTAssertEqual(res.fallback?.ref, fb["ref"] as? String, "fallback.ref mismatch: \(id)")
-                    if let fn = fb["inFootnote"] as? Bool {
-                        XCTAssertEqual(res.fallback?.inFootnote, fn, "fallback.inFootnote mismatch: \(id)")
+                    XCTAssertEqual(res.fallback?.ref, try fb.get("ref").text("fallback.ref"), "fallback.ref mismatch: \(id)")
+                    if let fn = try fb.opt("inFootnote") {
+                        XCTAssertEqual(res.fallback?.inFootnote, try fn.boolean("inFootnote"), "fallback.inFootnote mismatch: \(id)")
                     }
                 }
                 if let other = compare {

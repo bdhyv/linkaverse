@@ -85,28 +85,21 @@ public extension PassageLink {
 
     /// Parse and validate a `linkaverse:v1` JSON object (`spec/link-format.md`).
     static func parseJSONObject(_ data: Data) throws -> PassageLink {
-        let obj: Any
-        do {
-            obj = try JSONSerialization.jsonObject(with: data, options: [])
-        } catch {
-            throw LinkaverseError("invalid link JSON: \(error)")
-        }
-        guard let dict = obj as? [String: Any] else {
-            throw LinkaverseError("link payload must be a JSON object")
-        }
+        let dict = try parseJSON(data).object("link payload")
         let allowed: Set<String> = ["version", "source", "sourceRef", "target"]
         for key in dict.keys where !allowed.contains(key) {
             throw LinkaverseError("unknown link field: \(key)")
         }
-        guard let versionVal = dict["version"], let ver = strictJSONInt(versionVal), ver == 1 else {
+        guard let versionVal = dict["version"], try versionVal.int("version") == 1 else {
             throw LinkaverseError("unsupported or missing version")
         }
-        guard let source = dict["source"] as? String,
-              let sourceRef = dict["sourceRef"] as? String else {
+        guard let rawSource = dict["source"], let rawRef = dict["sourceRef"] else {
             throw LinkaverseError("fields 'source' and 'sourceRef' are required strings")
         }
+        let source = try rawSource.text("source")
+        let sourceRef = try rawRef.text("sourceRef")
         if let rawTarget = dict["target"] {
-            guard let target = rawTarget as? String, !target.isEmpty else {
+            guard case .string(let target) = rawTarget, !target.isEmpty else {
                 throw LinkaverseError("target must be omitted rather than null or empty")
             }
             return try validate(source: source, sourceRef: sourceRef, target: target)

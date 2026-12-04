@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(CoreFoundation)
-import CoreFoundation
-#endif
 
 private let oldTestamentBooks: Set<String> = Set(
     "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL"
@@ -84,10 +81,10 @@ struct CatalogNode: Sendable {
         return !p.part.isEmpty && set.contains(p.whole)
     }
 
-    static func expandList(_ refs: [String], maxima: MaximaTable) throws -> Set<VersePoint> {
+    static func expandList(_ rows: [JSONValue], maxima: MaximaTable) throws -> Set<VersePoint> {
         var pts = Set<VersePoint>()
-        for raw in refs {
-            for pt in try VerseSpan.parse(raw).expand(maxima: maxima) {
+        for v in rows {
+            for pt in try VerseSpan.parse(try v.text("excluded")).expand(maxima: maxima) {
                 pts.insert(pt)
             }
         }
@@ -113,68 +110,6 @@ struct CatalogNode: Sendable {
     }
 }
 
-func strictJSONBool(_ value: Any) -> Bool? {
-    #if canImport(CoreFoundation) && !os(Linux)
-    if let num = value as? NSNumber, CFGetTypeID(num) == CFBooleanGetTypeID() {
-        return num.boolValue
-    }
-    return nil
-    #else
-    return value as? Bool
-    #endif
-}
-
-func strictJSONInt(_ value: Any) -> Int? {
-    if strictJSONBool(value) != nil { return nil }
-    if let i = value as? Int { return i }
-    return nil
-}
-
-private func asDict(_ value: Any?, label: String) throws -> [String: Any] {
-    guard let dict = value as? [String: Any] else {
-        throw LinkaverseError("expected JSON object for \(label)")
-    }
-    return dict
-}
-
-private func asArray(_ value: Any?, label: String) throws -> [Any] {
-    guard let arr = value as? [Any] else {
-        throw LinkaverseError("expected JSON array for \(label)")
-    }
-    return arr
-}
-
-private func asString(_ value: Any?, label: String) throws -> String {
-    guard let s = value as? String else {
-        throw LinkaverseError("expected JSON string for \(label)")
-    }
-    return s
-}
-
-private func asOptionalString(_ value: Any?, label: String) throws -> String? {
-    guard let v = value, !(v is NSNull) else { return nil }
-    return try asString(v, label: label)
-}
-
-private func asOptionalStringList(_ value: Any?, label: String) throws -> [String] {
-    guard let v = value, !(v is NSNull) else { return [] }
-    return try asArray(v, label: label).map { try asString($0, label: label) }
-}
-
-private func asNonNegativeInt(_ value: Any?, label: String) throws -> Int {
-    guard let v = value, let i = strictJSONInt(v), i >= 0 else {
-        throw LinkaverseError("expected non-negative integer for \(label)")
-    }
-    return i
-}
-
-private func asInt(_ value: Any?, label: String) throws -> Int {
-    guard let v = value, let i = strictJSONInt(v) else {
-        throw LinkaverseError("expected integer for \(label)")
-    }
-    return i
-}
-
 private func lookup<T>(_ pool: [T], index: Int) throws -> T {
     guard index >= 0 && index < pool.count else {
         throw LinkaverseError("invalid compact table index: \(index)")
@@ -189,25 +124,25 @@ private func formatCompactRange(book: String, chapter: Int, first: Int, last: In
     return first == last ? "\(book) \(chapter):\(first)" : "\(book) \(chapter):\(first)-\(last)"
 }
 
-private func decodeCompactRule(_ raw: Any) throws -> RuleEntry {
-    let items = try asArray(raw, label: "compact rule")
+private func decodeCompactRule(_ row: JSONValue) throws -> RuleEntry {
+    let items = try row.array("compact rule")
     if items.count == 3 {
         return RuleEntry(
-            source: try asString(items[0], label: "rule.s"),
-            target: try asString(items[1], label: "rule.t"),
-            kind: try asString(items[2], label: "rule.k"),
+            source: try items[0].text("rule.s"),
+            target: try items[1].text("rule.t"),
+            kind: try items[2].text("rule.k"),
             note: nil
         )
     }
     if items.count == 7 || items.count == 8 {
-        let book = try asString(items[0], label: "rule.book")
-        let chapter = try asInt(items[1], label: "rule.chapter")
-        let vs = try asInt(items[2], label: "rule.vs")
-        let ve = try asInt(items[3], label: "rule.ve")
-        let co = try asInt(items[4], label: "rule.co")
-        let vo = try asInt(items[5], label: "rule.vo")
-        let kind = try asString(items[6], label: "rule.kind")
-        let targetBook = items.count == 8 ? try asString(items[7], label: "rule.targetBook") : book
+        let book = try items[0].text("rule.book")
+        let chapter = try items[1].int("rule.chapter")
+        let vs = try items[2].int("rule.vs")
+        let ve = try items[3].int("rule.ve")
+        let co = try items[4].int("rule.co")
+        let vo = try items[5].int("rule.vo")
+        let kind = try items[6].text("rule.kind")
+        let targetBook = items.count == 8 ? try items[7].text("rule.targetBook") : book
         return RuleEntry(
             source: try formatCompactRange(book: book, chapter: chapter, first: vs, last: ve),
             target: try formatCompactRange(book: targetBook, chapter: chapter + co, first: vs + vo, last: ve + vo),
@@ -218,26 +153,23 @@ private func decodeCompactRule(_ raw: Any) throws -> RuleEntry {
     throw LinkaverseError("invalid compact rule tuple length: \(items.count)")
 }
 
-private func parseV1Rules(_ value: Any?, label: String) throws -> [RuleEntry] {
-    guard let v = value, !(v is NSNull) else { return [] }
-    return try asArray(v, label: label).map { item in
-        let d = try asDict(item, label: label)
-        return RuleEntry(
-            source: try asString(d["s"], label: "\(label).s"),
-            target: try asString(d["t"], label: "\(label).t"),
-            kind: try asString(d["k"], label: "\(label).k"),
-            note: try asOptionalString(d["n"], label: "\(label).n")
+private func parseV1Rules(_ rows: [JSONValue]) throws -> [RuleEntry] {
+    try rows.map { r in
+        RuleEntry(
+            source: try r.get("s").text("rule.s"),
+            target: try r.get("t").text("rule.t"),
+            kind: try r.get("k").text("rule.k"),
+            note: try r.optString("n")
         )
     }
 }
 
-private func parseCanon(_ value: Any?) throws -> Set<String>? {
-    let canon = try asDict(value, label: "canon")
-    if let rawBooks = canon["books"], !(rawBooks is NSNull) {
-        let list = try asArray(rawBooks, label: "canon.books").map { try asString($0, label: "canon.books[]") }
+private func parseCanon(_ canon: JSONValue) throws -> Set<String>? {
+    if let books = try canon.opt("books") {
+        let list = try books.array("canon.books").map { try $0.text("canon.books[]") }
         return Set(list)
     }
-    switch try asString(canon["type"], label: "canon.type") {
+    switch try canon.get("type").text("canon.type") {
     case "nt_only":
         return newTestamentBooks
     case "protestant_66":
@@ -247,24 +179,14 @@ private func parseCanon(_ value: Any?) throws -> Set<String>? {
     }
 }
 
-private func parseOmissions(_ value: Any?, label: String) throws -> [String: OmissionEntry] {
-    guard let v = value, !(v is NSNull) else { return [:] }
+private func parseOmissions(_ rows: [JSONValue]) throws -> [String: OmissionEntry] {
     var out: [String: OmissionEntry] = [:]
-    for item in try asArray(v, label: label) {
-        let d = try asDict(item, label: label)
-        let ref = try asString(d["ref"], label: "om.ref")
-        let reason = try asString(d["reason"], label: "om.reason")
-        let fallback = try asOptionalString(d["fallbackAnchor"], label: "om.fallbackAnchor")
-        let footnote: Bool
-        if let rawFn = d["inFootnote"], !(rawFn is NSNull) {
-            guard let b = strictJSONBool(rawFn) else {
-                throw LinkaverseError("expected boolean for om.inFootnote")
-            }
-            footnote = b
-        } else {
-            footnote = false
-        }
-        let note = try asOptionalString(d["note"], label: "om.note")
+    for om in rows {
+        let ref = try om.get("ref").text("om.ref")
+        let reason = try om.get("reason").text("om.reason")
+        let fallback = try om.optString("fallbackAnchor")
+        let footnote = try om.opt("inFootnote")?.boolean("om.inFootnote") ?? false
+        let note = try om.optString("note")
         out[ref] = OmissionEntry(reason: reason, fallback: fallback, footnote: footnote, note: note)
     }
     return out
@@ -284,14 +206,8 @@ private func applyChapterOverride(_ maxima: inout MaximaTable, book: String, cha
 
 extension LinkaverseEngine {
     static func loadNodes(from data: Data) throws -> [String: CatalogNode] {
-        let parsed: Any
-        do {
-            parsed = try JSONSerialization.jsonObject(with: data, options: [])
-        } catch {
-            throw LinkaverseError("invalid bundle JSON: \(error)")
-        }
-        let bundle = try asDict(parsed, label: "bundle")
-        let version = try asOptionalString(bundle["bundleVersion"], label: "bundleVersion") ?? "1.0.0"
+        let bundle = try parseJSON(data)
+        let version = try bundle.optString("bundleVersion") ?? "1.0.0"
         switch version {
         case "1.0.0":
             return try loadV1(bundle)
@@ -302,52 +218,45 @@ extension LinkaverseEngine {
         }
     }
 
-    private static func loadV1(_ bundle: [String: Any]) throws -> [String: CatalogNode] {
-        let schemes = try asDict(bundle["schemes"], label: "schemes")
+    private static func loadV1(_ bundle: JSONValue) throws -> [String: CatalogNode] {
+        let schemes = try bundle.get("schemes").object("schemes")
         var nodes: [String: CatalogNode] = [:]
         nodes.reserveCapacity(schemes.count)
 
-        for (id, rawVal) in schemes {
-            let raw = try asDict(rawVal, label: "scheme[\(id)]")
-            let rawMax = try asDict(raw["maxVerses"], label: "scheme[\(id)].maxVerses")
+        for (id, raw) in schemes {
             var maxima: MaximaTable = [:]
-            for (book, arrVal) in rawMax {
-                maxima[book] = try asArray(arrVal, label: "maxVerses[\(book)]")
-                    .map { try asNonNegativeInt($0, label: "maxVerses[\(book)][]") }
+            for (book, arr) in try raw.get("maxVerses").object("maxVerses") {
+                maxima[book] = try arr.array("maxVerses[\(book)]").map {
+                    try $0.nonNegativeInt("maxVerses[\(book)][]")
+                }
             }
-            nodes[id] = CatalogNode(
-                parent: try asOptionalString(raw["basedOn"], label: "basedOn"),
-                maxima: maxima
-            )
+            nodes[id] = CatalogNode(parent: try raw.optString("basedOn"), maxima: maxima)
         }
 
-        for (id, rawVal) in schemes {
-            let raw = try asDict(rawVal, label: "scheme[\(id)]")
+        for (id, raw) in schemes {
             guard var node = nodes[id] else { continue }
             let parentId = node.parent ?? id
             guard let parentMaxima = nodes[parentId]?.maxima else {
                 throw LinkaverseError("unknown parent scheme: \(parentId)")
             }
-            let rules = try parseV1Rules(raw["mappings"], label: "scheme[\(id)].mappings")
-            try node.index(rules, parentMaxima: parentMaxima)
-            node.excluded = try CatalogNode.expandList(asOptionalStringList(raw["ex"], label: "ex"), maxima: node.maxima)
-            node.absentInParent = try CatalogNode.expandList(asOptionalStringList(raw["ap"], label: "ap"), maxima: node.maxima)
-            node.omittedParent = try CatalogNode.expandList(asOptionalStringList(raw["op"], label: "op"), maxima: parentMaxima)
+            try node.index(try parseV1Rules(try raw.list("mappings")), parentMaxima: parentMaxima)
+            node.excluded = try CatalogNode.expandList(try raw.list("ex"), maxima: node.maxima)
+            node.absentInParent = try CatalogNode.expandList(try raw.list("ap"), maxima: node.maxima)
+            node.omittedParent = try CatalogNode.expandList(try raw.list("op"), maxima: parentMaxima)
             nodes[id] = node
         }
 
-        let profiles = try asDict(bundle["profiles"], label: "profiles")
+        let profiles = try bundle.get("profiles").object("profiles")
         nodes.reserveCapacity(nodes.count + profiles.count)
-        for (id, rawVal) in profiles {
-            let raw = try asDict(rawVal, label: "profile[\(id)]")
-            let base = try asString(raw["base"], label: "profile[\(id)].base")
+        for (id, raw) in profiles {
+            let base = try raw.get("base").text("base")
             guard schemes[base] != nil, let baseMaxima = nodes[base]?.maxima else {
                 throw LinkaverseError("unknown base scheme: \(base)")
             }
             var node = CatalogNode(parent: base, maxima: baseMaxima)
-            if let rawMvo = raw["mvo"], !(rawMvo is NSNull) {
-                for (book, chObj) in try asDict(rawMvo, label: "mvo") {
-                    for (chStr, cntVal) in try asDict(chObj, label: "mvo[\(book)]") {
+            if let mvo = try raw.opt("mvo") {
+                for (book, changes) in try mvo.object("mvo") {
+                    for (chStr, cntVal) in try changes.object("mvo[\(book)]") {
                         guard let ch = Int(chStr) else {
                             throw LinkaverseError("invalid override chapter: \(chStr)")
                         }
@@ -355,16 +264,15 @@ extension LinkaverseEngine {
                             &node.maxima,
                             book: book,
                             chapter: ch,
-                            count: try asNonNegativeInt(cntVal, label: "mvo[\(book)][\(chStr)]")
+                            count: try cntVal.nonNegativeInt("mvo[\(book)][\(chStr)]")
                         )
                     }
                 }
             }
-            node.canon = try parseCanon(raw["canon"])
-            node.omissions = try parseOmissions(raw["om"], label: "om")
-            node.bridges = try asOptionalStringList(raw["br"], label: "br").map { try VerseSpan.parse($0) }
-            let mo = try parseV1Rules(raw["mo"], label: "mo")
-            try node.index(mo, parentMaxima: baseMaxima)
+            node.canon = try parseCanon(try raw.get("canon"))
+            node.omissions = try parseOmissions(try raw.list("om"))
+            node.bridges = try raw.list("br").map { try VerseSpan.parse(try $0.text("br[]")) }
+            try node.index(try parseV1Rules(try raw.list("mo")), parentMaxima: baseMaxima)
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")
             }
@@ -373,20 +281,16 @@ extension LinkaverseEngine {
         return nodes
     }
 
-    private static func loadV2(_ bundle: [String: Any]) throws -> [String: CatalogNode] {
-        let tables = try asDict(bundle["tables"], label: "tables")
+    private static func loadV2(_ bundle: JSONValue) throws -> [String: CatalogNode] {
+        let tables = try bundle.get("tables")
 
-        let chapters: [[Int]] = try (tables["chapters"].map { try asArray($0, label: "tables.chapters") } ?? []).map {
-            try asArray($0, label: "chapters[]").map { try asNonNegativeInt($0, label: "chapters[][]") }
+        let chapters: [[Int]] = try tables.list("chapters").map { row in
+            try row.array("chapters[]").map { try $0.nonNegativeInt("chapters[][]") }
         }
-        let rules: [RuleEntry] = try (tables["rules"].map { try asArray($0, label: "tables.rules") } ?? []).map {
-            try decodeCompactRule($0)
-        }
-        let canons: [Set<String>?] = try (tables["canons"].map { try asArray($0, label: "tables.canons") } ?? []).map {
-            try parseCanon($0)
-        }
-        let overrides: [[(Int, Int)]] = try (tables["overrides"].map { try asArray($0, label: "tables.overrides") } ?? []).map { rawRow in
-            let pairs = try asArray(rawRow, label: "overrides[]")
+        let rules: [RuleEntry] = try tables.list("rules").map { try decodeCompactRule($0) }
+        let canons: [Set<String>?] = try tables.list("canons").map { try parseCanon($0) }
+        let overrides: [[(Int, Int)]] = try tables.list("overrides").map { row in
+            let pairs = try row.array("overrides[]")
             guard pairs.count % 2 == 0 else {
                 throw LinkaverseError("odd-length compact override delta list")
             }
@@ -395,103 +299,91 @@ extension LinkaverseEngine {
             decoded.reserveCapacity(pairs.count / 2)
             var i = 0
             while i < pairs.count {
-                let delta = try asNonNegativeInt(pairs[i], label: "overrides.delta")
+                let delta = try pairs[i].nonNegativeInt("overrides.delta")
                 guard delta >= 1 else {
                     throw LinkaverseError("non-positive compact override chapter delta")
                 }
                 ch += delta
-                let maximum = try asNonNegativeInt(pairs[i + 1], label: "overrides.max")
+                let maximum = try pairs[i + 1].nonNegativeInt("overrides.max")
                 decoded.append((ch, maximum))
                 i += 2
             }
             return decoded
         }
-        let mvoPool: [[(String, Int)]] = try (tables["mvo"].map { try asArray($0, label: "tables.mvo") } ?? []).map { rawMap in
-            try asDict(rawMap, label: "mvo[]").map { (book, idxVal) in
-                (book, try asNonNegativeInt(idxVal, label: "mvo[\(book)]"))
+        let mvoPool: [[(String, Int)]] = try tables.list("mvo").map { row in
+            try row.object("mvo[]").map { (book, idxVal) in
+                (book, try idxVal.nonNegativeInt("mvo[\(book)]"))
             }
         }
-        let bridgeRefs: [VerseSpan] = try (tables["bridgeRefs"].map { try asArray($0, label: "tables.bridgeRefs") } ?? []).map {
-            try VerseSpan.parse(try asString($0, label: "bridgeRefs[]"))
+        let bridgeRefs: [VerseSpan] = try tables.list("bridgeRefs").map {
+            try VerseSpan.parse(try $0.text("bridgeRefs[]"))
         }
-        let brPool: [[VerseSpan]] = try (tables["br"].map { try asArray($0, label: "tables.br") } ?? []).map { rawIds in
-            try asArray(rawIds, label: "br[]").map {
-                try lookup(bridgeRefs, index: try asNonNegativeInt($0, label: "br[][]"))
+        let brPool: [[VerseSpan]] = try tables.list("br").map { row in
+            try row.array("br[]").map {
+                try lookup(bridgeRefs, index: try $0.nonNegativeInt("br[][]"))
             }
         }
-        let omPool: [[String: OmissionEntry]] = try (tables["om"].map { try asArray($0, label: "tables.om") } ?? []).map {
-            try parseOmissions($0, label: "tables.om[]")
+        let omPool: [[String: OmissionEntry]] = try tables.list("om").map {
+            try parseOmissions(try $0.array("om[]"))
         }
-        let moPool: [[RuleEntry]] = try (tables["mo"].map { try asArray($0, label: "tables.mo") } ?? []).map { rawIds in
-            try asArray(rawIds, label: "mo[]").map {
-                try lookup(rules, index: try asNonNegativeInt($0, label: "mo[][]"))
+        let moPool: [[RuleEntry]] = try tables.list("mo").map { row in
+            try row.array("mo[]").map {
+                try lookup(rules, index: try $0.nonNegativeInt("mo[][]"))
             }
         }
 
-        let schemes = try asDict(bundle["schemes"], label: "schemes")
+        let schemes = try bundle.get("schemes").object("schemes")
         var nodes: [String: CatalogNode] = [:]
         nodes.reserveCapacity(schemes.count)
 
-        for (id, rawVal) in schemes {
-            let raw = try asDict(rawVal, label: "scheme[\(id)]")
-            let rawMax = try asDict(raw["maxVerses"], label: "scheme[\(id)].maxVerses")
+        for (id, raw) in schemes {
             var maxima: MaximaTable = [:]
-            for (book, idxVal) in rawMax {
-                maxima[book] = try lookup(chapters, index: try asNonNegativeInt(idxVal, label: "maxVerses[\(book)]"))
+            for (book, idxVal) in try raw.get("maxVerses").object("maxVerses") {
+                maxima[book] = try lookup(chapters, index: try idxVal.nonNegativeInt("maxVerses[\(book)]"))
             }
-            nodes[id] = CatalogNode(
-                parent: try asOptionalString(raw["basedOn"], label: "basedOn"),
-                maxima: maxima
-            )
+            nodes[id] = CatalogNode(parent: try raw.optString("basedOn"), maxima: maxima)
         }
 
-        for (id, rawVal) in schemes {
-            let raw = try asDict(rawVal, label: "scheme[\(id)]")
+        for (id, raw) in schemes {
             guard var node = nodes[id] else { continue }
             let parentId = node.parent ?? id
             guard let parentMaxima = nodes[parentId]?.maxima else {
                 throw LinkaverseError("unknown parent scheme: \(parentId)")
             }
-            let mappingIds: [Any]
-            if let rawMappings = raw["mappings"], !(rawMappings is NSNull) {
-                mappingIds = try asArray(rawMappings, label: "mappings")
-            } else {
-                mappingIds = []
+            let schemeRules = try raw.list("mappings").map {
+                try lookup(rules, index: try $0.nonNegativeInt("mappings[]"))
             }
-            let schemeRules = try mappingIds.map { try lookup(rules, index: try asNonNegativeInt($0, label: "mappings[]")) }
             try node.index(schemeRules, parentMaxima: parentMaxima)
-            node.excluded = try CatalogNode.expandList(asOptionalStringList(raw["ex"], label: "ex"), maxima: node.maxima)
-            node.absentInParent = try CatalogNode.expandList(asOptionalStringList(raw["ap"], label: "ap"), maxima: node.maxima)
-            node.omittedParent = try CatalogNode.expandList(asOptionalStringList(raw["op"], label: "op"), maxima: parentMaxima)
+            node.excluded = try CatalogNode.expandList(try raw.list("ex"), maxima: node.maxima)
+            node.absentInParent = try CatalogNode.expandList(try raw.list("ap"), maxima: node.maxima)
+            node.omittedParent = try CatalogNode.expandList(try raw.list("op"), maxima: parentMaxima)
             nodes[id] = node
         }
 
-        let profiles = try asDict(bundle["profiles"], label: "profiles")
+        let profiles = try bundle.get("profiles").object("profiles")
         nodes.reserveCapacity(nodes.count + profiles.count)
-        for (id, rawVal) in profiles {
-            let raw = try asDict(rawVal, label: "profile[\(id)]")
-            let base = try asString(raw["base"], label: "profile[\(id)].base")
+        for (id, raw) in profiles {
+            let base = try raw.get("base").text("base")
             guard schemes[base] != nil, let baseMaxima = nodes[base]?.maxima else {
                 throw LinkaverseError("unknown base scheme: \(base)")
             }
             var node = CatalogNode(parent: base, maxima: baseMaxima)
-            node.canon = try lookup(canons, index: try asNonNegativeInt(raw["canon"], label: "canon"))
-            if let mvoVal = raw["mvo"], !(mvoVal is NSNull) {
-                for (book, ovIdx) in try lookup(mvoPool, index: try asNonNegativeInt(mvoVal, label: "mvo")) {
+            node.canon = try lookup(canons, index: try raw.get("canon").nonNegativeInt("canon"))
+            if let mvoIdx = try raw.opt("mvo") {
+                for (book, ovIdx) in try lookup(mvoPool, index: try mvoIdx.nonNegativeInt("mvo")) {
                     for (ch, cnt) in try lookup(overrides, index: ovIdx) {
                         try applyChapterOverride(&node.maxima, book: book, chapter: ch, count: cnt)
                     }
                 }
             }
-            if let omVal = raw["om"], !(omVal is NSNull) {
-                node.omissions = try lookup(omPool, index: try asNonNegativeInt(omVal, label: "om"))
+            if let omIdx = try raw.opt("om") {
+                node.omissions = try lookup(omPool, index: try omIdx.nonNegativeInt("om"))
             }
-            if let brVal = raw["br"], !(brVal is NSNull) {
-                node.bridges = try lookup(brPool, index: try asNonNegativeInt(brVal, label: "br"))
+            if let brIdx = try raw.opt("br") {
+                node.bridges = try lookup(brPool, index: try brIdx.nonNegativeInt("br"))
             }
-            if let moVal = raw["mo"], !(moVal is NSNull) {
-                let moRules = try lookup(moPool, index: try asNonNegativeInt(moVal, label: "mo"))
-                try node.index(moRules, parentMaxima: baseMaxima)
+            if let moIdx = try raw.opt("mo") {
+                try node.index(try lookup(moPool, index: try moIdx.nonNegativeInt("mo")), parentMaxima: baseMaxima)
             }
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")
