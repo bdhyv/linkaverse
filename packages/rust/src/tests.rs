@@ -1,14 +1,12 @@
 use super::*;
 use crate::json::Value;
-use std::{fs, path::Path};
+use std::process::Command;
+use std::{env, fs, path::Path};
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../..");
 
-#[test]
-fn entire_v1_conformance_suite() -> Result<()> {
+fn run_conformance(engine: &Engine, compare: Option<&Engine>) -> Result<usize> {
     let root = Path::new(ROOT);
-    let data = fs::read_to_string(root.join("web/bundle.json")).unwrap();
-    let engine = Engine::from_bundle(&data)?;
     let mut files: Vec<_> = fs::read_dir(root.join("conformance/v1"))
         .unwrap()
         .map(|e| e.unwrap().path())
@@ -20,12 +18,11 @@ fn entire_v1_conformance_suite() -> Result<()> {
         let suite = json::parse(&fs::read_to_string(&path).unwrap())?;
         for case in suite.get("cases")?.array()? {
             let id = case.get("id")?.text()?;
+            let src_ref = case.get("sourceRef")?.text()?;
+            let src = case.get("source")?.text()?;
+            let dst = case.get("target")?.text()?;
             let r = engine
-                .resolve(
-                    case.get("sourceRef")?.text()?,
-                    case.get("source")?.text()?,
-                    case.get("target")?.text()?,
-                )
+                .resolve(src_ref, src, dst)
                 .unwrap_or_else(|e| panic!("{id}: {e}"));
             let exp = case.get("expected")?;
             assert_eq!(r.status.as_str(), exp.get("status")?.text()?, "{id}");
@@ -57,13 +54,56 @@ fn entire_v1_conformance_suite() -> Result<()> {
                     assert_eq!(actual.in_footnote, value.boolean()?, "{id}");
                 }
             }
+            if let Some(other) = compare {
+                let ref_res = other.resolve(src_ref, src, dst)?;
+                assert_eq!(r.status, ref_res.status, "v2 parity status {id}");
+                assert_eq!(r.targets, ref_res.targets, "v2 parity targets {id}");
+                assert_eq!(r.fallback, ref_res.fallback, "v2 parity fallback {id}");
+                assert_eq!(r.hops, ref_res.hops, "v2 parity hops {id}");
+            }
             count += 1;
         }
     }
     assert!(count > 0, "no conformance cases discovered");
+    Ok(count)
+}
+
+#[test]
+fn entire_v1_conformance_suite() -> Result<()> {
+    let root = Path::new(ROOT);
+    let data = fs::read_to_string(root.join("web/bundle.json")).unwrap();
+    let engine = Engine::from_bundle(&data)?;
+    let count = run_conformance(&engine, None)?;
     println!(
-        "Passed {count} conformance cases for {} catalog IDs",
+        "Passed {count} v1 conformance cases for {} catalog IDs",
         engine.available_ids().len()
+    );
+    Ok(())
+}
+
+#[test]
+fn entire_v2_compact_conformance_suite() -> Result<()> {
+    let root = Path::new(ROOT);
+    let tmp = env::temp_dir().join(format!("linkaverse-rust-compact-{}.json", std::process::id()));
+    let status = Command::new("python3")
+        .arg(root.join("tools/build_bundle.py"))
+        .arg("--compact")
+        .arg("--out")
+        .arg(&tmp)
+        .status()
+        .expect("invoke tools/build_bundle.py --compact");
+    assert!(status.success(), "tools/build_bundle.py --compact failed");
+    let compact_data = fs::read_to_string(&tmp).unwrap();
+    let _ = fs::remove_file(&tmp);
+
+    let full_data = fs::read_to_string(root.join("web/bundle.json")).unwrap();
+    let full = Engine::from_bundle(&full_data)?;
+    let compact = Engine::from_bundle(&compact_data)?;
+    assert_eq!(compact.available_ids(), full.available_ids());
+    let count = run_conformance(&compact, Some(&full))?;
+    println!(
+        "Passed {count} v2 compact conformance cases with exact v1 parity ({} bytes)",
+        compact_data.len()
     );
     Ok(())
 }
@@ -106,5 +146,53 @@ fn validation_and_hop_trace() -> Result<()> {
     assert!(e.resolve("GEN 1:3-1", "a", "b").is_err());
     assert!(e.resolve("GEN 1:1", "no-such-profile", "b").is_err());
     assert!(Engine::from_bundle(&data.replace("null", "\"root\"")).is_err());
+    Ok(())
+}
+
+#[test]
+fn compact_v2_rules_and_error_handling() -> Result<()> {
+    let compact = r#"{
+        "bundleVersion": "2.0.0",
+        "tables": {
+            "chapters": [[36, 52, 56], [36, 52, 56]],
+            "rules": [
+                ["EZA", 1, 1, 36, 2, 0, "cross_book", "2ES"],
+                ["PSA", 2, 1, 5, -1, 1, "parallel_range"],
+                ["GEN 1:1", "GEN 1:1a", "partial"]
+            ],
+            "canons": [{"type": "custom", "books": ["EZA"]}, {"type": "custom", "books": ["2ES", "PSA", "GEN"]}],
+            "overrides": [[1, 36]],
+            "mvo": [{"EZA": 0}],
+            "bridgeRefs": ["EZA 1:1-2"],
+            "br": [[0]],
+            "om": [[{"ref": "2ES 3:36", "reason": "textual_variant", "fallbackAnchor": "2ES 3:35", "inFootnote": true}]],
+            "mo": [[0]]
+        },
+        "schemes": {
+            "org": {"name": "Original", "basedOn": null, "maxVerses": {"2ES": 0, "PSA": 0, "GEN": 0}, "mappings": []},
+            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1}, "mappings": [0]}
+        },
+        "profiles": {
+            "p_eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},
+            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0}
+        }
+    }"#;
+    let e = Engine::from_bundle(compact)?;
+    let r = e.resolve("EZA 1:1", "p_eth", "p_org")?;
+    assert_eq!(r.status, Status::Renumbered);
+    assert_eq!(r.targets, ["2ES 3:1"]);
+    let br = e.resolve("2ES 3:1", "p_org", "p_eth")?;
+    assert_eq!(br.status, Status::Merged);
+    assert_eq!(br.targets, ["EZA 1:1-2"]);
+    let om = e.resolve("EZA 1:36", "p_eth", "p_org")?;
+    assert_eq!(om.status, Status::AbsentTextualVariant);
+    assert_eq!(om.fallback.as_ref().unwrap().reference, "2ES 3:35");
+
+    // Unsupported version
+    assert!(Engine::from_bundle(&compact.replace("2.0.0", "3.0.0")).is_err());
+    // Out-of-bounds table index
+    assert!(Engine::from_bundle(&compact.replace("\"canon\": 0", "\"canon\": 99")).is_err());
+    // Odd-length override deltas
+    assert!(Engine::from_bundle(&compact.replace("[[1, 36]]", "[[1, 36, 2]]")).is_err());
     Ok(())
 }

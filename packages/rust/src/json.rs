@@ -43,6 +43,18 @@ impl Value {
             _ => Err(Error::new("expected verse count")),
         }
     }
+    pub(crate) fn int(&self) -> Result<i32> {
+        match self {
+            Self::Number(v) => v.parse().map_err(|_| Error::new("invalid integer")),
+            _ => Err(Error::new("expected integer")),
+        }
+    }
+    pub(crate) fn index(&self) -> Result<usize> {
+        match self {
+            Self::Number(v) => v.parse().map_err(|_| Error::new("invalid table index")),
+            _ => Err(Error::new("expected table index")),
+        }
+    }
     pub(crate) fn get(&self, key: &str) -> Result<&Value> {
         self.object()?
             .get(key)
