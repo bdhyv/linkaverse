@@ -1,6 +1,6 @@
 # Linkaverse for Rust
 
-Load the full v1 bundle once and reuse the engine for offline lookups. The crate uses only the Rust standard library. From a checkout, add `linkaverse = { path = "packages/rust" }` to your Cargo dependencies, adjusting the path for your project.
+Load either the full v1 bundle (`1.0.0`) or the delta-encoded compact v2 bundle (`2.0.0`) once and reuse the engine for offline lookups. The crate uses only the Rust standard library. From a checkout, add `linkaverse = { path = "packages/rust" }` to your Cargo dependencies, adjusting the path for your project.
 
 ```rust
 use linkaverse::{Engine, Status};
@@ -23,4 +23,4 @@ Run the complete conformance suite from the repository root:
 cargo test --offline --locked --manifest-path packages/rust/Cargo.toml -- --nocapture
 ```
 
-The suite reads the current `web/bundle.json` and discovers every `conformance/v1/*.json` file. Use `python3 tools/build_bundle.py` to rebuild the full v1 bundle from the registry.
+The suite reads the current `web/bundle.json`, also builds and verifies a compact v2 bundle via `tools/build_bundle.py --compact`, and discovers every `conformance/v1/*.json` file. Use `python3 tools/build_bundle.py` (or `--compact`) to rebuild bundles from the registry.
