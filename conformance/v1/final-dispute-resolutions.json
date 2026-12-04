@@ -1,0 +1,178 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "final-dispute-resolutions",
+  "description": "Conformance vectors locking the resolution of the final five scholarly disputes: Vulgate Clementine Psalm 115/147 acclamations (yvp-42-cpdv and yvp-823-vulg), ethiopian_custom PSA 116:2 typo repair, and Paratext FB 52696 2ES/EZA hub unification across org, rso, lxx, and ethiopian_custom with mixed-book target canon filtering.",
+  "cases": [
+    {
+      "id": "dispute.yvp-42-cpdv.psa-115-to-asv",
+      "category": "psalm_superscription",
+      "description": "CPDV Psalm 115:1-10 maps cleanly to ASV Psalm 116:10-19 via whole-verse parallel_range.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 115:1-10",
+      "target": "yvp-12-asv",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:10-19"] }
+    },
+    {
+      "id": "dispute.yvp-42-cpdv.psa-115-to-vulg-exact",
+      "category": "psalm_superscription",
+      "description": "Identical Clementine siblings yvp-42-cpdv and yvp-823-vulg resolve exact on Psalm 115:1-10.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 115:1-10",
+      "target": "yvp-823-vulg",
+      "expected": { "status": "exact", "targets": ["PSA 115:1-10"] }
+    },
+    {
+      "id": "dispute.asv.psa-116-10a-to-cpdv-subverse",
+      "category": "subverse",
+      "description": "Subverse part-carry preserves 'a' across the bijective renumber chain ASV 116:10a -> CPDV 115:1a.",
+      "source": "yvp-12-asv",
+      "sourceRef": "PSA 116:10a",
+      "target": "yvp-42-cpdv",
+      "expected": { "status": "partial", "targets": ["PSA 115:1a"] }
+    },
+    {
+      "id": "dispute.yvp-42-cpdv.psa-147-to-asv",
+      "category": "psalm_superscription",
+      "description": "CPDV Psalm 147:1-9 maps cleanly to ASV Psalm 147:12-20 via whole-verse parallel_range.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 147:1-9",
+      "target": "yvp-12-asv",
+      "expected": { "status": "renumbered", "targets": ["PSA 147:12-20"] }
+    },
+    {
+      "id": "dispute.yvp-42-cpdv.psa-147-to-vulg-exact",
+      "category": "psalm_superscription",
+      "description": "Identical Clementine siblings yvp-42-cpdv and yvp-823-vulg resolve exact on Psalm 147:1-9.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "PSA 147:1-9",
+      "target": "yvp-823-vulg",
+      "expected": { "status": "exact", "targets": ["PSA 147:1-9"] }
+    },
+    {
+      "id": "dispute.asv.psa-147-12a-to-cpdv-subverse",
+      "category": "subverse",
+      "description": "Subverse part-carry preserves 'a' across the bijective renumber chain ASV 147:12a -> CPDV 147:1a.",
+      "source": "yvp-12-asv",
+      "sourceRef": "PSA 147:12a",
+      "target": "yvp-42-cpdv",
+      "expected": { "status": "partial", "targets": ["PSA 147:1a"] }
+    },
+    {
+      "id": "dispute.yvp-823-vulg.psa-115-to-asv",
+      "category": "psalm_superscription",
+      "description": "Vulgata latina Psalm 115:1-10 maps cleanly to ASV Psalm 116:10-19 via whole-verse parallel_range.",
+      "source": "yvp-823-vulg",
+      "sourceRef": "PSA 115:1-10",
+      "target": "yvp-12-asv",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:10-19"] }
+    },
+    {
+      "id": "dispute.asv.psa-116-10a-to-vulg-subverse",
+      "category": "subverse",
+      "description": "Subverse part-carry preserves 'a' across the bijective renumber chain ASV 116:10a -> Vulgata latina 115:1a.",
+      "source": "yvp-12-asv",
+      "sourceRef": "PSA 116:10a",
+      "target": "yvp-823-vulg",
+      "expected": { "status": "partial", "targets": ["PSA 115:1a"] }
+    },
+    {
+      "id": "dispute.eth.psa-116-1-2-to-org",
+      "category": "psalm_superscription",
+      "description": "Ethiopian Custom Psalm 116:1-2 (after fixing clerical typo 116:6 -> 116:2) maps 1:1 to Original Psalm 117:1-2.",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 116:1-2",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["PSA 117:1-2"] }
+    },
+    {
+      "id": "dispute.org.psa-117-1-2-to-eth",
+      "category": "round_trip",
+      "description": "Original Psalm 117:1-2 round-trips cleanly to Ethiopian Custom Psalm 116:1-2.",
+      "source": "org",
+      "sourceRef": "PSA 117:1-2",
+      "target": "ethiopian_custom",
+      "expected": { "status": "renumbered", "targets": ["PSA 116:1-2"] }
+    },
+    {
+      "id": "dispute.rso.2es-10-59-to-org",
+      "category": "subverse",
+      "description": "Russian Orthodox 2 Esdras 10:59 maps to Original 2 Esdras 10:59a per 1876 Synodal and UBS Handbook.",
+      "source": "rso",
+      "sourceRef": "2ES 10:59",
+      "target": "org",
+      "expected": { "status": "partial", "targets": ["2ES 10:59a"] }
+    },
+    {
+      "id": "dispute.org.2es-10-59-to-rso",
+      "category": "split_merge",
+      "description": "Original 2 Esdras 10:59 splits across Russian Orthodox 2 Esdras 10:59-60.",
+      "source": "org",
+      "sourceRef": "2ES 10:59",
+      "target": "rso",
+      "expected": { "status": "partial", "targets": ["2ES 10:59-60"] }
+    },
+    {
+      "id": "dispute.rso.2es-3-1-to-eng",
+      "category": "canon_deuterocanon",
+      "description": "Russian Orthodox 2 Esdras 3:1 resolves cleanly to English 2 Esdras 3:1 after FB 52696 unification (previously returned absent_canon).",
+      "source": "rso",
+      "sourceRef": "2ES 3:1",
+      "target": "eng",
+      "expected": { "status": "exact", "targets": ["2ES 3:1"] }
+    },
+    {
+      "id": "dispute.lxx.2es-7-106-to-org",
+      "category": "canon_deuterocanon",
+      "description": "Septuagint 2 Esdras 7:106 resolves cleanly to Original 2 Esdras 7:106 after FB 52696 removal of mis-aligned EZA 5:36 rule.",
+      "source": "lxx",
+      "sourceRef": "2ES 7:106",
+      "target": "org",
+      "expected": { "status": "exact", "targets": ["2ES 7:106"] }
+    },
+    {
+      "id": "dispute.lxx.2es-3-1-to-vul",
+      "category": "canon_deuterocanon",
+      "description": "Septuagint 2 Esdras 3:1 resolves cleanly to Vulgate 2 Esdras 3:1 after FB 52696 unification (previously returned absent_canon).",
+      "source": "lxx",
+      "sourceRef": "2ES 3:1",
+      "target": "vul",
+      "expected": { "status": "exact", "targets": ["2ES 3:1"] }
+    },
+    {
+      "id": "dispute.eth.eza-1-1-to-rso",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom Apocalypse of Ezra 1:1 maps across org 2ES 3:1 to Russian Orthodox 2 Esdras 3:1.",
+      "source": "ethiopian_custom",
+      "sourceRef": "EZA 1:1",
+      "target": "rso",
+      "expected": { "status": "renumbered", "targets": ["2ES 3:1"] }
+    },
+    {
+      "id": "dispute.eth.eza-5-140-to-eng",
+      "category": "canon_deuterocanon",
+      "description": "Ethiopian Custom Apocalypse of Ezra 5:140 maps cleanly to English 2 Esdras 7:140 across the 715-verse bijection.",
+      "source": "ethiopian_custom",
+      "sourceRef": "EZA 5:140",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["2ES 7:140"] }
+    },
+    {
+      "id": "dispute.org.2es-1-1-to-eth-absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Original 2 Esdras 1:1 (5 Ezra, absent from Ethiopian Custom) returns absent_canon.",
+      "source": "org",
+      "sourceRef": "2ES 1:1",
+      "target": "ethiopian_custom",
+      "expected": { "status": "absent_canon", "targets": [] }
+    },
+    {
+      "id": "dispute.org.2es-2-48-3-1-to-eth-mixed-canon",
+      "category": "canon_deuterocanon",
+      "description": "Mixed-book range spanning absent 2ES 2:48 (5 Ezra) and present 2ES 3:1 (4 Ezra = EZA 1:1) drops the absent book and returns partial EZA 1:1.",
+      "source": "org",
+      "sourceRef": "2ES 2:48-3:1",
+      "target": "ethiopian_custom",
+      "expected": { "status": "partial", "targets": ["EZA 1:1"] }
+    }
+  ]
+}

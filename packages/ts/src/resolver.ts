@@ -609,6 +609,11 @@ export class LinkaverseEngine {
         note: `Book ${currentPoints[0].book} is not present in ${targetId}.`,
       };
     }
+    const presentPoints = currentPoints.filter((pt) => this.bookInNode(targetId, pt.book));
+    if (presentPoints.length !== currentPoints.length) {
+      currentPoints = presentPoints;
+      observedKinds.add("partial");
+    }
 
     // Target profile omissions and bridges
     if (targetNode.profile !== null) {

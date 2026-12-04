@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "org",
+  "topic": "canonicalize-2es-over-eza",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Paratext vul.vrs FogBugz FB 52696 (removed duplicate 2ES 3-14 = EZA 1-12 mapping block to keep 4 Ezra canonical on 2ES)",
+    "Copenhagen Alliance org.json and ethiopian_custom.json (org 2ES ch 3-14 maxVerses [36,52,56,59,140,63,47,59,46,51,58,48] matches ethiopian_custom EZA ch 1-12 verse-for-verse across all 715 verses)",
+    "docs/architecture.md (single canonical root book per textual unit in org, matching removal of duplicate DAG in favor of DAN + S3Y)"
+  ],
+  "removeBooks": [
+    "EZA"
+  ],
+  "remove": [],
+  "add": []
+}

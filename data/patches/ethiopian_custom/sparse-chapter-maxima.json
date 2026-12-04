@@ -5,7 +5,8 @@
   "tier": "tier_0_mechanical",
   "sources": [
     "https://github.com/ubsicap/versification_json/blob/0833abd5252e810fc76e80919a3109ed9c9cc3ae/examples/ethiopian_custom.vrs (version 1.2): select Original, then apply explicitly numbered chapter overrides for EXO, 2CH, ESG, PSA and JER. The values in each sparse VRS line exactly match the source JSON array before restoring its labels.",
-    "Copenhagen Alliance standard-mappings/org.json supplies unchanged chapters. See docs/audits/ethiopian-custom-source-bounds.md for the row audit and unresolved ranges."
+    "Copenhagen Alliance standard-mappings/org.json supplies unchanged chapters. See docs/audits/ethiopian-custom-source-bounds.md for the row audit and unresolved ranges.",
+    "PSA 116 corrected from upstream clerical typo 6 to 2 per ethiopian_custom.vrs line 225 (PSA 116:0-2 = PSA 117:0-2), BSE 2000 E.C. (2007 A.D.) Amharic 81-book Bible (YouVersion ID 3200), Hiob Ludolf 1701 Psalterium Davidis Aethiopice et Latine, and STEPBible TVTMS."
   ],
   "remove": [],
   "add": [],
@@ -206,7 +207,7 @@
       26,
       9,
       10,
-      6,
+      2,
       29,
       176,
       7,

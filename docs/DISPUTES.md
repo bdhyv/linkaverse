@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**5 open**: 3 edition chapters, 0 cross-edition policy, 2 base-scheme clusters; **55 closed**).
+Total disputes: **60** (**0 open**: 0 edition chapters, 0 cross-edition policy, 0 base-scheme clusters; **60 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -27,26 +27,19 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | `class_b_alignment_backed` | `human_required` | 2 | swarm_eligible: >= 25 golden cases, >= 95% blind agreement, 0 silent corruptions |
 | `class_c_interpretive` | `human_required` | 2 | supermajority_with_dissent: >= 30 golden cases, >= 95% blind agreement, 0 silent corruptions |
 
-## Open edition-chapter disputes (3)
+## Open edition-chapter disputes (0)
 
-| Dispute | Edition | Ref | Category | Policy class | Question |
-|---|---|---|---|---|---|
-| [`yvp-42-cpdv/PSA-115`](../data/disputes/yvp-42-cpdv/PSA-115.json) | `yvp-42-cpdv` | PSA 115 | `acclamation_or_heading` | `class_c_interpretive` | In CPDV Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or whole-verse renumbering? |
-| [`yvp-42-cpdv/PSA-147`](../data/disputes/yvp-42-cpdv/PSA-147.json) | `yvp-42-cpdv` | PSA 147 | `acclamation_or_heading` | `class_c_interpretive` | In CPDV Psalm 147:1-9 -> ASV Psalm 147:12-20, should the opening acclamation prefixed to 147:1 be modeled as a partial match or whole-verse renumbering? |
-| [`yvp-823-vulg/PSA-115`](../data/disputes/yvp-823-vulg/PSA-115.json) | `yvp-823-vulg` | PSA 115 | `acclamation_or_heading` | `class_c_interpretive` | In Vulgata latina Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or kept as whole-verse Vulgate renumbering? |
+None.
 
 ## Open cross-edition policy disputes (0)
 
 None.
 
-## Open base-scheme scholarly and invariant disputes (2 clusters, 6 findings)
+## Open base-scheme scholarly and invariant disputes (0 clusters, 0 findings)
 
-| Dispute | Scheme | Book | Findings | Breakdown | Sample ref |
-|---|---|---|---:|---|---|
-| [`rso/2ES-invariants`](../data/disputes/rso/2ES-invariants.json) | `rso` | `2ES` | 4 | 1 round-trip and 3 target-order | `2ES 14:47-15:1` |
-| [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `ethiopian_custom` | `PSA` | 2 | 1 round-trip and 1 target-order | `PSA 116:1-3` |
+None.
 
-## Closed disputes (55)
+## Closed disputes (60)
 
 | Dispute | Status | Accepted alternative | Actor | Evidence tier | Resolved on | History events |
 |---|---|---|---|---|---|---:|
@@ -60,10 +53,11 @@ None.
 | [`ethiopian_custom/ESG-invariants`](../data/disputes/ethiopian_custom/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`ethiopian_custom/EXO-invariants`](../data/disputes/ethiopian_custom/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`ethiopian_custom/JER-invariants`](../data/disputes/ethiopian_custom/JER-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `alignment_backed` | 2026-12-02 | 3 |
+| [`ethiopian_custom/PSA-invariants`](../data/disputes/ethiopian_custom/PSA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `alignment_backed` | 2026-12-04 | 3 |
 | [`ethiopian_custom/S3Y-invariants`](../data/disputes/ethiopian_custom/S3Y-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 4 |
 | [`ethiopian_custom/SUS-invariants`](../data/disputes/ethiopian_custom/SUS-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`lxx/1KI-invariants`](../data/disputes/lxx/1KI-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
-| [`lxx/2ES-invariants`](../data/disputes/lxx/2ES-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
+| [`lxx/2ES-invariants`](../data/disputes/lxx/2ES-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `alignment_backed` | 2026-12-04 | 4 |
 | [`lxx/DEU-invariants`](../data/disputes/lxx/DEU-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`lxx/ESG-invariants`](../data/disputes/lxx/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`lxx/EXO-invariants`](../data/disputes/lxx/EXO-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
@@ -73,9 +67,10 @@ None.
 | [`rsc/NEH-invariants`](../data/disputes/rsc/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rsc/ROM-invariants`](../data/disputes/rsc/ROM-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`rso/2CH-invariants`](../data/disputes/rso/2CH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rso/2ES-invariants`](../data/disputes/rso/2ES-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `alignment_backed` | 2026-12-04 | 4 |
 | [`rso/DAN-invariants`](../data/disputes/rso/DAN-invariants.json) | `wontfix_intentional` | `wontfix_intentional_witness_order` | `human:bdhyv` | `scholar_reviewed` | 2026-12-02 | 2 |
 | [`rso/ESG-invariants`](../data/disputes/rso/ESG-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 3 |
-| [`rso/EZA-invariants`](../data/disputes/rso/EZA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
+| [`rso/EZA-invariants`](../data/disputes/rso/EZA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`rso/ISA-invariants`](../data/disputes/rso/ISA-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rso/MAN-invariants`](../data/disputes/rso/MAN-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`rso/NEH-invariants`](../data/disputes/rso/NEH-invariants.json) | `resolved` | `patch_upstream_scheme` | `human:bdhyv` | `witness_verified` | 2026-12-02 | 2 |
@@ -103,5 +98,8 @@ None.
 | [`yvp-131-ost/DEU-23`](../data/disputes/yvp-131-ost/DEU-23.json) | `resolved` | `subverse_split_deu23` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/GEN-32`](../data/disputes/yvp-131-ost/GEN-32.json) | `resolved` | `subverse_split_gen32` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
 | [`yvp-131-ost/LEV-6`](../data/disputes/yvp-131-ost/LEV-6.json) | `resolved` | `subverse_split_lev6` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 3 |
+| [`yvp-42-cpdv/PSA-115`](../data/disputes/yvp-42-cpdv/PSA-115.json) | `resolved` | `whole_verse_renumber` | `human:bdhyv` | `scholar_reviewed` | 2026-12-04 | 3 |
+| [`yvp-42-cpdv/PSA-147`](../data/disputes/yvp-42-cpdv/PSA-147.json) | `resolved` | `whole_verse_renumber` | `human:bdhyv` | `scholar_reviewed` | 2026-12-04 | 3 |
+| [`yvp-823-vulg/PSA-115`](../data/disputes/yvp-823-vulg/PSA-115.json) | `resolved` | `whole_verse_renumber` | `human:bdhyv` | `scholar_reviewed` | 2026-12-04 | 3 |
 | [`yvp-93-lsg/DEU-29`](../data/disputes/yvp-93-lsg/DEU-29.json) | `resolved` | `subverse_split_deu29` | `agent:Claude Opus 5.5 (Claude Code), ruling delegated by repository owner bdhyv` | `witness_verified` | 2026-12-02 | 2 |
 | [`yvp-93-lsg/NEH-10`](../data/disputes/yvp-93-lsg/NEH-10.json) | `resolved` | `subverse_split_neh10` | `human:bdhyv` | `witness_verified` | 2026-12-01 | 2 |

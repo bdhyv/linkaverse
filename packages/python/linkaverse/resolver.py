@@ -490,6 +490,10 @@ class LinkaverseEngine:
                 hops=tuple(hops),
                 note=f"Book {current_points[0].book} is not present in {target_id}.",
             )
+        present_points = [pt for pt in current_points if self._book_in_node(target_id, pt.book)]
+        if len(present_points) != len(current_points):
+            current_points = present_points
+            observed_kinds.add("partial")
 
         # Check target profile omissions and verse bridges
         target_node = self._nodes[target_id]

@@ -3,8 +3,8 @@
   "id": "lxx/2ES-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "wontfix_intentional",
-  "decision": "wontfix_intentional",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'lxx' book 2ES, are the 2 target-order invariant findings (for example 2ES 14:47-15:1) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -17,10 +17,8 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "target-order": 2
-    },
-    "totalFindings": 2,
+    "checks": {},
+    "totalFindings": 0,
     "sampleRefs": [
       "2ES 14:47-15:1",
       "2ES 7:34-36"
@@ -32,21 +30,22 @@
       "id": "patch_upstream_scheme",
       "label": "Patch lxx 2ES mappings",
       "summary": "Add a cited patch under data/patches/lxx/ repairing colliding, out-of-bounds, or non-bijective upstream rules in 2ES, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "rejected",
-      "rationale": "Reordering these rules would break alignment with the underlying ancient witness."
+      "outcome": "accepted",
+      "rationale": "Reopened on new Paratext VRS history evidence (vul.vrs FogBugz FB 52696): the 13 lxx 2ES->EZA rules were Studge's 2009 copy-paste later deleted from vul.vrs, producing 645 hidden single-verse org<->lxx round-trip failures, an out-of-bounds 2ES 10:60 (lxx max=59), mis-mapped 2ES 7:106-140 -> EZA 5:36-70, and broken absent_canon cross-links to eng/vul. Removing them in data/patches/lxx/fb52696-remove-eza-rules.json reduces lxx/2ES invariants from 2 to 0.",
+      "patchFile": "data/patches/lxx/fb52696-remove-eza-rules.json"
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in lxx 2ES reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "accepted",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "target-order"
         ],
         "reason": "2 Esdras (4/5/6 Ezra) embeds the Latin Missing Fragment (2ES 7:36-105) inside EZA 5 and transitions from 4 Ezra (EZA 12:48) to 6 Ezra (2ES 15:1). All rules are bijective (0 round-trip failures); target-order alerts across 2ES 7:34-36 and 14:47-15:1 reflect genuine cross-book structure."
       },
-      "rationale": "2 Esdras (4/5/6 Ezra) embeds the Latin Missing Fragment (2ES 7:36-105) inside EZA 5 and transitions from 4 Ezra (EZA 12:48) to 6 Ezra (2ES 15:1). All rules are bijective (0 round-trip failures); target-order alerts across 2ES 7:34-36 and 14:47-15:1 reflect genuine cross-book structure."
+      "rationale": "Superseded after discovering FB 52696 and 645 hidden single-verse org<->lxx round-trip failures plus out-of-bounds 2ES 10:60 caused by the orphaned 2ES->EZA block."
     }
   ],
   "witnesses": [
@@ -60,7 +59,13 @@
       "id": "resolver-invariants-audit",
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
-      "note": "Automated invariant audit (2 target-order findings in lxx 2ES)."
+      "note": "Automated invariant audit (0 remaining findings in lxx 2ES)."
+    },
+    {
+      "id": "paratext:vul-vrs-fb52696",
+      "kind": "paratext_vrs",
+      "ref": "vul.vrs FogBugz FB 52696 (deletion of duplicate 2ES 3-14 = EZA 1-12 block)",
+      "note": "Confirms the 2ES->EZA block left in lxx.vrs lines 846-859 was a copy-paste artifact."
     }
   ],
   "history": [
@@ -83,23 +88,50 @@
       "summary": "Confirmed bijective ancient-witness ordering (0 round-trip failures); closed as wontfix_intentional.",
       "rationale": "2 Esdras (4/5/6 Ezra) embeds the Latin Missing Fragment (2ES 7:36-105) inside EZA 5 and transitions from 4 Ezra (EZA 12:48) to 6 Ezra (2ES 15:1). All rules are bijective (0 round-trip failures); target-order alerts across 2ES 7:34-36 and 14:47-15:1 reflect genuine cross-book structure.",
       "prOrCommit": "fix/esg-5-11-12-merge-and-lxx-eth-transpositions"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-04",
+      "event": "reopened",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Reopened on new Paratext vul.vrs FB 52696 evidence: Studge's copy-pasted 2ES->EZA block in lxx.vrs lines 846-859 caused 645 hidden single-verse org<->lxx round-trip failures, out-of-bounds 2ES 10:60 (max=59), mis-aligned 2ES 7:106-140 -> EZA 5:36-70, and broken absent_canon cross-links to eng/vul.",
+      "prOrCommit": "fix/close-remaining-five-disputes-and-2es-unification"
+    },
+    {
+      "seq": 4,
+      "date": "2026-12-04",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Removed all 13 orphaned 2ES->EZA rules in data/patches/lxx/fb52696-remove-eza-rules.json alongside org canonicalization on 2ES; reduces lxx/2ES invariant findings from 2 to 0 and eliminates 645 hidden round-trip failures.",
+      "rationale": "Applies Paratext FB 52696 consistently across org, rso, lxx, and ethiopian_custom so 2ES resolves cleanly 1:1 between lxx, org, eng, vul, rso, and ethiopian_custom EZA.",
+      "prOrCommit": "fix/close-remaining-five-disputes-and-2es-unification"
     }
   ],
   "resolution": {
-    "resolvedOn": "2026-12-02",
-    "acceptedAlternativeId": "wontfix_intentional_witness_order",
-    "rationale": "2 Esdras (4/5/6 Ezra) embeds the Latin Missing Fragment (2ES 7:36-105) inside EZA 5 and transitions from 4 Ezra (EZA 12:48) to 6 Ezra (2ES 15:1). All rules are bijective (0 round-trip failures); target-order alerts across 2ES 7:34-36 and 14:47-15:1 reflect genuine cross-book structure.",
+    "resolvedOn": "2026-12-04",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Reopened and resolved by removing Studge's 13 copy-pasted 2ES->EZA rules in data/patches/lxx/fb52696-remove-eza-rules.json per Paratext FogBugz FB 52696. Eliminates 2 target-order findings, 645 hidden single-verse org<->lxx round-trip failures, out-of-bounds 2ES 10:60, and mis-aligned 2ES 7:106-140 -> EZA 5:36-70.",
     "actorType": "human",
     "actor": "bdhyv",
-    "evidenceTier": "scholar_reviewed",
+    "evidenceTier": "alignment_backed",
     "witnesses": [
-      "copenhagen-alliance:lxx",
-      "vulgate:2ES-EZA"
+      "paratext:vul-vrs-fb52696",
+      "copenhagen-alliance:lxx"
     ],
-    "evidence": "docs/audits/resolver-invariants.md",
+    "evidence": "data/patches/lxx/fb52696-remove-eza-rules.json",
+    "patchFile": "data/patches/lxx/fb52696-remove-eza-rules.json",
     "independentChecks": [
-      "check_invariants-zero-round-trip-failures",
-      "bijective-transposition-confirmed"
+      "check_invariants-lxx-2ES-zero-findings",
+      "check_invariants-zero-round-trip-failures-all-schemes",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "dispute.lxx.2es-7-106-to-org",
+      "dispute.lxx.2es-3-1-to-vul"
     ]
   }
 }

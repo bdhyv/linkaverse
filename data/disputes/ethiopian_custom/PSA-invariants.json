@@ -3,8 +3,8 @@
   "id": "ethiopian_custom/PSA-invariants",
   "scope": "base_scheme",
   "category": "upstream_bug_vs_transposition",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_b_alignment_backed",
   "question": "In scheme 'ethiopian_custom' book PSA, are the 3 round-trip and 6 target-order invariant findings (for example PSA 114:8-115:1) upstream Copenhagen Alliance/Paratext bugs to patch, or intentional textual transpositions/merges in the underlying witness?",
   "subject": {
@@ -16,11 +16,8 @@
     ]
   },
   "invariantSummary": {
-    "checks": {
-      "round-trip": 1,
-      "target-order": 1
-    },
-    "totalFindings": 2,
+    "checks": {},
+    "totalFindings": 0,
     "sampleRefs": [
       "PSA 116:1-3"
     ],
@@ -31,20 +28,23 @@
       "id": "patch_upstream_scheme",
       "label": "Patch ethiopian_custom PSA mappings",
       "summary": "Add a cited patch under data/patches/ethiopian_custom/ repairing colliding, out-of-bounds, or non-bijective upstream rules in PSA, backed by alignment corpora (MACULA/TAHOT) or STEPBible TVTMS.",
-      "outcome": "candidate"
+      "outcome": "accepted",
+      "rationale": "Primary Ge'ez and Ethiopian Orthodox witnesses unanimously confirm Psalm 116 (LXX 116 = MT 117, Laudate Dominum) has 2 verses, proving 116:6 on line 38 of Paratext ethiopian_custom.vrs is a clerical typo for 116:2: (1) BSE 2000 E.C. (2007 A.D.) Amharic 81-book Bible (YouVersion ID 3200, the exact Bible Society of Ethiopia edition cited in the ethiopian_custom.vrs header, matching all genuine EOTC divergences PSA 13:10, 71:19, 135:25, PRO 18:22, 2CH 33:38) has PSA 116 = 2 verses; (2) Hiob Ludolf 1701 Psalterium Davidis Aethiopice et Latine has 2 verses; (3) Ge'ez Mazmura Dawit, 1962 Amharic Bible, STEPBible TVTMS, and ethiopian_custom.vrs line 225 itself (PSA 116:0-2 = PSA 117:0-2) all agree on 2 verses. Correcting PSA 116 maxVerses from 6 to 2 drops all ethiopian_custom/PSA invariant findings to 0.",
+      "patchFile": "data/patches/ethiopian_custom/sparse-chapter-maxima.json"
     },
     {
       "id": "wontfix_intentional_witness_order",
       "label": "Preserve as intentional witness ordering",
       "summary": "Confirm that the non-bijective or reordered mappings in ethiopian_custom PSA reflect genuine textual transpositions in the ancient witness and close as wontfix_intentional with cited alignment evidence.",
-      "outcome": "candidate",
+      "outcome": "rejected",
       "invariantWaiver": {
         "checks": [
           "round-trip",
           "target-order"
         ],
         "reason": "Pending Ge'ez/EOTC Psalter verification of PSA 116 (6 verses vs 2 verses)."
-      }
+      },
+      "rationale": "No Ge'ez, Amharic, or EOTC Psalter edition has 6 verses in Psalm 116 (= MT Psalm 117); 116:6 was an upstream clerical typo in ethiopian_custom.vrs line 38 contradicting line 225 of the same file."
     }
   ],
   "witnesses": [
@@ -58,13 +58,31 @@
       "id": "resolver-invariants-audit",
       "kind": "audit_doc",
       "ref": "docs/audits/resolver-invariants.md",
-      "note": "Automated invariant audit (3 round-trip and 6 target-order findings in ethiopian_custom PSA)."
+      "note": "Automated invariant audit (0 remaining findings in ethiopian_custom PSA)."
     },
     {
       "id": "ethiopian_custom-source-bounds-audit",
       "kind": "audit_doc",
       "ref": "docs/audits/ethiopian-custom-source-bounds.md",
       "note": "Scheme-specific upstream audit for ethiopian_custom."
+    },
+    {
+      "id": "bse-amharic-2000ec-yvp-3200",
+      "kind": "other",
+      "ref": "Bible Society of Ethiopia Amharic 81-book Bible (2000 E.C. / 2007 A.D., YouVersion ID 3200), PSA 116 (2 verses)",
+      "note": "Exact source edition matching all genuine EOTC chapter maxima in ethiopian_custom.vrs (PSA 13:10, 71:19, 135:25, PRO 18:22, 2CH 33:38)."
+    },
+    {
+      "id": "ludolf-1701-geez-psalter",
+      "kind": "other",
+      "ref": "Hiob Ludolf (1701), Psalterium Davidis Aethiopice et Latine, Psalm 116 (2 verses)",
+      "note": "Classical printed Ge'ez Psalter witness confirming 2 verses in Psalm 116 (= MT 117)."
+    },
+    {
+      "id": "paratext:ethiopian_custom-vrs-l225",
+      "kind": "paratext_vrs",
+      "ref": "ethiopian_custom.vrs line 225 (PSA 116:0-2 = PSA 117:0-2)",
+      "note": "Mapping line in the same upstream VRS file contradicts clerical typo 116:6 on line 38."
     }
   ],
   "history": [
@@ -86,6 +104,41 @@
       "evidenceTier": "witness_verified",
       "summary": "Restored trailing-tab dropped PSA 115:1-10 -> 116:10-19 (deduping colliding 115:0) and fixed PSA 13 Romans-3 catena alignment (data/patches/ethiopian_custom/psa-115-and-13-catena.json), reducing ethiopian_custom/PSA findings from 9 to 2 (solely PSA 116:6 vs 116:0-2, awaiting Ge'ez Psalter witness).",
       "prOrCommit": "fix/lxx-ezr-jer-eng-lje-eth-dan-psa"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-04",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Confirmed ethiopian_custom.vrs line 38 PSA 116:6 is a clerical typo for 2 against BSE 2007 Amharic 81-book Bible (YouVersion 3200), Ludolf 1701 Ge'ez Psalter, Ge'ez Mazmura Dawit, STEPBible TVTMS, and line 225 of ethiopian_custom.vrs itself; patched PSA 116 maxVerses from 6 to 2 in sparse-chapter-maxima.json, reducing ethiopian_custom/PSA findings from 2 to 0.",
+      "rationale": "Unanimous primary Ge'ez and Amharic EOTC Psalter witnesses plus internal self-contradiction in ethiopian_custom.vrs (line 38 vs line 225) prove PSA 116 has 2 verses.",
+      "prOrCommit": "fix/close-remaining-five-disputes-and-2es-unification"
     }
-  ]
+  ],
+  "resolution": {
+    "resolvedOn": "2026-12-04",
+    "acceptedAlternativeId": "patch_upstream_scheme",
+    "rationale": "Primary Ge'ez and Ethiopian Orthodox Psalter witnesses unanimously confirm Psalm 116 (= MT 117) has 2 verses (BSE 2000 E.C. / 2007 A.D. Amharic 81-book Bible YouVersion ID 3200, Hiob Ludolf 1701 Psalterium Davidis Aethiopice et Latine, Ge'ez Mazmura Dawit, 1962 Amharic Bible, STEPBible TVTMS, and ethiopian_custom.vrs line 225 PSA 116:0-2 = PSA 117:0-2). Patched PSA 116 maxVerses from clerical typo 6 to 2 in data/patches/ethiopian_custom/sparse-chapter-maxima.json, eliminating all ethiopian_custom/PSA invariant findings (9 -> 2 -> 0).",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "alignment_backed",
+    "witnesses": [
+      "bse-amharic-2000ec-yvp-3200",
+      "ludolf-1701-geez-psalter",
+      "paratext:ethiopian_custom-vrs-l225",
+      "copenhagen-alliance:ethiopian_custom"
+    ],
+    "evidence": "docs/audits/ethiopian-custom-source-bounds.md",
+    "patchFile": "data/patches/ethiopian_custom/sparse-chapter-maxima.json",
+    "independentChecks": [
+      "check_invariants-ethiopian_custom-PSA-zero-findings",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "dispute.eth.psa-116-1-2-to-org",
+      "dispute.org.psa-117-1-2-to-eth"
+    ]
+  }
 }

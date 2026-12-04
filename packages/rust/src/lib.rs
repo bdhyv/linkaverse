@@ -350,6 +350,11 @@ impl Engine {
             ));
             return Ok(result);
         }
+        let before_canon = points.len();
+        points.retain(|p| node.includes(&p.book));
+        if points.len() != before_canon {
+            effects.partial = true;
+        }
 
         if !node.omissions.is_empty() {
             let mut first = None;

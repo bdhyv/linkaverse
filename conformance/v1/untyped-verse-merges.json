@@ -293,12 +293,12 @@
     },
     {
       "id": "merge.rso.2es-10-60-to-org",
-      "category": "canon_deuterocanon",
-      "description": "Russian Orthodox 2 Esdras 10:60 maps cleanly to EZA 8:60 after removing colliding 2ES 10:59-60 rules.",
+      "category": "subverse",
+      "description": "Russian Orthodox 2 Esdras 10:60 maps to Original 2 Esdras 10:59b after Paratext FB 52696 2ES hub unification.",
       "source": "rso",
       "sourceRef": "2ES 10:60",
       "target": "org",
-      "expected": { "status": "renumbered", "targets": ["EZA 8:60"] }
+      "expected": { "status": "partial", "targets": ["2ES 10:59b"] }
     },
     {
       "id": "merge.lxx.1ki-20-1-to-org",

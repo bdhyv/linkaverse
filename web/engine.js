@@ -479,6 +479,11 @@ export class LinkaverseBundleEngine {
         hops, note: `Book ${currentPoints[0].book} is not present in ${targetId}.`,
       };
     }
+    const presentPoints = currentPoints.filter((pt) => this._bookInNode(targetId, pt.book));
+    if (presentPoints.length !== currentPoints.length) {
+      currentPoints = presentPoints;
+      observedKinds.add("partial");
+    }
 
     if (targetNode.profile) {
       const prof = targetNode.profile;
