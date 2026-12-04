@@ -38,3 +38,6 @@ jobs:
 
       - name: Run Rust conformance suite offline
         run: cargo test --locked --offline --manifest-path packages/rust/Cargo.toml -- --nocapture
+
+      - name: Run Swift conformance suite
+        run: swift test --package-path packages/swift

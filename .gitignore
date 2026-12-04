@@ -18,6 +18,10 @@ coverage/
 # Rust
 target/
 
+# Swift
+.build/
+.swiftpm/
+
 # Local caches and raw downloaded corpora
 .cache/
 data/raw/
