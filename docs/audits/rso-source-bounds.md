@@ -91,3 +91,11 @@ All 72 ESG rows remain unresolved in the compiled scheme. Raising the Russian ch
 | `ESG 10:12` | `ESG 10:3i` | 3 | 1 | Generated ESG numbering |
 | `ESG 10:13` | `ESG 10:3k` | 3 | 1 | Generated ESG numbering |
 | `ESG 10:14` | `ESG 10:3l` | 3 | 1 | Generated ESG numbering |
+
+## Resolution update (2026-12-04)
+
+All `rso` `2ES` and `ESG` source-bound and round-trip defects have now been resolved:
+
+- **Paratext `FB 52696` `2ES`/`EZA` hub unification:** Paratext itself deleted Studge's 2009 copy-pasted `2ES 3-14 = EZA 1-12` block in `vul.vrs` (`FB 52696`), never added it to `eng.vrs`, and accidentally left it in `rso.vrs` and `lxx.vrs` (causing 610 hidden `org <-> rso` and 645 hidden `org <-> lxx` single-verse round-trip failures plus `absent_canon` cross-links to `eng`/`vul`). Linkaverse canonicalized `org` on `2ES` (`data/patches/org/canonicalize-2es-over-eza.json`), removed the orphaned `2ES -> EZA` rules in `rso` (`data/patches/rso/rso-2es-fb52696-unification.json`) and `lxx` (`data/patches/lxx/fb52696-remove-eza-rules.json`), declared `omittedParentVerses` `2ES 7:36-105` (`data/patches/rso/2es-missing-fragment-omission.json`), restored typed partials `2ES 10:59 -> 2ES 10:59a` and `2ES 10:60 -> 2ES 10:59b` (verified against 1876 Synodal 3 Ezra, NRSVA/WEB 2 Esdras 10:59, and the UBS *Handbook on 1-2 Esdras*), and aligned `ethiopian_custom EZA 1-12 <-> org 2ES 3-14`.
+- **Canonical Russian Greek Esther (`ESG`):** Removed the copy-pasted Paratext Create-Book `ESG` rules in `data/patches/rso/esg-remove-createbook-rules.json` so `rso ESG` aligns cleanly on its canonical Rahlfs numbering.
+- **Current status:** `rso/2ES`, `rso/EZA`, and `rso/ESG` all pass `tools/check_invariants.py` with **0 findings** and **0 round-trip failures**.
