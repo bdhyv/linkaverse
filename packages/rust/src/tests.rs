@@ -196,3 +196,109 @@ fn compact_v2_rules_and_error_handling() -> Result<()> {
     assert!(Engine::from_bundle(&compact.replace("[[1, 36]]", "[[1, 36, 2]]")).is_err());
     Ok(())
 }
+
+#[test]
+fn passage_link_uri_and_json_round_trip() -> Result<()> {
+    let uri = "linkaverse:v1/kjv-1769/MAT%2018%3A11?target=niv-2011";
+    let link = crate::parse_link_uri(uri)?;
+    assert_eq!(link.version, 1);
+    assert_eq!(link.source, "kjv-1769");
+    assert_eq!(link.source_ref, "MAT 18:11");
+    assert_eq!(link.target.as_deref(), Some("niv-2011"));
+    assert_eq!(link.to_uri()?, uri);
+    assert_eq!(
+        link.to_json()?,
+        r#"{"version":1,"source":"kjv-1769","sourceRef":"MAT 18:11","target":"niv-2011"}"#
+    );
+    assert_eq!(crate::parse_link_json(&link.to_json()?)?, link);
+
+    // Case-insensitive scheme and omitted target
+    let no_target = crate::parse_link_uri("LINKAVERSE:v1/org/PSA%2051%3A0")?;
+    assert_eq!(no_target.target, None);
+    assert_eq!(no_target.to_uri()?, "linkaverse:v1/org/PSA%2051%3A0");
+    assert_eq!(
+        no_target.to_json()?,
+        r#"{"version":1,"source":"org","sourceRef":"PSA 51:0"}"#
+    );
+    assert_eq!(crate::parse_link_json(&no_target.to_json()?)?, no_target);
+
+    // Ranges, subverses, and cross-chapter spans
+    for reference in ["PSA 51:0", "REV 13:1a", "MAL 4:1-6", "GEN 31:55-32:2"] {
+        let constructed = crate::PassageLink::new("eng", reference, None)?;
+        assert_eq!(crate::parse_link_uri(&constructed.to_uri()?)?, constructed);
+        assert_eq!(crate::parse_link_json(&constructed.to_json()?)?, constructed);
+    }
+
+    // Spec example resolves to expected fallback in the real bundle
+    let engine = Engine::from_bundle(
+        &fs::read_to_string(Path::new(ROOT).join("web/bundle.json")).unwrap(),
+    )?;
+    let res = engine.resolve(
+        &link.source_ref,
+        &link.source,
+        link.target.as_deref().unwrap_or(&link.source),
+    )?;
+    assert_eq!(res.status, Status::AbsentTextualVariant);
+    assert!(res.targets.is_empty());
+    assert_eq!(
+        res.fallback.as_ref().map(|f| f.reference.as_str()),
+        Some("MAT 18:10-12")
+    );
+    Ok(())
+}
+
+#[test]
+fn passage_link_rejects_malformed_uris_and_json() {
+    let bad_uris = [
+        "",
+        "https://linkaverse.org/v1/eng/JHN%203%3A16",
+        "linkaverse://v1/eng/JHN%203%3A16",
+        "linkaverse:v2/eng/JHN%203%3A16",
+        "linkaverse:v1/eng/JHN%203%3A16#frag",
+        "linkaverse:v1/eng/JHN%203%3A16?target=",
+        "linkaverse:v1/eng/JHN%203%3A16?target=org&target=lxx",
+        "linkaverse:v1/eng/JHN%203%3A16?foo=bar",
+        "linkaverse:v1/eng/JHN%203%3A16?",
+        "linkaverse:v1/ENG/JHN%203%3A16",
+        "linkaverse:v1/eng/JHN%2G3%3A16",
+        "linkaverse:v1/eng/JHN%FF3%3A16",
+        "linkaverse:v1/eng/JHN%203%3A16-16",
+        "linkaverse:v1/eng/JHN%2003%3A16",
+        "linkaverse:v1/eng",
+    ];
+    for uri in bad_uris {
+        assert!(
+            crate::parse_link_uri(uri).is_err(),
+            "expected URI to fail: {uri}"
+        );
+    }
+
+    let bad_json = [
+        r#"[]"#,
+        r#"{"version":2,"source":"eng","sourceRef":"JHN 3:16"}"#,
+        r#"{"version":1.0,"source":"eng","sourceRef":"JHN 3:16"}"#,
+        r#"{"version":true,"source":"eng","sourceRef":"JHN 3:16"}"#,
+        r#"{"version":"1","source":"eng","sourceRef":"JHN 3:16"}"#,
+        r#"{"version":1,"source":"eng","sourceRef":"JHN 3:16","target":null}"#,
+        r#"{"version":1,"source":"eng","sourceRef":"JHN 3:16","target":""}"#,
+        r#"{"version":1,"source":"eng","sourceRef":"JHN 3:16","extra":1}"#,
+        r#"{"version":1,"source":"eng","sourceRef":"JHN 3:16","source":"org"}"#,
+        r#"{"version":1,"source":"eng","sourceRef":"JHN 3:16-16"}"#,
+    ];
+    for raw in bad_json {
+        assert!(
+            crate::parse_link_json(raw).is_err(),
+            "expected JSON to fail: {raw}"
+        );
+    }
+
+    // Reject invalid PassageLink structs when formatting directly
+    let bad_struct = crate::PassageLink {
+        version: 2,
+        source: "eng".into(),
+        source_ref: "JHN 3:16".into(),
+        target: None,
+    };
+    assert!(bad_struct.to_uri().is_err());
+    assert!(bad_struct.to_json().is_err());
+}
