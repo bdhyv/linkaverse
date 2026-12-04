@@ -17,6 +17,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 `resolve(reference, source_id, target_id)` accepts USFM book IDs, verse parts and same-book ranges. Its result includes the normalized source reference, status, target spans, hop trace, and any fallback or mapping note. Malformed references and unknown IDs return an error. Use `available_ids()` for the catalog supplied at load time.
 
+The crate also ships the `spec/link-format.md` passage-link URI and JSON envelope codec (`PassageLink`, `parse_link_uri`, `format_link_uri`, `parse_link_json`, `format_link_json`).
+
 Run the complete conformance suite from the repository root:
 
 ```sh

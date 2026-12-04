@@ -2,7 +2,12 @@
 //! Load the catalog once with [`Engine::from_bundle`] and reuse it across requests.
 mod catalog;
 mod json;
+mod link;
 mod reference;
+
+pub use link::{
+    format_link_json, format_link_uri, parse_link_json, parse_link_uri, PassageLink,
+};
 
 use catalog::{Direction, Mapping, Node};
 use reference::{coalesce, Point, Span};
