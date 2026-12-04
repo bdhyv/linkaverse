@@ -129,6 +129,12 @@
   "bridges": [],
   "mappingOverrides": [
     {
+      "source": "PSA 115:1-10",
+      "target": "PSA 115:10-19",
+      "kind": "parallel_range",
+      "note": "tier_3_scholar_reviewed: Vulgata latina (823) Clementine numbering 1-10 -> Stuttgart Vulgate 10-19 (= org PSA 116:10-19). Liturgical Alleluia framing preserved per whole-Psalter Hallel convention; see data/disputes/yvp-823-vulg/PSA-115.json (MACULA WLC dissent recorded)."
+    },
+    {
       "source": "PSA 147:1-9",
       "target": "PSA 147:12-20",
       "kind": "parallel_range",

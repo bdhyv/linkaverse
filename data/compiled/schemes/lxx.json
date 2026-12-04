@@ -42,6 +42,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (fb52696-remove-eza-rules.json): Paratext vul.vrs FogBugz FB 52696 (removed Studge 2009 copy-pasted 2ES 3-14 = EZA 1-12 block, missed in lxx.vrs lines 846-859)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (fb52696-remove-eza-rules.json): Eliminates 645 hidden org<->lxx single-verse round-trip failures, out-of-bounds 2ES 10:60 (lxx max=59), and mis-aligned 2ES 7:106-140 -> EZA 5:36-70",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (jer-collisions.json): Upstream Paratext lxx.vrs lines 756-757 and Rahlfs 1935 Septuaginta Jeremiah 25 & 32 vs BHS/OSHB Jeremiah 25 & 49",
       "license": "CC-BY-4.0"
     },
@@ -3192,84 +3200,6 @@
     {
       "source": "EZR 23:1-31",
       "target": "NEH 13:1-31",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 3:1-36",
-      "target": "EZA 1:1-36",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 4:1-52",
-      "target": "EZA 2:1-52",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 5:1-56",
-      "target": "EZA 3:1-56",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 6:1-59",
-      "target": "EZA 4:1-59",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 7:1-35",
-      "target": "EZA 5:1-35",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 7:106-140",
-      "target": "EZA 5:36-70",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 8:1-63",
-      "target": "EZA 6:1-63",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 9:1-47",
-      "target": "EZA 7:1-47",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 10:1-60",
-      "target": "EZA 8:1-60",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 11:1-46",
-      "target": "EZA 9:1-46",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 12:1-51",
-      "target": "EZA 10:1-51",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 13:1-58",
-      "target": "EZA 11:1-58",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 14:1-48",
-      "target": "EZA 12:1-48",
       "kind": "cross_book",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },

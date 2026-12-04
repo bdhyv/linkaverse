@@ -3,8 +3,8 @@
   "id": "yvp-42-cpdv/PSA-115",
   "scope": "edition_chapter",
   "category": "acclamation_or_heading",
-  "status": "open",
-  "decision": "dispute",
+  "status": "resolved",
+  "decision": "resolved",
   "policyClass": "class_c_interpretive",
   "question": "In CPDV Psalm 115:1-10 -> ASV Psalm 116:10-19, should the opening acclamation in 115:1 and omitted closing acclamation in 115:10 be modeled as partial rules or whole-verse renumbering?",
   "subject": {
@@ -21,13 +21,23 @@
       "id": "partial_opening_and_closing",
       "label": "Mark PSA 115:1 and 115:10 as partial against ASV 116:10 and 116:19",
       "summary": "Follow the MACULA WLC lexical check and judge recommendation: classify source verses 1 and 10 as partial and 2-9 as parallel_range.",
-      "outcome": "candidate"
+      "outcome": "rejected",
+      "rationale": "Rejected after two-sided adversarial review across all 4 runtimes and all 15 Hallel Psalms: (1) profile mappingOverrides express the Clementine -> Stuttgart Vulgate edge, not Vulgate -> MT, so marking 115:10 partial misattributes an MT/LXX difference to an intra-Vulgate edge; (2) bare whole-verse partial rules lack subverse suffixes (0/378 precedent in the repo) and break subverse part-carry across all 4 runtimes (silently misrouting 116:10a -> 115:10a, nine verses off); (3) bare partial downgrades identical Clementine siblings (yvp-42-cpdv <-> yvp-823-vulg) and LXX/RSO links from exact to partial and contradicts all 15 other Hallel Psalms across vul, lxx, rso, rsc, eng, and STEPBible TVTMS."
     },
     {
       "id": "whole_verse_renumber",
       "label": "Keep whole-verse Vulgate base mapping (PSA 115:1-10 -> 116:10-19)",
       "summary": "Treat repeated liturgical acclamations as edition-level framing rather than subverse boundaries, preserving exact Vulgate-to-Original base rules.",
-      "outcome": "candidate"
+      "outcome": "accepted",
+      "rationale": "Adopted whole-verse parallel_range PSA 115:1-10 -> PSA 115:10-19 (profile -> vul -> org PSA 116:10-19). Preserves exact sibling parity between yvp-42-cpdv and yvp-823-vulg, maintains bijective subverse part-carry across all 4 runtimes, aligns uniformly with all 15 other Hallel Psalms across vul/lxx/rso/rsc/eng/TVTMS, and preserves the MACULA WLC lexical observation as recorded Class-C dissent.",
+      "rules": [
+        {
+          "source": "PSA 115:1-10",
+          "target": "PSA 115:10-19",
+          "kind": "parallel_range",
+          "note": "Clementine Psalm 115:1-10 renumbers Stuttgart Vulgate 115:10-19 (= Original 116:10-19)."
+        }
+      ]
     }
   ],
   "witnesses": [
@@ -84,8 +94,58 @@
       "evidenceTier": "alignment_backed",
       "summary": "MACULA WLC check confirmed Hebrew 116:10 lacks the opening acclamation and 116:19 ends with the two-word acclamation; origin of the repeated formula remains open for scholarly review.",
       "prOrCommit": "PR #21"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-04",
+      "event": "resolved",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "scholar_reviewed",
+      "summary": "Adopted whole-verse parallel_range PSA 115:1-10 -> PSA 115:10-19 in yvp-42-cpdv after adversarial review of graph-edge semantics, subverse part-carry across all 4 runtimes, and whole-Psalter Hallel uniformity, preserving MACULA WLC lexical dissent.",
+      "rationale": "Profile overrides sit on the Clementine -> Stuttgart Vulgate edge; whole-verse parallel_range matches all 15 other Hallel Psalms across vul/lxx/rso/rsc/eng/TVTMS, preserves exact sibling resolution with yvp-823-vulg, and avoids 9-verse subverse misrouting caused by bare whole-verse partial rules.",
+      "dissent": "Lexical dissent (MACULA WLC o191160100011, o191160190061-o191160190071): Clementine Psalm 115:1 carries an inline liturgical acclamation not present in Masoretic 116:10, and omits the closing two-word Hebrew acclamation of 116:19 (shared with LXX Psalm 115 / Stuttgart Vulgate). If Linkaverse later adds non-destructive textual/liturgical framing metadata orthogonal to MappingKind, PSA 115:1 and 115:10 should be annotated there without downgrading structural verse bijection.",
+      "prOrCommit": "fix/close-remaining-five-disputes-and-2es-unification"
     }
   ],
+  "resolution": {
+    "resolvedOn": "2026-12-04",
+    "acceptedAlternativeId": "whole_verse_renumber",
+    "rationale": "Adopted whole-verse parallel_range PSA 115:1-10 -> PSA 115:10-19 (profile -> vul -> org PSA 116:10-19) after two-sided adversarial review. Bare whole-verse partial rules on the profile->vul edge misattribute an MT-vs-LXX/Vulgate liturgical acclamation difference to an intra-Vulgate edge, break subverse part-carry across all 4 runtimes (silently misrouting 116:10a -> 115:10a by 9 verses), degrade exact sibling parity with yvp-823-vulg, and contradict uniform whole-verse treatment of all 15 other Hallel Psalms across vul, lxx, rso, rsc, eng, and STEPBible TVTMS.",
+    "dissent": "MACULA WLC lexical dissent (o191160100011, o191160190061-o191160190071): inline Clementine opening acclamation at 115:1 and absent closing acclamation at 115:10 represent a real textual difference relative to MT 116:10 and 116:19. Preserved for scholarly transparency and future non-destructive liturgical-framing metadata.",
+    "actorType": "human",
+    "actor": "bdhyv",
+    "evidenceTier": "scholar_reviewed",
+    "witnesses": [
+      "yvp-42-cpdv",
+      "yvp-12-asv",
+      "macula-hebrew:PSA-116",
+      "stepbible:tvtms",
+      "yvp-vulgate-psalm-acclamations"
+    ],
+    "evidence": "docs/audits/yvp-vulgate-psalm-acclamations.md",
+    "profiles": [
+      "yvp-42-cpdv"
+    ],
+    "rules": [
+      {
+        "source": "PSA 115:1-10",
+        "target": "PSA 115:10-19",
+        "kind": "parallel_range",
+        "note": "Clementine Psalm 115:1-10 renumbers Stuttgart Vulgate 115:10-19 (= Original 116:10-19)."
+      }
+    ],
+    "independentChecks": [
+      "adversarial-two-sided-review-partial-vs-whole-verse",
+      "check_invariants-yvp-42-cpdv-zero-failures",
+      "conformance-all-four-runtimes"
+    ],
+    "conformanceVectorIds": [
+      "dispute.yvp-42-cpdv.psa-115-to-asv",
+      "dispute.yvp-42-cpdv.psa-115-to-vulg-exact",
+      "dispute.asv.psa-116-10a-to-cpdv-subverse"
+    ]
+  },
   "profile": "yvp-42-cpdv",
   "anchor": "yvp-12-asv",
   "checkedOn": "2026-12-01",
@@ -102,7 +162,7 @@
   },
   "targetCount": 10,
   "anchorCount": 19,
-  "tier": null,
+  "tier": "tier_3_scholar_reviewed",
   "disputeCount": 1,
   "disputes": [
     {

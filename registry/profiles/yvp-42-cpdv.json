@@ -204,6 +204,18 @@
       "target": "PSA 92:2-5",
       "kind": "parallel_range",
       "note": "tier_1_llm_verified: CPDV (42) and Vulgata latina (823), 2026-12-01. See docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md."
+    },
+    {
+      "source": "PSA 115:1-10",
+      "target": "PSA 115:10-19",
+      "kind": "parallel_range",
+      "note": "tier_3_scholar_reviewed: CPDV (42) Clementine numbering 1-10 -> Stuttgart Vulgate 10-19 (= org PSA 116:10-19). Liturgical Alleluia framing preserved per whole-Psalter Hallel convention; see data/disputes/yvp-42-cpdv/PSA-115.json (MACULA WLC dissent recorded)."
+    },
+    {
+      "source": "PSA 147:1-9",
+      "target": "PSA 147:12-20",
+      "kind": "parallel_range",
+      "note": "tier_3_scholar_reviewed: CPDV (42) Clementine numbering 1-9 -> Stuttgart Vulgate 12-20 (= org PSA 147:12-20), matching yvp-823-vulg. Liturgical Alleluia framing preserved per whole-Psalter Hallel convention; see data/disputes/yvp-42-cpdv/PSA-147.json (MACULA WLC dissent recorded)."
     }
   ],
   "fingerprint": "sha256:76be3292651d69c5ed263e80fb9e8d3c66a2a159a78e4fceb31e0ac332f24183"

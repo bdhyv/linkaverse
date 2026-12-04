@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "eza-to-2es-alignment",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Copenhagen Alliance ethiopian_custom.json and org.json (ethiopian_custom EZA ch 1-12 [36,52,56,59,140,63,47,59,46,51,58,48] aligns 1:1 with org 2ES ch 3-14 across all 715 verses)",
+    "Paratext vul.vrs FogBugz FB 52696 and data/patches/org/canonicalize-2es-over-eza.json"
+  ],
+  "remove": [],
+  "add": [
+    {
+      "source": "EZA 1:1-36",
+      "target": "2ES 3:1-36",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra (4 Ezra) ch 1 aligns 1:1 with Original 2 Esdras ch 3.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 2:1-52",
+      "target": "2ES 4:1-52",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 2 aligns 1:1 with Original 2 Esdras ch 4.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 3:1-56",
+      "target": "2ES 5:1-56",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 3 aligns 1:1 with Original 2 Esdras ch 5.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 4:1-59",
+      "target": "2ES 6:1-59",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 4 aligns 1:1 with Original 2 Esdras ch 6.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 5:1-140",
+      "target": "2ES 7:1-140",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 5 (140 verses, including the Missing Fragment) aligns 1:1 with Original 2 Esdras ch 7.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 6:1-63",
+      "target": "2ES 8:1-63",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 6 aligns 1:1 with Original 2 Esdras ch 8.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 7:1-47",
+      "target": "2ES 9:1-47",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 7 aligns 1:1 with Original 2 Esdras ch 9.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 8:1-59",
+      "target": "2ES 10:1-59",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 8 aligns 1:1 with Original 2 Esdras ch 10.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 9:1-46",
+      "target": "2ES 11:1-46",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 9 aligns 1:1 with Original 2 Esdras ch 11.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 10:1-51",
+      "target": "2ES 12:1-51",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 10 aligns 1:1 with Original 2 Esdras ch 12.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 11:1-58",
+      "target": "2ES 13:1-58",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 11 aligns 1:1 with Original 2 Esdras ch 13.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    },
+    {
+      "source": "EZA 12:1-48",
+      "target": "2ES 14:1-48",
+      "kind": "cross_book",
+      "note": "Ethiopic Apocalypse of Ezra ch 12 aligns 1:1 with Original 2 Esdras ch 14.",
+      "provenance": "tier_2_alignment_backed:ethiopian-eza-2es-bijection"
+    }
+  ]
+}

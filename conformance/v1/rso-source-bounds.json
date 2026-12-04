@@ -31,18 +31,18 @@
     {
       "id": "rso-source-bounds.alias-stop",
       "category": "canon_deuterocanon",
-      "source": "org",
+      "source": "ethiopian_custom",
       "sourceRef": "EZA 5:36",
       "target": "rso",
       "expected": {
-        "status": "absent_canon",
+        "status": "absent_textual_variant",
         "targets": []
       }
     },
     {
       "id": "rso-source-bounds.alias-before-boundary",
       "category": "canon_deuterocanon",
-      "source": "org",
+      "source": "ethiopian_custom",
       "sourceRef": "EZA 5:35",
       "target": "rso",
       "expected": {

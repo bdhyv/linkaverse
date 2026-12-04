@@ -98,6 +98,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (rso-2es-fb52696-unification.json): Paratext vul.vrs FogBugz FB 52696 (removed Studge 2009 copy-pasted 2ES 3-14 = EZA 1-12 block that caused 610 hidden org<->rso round-trip failures and one-way absent_canon links from rso 2ES to eng/vul)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (rso-2es-fb52696-unification.json): Paratext rso.vrs lines 389-392 (Matjaz Crnivec 2003 original 2ES 10:59-60 = 2ES 10:59 split)",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (rso-2es-fb52696-unification.json): Russian Synodal 1876 3 Ezra 10:59-60 vs NRSVA/WEB 2 Esdras 10:59 and UBS Handbook on 1-2 Esdras (Bullard & Hatton 2019, 10:59a/b)",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (untyped-verse-merges.json): Copenhagen Alliance rso.json: colliding duplicate-target renumber rules in NEH 7:67-68",
       "license": "CC-BY-4.0"
     },
@@ -2985,78 +2997,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "2ES 3:1-36",
-      "target": "EZA 1:1-36",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 4:1-52",
-      "target": "EZA 2:1-52",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 5:1-56",
-      "target": "EZA 3:1-56",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 6:1-59",
-      "target": "EZA 4:1-59",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 7:1-35",
-      "target": "EZA 5:1-35",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 8:1-63",
-      "target": "EZA 6:1-63",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 9:1-47",
-      "target": "EZA 7:1-47",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 10:1-60",
-      "target": "EZA 8:1-60",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 11:1-46",
-      "target": "EZA 9:1-46",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 12:1-51",
-      "target": "EZA 10:1-51",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 13:1-58",
-      "target": "EZA 11:1-58",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "2ES 14:1-48",
-      "target": "EZA 12:1-48",
-      "kind": "cross_book",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DAN 3:91-100",
       "target": "DAN 3:24-33",
       "kind": "parallel_range",
@@ -3227,6 +3167,20 @@
       "kind": "split",
       "note": "Russian Orthodox Synodal Psalm 141 title corresponds to Original Psalm 142:0-1.",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "2ES 10:59",
+      "target": "2ES 10:59a",
+      "kind": "partial",
+      "note": "Russian Synodal 3 Ezra 10:59 corresponds to the first half of Original 2 Esdras 10:59 (Uriel's promise of dream visions of the last days).",
+      "provenance": "tier_2_alignment_backed:synodal-1876-ubs-handbook"
+    },
+    {
+      "source": "2ES 10:60",
+      "target": "2ES 10:59b",
+      "kind": "partial",
+      "note": "Russian Synodal 3 Ezra 10:60 corresponds to the second half of Original 2 Esdras 10:59 (Ezra sleeping that night and the next).",
+      "provenance": "tier_2_alignment_backed:synodal-1876-ubs-handbook"
     },
     {
       "source": "NEH 7:67",

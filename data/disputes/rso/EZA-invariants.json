@@ -89,6 +89,16 @@
       "summary": "Removed stray colliding 2ES 10:59-60 rules in rso.json that clashed with 2ES 10:1-60 -> EZA 8:1-60; all 3 rso EZA invariant findings dropped to 0.",
       "rationale": "Removed stray colliding 2ES 10:59-60 rules in rso.json that clashed with 2ES 10:1-60 -> EZA 8:1-60; all 3 rso EZA invariant findings dropped to 0.",
       "prOrCommit": "fix/scheme-bugs-rso-psa-2ch-2es-lxx-1ki-vul-jon"
+    },
+    {
+      "seq": 3,
+      "date": "2026-12-04",
+      "event": "evidence_added",
+      "actorType": "human",
+      "actor": "bdhyv",
+      "evidenceTier": "alignment_backed",
+      "summary": "Following Paratext FB 52696 hub unification (data/patches/org/canonicalize-2es-over-eza.json and data/patches/rso/rso-2es-fb52696-unification.json), rso 2ES 3-14 maps directly to org 2ES 3-14 with typed partials 2ES 10:59->10:59a and 10:60->10:59b; EZA invariant findings remain 0.",
+      "prOrCommit": "fix/close-remaining-five-disputes-and-2es-unification"
     }
   ],
   "resolution": {

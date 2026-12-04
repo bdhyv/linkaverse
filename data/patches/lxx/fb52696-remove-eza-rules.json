@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "lxx",
+  "topic": "fb52696-remove-eza-rules",
+  "tier": "tier_2_alignment_backed",
+  "sources": [
+    "Paratext vul.vrs FogBugz FB 52696 (removed Studge 2009 copy-pasted 2ES 3-14 = EZA 1-12 block, missed in lxx.vrs lines 846-859)",
+    "Eliminates 645 hidden org<->lxx single-verse round-trip failures, out-of-bounds 2ES 10:60 (lxx max=59), and mis-aligned 2ES 7:106-140 -> EZA 5:36-70"
+  ],
+  "remove": [
+    "2ES 3:1-36",
+    "2ES 4:1-52",
+    "2ES 5:1-56",
+    "2ES 6:1-59",
+    "2ES 7:1-35",
+    "2ES 7:106-140",
+    "2ES 8:1-63",
+    "2ES 9:1-47",
+    "2ES 10:1-60",
+    "2ES 11:1-46",
+    "2ES 12:1-51",
+    "2ES 13:1-58",
+    "2ES 14:1-48"
+  ],
+  "add": []
+}
