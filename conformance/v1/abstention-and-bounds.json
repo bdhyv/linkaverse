@@ -15,27 +15,27 @@
       }
     },
     {
-      "id": "bounds.lxx-short-chapter-point-unmapped",
-      "description": "1SA 17:58 exceeds LXX 1SA 17 max (54) and must return unmapped rather than exact.",
+      "id": "bounds.short-chapter-point-unmapped",
+      "description": "1TI 5:25 exceeds yvp-1000-med 1TI 5 max (24) without a target bridge and must return unmapped rather than fabricating an exact match.",
       "category": "chapter_boundary",
-      "source": "org",
-      "sourceRef": "1SA 17:58",
-      "target": "lxx",
+      "source": "eng",
+      "sourceRef": "1TI 5:25",
+      "target": "yvp-1000-med",
       "expected": {
         "status": "unmapped",
         "targets": []
       }
     },
     {
-      "id": "bounds.lxx-short-chapter-range-partial",
-      "description": "1SA 17:54-58 into LXX retains in-bounds 1SA 17:54 and drops out-of-bounds 17:55-58 as partial.",
+      "id": "bounds.short-chapter-range-partial",
+      "description": "1TI 5:24-25 into yvp-1000-med retains in-bounds 1TI 5:24 and drops out-of-bounds 1TI 5:25 as partial.",
       "category": "range_mapping",
-      "source": "org",
-      "sourceRef": "1SA 17:54-58",
-      "target": "lxx",
+      "source": "eng",
+      "sourceRef": "1TI 5:24-25",
+      "target": "yvp-1000-med",
       "expected": {
         "status": "partial",
-        "targets": ["1SA 17:54"]
+        "targets": ["1TI 5:24"]
       }
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "id": "unmapped.ethiopian-psa-71-source-abstains",
-      "description": "ethiopian_custom Psalm 71 (19 vs MT 72:20) explicitly abstains on upward hop rather than using an out-of-bounds Studge rule.",
+      "description": "ethiopian_custom Psalm 71 (19 vs MT 72:20) explicitly abstains on upward hop rather than using an out-of-bounds rule.",
       "category": "psalm_numbering",
       "source": "ethiopian_custom",
       "sourceRef": "PSA 71:1",
@@ -117,6 +117,210 @@
       "source": "org",
       "sourceRef": "PSA 136:1",
       "target": "ethiopian_custom",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "lxx.omission-1sa-17-58-absent-textual-variant",
+      "description": "Old Greek omits MT 1 Samuel 17:55-58 (TVTMS); resolving org 1SA 17:58 into lxx returns absent_textual_variant.",
+      "category": "textual_variant",
+      "source": "org",
+      "sourceRef": "1SA 17:58",
+      "target": "lxx",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "lxx.omission-1sa-17-range-partial",
+      "description": "org 1SA 17:54-58 into lxx retains 1SA 17:54 and omits 17:55-58 as partial.",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "1SA 17:54-58",
+      "target": "lxx",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 17:54"]
+      }
+    },
+    {
+      "id": "lxx.exo-37-recension-abstains",
+      "description": "Old Greek Exodus 37 (Tabernacle re-edition) honestly abstains against org rather than fabricating a wrong 1:1 link.",
+      "category": "chapter_boundary",
+      "source": "lxx",
+      "sourceRef": "EXO 37:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "lxx.exo-36-explicit-rule-precedes-unmapped",
+      "description": "Explicit mapping rule lxx EXO 36:9 -> org EXO 39:2 still resolves via rule precedence even though EXO 36 is declared unmapped for unaligned verses.",
+      "category": "chapter_boundary",
+      "source": "lxx",
+      "sourceRef": "EXO 36:9",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EXO 39:2"]
+      }
+    },
+    {
+      "id": "lxx.exo-36-unmapped-verse-abstains",
+      "description": "Unmapped lxx EXO 36:1 abstains against org while explicit EXO 36:9-38 rules continue to resolve.",
+      "category": "chapter_boundary",
+      "source": "lxx",
+      "sourceRef": "EXO 36:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "vul.jdt-recension-abstains-to-org",
+      "description": "Vulgate Judith abstains against org due to ancient recension divergence.",
+      "category": "canon_deuterocanon",
+      "source": "vul",
+      "sourceRef": "JDT 1:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "vul.sir-recension-abstains-to-org",
+      "description": "Vulgate Sirach abstains against org while intra-Vulgate links (yvp-42-cpdv <-> vul) remain intact.",
+      "category": "canon_deuterocanon",
+      "source": "vul",
+      "sourceRef": "SIR 1:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "vul.num-26-1a-maps-to-org-25-19",
+      "description": "Vulgate Numbers 26:1a maps to Hebrew (org) Numbers 25:19 after replacing the upstream dummy placeholder.",
+      "category": "chapter_boundary",
+      "source": "vul",
+      "sourceRef": "NUM 26:1a",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["NUM 25:19"]
+      }
+    },
+    {
+      "id": "rsc.rev-13-1a-maps-to-org-12-18",
+      "description": "Russian Synodal (rsc) Revelation 13:1a maps to NA28/org Revelation 12:18.",
+      "category": "chapter_boundary",
+      "source": "rsc",
+      "sourceRef": "REV 13:1a",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:18"]
+      }
+    },
+    {
+      "id": "rso.dan-5-31-maps-to-org-6-1",
+      "description": "Russian Synodal Orthodox (rso) Daniel 5:31 maps to org Daniel 6:1.",
+      "category": "chapter_boundary",
+      "source": "rso",
+      "sourceRef": "DAN 5:31",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["DAN 6:1"]
+      }
+    },
+    {
+      "id": "rso.jos-24-34-absent-in-org",
+      "description": "Russian Synodal Orthodox Joshua 24:34 (LXX/Slavonic ending) resolves as absent_textual_variant in org.",
+      "category": "textual_variant",
+      "source": "rso",
+      "sourceRef": "JOS 24:34",
+      "target": "org",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "rso.pro-4-28-absent-in-org",
+      "description": "Russian Synodal Orthodox Proverbs 4:28 (LXX/Slavonic expansion) resolves as absent_textual_variant in org.",
+      "category": "textual_variant",
+      "source": "rso",
+      "sourceRef": "PRO 4:28",
+      "target": "org",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "rso.3ma-recension-abstains",
+      "description": "Slavonic/rso 3 Maccabees abstains against org due to divergent verse divisions across all 7 chapters.",
+      "category": "canon_deuterocanon",
+      "source": "rso",
+      "sourceRef": "3MA 1:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "ethiopian.neh-9-38-maps-to-org-10-1",
+      "description": "ethiopian_custom Nehemiah 9:38 maps to org Nehemiah 10:1.",
+      "category": "chapter_boundary",
+      "source": "ethiopian_custom",
+      "sourceRef": "NEH 9:38",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["NEH 10:1"]
+      }
+    },
+    {
+      "id": "ethiopian.isa-2-22-absent-textual-variant",
+      "description": "org Isaiah 2:22 is omitted in ethiopian_custom (Old Greek tradition) and returns absent_textual_variant.",
+      "category": "textual_variant",
+      "source": "org",
+      "sourceRef": "ISA 2:22",
+      "target": "ethiopian_custom",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.sir-35-abstains-to-org",
+      "description": "eng Sirach 35 (20 verses vs 24 in org) abstains honestly instead of silently misaligning verses.",
+      "category": "canon_deuterocanon",
+      "source": "eng",
+      "sourceRef": "SIR 35:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.s3y-1-68-abstains-to-org",
+      "description": "eng S3Y 1:68 abstains on upward hop into org (max 67) while S3Y 1:1-67 remain aligned.",
+      "category": "canon_deuterocanon",
+      "source": "eng",
+      "sourceRef": "S3Y 1:68",
+      "target": "org",
       "expected": {
         "status": "unmapped",
         "targets": []
