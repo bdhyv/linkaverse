@@ -154,6 +154,123 @@
     "SIR 22:9-10",
     "SIR 26:19-27"
   ],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14a",
+      "target": "3JN 1:14",
+      "kind": "partial",
+      "note": "Verified against World English Bible public-domain USFM (eBible eng-web): opening sentence of 3 John 1:14 corresponds to 3 John 1:14 in eng/org."
+    },
+    {
+      "source": "3JN 1:14b",
+      "target": "3JN 1:15",
+      "kind": "partial",
+      "note": "Verified against World English Bible public-domain USFM (eBible eng-web): closing greetings of 3 John 1:14 correspond to 3 John 1:15 in eng/org."
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Verified against World English Bible public-domain USFM (eBible eng-web): opening sentence of Revelation 13:1 corresponds to Revelation 12:18 in eng/org."
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Verified against World English Bible public-domain USFM (eBible eng-web): remainder of Revelation 13:1 corresponds to Revelation 13:1 in eng/org."
+    },
+    {
+      "source": "ROM 14:24-26",
+      "target": "ROM 16:25-27",
+      "kind": "parallel_range",
+      "note": "Verified against World English Bible public-domain USFM (eBible eng-web): WEB follows the Majority Text / Byzantine placement of the Romans doxology at 14:24-26 (= eng/org 16:25-27)."
+    }
+  ],
+  "unmapped": [
+    {
+      "ref": "ROM 16:25",
+      "side": "source",
+      "reason": "editorial_reordering",
+      "note": "WEB Romans 16:25 carries only a footnote cross-reference to the relocated doxology at 14:24-26; source abstention prevents collision with eng ROM 16:25."
+    },
+    {
+      "ref": "4MA 7",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB 4 Maccabees 7 has 25 verses vs 23 in eng without a verified alignment table."
+    },
+    {
+      "ref": "4MA 12",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB 4 Maccabees 12 has 20 verses vs 19 in eng without a verified alignment table."
+    },
+    {
+      "ref": "BAR 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Baruch 1 has 22 verses vs 21 in eng without a verified alignment table."
+    },
+    {
+      "ref": "ESG 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Esther Greek 1 has 22 verses (Rahlfs) vs 39 in eng without a verified alignment table."
+    },
+    {
+      "ref": "ESG 3",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Esther Greek 3 has 15 verses (Rahlfs) vs 22 in eng without a verified alignment table."
+    },
+    {
+      "ref": "ESG 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Esther Greek 5 has 14 verses (Rahlfs) vs 28 in eng without a verified alignment table."
+    },
+    {
+      "ref": "ESG 8",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Esther Greek 8 has 17 verses (Rahlfs) vs 41 in eng without a verified alignment table."
+    },
+    {
+      "ref": "ESG 10",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Esther Greek 10 has 14 verses vs 15 in eng without a verified alignment table."
+    },
+    {
+      "ref": "SIR 23",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Sirach 23 has 28 verses vs 27 in eng without a verified alignment table."
+    },
+    {
+      "ref": "SIR 33",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Sirach 33 has 33 verses vs 31 in eng without a verified alignment table."
+    },
+    {
+      "ref": "SIR 41",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Sirach 41 has 24 verses vs 23 in eng without a verified alignment table."
+    },
+    {
+      "ref": "TOB 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Tobit 5 has 22 verses vs 21 in eng without a verified alignment table."
+    },
+    {
+      "ref": "TOB 10",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "WEB Tobit 10 has 12 verses vs 13 in eng without a verified alignment table."
+    }
+  ],
   "fingerprint": "sha256:aab1a99a4003a88523dac5df483209df1077144f688f09cb6c88f3d421dc2bc5"
 }

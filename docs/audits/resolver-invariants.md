@@ -32,8 +32,8 @@ The three engines agree on the following outstanding findings. Counts describe f
 
 | Invariant | Initial (`6871b26`) | After initial patches | Current (`2026-12-04`) | Notes |
 |---|---:|---:|---:|---|
-| Declared one-to-one pair | 133 | 0 | 0 | All declared bijections clean across all 7 schemes and 1,485 profiles. |
-| Round trip | 572 | 535 | 0 | Zero round-trip failures across 299,982 checked round trips (`714,891` forward checks, `378,396` reverse checks, `59,890` declared bijection checks). |
-| Target order | 194 | 197 | 91 | 83 base-scheme alerts plus 8 Russian Protestant `ROM` doxology profile alerts (`yvp-143-nrt`, `yvp-385-cars`, `yvp-840-cars-a`, `yvp-853-cars-t`). Every remaining alert is a verified ancient textual transposition (`DAN`/`DAG` 3 Song of the Three, LXX `EXO` 20-21 and `DEU` 5, LXX `1KI` 20-21, LXX `JER` 25-51, Byzantine `ROM` 14/16 doxology). |
+| Declared one-to-one pair | 133 | 0 | 0 | All `60,340` declared bijection directions clean across all 7 schemes and 1,485 profiles. |
+| Round trip | 572 | 535 | 0 | Zero round-trip failures across `81,497` checked round trips (`710,135` forward checks, `140,303` reverse checks; previously fabricated out-of-bounds and unaligned recension hits now abstain honestly as `unmapped`). |
+| Target order | 194 | 197 | 88 | 78 base-scheme alerts plus 10 Byzantine `ROM` 14/16 doxology profile alerts (`web`, `yvp-143-nrt`, `yvp-385-cars`, `yvp-840-cars-a`, `yvp-853-cars-t`). Every remaining alert is a verified ancient textual transposition (`DAN`/`DAG` 3 Song of the Three, LXX `EXO` 20-21 and `DEU` 5, LXX `1KI` 20-21, LXX `JER` 25-51, Byzantine `ROM` 14/16 doxology). |
 
 All 60 scholarly disputes under `data/disputes/` (including every base-scheme invariant dispute) are closed and indexed in [`docs/DISPUTES.md`](../DISPUTES.md). Any contributor or agent with new witness evidence may append a `challenged` or `reopened` event under the symmetric appeal policy in `spec/dispute-policy.json`.

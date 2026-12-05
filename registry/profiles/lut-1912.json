@@ -51,5 +51,19 @@
       "note": "TVTMS Luther, Psa.13:7, Hebrew column. The edition meets the Psalm 13 Luther diagnostic."
     }
   ],
+  "unmapped": [
+    {
+      "ref": "2KI 15",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "Toledot Luther 1912 2 Kings 15 has 39 verses vs 38 in org without a verified verse correspondence; see docs/audits/lut-1912-profile.md."
+    },
+    {
+      "ref": "NEH 7:68",
+      "side": "source",
+      "reason": "recension_divergence",
+      "note": "Nehemiah 7:68 (livestock summary present in Toledot/KJV/LXX) is absent in BHS org; abstaining prevents false identity collision with org NEH 7:68 (= lut-1912 NEH 7:69)."
+    }
+  ],
   "fingerprint": "sha256:53b8253ce84c6c0039ec91d9e52e7a771fcd6949c46f9227221269a3fead4fd7"
 }

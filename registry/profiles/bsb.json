@@ -134,6 +134,25 @@
     }
   ],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14a",
+      "target": "3JN 1:14",
+      "kind": "partial",
+      "note": "Verified against BSB CC0 USFM (eBible engbsb): opening sentence of BSB 3 John 1:14 corresponds to 3 John 1:14 in eng/org."
+    },
+    {
+      "source": "3JN 1:14b",
+      "target": "3JN 1:15",
+      "kind": "partial",
+      "note": "Verified against BSB CC0 USFM (eBible engbsb): closing greetings of BSB 3 John 1:14 correspond to 3 John 1:15 in eng/org."
+    },
+    {
+      "source": "REV 12:17",
+      "target": "REV 12:17-18",
+      "kind": "merge",
+      "note": "Verified against BSB CC0 USFM (eBible engbsb): BSB appends org/NA28 Revelation 12:18 to the end of Revelation 12:17, matching esv-2016."
+    }
+  ],
   "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
 }

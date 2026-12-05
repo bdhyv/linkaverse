@@ -1,24 +1,24 @@
 # YVP profile benchmark
 
-Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 72,368 of 284,226 probes.
+Examined 1,475 profiles. 1,240 have structural probes. The edition-aware result differs in 284,403 of 284,403 probes.
 
 | Probe | Tested | Changed |
 |---|---:|---:|
-| range | 65,515 | 35,143 |
-| point | 218,711 | 37,225 |
+| range | 65,544 | 65,544 |
+| point | 218,859 | 218,859 |
 | bridge | 49,450 | 49,450 |
-| chapterMaximum | 218,473 | 6,615 |
-| chapterShiftMapping | 4,549 | 4,549 |
-| mapping | 19,924 | 19,924 |
+| chapterMaximum | 218,497 | 218,497 |
+| chapterShiftMapping | 4,617 | 4,617 |
+| mapping | 20,136 | 20,136 |
 | omission | 1,586 | 1,586 |
 
-The edition-aware arm caught 793 recorded omissions. 20,842 point probes returned a printed bridge. 4,549 probes at explicit chapter-shifting mappings changed.
+The edition-aware arm caught 793 recorded omissions. 20,842 point probes returned a printed bridge. 4,617 probes at explicit chapter-shifting mappings changed. 0 probes leaked an unbridged out-of-bounds target.
 
 Each probe is unique per edition, direction and reference. Trigger rows overlap. Both arms use the edition’s base as the reference system. Each probe compares base-only resolution with a single profile hop in the relevant direction. The corpus contains every recorded bridge, omission, mapping and chapter-count difference, their component points and ranges around their boundaries. Changes measure resolver behavior against checked-in structure. Text alignment requires independent witness verification.
 
 ## Highest-impact unresolved chapter differences
 
-Ranked by edition-coordinate pairs that still land outside the destination chapter maximum. Each example identifies a profile and an input for follow-up.
+Ranked by unmapped single coordinates at chapter-maximum differences (abstaining honestly as `unmapped` rather than leaking out-of-bounds targets). Each example identifies a profile and an input for follow-up.
 
 | Chapter | Direction | Profiles | Unresolved points | Example |
 |---|---|---:|---:|---|
