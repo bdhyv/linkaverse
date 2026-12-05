@@ -99,6 +99,8 @@ def compile_scheme(
     excluded_verses: list[str] = list(upstream.get("excludedVerses", []))
     absent_in_parent: list[str] = []
     omitted_parent_verses: list[str] = []
+    unmapped_entries: list[dict[str, Any]] = []
+    seen_unmapped: set[tuple[str, str]] = set()
     scheme_patch_dir = patches_dir / scheme_id
     if scheme_patch_dir.exists():
         for patch_file in sorted(scheme_patch_dir.glob("*.json")):
@@ -141,6 +143,21 @@ def compile_scheme(
                 norm = ref.strip()
                 if norm and norm not in omitted_parent_verses:
                     omitted_parent_verses.append(norm)
+            for item in patch.get("unmapped", []):
+                ref = item["ref"].strip()
+                side = item.get("side", "both")
+                key = (ref, side)
+                if ref and key not in seen_unmapped:
+                    seen_unmapped.add(key)
+                    entry_u: dict[str, Any] = {
+                        "ref": ref,
+                        "reason": item["reason"],
+                    }
+                    if side != "both":
+                        entry_u["side"] = side
+                    if item.get("note"):
+                        entry_u["note"] = item["note"]
+                    unmapped_entries.append(entry_u)
             for src_note in patch.get("sources", []):
                 sources.append(
                     {
@@ -195,6 +212,8 @@ def compile_scheme(
         out["absentInParent"] = absent_in_parent
     if omitted_parent_verses:
         out["omittedParentVerses"] = omitted_parent_verses
+    if unmapped_entries:
+        out["unmapped"] = unmapped_entries
     return out
 
 

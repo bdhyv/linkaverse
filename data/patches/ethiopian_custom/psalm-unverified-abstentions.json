@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "ethiopian_custom",
+  "topic": "psalm-unverified-abstentions",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "ethiopian_custom.vrs line 38 (PSA 71:19, PSA 135:25) vs Original MT (PSA 72:20, PSA 136:26). Upstream lines 177 and 241 copy-pasted out-of-bounds LXX rules (PSA 71:0-20 -> PSA 72:0-20, PSA 135:0-26 -> PSA 136:0-26) exceeding ethiopian_custom maxVerses.",
+    "STEPBible TVTMS confirms neither MT Psalm 72 nor MT Psalm 136 has a numbered Hebrew superscription delta. Under spec/dispute-policy.json abstentionPolicy ('no mapping is better than a bad mapping'), both chapters are explicitly marked unmapped until verified against an open-licensed primary Ge'ez / Ethiopian witness."
+  ],
+  "remove": [
+    "PSA 71:0-20",
+    "PSA 135:0-26"
+  ],
+  "add": [],
+  "unmapped": [
+    {
+      "ref": "PSA 71",
+      "side": "source",
+      "reason": "unverified_structural_delta",
+      "note": "ethiopian_custom Psalm 71 has 19 verses vs Original Psalm 72 (20 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 72",
+      "side": "parent",
+      "reason": "unverified_structural_delta",
+      "note": "Original Psalm 72 (20 verses) vs ethiopian_custom Psalm 71 (19 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 135",
+      "side": "source",
+      "reason": "unverified_structural_delta",
+      "note": "ethiopian_custom Psalm 135 has 25 verses vs Original Psalm 136 (26 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 136",
+      "side": "parent",
+      "reason": "unverified_structural_delta",
+      "note": "Original Psalm 136 (26 verses) vs ethiopian_custom Psalm 135 (25 verses); internal verse alignment requires primary Ge'ez verification."
+    }
+  ]
+}

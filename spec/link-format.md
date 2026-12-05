@@ -45,3 +45,12 @@ A v1 parser rejects malformed percent escapes, invalid component values, repeate
 | `absent_textual_variant`, `absent_canon`, `unmapped` | Explain the status. If a resolver-supplied fallback exists, offer it as nearby context in the target edition. Otherwise offer the original reference or an edition selector. |
 
 For the example above, the v1 conformance suite expects `absent_textual_variant`, an empty target list, and `MAT 18:10-12` as neighboring context. Opening that context must preserve the omission status. For `linkaverse:v1/vul/TOB%201%3A1?target=niv-2011`, the expected result is `absent_canon` with no fallback. If a target is unavailable locally, keep it in the request and let the reader choose another edition. [Conformance vectors](../conformance/v1/canonical-edge-cases.json)
+
+### Honest abstention (`unmapped`) and target-bounds integrity
+
+Returning `status: "unmapped"` with an empty target list is an intentional, authoritative resolution outcome rather than an engine error. Resolvers return `unmapped` when:
+
+- A scheme or profile declares an explicit `unmapped` abstention for a book, chapter, or span (for example, distinct ancient textual recensions or an unverified structural delta) and no more-specific explicit mapping rule applies.
+- A resolved coordinate would fall outside the target edition's chapter bounds (for example, an untranslated zero-verse chapter or a shorter chapter) and is not covered by an explicit target verse bridge.
+
+Readers should treat `unmapped` honestly: surface the original reference and offer an edition selector or chapter-level navigation instead of jumping to a fabricated verse coordinate. See [Honest Abstention Policy](../docs/abstention-policy.md).

@@ -30,6 +30,53 @@ struct RuleEntry: Sendable {
     let note: String?
 }
 
+struct UnmappedEntry: Sendable {
+    let ref: String
+    let side: String
+    let note: String?
+}
+
+struct ChapterKey: Hashable, Sendable {
+    let book: String
+    let chapter: Int
+}
+
+struct UnmappedSet: Sendable {
+    var books: [String: String?] = [:]
+    var chapters: [ChapterKey: String?] = [:]
+    var points: [VersePoint: String?] = [:]
+
+    mutating func add(ref: String, note: String?, maxima: MaximaTable) {
+        let raw = ref.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let sp = raw.firstIndex(of: " ") else {
+            if books[raw] == nil { books[raw] = note }
+            return
+        }
+        let book = String(raw[..<sp])
+        let rest = String(raw[raw.index(after: sp)...])
+        if !rest.contains(":") {
+            if let ch = Int(rest) {
+                let key = ChapterKey(book: book, chapter: ch)
+                if chapters[key] == nil { chapters[key] = note }
+            }
+            return
+        }
+        if let span = try? VerseSpan.parse(raw), let pts = try? span.expand(maxima: maxima) {
+            for pt in pts {
+                if points[pt] == nil { points[pt] = note }
+            }
+        }
+    }
+
+    func match(_ p: VersePoint) -> (matched: Bool, note: String?) {
+        if let note = points[p] { return (true, note) }
+        if !p.part.isEmpty, let note = points[p.whole] { return (true, note) }
+        if let note = chapters[ChapterKey(book: p.book, chapter: p.chapter)] { return (true, note) }
+        if let note = books[p.book] { return (true, note) }
+        return (false, nil)
+    }
+}
+
 struct DirectionTable: Sendable {
     var direct: [VersePoint: MappingEntry] = [:]
     var parts: [VersePoint: [MappingEntry]] = [:]
@@ -64,6 +111,8 @@ struct CatalogNode: Sendable {
     var excluded: Set<VersePoint> = []
     var absentInParent: Set<VersePoint> = []
     var omittedParent: Set<VersePoint> = []
+    var unmappedSource = UnmappedSet()
+    var unmappedParent = UnmappedSet()
     var canon: Set<String>?
     var bridges: [VerseSpan] = []
     var omissions: [String: OmissionEntry] = [:]
@@ -73,6 +122,25 @@ struct CatalogNode: Sendable {
             return canon.contains(book)
         }
         return maxima[book] != nil
+    }
+
+    func inBounds(_ p: VersePoint) -> Bool {
+        guard let chapters = maxima[p.book], p.chapter >= 1, p.chapter <= chapters.count else {
+            return false
+        }
+        let maxV = chapters[p.chapter - 1]
+        return maxV > 0 && p.verse <= maxV
+    }
+
+    mutating func indexUnmapped(_ rows: [UnmappedEntry], parentMaxima: MaximaTable) {
+        for u in rows {
+            if u.side == "both" || u.side == "source" {
+                unmappedSource.add(ref: u.ref, note: u.note, maxima: maxima)
+            }
+            if u.side == "both" || u.side == "parent" {
+                unmappedParent.add(ref: u.ref, note: u.note, maxima: parentMaxima)
+            }
+        }
     }
 
     static func containsPoint(_ set: Set<VersePoint>, _ p: VersePoint) -> Bool {
@@ -164,6 +232,33 @@ private func parseV1Rules(_ rows: [JSONValue]) throws -> [RuleEntry] {
     }
 }
 
+private func parseV1Unmapped(_ rows: [JSONValue]) throws -> [UnmappedEntry] {
+    try rows.map { u in
+        UnmappedEntry(
+            ref: try u.get("r").text("um.r"),
+            side: try u.optString("s") ?? "both",
+            note: try u.optString("n")
+        )
+    }
+}
+
+private func parseV2Unmapped(_ rows: [JSONValue]) throws -> [UnmappedEntry] {
+    try rows.map { u in
+        switch u {
+        case .string(let ref):
+            return UnmappedEntry(ref: ref, side: "both", note: nil)
+        case .array(let items) where items.count == 2:
+            return UnmappedEntry(
+                ref: try items[0].text("um[0]"),
+                side: try items[1].text("um[1]"),
+                note: nil
+            )
+        default:
+            throw LinkaverseError("invalid compact unmapped entry")
+        }
+    }
+}
+
 private func parseCanon(_ canon: JSONValue) throws -> Set<String>? {
     if let books = try canon.opt("books") {
         let list = try books.array("canon.books").map { try $0.text("canon.books[]") }
@@ -243,6 +338,7 @@ extension LinkaverseEngine {
             node.excluded = try CatalogNode.expandList(try raw.list("ex"), maxima: node.maxima)
             node.absentInParent = try CatalogNode.expandList(try raw.list("ap"), maxima: node.maxima)
             node.omittedParent = try CatalogNode.expandList(try raw.list("op"), maxima: parentMaxima)
+            node.indexUnmapped(try parseV1Unmapped(try raw.list("um")), parentMaxima: parentMaxima)
             nodes[id] = node
         }
 
@@ -273,6 +369,7 @@ extension LinkaverseEngine {
             node.omissions = try parseOmissions(try raw.list("om"))
             node.bridges = try raw.list("br").map { try VerseSpan.parse(try $0.text("br[]")) }
             try node.index(try parseV1Rules(try raw.list("mo")), parentMaxima: baseMaxima)
+            node.indexUnmapped(try parseV1Unmapped(try raw.list("um")), parentMaxima: baseMaxima)
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")
             }
@@ -331,6 +428,9 @@ extension LinkaverseEngine {
                 try lookup(rules, index: try $0.nonNegativeInt("mo[][]"))
             }
         }
+        let umPool: [[UnmappedEntry]] = try tables.list("um").map { row in
+            try parseV2Unmapped(try row.array("um[]"))
+        }
 
         let schemes = try bundle.get("schemes").object("schemes")
         var nodes: [String: CatalogNode] = [:]
@@ -357,6 +457,7 @@ extension LinkaverseEngine {
             node.excluded = try CatalogNode.expandList(try raw.list("ex"), maxima: node.maxima)
             node.absentInParent = try CatalogNode.expandList(try raw.list("ap"), maxima: node.maxima)
             node.omittedParent = try CatalogNode.expandList(try raw.list("op"), maxima: parentMaxima)
+            node.indexUnmapped(try parseV2Unmapped(try raw.list("um")), parentMaxima: parentMaxima)
             nodes[id] = node
         }
 
@@ -384,6 +485,9 @@ extension LinkaverseEngine {
             }
             if let moIdx = try raw.opt("mo") {
                 try node.index(try lookup(moPool, index: try moIdx.nonNegativeInt("mo")), parentMaxima: baseMaxima)
+            }
+            if let umIdx = try raw.opt("um") {
+                node.indexUnmapped(try lookup(umPool, index: try umIdx.nonNegativeInt("um")), parentMaxima: baseMaxima)
             }
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")

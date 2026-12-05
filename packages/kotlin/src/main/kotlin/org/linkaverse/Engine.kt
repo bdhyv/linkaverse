@@ -5,6 +5,7 @@ private class ResolutionEffects {
     var split = false
     var merged = false
     var droppedAbsent = false
+    val unmappedBooks = ArrayList<String>()
     var note: String? = null
 
     fun observe(mapping: MappingEntry) {
@@ -133,12 +134,31 @@ class LinkaverseEngine private constructor(
                     effects.partial = true
                     effects.droppedAbsent = true
                 }
-                !upward && (CatalogNode.containsPoint(node.omittedParent, p) ||
-                    CatalogNode.containsPoint(node.excluded, p)) -> {
+                upward -> {
+                    val um = node.unmappedSource.match(p)
+                    if (um.matched) {
+                        effects.partial = true
+                        effects.unmappedBooks.add(p.book)
+                        if (effects.note == null) effects.note = um.note
+                    } else {
+                        next.add(p)
+                    }
+                }
+                CatalogNode.containsPoint(node.omittedParent, p) ||
+                    CatalogNode.containsPoint(node.excluded, p) -> {
                     effects.partial = true
                     effects.droppedAbsent = true
                 }
-                else -> next.add(p)
+                else -> {
+                    val um = node.unmappedParent.match(p)
+                    if (um.matched) {
+                        effects.partial = true
+                        effects.unmappedBooks.add(p.book)
+                        if (effects.note == null) effects.note = um.note
+                    } else {
+                        next.add(p)
+                    }
+                }
             }
         }
         return next
@@ -233,11 +253,29 @@ class LinkaverseEngine private constructor(
         }
 
         if (points.isEmpty()) {
+            if (!effects.droppedAbsent &&
+                effects.unmappedBooks.isNotEmpty() &&
+                effects.unmappedBooks.all { !dstNode.includes(it) }
+            ) {
+                return Resolution(
+                    source = source,
+                    sourceRef = normSrc,
+                    target = target,
+                    status = ResolutionStatus.ABSENT_CANON,
+                    targets = emptyList(),
+                    hops = hops,
+                    note = "Book ${effects.unmappedBooks[0]} is not present in $target.",
+                )
+            }
             return Resolution(
                 source = source,
                 sourceRef = normSrc,
                 target = target,
-                status = if (effects.droppedAbsent) ResolutionStatus.ABSENT_TEXTUAL_VARIANT else ResolutionStatus.UNMAPPED,
+                status = if (effects.droppedAbsent && effects.unmappedBooks.isEmpty()) {
+                    ResolutionStatus.ABSENT_TEXTUAL_VARIANT
+                } else {
+                    ResolutionStatus.UNMAPPED
+                },
                 targets = emptyList(),
                 hops = hops,
                 note = effects.note,
@@ -298,14 +336,50 @@ class LinkaverseEngine private constructor(
             }
         }
 
-        val bridgedSpans = applyBridges(points, dstNode.bridges)
-        if (bridgedSpans != null) {
+        if (dstNode.bridges.isNotEmpty()) {
+            val seen = HashSet<VerseSpan>()
+            val plain = ArrayList<VersePoint>()
+            val output = ArrayList<VerseSpan>()
+            for (p in points) {
+                val bridge = dstNode.bridges.firstOrNull { it.containsMarker(p) }
+                if (bridge != null) {
+                    if (seen.add(bridge)) {
+                        output.addAll(coalesceSpans(plain))
+                        plain.clear()
+                        output.add(bridge)
+                    }
+                } else if (dstNode.inBounds(p)) {
+                    plain.add(p)
+                } else {
+                    effects.partial = true
+                }
+            }
+            if (seen.isNotEmpty()) {
+                output.addAll(coalesceSpans(plain))
+                return Resolution(
+                    source = source,
+                    sourceRef = normSrc,
+                    target = target,
+                    status = if (effects.partial) ResolutionStatus.PARTIAL else ResolutionStatus.MERGED,
+                    targets = output.map { it.toString() },
+                    hops = hops,
+                    note = effects.note,
+                )
+            }
+            points = plain
+        } else {
+            val beforeBounds = points.size
+            points.retainAll { dstNode.inBounds(it) }
+            if (points.size != beforeBounds) effects.partial = true
+        }
+
+        if (points.isEmpty()) {
             return Resolution(
                 source = source,
                 sourceRef = normSrc,
                 target = target,
-                status = if (effects.partial) ResolutionStatus.PARTIAL else ResolutionStatus.MERGED,
-                targets = bridgedSpans.map { it.toString() },
+                status = ResolutionStatus.UNMAPPED,
+                targets = emptyList(),
                 hops = hops,
                 note = effects.note,
             )
@@ -341,26 +415,4 @@ class LinkaverseEngine private constructor(
         fun fromBundle(json: String): LinkaverseEngine =
             LinkaverseEngine(CatalogLoader.load(json))
     }
-}
-
-private fun applyBridges(points: List<VersePoint>, bridges: List<VerseSpan>): List<VerseSpan>? {
-    if (bridges.isEmpty()) return null
-    val seen = HashSet<VerseSpan>()
-    val plain = ArrayList<VersePoint>()
-    val output = ArrayList<VerseSpan>()
-    for (p in points) {
-        val bridge = bridges.firstOrNull { it.containsMarker(p) }
-        if (bridge != null) {
-            if (seen.add(bridge)) {
-                output.addAll(coalesceSpans(plain))
-                plain.clear()
-                output.add(bridge)
-            }
-        } else {
-            plain.add(p)
-        }
-    }
-    if (seen.isEmpty()) return null
-    output.addAll(coalesceSpans(plain))
-    return output
 }

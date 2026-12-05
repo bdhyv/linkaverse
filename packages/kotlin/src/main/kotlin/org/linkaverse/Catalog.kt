@@ -28,6 +28,56 @@ internal data class RuleEntry(
     val note: String?,
 )
 
+internal data class UnmappedEntry(
+    val ref: String,
+    val side: String,
+    val note: String?,
+)
+
+internal data class ChapterKey(val book: String, val chapter: Int)
+
+internal data class UnmappedMatch(val matched: Boolean, val note: String? = null)
+
+internal class UnmappedSet {
+    private val books: MutableMap<String, String?> = HashMap()
+    private val chapters: MutableMap<ChapterKey, String?> = HashMap()
+    private val points: MutableMap<VersePoint, String?> = HashMap()
+
+    fun add(ref: String, note: String?, maxima: MaximaTable) {
+        val raw = ref.trim()
+        val sp = raw.indexOf(' ')
+        if (sp < 0) {
+            if (raw !in books) books[raw] = note
+            return
+        }
+        val book = raw.substring(0, sp)
+        val rest = raw.substring(sp + 1)
+        if (':' !in rest) {
+            val ch = rest.toIntOrNull() ?: return
+            val key = ChapterKey(book, ch)
+            if (key !in chapters) chapters[key] = note
+            return
+        }
+        val pts = try {
+            VerseSpan.parse(raw).expand(maxima)
+        } catch (_: LinkaverseException) {
+            return
+        }
+        for (pt in pts) {
+            if (pt !in points) points[pt] = note
+        }
+    }
+
+    fun match(p: VersePoint): UnmappedMatch {
+        if (p in points) return UnmappedMatch(true, points[p])
+        if (p.part.isNotEmpty() && p.whole in points) return UnmappedMatch(true, points[p.whole])
+        val ck = ChapterKey(p.book, p.chapter)
+        if (ck in chapters) return UnmappedMatch(true, chapters[ck])
+        if (p.book in books) return UnmappedMatch(true, books[p.book])
+        return UnmappedMatch(false)
+    }
+}
+
 internal class DirectionTable {
     val direct: MutableMap<VersePoint, MappingEntry> = HashMap()
     val parts: MutableMap<VersePoint, MutableList<MappingEntry>> = HashMap()
@@ -58,11 +108,31 @@ internal class CatalogNode(
     var excluded: Set<VersePoint> = emptySet()
     var absentInParent: Set<VersePoint> = emptySet()
     var omittedParent: Set<VersePoint> = emptySet()
+    val unmappedSource = UnmappedSet()
+    val unmappedParent = UnmappedSet()
     var canon: Set<String>? = null
     var bridges: List<VerseSpan> = emptyList()
     var omissions: Map<String, OmissionEntry> = emptyMap()
 
     fun includes(book: String): Boolean = canon?.contains(book) ?: maxima.containsKey(book)
+
+    fun inBounds(p: VersePoint): Boolean {
+        val chapters = maxima[p.book] ?: return false
+        if (p.chapter < 1 || p.chapter > chapters.size) return false
+        val maxV = chapters[p.chapter - 1]
+        return maxV > 0 && p.verse <= maxV
+    }
+
+    fun indexUnmapped(rows: List<UnmappedEntry>, parentMaxima: MaximaTable) {
+        for (u in rows) {
+            if (u.side == "both" || u.side == "source") {
+                unmappedSource.add(u.ref, u.note, maxima)
+            }
+            if (u.side == "both" || u.side == "parent") {
+                unmappedParent.add(u.ref, u.note, parentMaxima)
+            }
+        }
+    }
 
     fun index(rows: List<RuleEntry>, parentMaxima: MaximaTable) {
         for (r in rows) {
@@ -151,6 +221,31 @@ internal object CatalogLoader {
             )
         }
 
+    private fun parseV1Unmapped(rows: List<JsonValue>): List<UnmappedEntry> =
+        rows.map { u ->
+            UnmappedEntry(
+                ref = u.get("r").asText("um.r"),
+                side = u.optString("s") ?: "both",
+                note = u.optString("n"),
+            )
+        }
+
+    private fun parseV2Unmapped(rows: List<JsonValue>): List<UnmappedEntry> =
+        rows.map { u ->
+            when (u) {
+                is JsonValue.Str -> UnmappedEntry(ref = u.value, side = "both", note = null)
+                is JsonValue.Arr -> {
+                    if (u.items.size != 2) throw LinkaverseException("invalid compact unmapped entry")
+                    UnmappedEntry(
+                        ref = u.items[0].asText("um[0]"),
+                        side = u.items[1].asText("um[1]"),
+                        note = null,
+                    )
+                }
+                else -> throw LinkaverseException("invalid compact unmapped entry")
+            }
+        }
+
     private fun parseCanon(canon: JsonValue): Set<String>? {
         val books = canon.opt("books")
         if (books != null) {
@@ -227,6 +322,7 @@ internal object CatalogLoader {
             node.excluded = CatalogNode.expandList(raw.list("ex"), node.maxima)
             node.absentInParent = CatalogNode.expandList(raw.list("ap"), node.maxima)
             node.omittedParent = CatalogNode.expandList(raw.list("op"), parentMaxima)
+            node.indexUnmapped(parseV1Unmapped(raw.list("um")), parentMaxima)
         }
 
         for ((id, raw) in bundle.get("profiles").asObject("profiles")) {
@@ -244,6 +340,7 @@ internal object CatalogLoader {
             node.omissions = parseOmissions(raw.list("om"))
             node.bridges = raw.list("br").map { VerseSpan.parse(it.asText("br[]")) }
             node.index(parseV1Rules(raw.list("mo")), baseMaxima)
+            node.indexUnmapped(parseV1Unmapped(raw.list("um")), baseMaxima)
             if (nodes.put(id, node) != null) {
                 throw LinkaverseException("duplicate node: $id")
             }
@@ -291,6 +388,9 @@ internal object CatalogLoader {
         val moPool: List<List<RuleEntry>> = tables.list("mo").map { row ->
             row.asArray("mo[]").map { lookup(rules, it.asNonNegativeInt("mo[][]")) }
         }
+        val umPool: List<List<UnmappedEntry>> = tables.list("um").map { row ->
+            parseV2Unmapped(row.asArray("um[]"))
+        }
 
         val schemes = bundle.get("schemes").asObject("schemes")
         val nodes = HashMap<String, CatalogNode>()
@@ -313,6 +413,7 @@ internal object CatalogLoader {
             node.excluded = CatalogNode.expandList(raw.list("ex"), node.maxima)
             node.absentInParent = CatalogNode.expandList(raw.list("ap"), node.maxima)
             node.omittedParent = CatalogNode.expandList(raw.list("op"), parentMaxima)
+            node.indexUnmapped(parseV2Unmapped(raw.list("um")), parentMaxima)
         }
 
         for ((id, raw) in bundle.get("profiles").asObject("profiles")) {
@@ -331,6 +432,7 @@ internal object CatalogLoader {
             raw.opt("om")?.let { node.omissions = lookup(omPool, it.asNonNegativeInt("om")) }
             raw.opt("br")?.let { node.bridges = lookup(brPool, it.asNonNegativeInt("br")) }
             raw.opt("mo")?.let { node.index(lookup(moPool, it.asNonNegativeInt("mo")), baseMaxima) }
+            raw.opt("um")?.let { node.indexUnmapped(lookup(umPool, it.asNonNegativeInt("um")), baseMaxima) }
             if (nodes.put(id, node) != null) {
                 throw LinkaverseException("duplicate node: $id")
             }

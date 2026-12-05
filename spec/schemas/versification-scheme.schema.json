@@ -86,6 +86,11 @@
       "type": "array",
       "description": "Verse coordinates existing in the parent (basedOn) scheme that have no counterpart in this scheme.",
       "items": { "$ref": "#/$defs/verseRef" }
+    },
+    "unmapped": {
+      "type": "array",
+      "description": "Books, chapters, or spans where the resolver deliberately abstains (status: unmapped) rather than fabricating an unverified or recension-divergent correspondence. Explicit mappings take precedence.",
+      "items": { "$ref": "#/$defs/unmappedEntry" }
     }
   },
   "$defs": {
@@ -93,6 +98,30 @@
       "type": "string",
       "pattern": "^[A-Z0-9]{3} [0-9]+:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?$",
       "description": "USFM-book verse or range reference (allows verse 0 for Psalm superscriptions and optional sub-verse letters)."
+    },
+    "unmappedRef": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3}( [0-9]+(:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?)?)?$",
+      "description": "Book code (e.g. JDT), book+chapter (e.g. EXO 37), or verse/span reference (e.g. EXO 36:1-8)."
+    },
+    "unmappedEntry": {
+      "type": "object",
+      "required": ["ref", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "$ref": "#/$defs/unmappedRef" },
+        "side": {
+          "type": "string",
+          "enum": ["both", "source", "parent"],
+          "default": "both",
+          "description": "Which side of the scheme->parent edge the ref applies to: both (default), source (upward hop only), or parent (downward hop only)."
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["recension_divergence", "unverified_structural_delta", "editorial_reordering"]
+        },
+        "note": { "type": "string" }
+      }
     },
     "mappingRule": {
       "type": "object",

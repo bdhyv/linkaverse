@@ -70,5 +70,15 @@
   "appeals": {
     "symmetric": true,
     "description": "Any human scholar or higher-capability agent/swarm with new or stronger witness evidence may open a PR appending a 'challenged' or 'reopened' event to history[] on any resolved or wontfix_intentional dispute. Prior history entries remain immutable so the full deliberation log stays auditable in git."
+  },
+  "abstentionPolicy": {
+    "principle": "No mapping is better than a bad mapping.",
+    "description": "Returning status 'unmapped' is an authoritative, first-class resolution outcome whenever (1) two traditions preserve genuinely divergent ancient textual recensions without reliable verse-to-verse correspondence (such as Jerome's Aramaic-based Vulgate Judith/Tobit, Sirach GII/transpositions, or Old Greek Tabernacle re-editions), (2) an edition chapter-count delta cannot be verified against a primary witness, or (3) an identity pass-through would land outside the target edition's chapter bounds. Never fabricate or extrapolate a speculative mapping solely to achieve 100% mapped coverage.",
+    "validReasons": [
+      "recension_divergence",
+      "unverified_structural_delta",
+      "editorial_reordering"
+    ],
+    "upgradableByEvidence": true
   }
 }

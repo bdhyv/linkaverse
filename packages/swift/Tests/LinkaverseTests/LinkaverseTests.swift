@@ -166,15 +166,16 @@ final class LinkaverseTests: XCTestCase {
             "bridgeRefs": ["EZA 1:1-2"],
             "br": [[0]],
             "om": [[{"ref": "2ES 3:36", "reason": "textual_variant", "fallbackAnchor": "2ES 3:35", "inFootnote": true}]],
-            "mo": [[0]]
+            "mo": [[0]],
+            "um": [["GEN 1:2"]]
           },
           "schemes": {
             "org": {"name": "Original", "basedOn": null, "maxVerses": {"2ES": 0, "PSA": 0, "GEN": 0}, "mappings": []},
-            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1}, "mappings": [0]}
+            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1, "GEN": 1, "PSA": 1}, "mappings": [0], "um": ["GEN 2", ["PSA 3", "parent"]]}
           },
           "profiles": {
             "p_eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},
-            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0}
+            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0, "um": 0}
           }
         }
         """
@@ -192,6 +193,10 @@ final class LinkaverseTests: XCTestCase {
         XCTAssertEqual(om.status, .absentTextualVariant)
         XCTAssertEqual(om.fallback?.ref, "2ES 3:35")
         XCTAssertEqual(om.fallback?.inFootnote, true)
+
+        XCTAssertEqual(try engine.resolve("GEN 1:2", from: "org", to: "p_org").status, .unmapped)
+        XCTAssertEqual(try engine.resolve("GEN 2:1", from: "eth", to: "org").status, .unmapped)
+        XCTAssertEqual(try engine.resolve("PSA 3:1", from: "org", to: "eth").status, .unmapped)
 
         XCTAssertThrowsError(try engine.resolve("EZA 1:5-1", from: "p_eth", to: "p_org"))
         XCTAssertThrowsError(try engine.resolve("EZA 1:1", from: "missing", to: "p_org"))

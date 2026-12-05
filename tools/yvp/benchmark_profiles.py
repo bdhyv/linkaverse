@@ -136,9 +136,16 @@ def benchmark(engine):
                 observed["changedChapterShiftProbes"] += 1
             if changed:
                 statuses[full.status] += 1
-            # Rank still-unmapped single coordinates by how many land outside destination bounds.
-            if shape == "point" and "chapterMaximum" in reasons and any(
-                s.end_verse > maximum(destination, s.book, s.end_chapter) for s in full.targets
+            # Rank still-unmapped single coordinates (honestly abstained or leaked out-of-bounds).
+            leaked_oob = any(
+                s.end_verse > maximum(destination, s.book, s.end_chapter)
+                and not (direction == "toProfile" and s in profile.bridges)
+                for s in full.targets
+            )
+            if leaked_oob:
+                observed["leakedOutOfBoundsPoints"] += 1
+            if shape == "point" and "chapterMaximum" in reasons and (
+                (full.status == "unmapped" and not full.targets) or leaked_oob
             ):
                 key = (span.book, span.start_chapter, direction)
                 pending[key][pid] += 1

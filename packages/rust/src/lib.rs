@@ -87,6 +87,7 @@ struct Effects {
     split: bool,
     merged: bool,
     dropped_absent: bool,
+    unmapped_books: Vec<String>,
     note: Option<String>,
 }
 
@@ -157,12 +158,27 @@ impl Direction {
             } else if upward && Node::contains_point(&node.absent_in_parent, &p) {
                 effects.partial = true;
                 effects.dropped_absent = true;
-            } else if !upward
-                && (Node::contains_point(&node.omitted_parent, &p)
-                    || Node::contains_point(&node.excluded, &p))
+            } else if upward {
+                if let Some(u_note) = node.unmapped_source.match_point(&p) {
+                    effects.partial = true;
+                    effects.unmapped_books.push(p.book);
+                    if effects.note.is_none() {
+                        effects.note = u_note.map(str::to_owned);
+                    }
+                } else {
+                    next.push(p);
+                }
+            } else if Node::contains_point(&node.omitted_parent, &p)
+                || Node::contains_point(&node.excluded, &p)
             {
                 effects.partial = true;
                 effects.dropped_absent = true;
+            } else if let Some(u_note) = node.unmapped_parent.match_point(&p) {
+                effects.partial = true;
+                effects.unmapped_books.push(p.book);
+                if effects.note.is_none() {
+                    effects.note = u_note.map(str::to_owned);
+                }
             } else {
                 next.push(p);
             }
@@ -339,7 +355,18 @@ impl Engine {
             }
         }
         if points.is_empty() {
-            result.status = if effects.dropped_absent {
+            if !effects.dropped_absent
+                && !effects.unmapped_books.is_empty()
+                && effects.unmapped_books.iter().all(|b| !node.includes(b))
+            {
+                result.status = Status::AbsentCanon;
+                result.note = Some(format!(
+                    "Book {} is not present in {}.",
+                    effects.unmapped_books[0], target
+                ));
+                return Ok(result);
+            }
+            result.status = if effects.dropped_absent && effects.unmapped_books.is_empty() {
                 Status::AbsentTextualVariant
             } else {
                 Status::Unmapped
@@ -391,14 +418,45 @@ impl Engine {
                 }
             }
         }
+        if !node.bridges.is_empty() {
+            let mut seen = HashSet::new();
+            let mut plain = Vec::new();
+            let mut output = Vec::new();
+            for p in points {
+                if let Some(bridge) = node.bridges.iter().find(|br| br.contains_marker(&p)) {
+                    if seen.insert(bridge) {
+                        output.extend(coalesce(&plain));
+                        plain.clear();
+                        output.push(bridge.clone());
+                    }
+                } else if node.in_bounds(&p) {
+                    plain.push(p);
+                } else {
+                    effects.partial = true;
+                }
+            }
+            if !seen.is_empty() {
+                output.extend(coalesce(&plain));
+                result.note = effects.note;
+                result.status = if effects.partial {
+                    Status::Partial
+                } else {
+                    Status::Merged
+                };
+                result.targets = format_spans(&output);
+                return Ok(result);
+            }
+            points = plain;
+        } else {
+            let before_bounds = points.len();
+            points.retain(|p| node.in_bounds(p));
+            if points.len() != before_bounds {
+                effects.partial = true;
+            }
+        }
         result.note = effects.note;
-        if let Some(spans) = bridged(&points, &node.bridges) {
-            result.status = if effects.partial {
-                Status::Partial
-            } else {
-                Status::Merged
-            };
-            result.targets = format_spans(&spans);
+        if points.is_empty() {
+            result.status = Status::Unmapped;
             return Ok(result);
         }
         let spans = coalesce(&points);
@@ -429,31 +487,6 @@ impl Engine {
 
 fn format_spans(spans: &[Span]) -> Vec<String> {
     spans.iter().map(ToString::to_string).collect()
-}
-
-fn bridged(points: &[Point], bridges: &[Span]) -> Option<Vec<Span>> {
-    if bridges.is_empty() {
-        return None;
-    }
-    let mut seen = HashSet::new();
-    let mut plain = Vec::new();
-    let mut output = Vec::new();
-    for p in points {
-        if let Some(bridge) = bridges.iter().find(|span| span.contains_marker(p)) {
-            if seen.insert(bridge) {
-                output.extend(coalesce(&plain));
-                plain.clear();
-                output.push(bridge.clone());
-            }
-        } else {
-            plain.push(p.clone());
-        }
-    }
-    if seen.is_empty() {
-        return None;
-    }
-    output.extend(coalesce(&plain));
-    Some(output)
 }
 
 #[cfg(test)]

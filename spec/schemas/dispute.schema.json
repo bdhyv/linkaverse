@@ -40,7 +40,8 @@
         "subverse_split",
         "upstream_bug_vs_transposition",
         "canon_alignment",
-        "edition_policy"
+        "edition_policy",
+        "recension_divergence"
       ]
     },
     "status": {

@@ -158,12 +158,14 @@ test("compact data retains all resolver inputs and matches both engines across t
   // Remove only the metadata the compact format explicitly excludes.
   for (const scheme of Object.values(full.schemes) as any[]) {
     for (const rule of scheme.mappings) delete rule.n;
+    for (const u of scheme.um ?? []) delete u.n;
   }
   for (const profile of Object.values(full.profiles) as any[]) {
     delete profile.name;
     delete profile.fp;
     for (const rule of profile.mo ?? []) delete rule.n;
     for (const omission of profile.om ?? []) delete omission.note;
+    for (const u of profile.um ?? []) delete u.n;
   }
   assert.deepEqual(web.bundle, full);
   assert.deepEqual(sdk.availableIds(), engine.availableIds());

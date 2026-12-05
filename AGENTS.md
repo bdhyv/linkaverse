@@ -19,12 +19,13 @@ Build an audited, open-source versification graph, copyright-free translation pr
    - `tier_2_alignment_backed`: Confirmed by word-level original-language alignment data (Macula, TAHOT, BSB tables, Clear-Bible Alignments).
    - `tier_3_scholar_reviewed`: Confirmed by human scholarly review or TVTMS with citation.
 4. **Deterministic gates are authoritative.** An agent's mapping output is only a proposal until deterministic validators verify:
-   - Valid JSON Schema conformance (`spec/schemas/`).
-   - Zero out-of-bounds source or target coordinates.
-   - Explicit relation types for every non-1:1 rule (`split`, `merge`, `partial`, `cross_book`).
-   - Full chapter coverage (no silently dropped verses).
-   - Clean round-trip behavior on bijective rules.
-   - Passing `conformance/v1/` test vectors.
+ - Valid JSON Schema conformance (`spec/schemas/`).
+ - Zero out-of-bounds source or target coordinates.
+ - Explicit relation types for every non-1:1 rule (`split`, `merge`, `partial`, `cross_book`).
+ - Full chapter coverage (no silently dropped verses).
+ - Clean round-trip behavior on bijective rules.
+ - Passing `conformance/v1/` test vectors.
+5. **Honest abstention (`unmapped`) beats a bad mapping.** Returning `status: "unmapped"` with empty `targets` is an authoritative, first-class decision whenever two traditions reflect genuinely divergent ancient textual recensions, an edition chapter-count delta lacks primary witness verification, or a pass-through would land outside target chapter bounds. Never guess or extrapolate a mapping solely to inflate mapped coverage. See [`docs/abstention-policy.md`](docs/abstention-policy.md) and `abstentionPolicy` in `spec/dispute-policy.json`.
 
 ## Avoiding merge conflicts in parallel swarms
 

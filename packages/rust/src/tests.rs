@@ -166,15 +166,16 @@ fn compact_v2_rules_and_error_handling() -> Result<()> {
             "bridgeRefs": ["EZA 1:1-2"],
             "br": [[0]],
             "om": [[{"ref": "2ES 3:36", "reason": "textual_variant", "fallbackAnchor": "2ES 3:35", "inFootnote": true}]],
-            "mo": [[0]]
+            "mo": [[0]],
+            "um": [["GEN 1:2"]]
         },
         "schemes": {
             "org": {"name": "Original", "basedOn": null, "maxVerses": {"2ES": 0, "PSA": 0, "GEN": 0}, "mappings": []},
-            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1}, "mappings": [0]}
+            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1, "GEN": 1, "PSA": 1}, "mappings": [0], "um": ["GEN 2", ["PSA 3", "parent"]]}
         },
         "profiles": {
             "p_eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},
-            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0}
+            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0, "um": 0}
         }
     }"#;
     let e = Engine::from_bundle(compact)?;
@@ -187,6 +188,10 @@ fn compact_v2_rules_and_error_handling() -> Result<()> {
     let om = e.resolve("EZA 1:36", "p_eth", "p_org")?;
     assert_eq!(om.status, Status::AbsentTextualVariant);
     assert_eq!(om.fallback.as_ref().unwrap().reference, "2ES 3:35");
+    // Profile-level & scheme-level unmapped in compact v2
+    assert_eq!(e.resolve("GEN 1:2", "org", "p_org")?.status, Status::Unmapped);
+    assert_eq!(e.resolve("GEN 2:1", "eth", "org")?.status, Status::Unmapped);
+    assert_eq!(e.resolve("PSA 3:1", "org", "eth")?.status, Status::Unmapped);
 
     // Unsupported version
     assert!(Engine::from_bundle(&compact.replace("2.0.0", "3.0.0")).is_err());

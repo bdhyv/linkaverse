@@ -108,6 +108,14 @@ class Omission:
 
 
 @dataclass(frozen=True)
+class UnmappedRule:
+    ref: str
+    side: str = "both"
+    reason: str = "unverified_structural_delta"
+    note: str | None = None
+
+
+@dataclass(frozen=True)
 class Scheme:
     id: str
     name: str
@@ -117,6 +125,7 @@ class Scheme:
     excluded_verses: tuple[VerseSpan, ...] = ()
     absent_in_parent: tuple[VerseSpan, ...] = ()
     omitted_parent_verses: tuple[VerseSpan, ...] = ()
+    unmapped: tuple[UnmappedRule, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -131,6 +140,7 @@ class TranslationProfile:
     omissions: dict[str, Omission]
     bridges: tuple[VerseSpan, ...]
     mapping_overrides: tuple[MappingRule, ...]
+    unmapped: tuple[UnmappedRule, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -46,6 +46,15 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
             entry["ap"] = raw["absentInParent"]
         if raw.get("omittedParentVerses"):
             entry["op"] = raw["omittedParentVerses"]
+        if raw.get("unmapped"):
+            entry["um"] = [
+                {
+                    "r": u["ref"],
+                    **({"s": u["side"]} if u.get("side", "both") != "both" else {}),
+                    **({"n": u["note"]} if u.get("note") else {}),
+                }
+                for u in raw["unmapped"]
+            ]
         schemes[raw["id"]] = entry
 
     profiles: dict[str, Any] = {}
@@ -76,6 +85,15 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
                     **({"n": r["note"]} if r.get("note") else {}),
                 }
                 for r in raw["mappingOverrides"]
+            ]
+        if raw.get("unmapped"):
+            entry["um"] = [
+                {
+                    "r": u["ref"],
+                    **({"s": u["side"]} if u.get("side", "both") != "both" else {}),
+                    **({"n": u["note"]} if u.get("note") else {}),
+                }
+                for u in raw["unmapped"]
             ]
         if raw.get("fingerprint"):
             entry["fp"] = raw["fingerprint"]
@@ -125,6 +143,12 @@ def compact_bundle(bundle):
     def rules(rows):
         return [intern("rules", compact_rule(rule)) for rule in rows]
 
+    def compact_unmapped(rows):
+        return [
+            u["r"] if u.get("s", "both") == "both" else [u["r"], u["s"]]
+            for u in rows
+        ]
+
     schemes = {}
     for sid, s in bundle["schemes"].items():
         row = {"name": s["name"], "basedOn": s["basedOn"],
@@ -133,6 +157,8 @@ def compact_bundle(bundle):
         for field in ("ex", "ap", "op"):
             if s.get(field):
                 row[field] = s[field]
+        if s.get("um"):
+            row["um"] = compact_unmapped(s["um"])
         schemes[sid] = row
     profiles = {}
     for pid, p in bundle["profiles"].items():
@@ -144,7 +170,7 @@ def compact_bundle(bundle):
                 row["ext"] = p["ext"]
         elif pid.startswith("yvp-"):
             row["ext"] = None
-        for field in ("br", "om", "mvo", "mo"):
+        for field in ("br", "om", "mvo", "mo", "um"):
             if field not in p:
                 continue
             value = p[field]
@@ -154,6 +180,8 @@ def compact_bundle(bundle):
                 value = [{k: v for k, v in o.items() if k != "note"} for o in value]
             elif field == "mo":
                 value = rules(value)
+            elif field == "um":
+                value = compact_unmapped(value)
             elif field == "mvo":
                 books = {}
                 for book, changes in value.items():

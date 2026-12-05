@@ -163,15 +163,16 @@ class LinkaverseTest {
             "bridgeRefs": ["EZA 1:1-2"],
             "br": [[0]],
             "om": [[{"ref": "2ES 3:36", "reason": "textual_variant", "fallbackAnchor": "2ES 3:35", "inFootnote": true}]],
-            "mo": [[0]]
+            "mo": [[0]],
+            "um": [["GEN 1:2"]]
           },
           "schemes": {
             "org": {"name": "Original", "basedOn": null, "maxVerses": {"2ES": 0, "PSA": 0, "GEN": 0}, "mappings": []},
-            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1}, "mappings": [0]}
+            "eth": {"name": "Ethiopic", "basedOn": "org", "maxVerses": {"EZA": 1, "GEN": 1, "PSA": 1}, "mappings": [0], "um": ["GEN 2", ["PSA 3", "parent"]]}
           },
           "profiles": {
             "p_eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},
-            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0}
+            "p_org": {"base": "org", "abbr": "ORG", "lang": "eng", "canon": 1, "om": 0, "um": 0}
           }
         }
         """.trimIndent()
@@ -190,6 +191,10 @@ class LinkaverseTest {
         assertEquals(ResolutionStatus.ABSENT_TEXTUAL_VARIANT, om.status)
         assertEquals("2ES 3:35", om.fallback?.ref)
         assertEquals(true, om.fallback?.inFootnote)
+
+        assertEquals(ResolutionStatus.UNMAPPED, engine.resolve("GEN 1:2", "org", "p_org").status)
+        assertEquals(ResolutionStatus.UNMAPPED, engine.resolve("GEN 2:1", "eth", "org").status)
+        assertEquals(ResolutionStatus.UNMAPPED, engine.resolve("PSA 3:1", "org", "eth").status)
 
         assertFailsWith<LinkaverseException> { engine.resolve("EZA 1:5-1", "p_eth", "p_org") }
         assertFailsWith<LinkaverseException> { engine.resolve("EZA 1:1", "missing", "p_org") }

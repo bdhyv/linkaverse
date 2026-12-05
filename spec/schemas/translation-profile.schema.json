@@ -116,6 +116,31 @@
         }
       }
     },
+    "unmapped": {
+      "type": "array",
+      "description": "Books, chapters, or spans where this edition deliberately abstains (status: unmapped) relative to baseScheme instead of guessing an unverified correspondence. Explicit mappingOverrides take precedence.",
+      "items": {
+        "type": "object",
+        "required": ["ref", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{3}( [0-9]+(:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?)?)?$"
+          },
+          "side": {
+            "type": "string",
+            "enum": ["both", "source", "parent"],
+            "default": "both"
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["recension_divergence", "unverified_structural_delta", "editorial_reordering"]
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "fingerprint": {
       "type": "string",
       "description": "Deterministic SHA-256 fingerprint of this edition's full chapter/verse count table."
