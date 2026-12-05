@@ -512,6 +512,74 @@
       "target": "ZEC 2:5-17",
       "kind": "parallel_range",
       "note": "Synced from yvp-93-lsg, 2026-12-02: eBible fraLSG and Platform 93 have the same verse counts and start every verse at the same word in all 34 chapters these rules touch (1,015 verses). Source note: Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "JOL 2:28-32",
+      "target": "JOL 3:1-5",
+      "kind": "parallel_range",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG follows 3-chapter Joel numbering, placing org JOL 3:1-5 at JOL 2:28-32."
+    },
+    {
+      "source": "JOL 3:1-21",
+      "target": "JOL 4:1-21",
+      "kind": "parallel_range",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG JOL 3:1-21 corresponds to org JOL 4:1-21."
+    },
+    {
+      "source": "1SA 20:43",
+      "target": "1SA 21:1",
+      "kind": "renumber",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG numbers the closing departure sentence as 1SA 20:43 (= org 1SA 21:1)."
+    },
+    {
+      "source": "1SA 21:1-15",
+      "target": "1SA 21:2-16",
+      "kind": "parallel_range",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG 1SA 21:1-15 shifts by +1 relative to org 1SA 21:2-16."
+    },
+    {
+      "source": "1CH 12:4a",
+      "target": "1CH 12:4",
+      "kind": "partial",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG) and STEPBible TVTMS: first clause of LSG 1CH 12:4 corresponds to org 1CH 12:4."
+    },
+    {
+      "source": "1CH 12:4b",
+      "target": "1CH 12:5",
+      "kind": "partial",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG) and STEPBible TVTMS: second clause of LSG 1CH 12:4 corresponds to org 1CH 12:5."
+    },
+    {
+      "source": "1CH 12:5-40",
+      "target": "1CH 12:6-41",
+      "kind": "parallel_range",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG 1CH 12:5-40 shifts by +1 relative to org 1CH 12:6-41."
+    },
+    {
+      "source": "JOB 34:36a",
+      "target": "JOB 34:36",
+      "kind": "partial",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): LSG combines org JOB 34:36-37 into JOB 34:36."
+    },
+    {
+      "source": "JOB 34:36b",
+      "target": "JOB 34:37",
+      "kind": "partial",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG): second half of LSG JOB 34:36 corresponds to org JOB 34:37."
+    },
+    {
+      "source": "NEH 7:69-73",
+      "target": "NEH 7:68-72",
+      "kind": "parallel_range",
+      "note": "Verified against Louis Segond 1910 public-domain USFM (eBible fraLSG) and STEPBible TVTMS: LSG NEH 7:69-73 corresponds to BHS org NEH 7:68-72."
+    }
+  ],
+  "unmapped": [
+    {
+      "ref": "NEH 7:68",
+      "side": "source",
+      "reason": "recension_divergence",
+      "note": "LSG Nehemiah 7:68 (livestock summary) is absent in BHS org; source abstention prevents false identity collision with org NEH 7:68 (= LSG NEH 7:69)."
     }
   ],
   "fingerprint": "sha256:f431f93a43b3d9b748b036cad8c1d458b378aeec743e85e731dc0de88f75efca",

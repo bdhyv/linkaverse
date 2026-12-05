@@ -20,6 +20,33 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "PRO 13:15-26",
+      "target": "PRO 13:14-25",
+      "kind": "parallel_range",
+      "note": "Verified against Russian Synodal 1876 public-domain USFM (eBible russyn): Proverbs 13:14 inserts the LXX Prov 13:13a proverb, shifting verses 15-26 by +1 relative to rsc/org 13:14-25."
+    }
+  ],
+  "unmapped": [
+    {
+      "ref": "JOS 24:34-36",
+      "side": "source",
+      "reason": "recension_divergence",
+      "note": "Verified against eBible russyn and STEPBible TVTMS: Russian Synodal Joshua 24:34-36 preserves the LXX/Slavonic ending absent from rsc/org."
+    },
+    {
+      "ref": "PRO 4:28-29",
+      "side": "source",
+      "reason": "recension_divergence",
+      "note": "Verified against eBible russyn and STEPBible TVTMS: Russian Synodal Proverbs 4:28-29 preserves the LXX/Slavonic Prov 4:27a-b expansion absent from rsc/org."
+    },
+    {
+      "ref": "PRO 13:14",
+      "side": "source",
+      "reason": "recension_divergence",
+      "note": "Verified against eBible russyn: Russian Synodal Proverbs 13:14 preserves the LXX/Slavonic Prov 13:13a proverb absent from rsc/org."
+    }
+  ],
   "fingerprint": "sha256:f0ed9f87ad5e41136e4f4d6377c5b430c27ac802f1119dc4bdab451e7fc77456"
 }

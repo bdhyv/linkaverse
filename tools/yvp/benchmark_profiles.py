@@ -170,7 +170,8 @@ def markdown(report, limit):
     lines.extend(["", f"The edition-aware arm caught {observed.get('recordedOmissionsCaught', 0):,} recorded "
                   f"omissions. {observed.get('pointsReturningPrintedBridge', 0):,} point probes returned a "
                   f"printed bridge. {observed.get('changedChapterShiftProbes', 0):,} probes at explicit "
-                  "chapter-shifting mappings changed.", "",
+                  f"chapter-shifting mappings changed. {observed.get('leakedOutOfBoundsPoints', 0):,} "
+                  "probes leaked an unbridged out-of-bounds target.", "",
                   "Each probe is unique per edition, direction and reference. Trigger rows overlap. "
                   "Both arms use the edition’s base as the reference system. Each probe compares base-only "
                   "resolution with a single profile hop in the relevant direction. The corpus contains every "
@@ -178,8 +179,9 @@ def markdown(report, limit):
                   "and ranges around their boundaries. Changes measure resolver behavior against checked-in "
                   "structure. Text alignment requires independent witness verification.", "",
                   "## Highest-impact unresolved chapter differences", "",
-                  "Ranked by edition-coordinate pairs that still land outside the destination chapter maximum. "
-                  "Each example identifies a profile and an input for follow-up.", "",
+                  "Ranked by unmapped single coordinates at chapter-maximum differences (abstaining "
+                  "honestly as `unmapped` rather than leaking out-of-bounds targets). Each example "
+                  "identifies a profile and an input for follow-up.", "",
                   "| Chapter | Direction | Profiles | Unresolved points | Example |", "|---|---|---:|---:|---|"])
     for row in report["remaining"][:limit or None]:
         ex = row["example"]

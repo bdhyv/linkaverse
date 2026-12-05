@@ -54,10 +54,22 @@
     {
       "id": "cross.rvr1909-to-lsg1910-jol-2-28",
       "category": "chapter_boundary",
-      "description": "Reina-Valera 1909 JOL 2:28 maps to Louis Segond 1910 JOL 3:1.",
+      "description": "Reina-Valera 1909 JOL 2:28 and Louis Segond 1910 JOL 2:28 both follow 3-chapter Joel numbering and align across org JOL 3:1.",
       "source": "rvr-1909",
       "sourceRef": "JOL 2:28",
       "target": "lsg-1910",
+      "expected": {
+        "status": "exact",
+        "targets": ["JOL 2:28"]
+      }
+    },
+    {
+      "id": "cross.rvr1909-to-lut1912-jol-2-28",
+      "category": "chapter_boundary",
+      "description": "Reina-Valera 1909 JOL 2:28 (3-chapter Joel) maps to Toledot Luther 1912 JOL 3:1 (4-chapter Hebrew Joel).",
+      "source": "rvr-1909",
+      "sourceRef": "JOL 2:28",
+      "target": "lut-1912",
       "expected": {
         "status": "renumbered",
         "targets": ["JOL 3:1"]

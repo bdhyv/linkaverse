@@ -218,5 +218,91 @@
       "note": "tier_3_scholar_reviewed: CPDV (42) Clementine numbering 1-9 -> Stuttgart Vulgate 12-20 (= org PSA 147:12-20), matching yvp-823-vulg. Liturgical Alleluia framing preserved per whole-Psalter Hallel convention; see data/disputes/yvp-42-cpdv/PSA-147.json (MACULA WLC dissent recorded)."
     }
   ],
+  "unmapped": [
+    {
+      "ref": "EST",
+      "side": "both",
+      "reason": "editorial_reordering",
+      "note": "CPDV restructures Esther and its Deuterocanonical Additions across 15 non-standard chapters ([11,6,22,23,13,9,30,19,30,14,10,12,29,32,14]) incompatible with vul's 10-chapter Esther."
+    },
+    {
+      "ref": "SNG 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Song of Songs 1 has 21 verses vs 16 in vul without a verified verse table."
+    },
+    {
+      "ref": "SNG 2",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Song of Songs 2 has 19 verses vs 17 in vul without a verified verse table."
+    },
+    {
+      "ref": "SNG 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Song of Songs 5 has 19 verses vs 16 in vul without a verified verse table."
+    },
+    {
+      "ref": "SNG 7",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Song of Songs 7 has 14 verses vs 13 in vul without a verified verse table."
+    },
+    {
+      "ref": "SNG 8",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Song of Songs 8 has 15 verses vs 14 in vul without a verified verse table."
+    },
+    {
+      "ref": "2SA 13",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV 2 Samuel 13 has 38 verses vs 39 in vul without a verified verse table."
+    },
+    {
+      "ref": "2TH 2",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV 2 Thessalonians 2 has 16 verses vs 17 in vul without a verified verse table."
+    },
+    {
+      "ref": "3JN 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV 3 John 1 has 14 verses vs 15 in vul without a verified verse table."
+    },
+    {
+      "ref": "DAN 14",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Daniel 14 has 42 verses vs 41 in vul without a verified verse table."
+    },
+    {
+      "ref": "GEN 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Genesis 5 has 31 verses vs 32 in vul without a verified verse table."
+    },
+    {
+      "ref": "ISA 45",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Isaiah 45 has 26 verses vs 25 in vul without a verified verse table."
+    },
+    {
+      "ref": "PSA 13",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Psalm 13 has 10 verses vs 7 in vul without a verified verse table."
+    },
+    {
+      "ref": "PSA 135",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "CPDV Psalm 135 has 27 verses vs 26 in vul without a verified verse table."
+    }
+  ],
   "fingerprint": "sha256:76be3292651d69c5ed263e80fb9e8d3c66a2a159a78e4fceb31e0ac332f24183"
 }

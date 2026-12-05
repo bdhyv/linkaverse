@@ -1,0 +1,247 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "curated-profiles-verified",
+  "description": "Primary-text verified mappings and honest unmapped abstentions across curated open-licensed profiles (BSB, RV1909, LSG 1910, Luther 1912, Russian Synodal 1876, WEB Classic, and CPDV).",
+  "cases": [
+    {
+      "id": "curated.bsb-rev-12-17-to-org-splits",
+      "category": "split_merge",
+      "description": "BSB REV 12:17 appends org REV 12:18 (matching ESV, unlike KJV/RV1909), splitting to REV 12:17-18 in org.",
+      "source": "bsb",
+      "sourceRef": "REV 12:17",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "curated.org-to-bsb-rev-12-18-merged",
+      "category": "split_merge",
+      "description": "org REV 12:18 merges into BSB REV 12:17 (matching ESV rather than KJV/RV1909 REV 13:1a).",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "bsb",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "curated.bsb-3jn-1-15-from-org",
+      "category": "subverse",
+      "description": "org 3JN 1:15 maps to BSB 3JN 1:14b.",
+      "source": "org",
+      "sourceRef": "3JN 1:15",
+      "target": "bsb",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "curated.rvr1909-rev-13-1a-to-org",
+      "category": "chapter_boundary",
+      "description": "Reina-Valera 1909 REV 13:1a maps to org REV 12:18.",
+      "source": "rvr-1909",
+      "sourceRef": "REV 13:1a",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:18"]
+      }
+    },
+    {
+      "id": "curated.lsg1910-jol-3-1-to-org-4-1",
+      "category": "chapter_boundary",
+      "description": "Louis Segond 1910 JOL 3:1 maps to org JOL 4:1.",
+      "source": "lsg-1910",
+      "sourceRef": "JOL 3:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOL 4:1"]
+      }
+    },
+    {
+      "id": "curated.lsg1910-1sa-20-43-to-org-21-1",
+      "category": "chapter_boundary",
+      "description": "Louis Segond 1910 1SA 20:43 maps to org 1SA 21:1 (unlike English 1SA 20:42b).",
+      "source": "lsg-1910",
+      "sourceRef": "1SA 20:43",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1SA 21:1"]
+      }
+    },
+    {
+      "id": "curated.lsg1910-job-34-36b-to-org-34-37",
+      "category": "subverse",
+      "description": "Louis Segond 1910 combines org JOB 34:36-37 into JOB 34:36.",
+      "source": "org",
+      "sourceRef": "JOB 34:37",
+      "target": "lsg-1910",
+      "expected": {
+        "status": "partial",
+        "targets": ["JOB 34:36b"]
+      }
+    },
+    {
+      "id": "curated.lsg1910-1ch-12-40-to-org-12-41",
+      "category": "chapter_boundary",
+      "description": "Louis Segond 1910 1CH 12:40 maps to org 1CH 12:41.",
+      "source": "lsg-1910",
+      "sourceRef": "1CH 12:40",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1CH 12:41"]
+      }
+    },
+    {
+      "id": "curated.lsg1910-neh-7-68-abstains-to-org",
+      "category": "textual_variant",
+      "description": "Louis Segond 1910 NEH 7:68 (absent in BHS org) abstains rather than colliding with org NEH 7:68.",
+      "source": "lsg-1910",
+      "sourceRef": "NEH 7:68",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.lsg1910-neh-7-69-maps-to-org-7-68",
+      "category": "chapter_boundary",
+      "description": "Louis Segond 1910 NEH 7:69 maps to org NEH 7:68 while NEH 7:68 abstains.",
+      "source": "lsg-1910",
+      "sourceRef": "NEH 7:69",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["NEH 7:68"]
+      }
+    },
+    {
+      "id": "curated.lut1912-2ki-15-abstains",
+      "category": "chapter_boundary",
+      "description": "Toledot Luther 1912 2KI 15 (39 vs 38 unverified) honestly abstains against org.",
+      "source": "lut-1912",
+      "sourceRef": "2KI 15:39",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.syno1876-pro-13-15-to-org-13-14",
+      "category": "chapter_boundary",
+      "description": "Russian Synodal 1876 PRO 13:15 shifts +1 after LXX PRO 13:14 insertion, mapping to org PRO 13:14.",
+      "source": "syno-1876",
+      "sourceRef": "PRO 13:15",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PRO 13:14"]
+      }
+    },
+    {
+      "id": "curated.syno1876-pro-13-14-abstains",
+      "category": "textual_variant",
+      "description": "Russian Synodal 1876 PRO 13:14 (LXX Prov 13:13a addition) honestly abstains against org.",
+      "source": "syno-1876",
+      "sourceRef": "PRO 13:14",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.syno1876-jos-24-34-abstains",
+      "category": "textual_variant",
+      "description": "Russian Synodal 1876 JOS 24:34 (LXX ending) honestly abstains against rsc/org.",
+      "source": "syno-1876",
+      "sourceRef": "JOS 24:34",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.web-rom-14-24-26-to-org-16-25-27",
+      "category": "chapter_boundary",
+      "description": "WEB Classic ROM 14:24-26 (Byzantine doxology placement) maps to org/eng ROM 16:25-27.",
+      "source": "web",
+      "sourceRef": "ROM 14:24-26",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "curated.org-rom-16-25-27-to-web-14-24-26",
+      "category": "round_trip",
+      "description": "org ROM 16:25-27 resolves cleanly to WEB Classic ROM 14:24-26.",
+      "source": "org",
+      "sourceRef": "ROM 16:25-27",
+      "target": "web",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "curated.web-rom-16-25-placeholder-abstains",
+      "category": "chapter_boundary",
+      "description": "WEB Classic ROM 16:25 (footnote cross-reference placeholder) abstains on upward hop instead of colliding with eng ROM 16:25.",
+      "source": "web",
+      "sourceRef": "ROM 16:25",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.web-to-syno-rom-doxology-exact",
+      "category": "round_trip",
+      "description": "WEB Classic ROM 14:24-26 and Russian Synodal 1876 ROM 14:24-26 both place the doxology at 14:24-26 and align across org.",
+      "source": "web",
+      "sourceRef": "ROM 14:24-26",
+      "target": "syno-1876",
+      "expected": {
+        "status": "exact",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "curated.cpdv-est-editorial-reordering-abstains-to-eng",
+      "category": "canon_deuterocanon",
+      "description": "CPDV Esther restructures Esther + Additions across 15 chapters and honestly abstains against eng.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "EST 1:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "curated.cpdv-sng-1-abstains-to-vul",
+      "category": "chapter_boundary",
+      "description": "CPDV Song of Songs 1 (21 vs 16 in vul) abstains against vul without a verified verse table.",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "SNG 1:1",
+      "target": "vul",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    }
+  ]
+}
