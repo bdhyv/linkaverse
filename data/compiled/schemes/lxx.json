@@ -76,6 +76,18 @@
     {
       "name": "Linkaverse patch (psalm-heading-dedup.json): STEPBible TVTMS (CC BY 4.0): removes four verse-0 heading rules that collide with verse-1 boundaries of Psalms 10, 115, 116, and 147",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-omissions-and-recension-abstentions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1, 1Sa.17:55-58, 1Sa.18:30, Isa.2:22, Isa.56:12, Jos.10:43, Jos.13:33, Pro.18:23-24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-omissions-and-recension-abstentions.json): Brenton/Rahlfs LXX structural verification (eBible.org grcbrent, public domain): NUM 25:18 / 26:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-omissions-and-recension-abstentions.json): Copenhagen Alliance standard-mappings/lxx.json structural audit: EXO 36-39, 1KI 4/6/7, JOS 8, JSA 19, NUM 6",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -3279,6 +3291,20 @@
       "kind": "partial",
       "note": "Rahlfs Jeremiah 25:20 places the chronological Elam superscription as a colophon (org JER 49:34b; lxx.vrs L757), resolving the untyped org JER 49:34 collision.",
       "provenance": "tier_2_alignment_backed:rahlfs-1935-oshb"
+    },
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of LXX Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of LXX Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
     }
   ],
   "partialVerses": {
@@ -3779,6 +3805,65 @@
     "JER 25:14",
     "JER 33:14-26",
     "JER 39:4-13",
-    "JER 48:45-47"
+    "JER 48:45-47",
+    "1SA 17:55-58",
+    "1SA 18:30",
+    "ISA 2:22",
+    "ISA 56:12",
+    "JOS 10:43",
+    "JOS 13:33",
+    "PRO 18:23-24"
+  ],
+  "unmapped": [
+    {
+      "ref": "EXO 36",
+      "reason": "recension_divergence",
+      "note": "Old Greek Tabernacle re-edition rearranges MT Exodus 36-39; explicit EXO 36:9-38 -> EXO 39:2-30 rules continue to resolve via rule precedence while unmapped verses abstain."
+    },
+    {
+      "ref": "EXO 37",
+      "reason": "recension_divergence",
+      "note": "Old Greek Exodus 37 (21 verses) rearranges MT Exodus 36-38 tabernacle material and does not align 1:1 with MT Exodus 37 (29 verses)."
+    },
+    {
+      "ref": "EXO 38",
+      "reason": "recension_divergence",
+      "note": "Old Greek Exodus 38 (27 verses) rearranges MT Exodus 37-38 tabernacle material and does not align 1:1 with MT Exodus 38 (31 verses)."
+    },
+    {
+      "ref": "EXO 39",
+      "reason": "recension_divergence",
+      "note": "Old Greek Exodus 39 (23 verses) corresponds partially to MT Exodus 38 while MT Exodus 39:2-30 maps via explicit rules to LXX EXO 36:9-38."
+    },
+    {
+      "ref": "1KI 4",
+      "reason": "recension_divergence",
+      "note": "Old Greek 3 Reigns 4 (19 verses) diverges from MT 1 Kings 4 (20 verses) through miscellanies and internal reordering without an upstream verse table."
+    },
+    {
+      "ref": "1KI 6",
+      "reason": "recension_divergence",
+      "note": "Old Greek 3 Reigns 6 (36 verses) reorders and omits sections of MT 1 Kings 6 (38 verses) temple construction narrative."
+    },
+    {
+      "ref": "1KI 7",
+      "reason": "recension_divergence",
+      "note": "Old Greek 3 Reigns 7 (50 verses) reorders MT 1 Kings 7 (51 verses) palace and temple furnishings without an upstream verse table."
+    },
+    {
+      "ref": "JOS 8",
+      "reason": "recension_divergence",
+      "note": "Old Greek Joshua 8 (29 verses) relocates the Mount Ebal pericope (MT 8:30-35) after 9:2 and differs internally from MT Joshua 8 (35 verses)."
+    },
+    {
+      "ref": "JSA 19",
+      "reason": "unverified_structural_delta",
+      "note": "LXX Joshua A-text chapter 19 has 45 verses vs 51 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "NUM 6",
+      "reason": "unverified_structural_delta",
+      "note": "Rahlfs LXX Numbers 6 has 26 verses vs 27 in org with no upstream alignment rule."
+    }
   ]
 }

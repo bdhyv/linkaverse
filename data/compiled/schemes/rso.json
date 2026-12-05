@@ -116,6 +116,18 @@
     {
       "name": "Linkaverse patch (untyped-verse-merges.json): docs/audits/resolver-invariants.md",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-tvtms-and-recension-abstentions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1, Rev.12:17-13:1, Dan.5:31-6:28, Jos.24:33, Pro.4:27",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-tvtms-and-recension-abstentions.json): Russian Synodal 1876 structural verification (eBible.org russyn, public domain): NUM 25-26, REV 12-13, DAN 5-6, JOS 24:33-36, PRO 4:27-29",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-tvtms-and-recension-abstentions.json): Copenhagen Alliance standard-mappings/rso.json structural audit: SIR, 3MA, 1ES, 2MA 2, TOB, WIS",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -1737,12 +1749,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NUM 26:1",
-      "target": "NUM 26:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DEU 12:32",
       "target": "DEU 13:1",
       "kind": "renumber",
@@ -2985,12 +2991,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "REV 13:1",
-      "target": "REV 13:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "2ES 7:36-70",
       "target": "2ES 7:106-140",
       "kind": "parallel_range",
@@ -3195,9 +3195,142 @@
       "kind": "partial",
       "note": "Russian Orthodox Nehemiah 7:68 corresponds to the second part of Original 7:67.",
       "provenance": "tier_0_mechanical:copenhagen-alliance-merge-typing"
+    },
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org); replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Revelation 13:1 corresponds to Revelation 12:18 in NA28/org; replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Revelation 13:1 corresponds to Revelation 13:1 in NA28/org.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "DAN 5:31",
+      "target": "DAN 6:1",
+      "kind": "renumber",
+      "note": "Russian Synodal Daniel 5:31 corresponds to Daniel 6:1 in Hebrew/Aramaic (org), matching rsc, vul, and eng.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "DAN 6:1-28",
+      "target": "DAN 6:2-29",
+      "kind": "parallel_range",
+      "note": "Russian Synodal Daniel 6:1-28 corresponds to Daniel 6:2-29 in Hebrew/Aramaic (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
     }
+  ],
+  "absentInParent": [
+    "JOS 24:34-36",
+    "PRO 4:28-29"
   ],
   "omittedParentVerses": [
     "2ES 7:36-105"
+  ],
+  "unmapped": [
+    {
+      "ref": "SIR",
+      "reason": "recension_divergence",
+      "note": "Slavonic/Russian Synodal Sirach differs from org GI across 39 of 51 chapters with GII expansions and distinct verse breaks without an upstream mapping table."
+    },
+    {
+      "ref": "3MA",
+      "reason": "recension_divergence",
+      "note": "Slavonic/Russian Synodal 3 Maccabees uses distinct verse divisions across all 7 chapters compared to org Rahlfs 3 Maccabees without an upstream mapping table."
+    },
+    {
+      "ref": "1ES 1",
+      "reason": "unverified_structural_delta",
+      "note": "rso 1 Esdras 1 has 58 verses vs 55 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 2",
+      "reason": "unverified_structural_delta",
+      "note": "rso 1 Esdras 2 has 31 verses vs 26 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 5",
+      "reason": "unverified_structural_delta",
+      "note": "rso 1 Esdras 5 has 70 verses vs 71 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 6",
+      "reason": "unverified_structural_delta",
+      "note": "rso 1 Esdras 6 has 34 verses vs 33 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "2MA 2",
+      "reason": "unverified_structural_delta",
+      "note": "rso 2 Maccabees 2 has 33 verses vs 32 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 5",
+      "reason": "unverified_structural_delta",
+      "note": "rso Tobit 5 has 22 verses vs 23 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 6",
+      "reason": "unverified_structural_delta",
+      "note": "rso Tobit 6 has 18 verses vs 19 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 10",
+      "reason": "unverified_structural_delta",
+      "note": "rso Tobit 10 has 13 verses vs 14 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 11",
+      "reason": "unverified_structural_delta",
+      "note": "rso Tobit 11 has 18 verses vs 19 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 5",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 5 has 24 verses vs 23 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 6",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 6 has 27 verses vs 25 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 9",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 9 has 19 verses vs 18 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 11",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 11 has 27 verses vs 26 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 12",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 12 has 28 verses vs 27 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 19",
+      "reason": "unverified_structural_delta",
+      "note": "rso Wisdom 19 has 21 verses vs 22 in org with no upstream alignment rule."
+    }
   ]
 }

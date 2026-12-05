@@ -34,6 +34,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (num-26-and-recension-abstentions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (num-26-and-recension-abstentions.json): Clementine Vulgate structural verification (eBible.org latVUC, public domain): NUM 25:18 / 26:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (num-26-and-recension-abstentions.json): Copenhagen Alliance standard-mappings/vul.json structural audit: JDT, TOB, SIR, ESG, 1ES 9, 2ES 5/7/10/14",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psa-115-147-excluded.json): Stuttgart Vulgate (Weber-Gryson) Psalms 115 (begins at v. 10) and 147 (begins at v. 12)",
       "license": "CC-BY-4.0"
     },
@@ -1824,12 +1836,6 @@
     {
       "source": "NUM 20:30",
       "target": "NUM 20:29",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "NUM 26:1",
-      "target": "NUM 26:1",
       "kind": "renumber",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -3657,6 +3663,20 @@
       "provenance": "tier_1_llm_verified:yvp-823-vulg-witness"
     },
     {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of Vulgate Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org); replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of Vulgate Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
       "source": "PSA 2:12",
       "target": "PSA 2:12a",
       "kind": "partial",
@@ -4594,5 +4614,52 @@
   ],
   "absentInParent": [
     "WIS 6:1"
+  ],
+  "unmapped": [
+    {
+      "ref": "JDT",
+      "reason": "recension_divergence",
+      "note": "Vulgate Judith follows Jerome's abbreviated Aramaic-derived recension rather than the Septuagint Greek text reflected in org; 14 of 16 chapters diverge without a verified verse table."
+    },
+    {
+      "ref": "TOB",
+      "reason": "recension_divergence",
+      "note": "Vulgate Tobit follows Jerome's Old Latin/Aramaic recension rather than the Greek GI/GII recension in org; 13 of 14 chapters diverge without a verified verse table."
+    },
+    {
+      "ref": "SIR",
+      "reason": "recension_divergence",
+      "note": "Vulgate Sirach preserves Old Latin GII distichs, the canonical chapter 30-36 order, and 52 chapters vs org GI 51 chapters; 48 of 51 chapters diverge without a verified verse table."
+    },
+    {
+      "ref": "ESG",
+      "reason": "recension_divergence",
+      "note": "Vulgate ESG carries unmapped chapter maxima (e.g. ch. 1=39, 4=47, 8=39) against org Rahlfs ESG without any upstream mapping rules."
+    },
+    {
+      "ref": "1ES 9",
+      "reason": "unverified_structural_delta",
+      "note": "Vulgate 1 Esdras 9 has 56 verses vs 55 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "2ES 5",
+      "reason": "unverified_structural_delta",
+      "note": "Vulgate 2 Esdras 5 has 55 verses vs 56 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "2ES 7",
+      "reason": "unverified_structural_delta",
+      "note": "Vulgate 2 Esdras 7 has 139 verses vs 140 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "2ES 10",
+      "reason": "unverified_structural_delta",
+      "note": "Vulgate 2 Esdras 10 has 60 verses vs 59 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "2ES 14",
+      "reason": "unverified_structural_delta",
+      "note": "Vulgate 2 Esdras 14 has 47 verses vs 48 in org with no upstream alignment rule."
+    }
   ]
 }

@@ -120,6 +120,14 @@
     {
       "name": "Linkaverse patch (susanna-verse-64.json): docs/audits/resolver-invariants.md",
       "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-tvtms-and-recension-abstentions.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1, Neh.9:38-10:39, 1Sa.17:55-58, 1Sa.18:30, Isa.2:22, Isa.56:12, Jos.10:43, Jos.13:33",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (verified-tvtms-and-recension-abstentions.json): Paratext ethiopian_custom.vrs structural audit: EXO 36-39, 1KI 4/6/7, JOS 8, NEH 3/4/9/10, NUM 6/25, ESG 11",
+      "license": "CC-BY-4.0"
     }
   ],
   "maxVerses": {
@@ -2859,6 +2867,34 @@
       "kind": "cross_book",
       "note": "Extend DAG 13 -> SUS 1 cross-book rule to include verse 64 (both ethiopian_custom DAG 13 and org SUS 1 have 64 verses).",
       "provenance": "tier_0_mechanical:copenhagen-alliance-bounds"
+    },
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of ethiopian_custom Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of ethiopian_custom Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NEH 9:38",
+      "target": "NEH 10:1",
+      "kind": "renumber",
+      "note": "ethiopian_custom Nehemiah 9:38 corresponds to Nehemiah 10:1 in Hebrew (org), matching English, Vulgate, and Greek chapter boundaries.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NEH 10:1-39",
+      "target": "NEH 10:2-40",
+      "kind": "parallel_range",
+      "note": "ethiopian_custom Nehemiah 10:1-39 corresponds to Nehemiah 10:2-40 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
     }
   ],
   "excludedVerses": [
@@ -2870,7 +2906,13 @@
     "JER 25:14",
     "JER 33:14-26",
     "JER 39:4-13",
-    "JER 48:45-47"
+    "JER 48:45-47",
+    "1SA 17:55-58",
+    "1SA 18:30",
+    "ISA 2:22",
+    "ISA 56:12",
+    "JOS 10:43",
+    "JOS 13:33"
   ],
   "unmapped": [
     {
@@ -2896,6 +2938,67 @@
       "reason": "unverified_structural_delta",
       "side": "parent",
       "note": "Original Psalm 136 (26 verses) vs ethiopian_custom Psalm 135 (25 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "EXO 36",
+      "reason": "recension_divergence",
+      "note": "Old Greek-derived Tabernacle re-edition rearranges MT Exodus 36-39 without an upstream verse table in ethiopian_custom."
+    },
+    {
+      "ref": "EXO 37",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom Exodus 37 (21 verses) follows Old Greek Tabernacle ordering rather than MT Exodus 37 (29 verses)."
+    },
+    {
+      "ref": "EXO 38",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom Exodus 38 (27 verses) follows Old Greek Tabernacle ordering rather than MT Exodus 38 (31 verses)."
+    },
+    {
+      "ref": "EXO 39",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom Exodus 39 (23 verses) follows Old Greek Tabernacle ordering rather than MT Exodus 39 (43 verses)."
+    },
+    {
+      "ref": "1KI 4",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom 1 Kings 4 (19 verses) follows Old Greek 3 Reigns 4 rather than MT 1 Kings 4 (20 verses)."
+    },
+    {
+      "ref": "1KI 6",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom 1 Kings 6 (36 verses) follows Old Greek 3 Reigns 6 rather than MT 1 Kings 6 (38 verses)."
+    },
+    {
+      "ref": "1KI 7",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom 1 Kings 7 (50 verses) follows Old Greek 3 Reigns 7 rather than MT 1 Kings 7 (51 verses)."
+    },
+    {
+      "ref": "JOS 8",
+      "reason": "recension_divergence",
+      "note": "ethiopian_custom Joshua 8 (29 verses) follows Old Greek Joshua 8 rather than MT Joshua 8 (35 verses)."
+    },
+    {
+      "ref": "NEH 3",
+      "reason": "unverified_structural_delta",
+      "note": "ethiopian_custom Nehemiah 3 (32 vs 38) and 4 (23 vs 17) lack primary Ge'ez verification for the Nehemiah 4:6 Greek2 omission vs English boundary."
+    },
+    {
+      "ref": "NEH 4",
+      "reason": "unverified_structural_delta",
+      "note": "ethiopian_custom Nehemiah 3 (32 vs 38) and 4 (23 vs 17) lack primary Ge'ez verification for the Nehemiah 4:6 Greek2 omission vs English boundary."
+    },
+    {
+      "ref": "NUM 6",
+      "reason": "unverified_structural_delta",
+      "note": "ethiopian_custom Numbers 6 has 26 verses vs 27 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "ESG 11",
+      "reason": "unverified_structural_delta",
+      "side": "source",
+      "note": "ethiopian_custom Esther Greek includes an 11th chapter (12 verses) absent from org's 10-chapter ESG structure with no upstream alignment rule."
     }
   ]
 }

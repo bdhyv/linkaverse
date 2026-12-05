@@ -10,6 +10,14 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "name": "Linkaverse patch (num-26-and-rev-13.json): STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1, Rev.12:17-13:1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (num-26-and-rev-13.json): Russian Synodal 1876 structural verification (eBible.org russyn, public domain): NUM 25:18 / 26:1, REV 12:17 / 13:1",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (psalm-dedup-and-splits.json): Linkaverse Copenhagen Alliance audit (docs/audits/copenhagen-alliance-audit.md): resolves 4 duplicate source mappings, removes colliding verse-0 boundary rules PSA 115:0 and PSA 147:0 (matching lxx/psalm-heading-dedup.json), and types 2 explicit Psalm split/merge rules in rsc.json",
       "license": "CC-BY-4.0"
     },
@@ -1431,12 +1439,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "NUM 26:1",
-      "target": "NUM 26:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "DEU 12:32",
       "target": "DEU 13:1",
       "kind": "renumber",
@@ -2649,10 +2651,32 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "REV 13:1",
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org); replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Revelation 13:1 corresponds to Revelation 12:18 in NA28/org; replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1b",
       "target": "REV 13:1",
-      "kind": "renumber",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Revelation 13:1 corresponds to Revelation 13:1 in NA28/org.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
     },
     {
       "source": "PSA 89:0-1",

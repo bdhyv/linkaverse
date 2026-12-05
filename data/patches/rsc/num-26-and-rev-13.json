@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "rsc",
+  "topic": "num-26-and-rev-13",
+  "tier": "tier_3_scholar_reviewed",
+  "sources": [
+    "STEPBible TVTMS (CC BY 4.0) Expanded table: Num.25:19-26:1, Rev.12:17-13:1",
+    "Russian Synodal 1876 structural verification (eBible.org russyn, public domain): NUM 25:18 / 26:1, REV 12:17 / 13:1"
+  ],
+  "remove": [
+    "NUM 26:1",
+    "REV 13:1"
+  ],
+  "add": [
+    {
+      "source": "NUM 26:1a",
+      "target": "NUM 25:19",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Numbers 26:1 corresponds to Numbers 25:19 in Hebrew (org); replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "NUM 26:1b",
+      "target": "NUM 26:1",
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Numbers 26:1 corresponds to Numbers 26:1 in Hebrew (org).",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Opening clause of Russian Synodal Revelation 13:1 corresponds to Revelation 12:18 in NA28/org; replaces upstream identity placeholder.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Second clause of Russian Synodal Revelation 13:1 corresponds to Revelation 13:1 in NA28/org.",
+      "provenance": "tier_3_scholar_reviewed:STEPBible-TVTMS"
+    }
+  ]
+}

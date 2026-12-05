@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "scheme": "eng",
+  "topic": "deuterocanon-unverified-abstentions",
+  "tier": "tier_0_mechanical",
+  "sources": [
+    "Copenhagen Alliance standard-mappings/eng.json vs org.json structural audit: 19 divergent deuterocanon chapters with zero upstream mapping rules"
+  ],
+  "remove": [],
+  "add": [],
+  "unmapped": [
+    {
+      "ref": "1ES 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng 1 Esdras 1 has 58 verses vs 55 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 2",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng 1 Esdras 2 has 30 verses vs 26 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng 1 Esdras 5 has 73 verses vs 71 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 6",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng 1 Esdras 6 has 34 verses vs 33 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "1ES 8",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng 1 Esdras 8 has 96 verses vs 92 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "BAR 1",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Baruch 1 has 21 verses vs 22 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "BAR 3",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Baruch 3 has 37 verses vs 38 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "JDT 15",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Judith 15 has 13 verses vs 14 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "S3Y 1:68",
+      "side": "source",
+      "reason": "unverified_structural_delta",
+      "note": "eng Song of the Three Young Men extends to verse 68 vs 67 in org without a verified verse-split table; verses 1:1-67 remain aligned."
+    },
+    {
+      "ref": "SIR 20",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Sirach 20 has 32 verses vs 31 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "SIR 33",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Sirach 33 has 31 verses vs 33 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "SIR 35",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Sirach 35 has 20 verses vs 24 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "SIR 36",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Sirach 36 has 26 verses vs 27 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "SIR 41",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Sirach 41 has 23 verses vs 27 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 5",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Tobit 5 has 21 verses vs 23 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 6",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Tobit 6 has 17 verses vs 19 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 7",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Tobit 7 has 18 verses vs 17 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "TOB 10",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Tobit 10 has 13 verses vs 14 in org with no upstream alignment rule."
+    },
+    {
+      "ref": "WIS 17",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "eng Wisdom 17 has 21 verses vs 20 in org with no upstream alignment rule."
+    }
+  ]
+}
