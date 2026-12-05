@@ -66,6 +66,18 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (psalm-superscriptions-bounds.json): STEPBible TVTMS (CC BY 4.0) GrkTitleSeparate tradition (LXX Psalm chaptering with unnumbered superscriptions at verse 0, e.g. $Psa.9:1-10:18 PSA 9:38=Last -> 9:1-20=9:2-21, 9:21-38=10:1-18).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-superscriptions-bounds.json): ethiopian_custom.vrs line 38 (PSA maxVerses), which matches LXX chaptering + English unnumbered superscriptions identically across 147 of 150 Psalms (including all 51 one-verse superscriptions and all 4 two-verse superscriptions at eth PSA 50/51/53/59 = MT 51/52/54/60).",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-superscriptions-bounds.json): Leaves eth PSA 71 (max 19 vs MT 72:20) and eth PSA 135 (max 25 vs MT 136:26) untouched here because their 1-verse delta is not a Hebrew superscription and requires primary Ge'ez verification or explicit unmapped abstention.",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (remove-dan-stub-and-complete-dag.json): Upstream Paratext ethiopian_custom.vrs lines 22, 44, 73-74, 312, 333: removes corrupted 2-chapter sparse DAN stub ([97, 37]) matching lxx, restores missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 and REP 5:1-27, and aligns DAG 5:31 / 6:1-28 per vrs line 73 and TVTMS $Dan.5:31--6:28",
       "license": "CC-BY-4.0"
     },
@@ -87,6 +99,10 @@
     },
     {
       "name": "Linkaverse patch (sparse-chapter-maxima.json): PSA 116 corrected from upstream clerical typo 6 to 2 per ethiopian_custom.vrs line 225 (PSA 116:0-2 = PSA 117:0-2), BSE 2000 E.C. (2007 A.D.) Amharic 81-book Bible (YouVersion ID 3200), Hiob Ludolf 1701 Psalterium Davidis Aethiopice et Latine, and STEPBible TVTMS.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (sparse-chapter-maxima.json): Extended 2026-12-04 to restore the remaining six sparse-override books from ethiopian_custom.vrs lines 26-29, 35, and 42 (NUM 6:26 25:18; JOS 8:29 10:42 13:32; 1SA 17:54 18:29; 1KI 4:19 6:36 7:50; NEH 3:32 4:23 9:38 10:39; ISA 2:21 56:11) whose chapter labels were likewise dropped by the upstream VRS-to-JSON conversion.",
       "license": "CC-BY-4.0"
     },
     {
@@ -142,22 +158,125 @@
       38
     ],
     "NUM": [
+      54,
+      34,
+      51,
+      49,
+      31,
       26,
-      18
+      89,
+      26,
+      23,
+      36,
+      35,
+      16,
+      33,
+      45,
+      41,
+      35,
+      28,
+      32,
+      22,
+      29,
+      35,
+      41,
+      30,
+      25,
+      18,
+      65,
+      23,
+      31,
+      39,
+      17,
+      54,
+      42,
+      56,
+      29,
+      34,
+      13
     ],
     "JOS": [
+      18,
+      24,
+      17,
+      24,
+      15,
+      27,
+      26,
       29,
+      27,
       42,
-      32
+      23,
+      24,
+      32,
+      15,
+      63,
+      10,
+      18,
+      28,
+      51,
+      9,
+      45,
+      34,
+      16,
+      33
     ],
     "1SA": [
+      28,
+      36,
+      21,
+      22,
+      12,
+      21,
+      17,
+      22,
+      27,
+      27,
+      15,
+      25,
+      23,
+      52,
+      35,
+      23,
       54,
-      29
+      29,
+      24,
+      42,
+      16,
+      23,
+      28,
+      23,
+      44,
+      25,
+      12,
+      25,
+      11,
+      31,
+      13
     ],
     "1KI": [
+      53,
+      46,
+      28,
       19,
+      32,
       36,
-      50
+      50,
+      66,
+      28,
+      29,
+      43,
+      33,
+      34,
+      31,
+      34,
+      34,
+      24,
+      46,
+      21,
+      43,
+      29,
+      54
     ],
     "2CH": [
       18,
@@ -198,10 +317,19 @@
       23
     ],
     "NEH": [
+      11,
+      20,
       32,
       23,
+      19,
+      19,
+      72,
+      18,
       38,
-      39
+      39,
+      36,
+      47,
+      31
     ],
     "PSA": [
       6,
@@ -357,8 +485,72 @@
       7
     ],
     "ISA": [
+      31,
       21,
-      11
+      26,
+      6,
+      30,
+      13,
+      25,
+      23,
+      20,
+      34,
+      16,
+      6,
+      22,
+      32,
+      9,
+      14,
+      14,
+      7,
+      25,
+      6,
+      17,
+      25,
+      18,
+      23,
+      12,
+      21,
+      13,
+      29,
+      24,
+      33,
+      9,
+      20,
+      24,
+      17,
+      10,
+      22,
+      38,
+      22,
+      8,
+      31,
+      29,
+      25,
+      28,
+      28,
+      25,
+      13,
+      15,
+      22,
+      26,
+      11,
+      23,
+      15,
+      12,
+      17,
+      13,
+      11,
+      21,
+      14,
+      21,
+      22,
+      11,
+      12,
+      19,
+      11,
+      25,
+      24
     ],
     "JER": [
       19,
@@ -787,20 +979,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 9:22-39",
-      "target": "PSA 10:1-18",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 10:0-7",
       "target": "PSA 11:0-7",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 11:0-9",
-      "target": "PSA 12:0-9",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -825,36 +1005,6 @@
     {
       "source": "PSA 16:0-15",
       "target": "PSA 17:0-15",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 17:0-51",
-      "target": "PSA 18:0-51",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 18:0-15",
-      "target": "PSA 19:0-15",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 19:0-10",
-      "target": "PSA 20:0-10",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 20:0-14",
-      "target": "PSA 21:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 21:0-32",
-      "target": "PSA 22:0-32",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -901,18 +1051,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 29:0-13",
-      "target": "PSA 30:0-13",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 30:0-25",
-      "target": "PSA 31:0-25",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 31:0-11",
       "target": "PSA 32:0-11",
       "kind": "parallel_range",
@@ -925,20 +1063,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 33:0-23",
-      "target": "PSA 34:0-23",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 34:0-28",
       "target": "PSA 35:0-28",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 35:0-13",
-      "target": "PSA 36:0-13",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -949,74 +1075,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 37:0-23",
-      "target": "PSA 38:0-23",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 38:0-14",
-      "target": "PSA 39:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 39:0-18",
-      "target": "PSA 40:0-18",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 40:0-14",
-      "target": "PSA 41:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 41:0-12",
-      "target": "PSA 42:0-12",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 42:0-5",
       "target": "PSA 43:0-5",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 43:0-27",
-      "target": "PSA 44:0-27",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 44:0-18",
-      "target": "PSA 45:0-18",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 45:0-12",
-      "target": "PSA 46:0-12",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 46:0-10",
-      "target": "PSA 47:0-10",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 47:0-15",
-      "target": "PSA 48:0-15",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 48:0-21",
-      "target": "PSA 49:0-21",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1027,122 +1087,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 50:0-21",
-      "target": "PSA 51:0-21",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 51:0-11",
-      "target": "PSA 52:0-11",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 52:0-7",
-      "target": "PSA 53:0-7",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 53:0-9",
-      "target": "PSA 54:0-9",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 54:0-24",
-      "target": "PSA 55:0-24",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 55:0-14",
-      "target": "PSA 56:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 56:0-12",
-      "target": "PSA 57:0-12",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 57:0-12",
-      "target": "PSA 58:0-12",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 58:0-18",
-      "target": "PSA 59:0-18",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 59:0-14",
-      "target": "PSA 60:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 60:0-9",
-      "target": "PSA 61:0-9",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 61:0-13",
-      "target": "PSA 62:0-13",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 62:0-12",
-      "target": "PSA 63:0-12",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 63:0-11",
-      "target": "PSA 64:0-11",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 64:0-14",
-      "target": "PSA 65:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 65:0-20",
       "target": "PSA 66:0-20",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 66:0-8",
-      "target": "PSA 67:0-8",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 67:0-36",
-      "target": "PSA 68:0-36",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 68:0-37",
-      "target": "PSA 69:0-37",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 69:0-6",
-      "target": "PSA 70:0-6",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1171,24 +1117,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 74:0-11",
-      "target": "PSA 75:0-11",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 75:0-13",
-      "target": "PSA 76:0-13",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 76:0-21",
-      "target": "PSA 77:0-21",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 77:0-72",
       "target": "PSA 78:0-72",
       "kind": "parallel_range",
@@ -1201,38 +1129,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 79:0-20",
-      "target": "PSA 80:0-20",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 80:0-17",
-      "target": "PSA 81:0-17",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 81:0-8",
       "target": "PSA 82:0-8",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 82:0-19",
-      "target": "PSA 83:0-19",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 83:0-13",
-      "target": "PSA 84:0-13",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 84:0-14",
-      "target": "PSA 85:0-14",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1249,18 +1147,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 87:0-19",
-      "target": "PSA 88:0-19",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 88:0-53",
-      "target": "PSA 89:0-53",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 89:0-17",
       "target": "PSA 90:0-17",
       "kind": "parallel_range",
@@ -1269,12 +1155,6 @@
     {
       "source": "PSA 90:0-16",
       "target": "PSA 91:0-16",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 91:0-16",
-      "target": "PSA 92:0-16",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1333,12 +1213,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 101:0-29",
-      "target": "PSA 102:0-29",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 102:0-22",
       "target": "PSA 103:0-22",
       "kind": "parallel_range",
@@ -1365,12 +1239,6 @@
     {
       "source": "PSA 106:0-43",
       "target": "PSA 107:0-43",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 107:0-14",
-      "target": "PSA 108:0-14",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -1561,20 +1429,8 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 139:0-14",
-      "target": "PSA 140:0-14",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 140:0-10",
       "target": "PSA 141:0-10",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 141:0-8",
-      "target": "PSA 142:0-8",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -2090,6 +1946,881 @@
       "kind": "cross_book",
       "note": "Fixes truncated target 'BEL 1:42' in upstream ethiopian_custom.json (matches eng.json and vul/deuterocanon-and-jonah-fixes.json).",
       "provenance": "tier_3_scholar_reviewed:linkaverse-audit"
+    },
+    {
+      "source": "PSA 3:0",
+      "target": "PSA 3:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 3 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 3:1-8",
+      "target": "PSA 3:2-9",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 3 body verses 1-8 correspond to Original 3:2-9.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 4:0",
+      "target": "PSA 4:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 4 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 4:1-8",
+      "target": "PSA 4:2-9",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 4 body verses 1-8 correspond to Original 4:2-9.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 5:0",
+      "target": "PSA 5:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 5 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 5:1-12",
+      "target": "PSA 5:2-13",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 5 body verses 1-12 correspond to Original 5:2-13.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 6:0",
+      "target": "PSA 6:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 6 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 6:1-10",
+      "target": "PSA 6:2-11",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 6 body verses 1-10 correspond to Original 6:2-11.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 7:0",
+      "target": "PSA 7:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 7 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 7:1-17",
+      "target": "PSA 7:2-18",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 7 body verses 1-17 correspond to Original 7:2-18.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 8:0",
+      "target": "PSA 8:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalter leaves Psalm 8 superscription unnumbered (verse 0), matching TVTMS GrkTitleSeparate.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 8:1-9",
+      "target": "PSA 8:2-10",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 8 body verses 1-9 correspond to Original 8:2-10.",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 9:0",
+      "target": "PSA 9:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 9 superscription is unnumbered (verse 0), matching TVTMS GrkTitleSeparate (PSA 9:38 = Last).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 9:1-20",
+      "target": "PSA 9:2-21",
+      "kind": "parallel_range",
+      "note": "Ethiopian Psalm 9:1-20 corresponds to Original Psalm 9:2-21 (TVTMS GrkTitleSeparate).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 9:21-38",
+      "target": "PSA 10:1-18",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds Studge rule PSA 9:22-39 -> PSA 10:1-18 (ethiopian_custom PSA 9 max is 38, matching TVTMS GrkTitleSeparate PSA 9:21-38 = PSA 10:1-18).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 11:0",
+      "target": "PSA 12:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 11 superscription is unnumbered (verse 0 -> Original PSA 12:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (8).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 11:1-8",
+      "target": "PSA 12:2-9",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 11:0-9 -> PSA 12:0-9 against ethiopian_custom maxVerses (8).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 17:0",
+      "target": "PSA 18:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 17 superscription is unnumbered (verse 0 -> Original PSA 18:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (50).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 17:1-50",
+      "target": "PSA 18:2-51",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 17:0-51 -> PSA 18:0-51 against ethiopian_custom maxVerses (50).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 18:0",
+      "target": "PSA 19:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 18 superscription is unnumbered (verse 0 -> Original PSA 19:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (14).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 18:1-14",
+      "target": "PSA 19:2-15",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 18:0-15 -> PSA 19:0-15 against ethiopian_custom maxVerses (14).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 19:0",
+      "target": "PSA 20:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 19 superscription is unnumbered (verse 0 -> Original PSA 20:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 19:1-9",
+      "target": "PSA 20:2-10",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 19:0-10 -> PSA 20:0-10 against ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 20:0",
+      "target": "PSA 21:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 20 superscription is unnumbered (verse 0 -> Original PSA 21:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 20:1-13",
+      "target": "PSA 21:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 20:0-14 -> PSA 21:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 21:0",
+      "target": "PSA 22:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 21 superscription is unnumbered (verse 0 -> Original PSA 22:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (31).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 21:1-31",
+      "target": "PSA 22:2-32",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 21:0-32 -> PSA 22:0-32 against ethiopian_custom maxVerses (31).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 29:0",
+      "target": "PSA 30:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 29 superscription is unnumbered (verse 0 -> Original PSA 30:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 29:1-12",
+      "target": "PSA 30:2-13",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 29:0-13 -> PSA 30:0-13 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 30:0",
+      "target": "PSA 31:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 30 superscription is unnumbered (verse 0 -> Original PSA 31:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (24).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 30:1-24",
+      "target": "PSA 31:2-25",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 30:0-25 -> PSA 31:0-25 against ethiopian_custom maxVerses (24).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 33:0",
+      "target": "PSA 34:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 33 superscription is unnumbered (verse 0 -> Original PSA 34:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (22).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 33:1-22",
+      "target": "PSA 34:2-23",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 33:0-23 -> PSA 34:0-23 against ethiopian_custom maxVerses (22).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 35:0",
+      "target": "PSA 36:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 35 superscription is unnumbered (verse 0 -> Original PSA 36:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 35:1-12",
+      "target": "PSA 36:2-13",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 35:0-13 -> PSA 36:0-13 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 37:0",
+      "target": "PSA 38:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 37 superscription is unnumbered (verse 0 -> Original PSA 38:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (22).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 37:1-22",
+      "target": "PSA 38:2-23",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 37:0-23 -> PSA 38:0-23 against ethiopian_custom maxVerses (22).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 38:0",
+      "target": "PSA 39:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 38 superscription is unnumbered (verse 0 -> Original PSA 39:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 38:1-13",
+      "target": "PSA 39:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 38:0-14 -> PSA 39:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 39:0",
+      "target": "PSA 40:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 39 superscription is unnumbered (verse 0 -> Original PSA 40:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 39:1-17",
+      "target": "PSA 40:2-18",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 39:0-18 -> PSA 40:0-18 against ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 40:0",
+      "target": "PSA 41:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 40 superscription is unnumbered (verse 0 -> Original PSA 41:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 40:1-13",
+      "target": "PSA 41:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 40:0-14 -> PSA 41:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 41:0",
+      "target": "PSA 42:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 41 superscription is unnumbered (verse 0 -> Original PSA 42:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 41:1-11",
+      "target": "PSA 42:2-12",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 41:0-12 -> PSA 42:0-12 against ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 43:0",
+      "target": "PSA 44:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 43 superscription is unnumbered (verse 0 -> Original PSA 44:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (26).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 43:1-26",
+      "target": "PSA 44:2-27",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 43:0-27 -> PSA 44:0-27 against ethiopian_custom maxVerses (26).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 44:0",
+      "target": "PSA 45:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 44 superscription is unnumbered (verse 0 -> Original PSA 45:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 44:1-17",
+      "target": "PSA 45:2-18",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 44:0-18 -> PSA 45:0-18 against ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 45:0",
+      "target": "PSA 46:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 45 superscription is unnumbered (verse 0 -> Original PSA 46:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 45:1-11",
+      "target": "PSA 46:2-12",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 45:0-12 -> PSA 46:0-12 against ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 46:0",
+      "target": "PSA 47:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 46 superscription is unnumbered (verse 0 -> Original PSA 47:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 46:1-9",
+      "target": "PSA 47:2-10",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 46:0-10 -> PSA 47:0-10 against ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 47:0",
+      "target": "PSA 48:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 47 superscription is unnumbered (verse 0 -> Original PSA 48:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (14).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 47:1-14",
+      "target": "PSA 48:2-15",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 47:0-15 -> PSA 48:0-15 against ethiopian_custom maxVerses (14).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 48:0",
+      "target": "PSA 49:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 48 superscription is unnumbered (verse 0 -> Original PSA 49:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (20).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 48:1-20",
+      "target": "PSA 49:2-21",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 48:0-21 -> PSA 49:0-21 against ethiopian_custom maxVerses (20).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 50:0",
+      "target": "PSA 51:1-2",
+      "kind": "split",
+      "note": "Ethiopian Psalm 50 two-verse superscription is unnumbered (verse 0 -> Original PSA 51:1-2), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (19).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 50:1-19",
+      "target": "PSA 51:3-21",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 50:0-21 -> PSA 51:0-21 against ethiopian_custom maxVerses (19).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 51:0",
+      "target": "PSA 52:1-2",
+      "kind": "split",
+      "note": "Ethiopian Psalm 51 two-verse superscription is unnumbered (verse 0 -> Original PSA 52:1-2), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 51:1-9",
+      "target": "PSA 52:3-11",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 51:0-11 -> PSA 52:0-11 against ethiopian_custom maxVerses (9).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 52:0",
+      "target": "PSA 53:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 52 superscription is unnumbered (verse 0 -> Original PSA 53:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (6).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 52:1-6",
+      "target": "PSA 53:2-7",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 52:0-7 -> PSA 53:0-7 against ethiopian_custom maxVerses (6).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 53:0",
+      "target": "PSA 54:1-2",
+      "kind": "split",
+      "note": "Ethiopian Psalm 53 two-verse superscription is unnumbered (verse 0 -> Original PSA 54:1-2), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 53:1-7",
+      "target": "PSA 54:3-9",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 53:0-9 -> PSA 54:0-9 against ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 54:0",
+      "target": "PSA 55:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 54 superscription is unnumbered (verse 0 -> Original PSA 55:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (23).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 54:1-23",
+      "target": "PSA 55:2-24",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 54:0-24 -> PSA 55:0-24 against ethiopian_custom maxVerses (23).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 55:0",
+      "target": "PSA 56:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 55 superscription is unnumbered (verse 0 -> Original PSA 56:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 55:1-13",
+      "target": "PSA 56:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 55:0-14 -> PSA 56:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 56:0",
+      "target": "PSA 57:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 56 superscription is unnumbered (verse 0 -> Original PSA 57:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 56:1-11",
+      "target": "PSA 57:2-12",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 56:0-12 -> PSA 57:0-12 against ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 57:0",
+      "target": "PSA 58:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 57 superscription is unnumbered (verse 0 -> Original PSA 58:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 57:1-11",
+      "target": "PSA 58:2-12",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 57:0-12 -> PSA 58:0-12 against ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 58:0",
+      "target": "PSA 59:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 58 superscription is unnumbered (verse 0 -> Original PSA 59:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 58:1-17",
+      "target": "PSA 59:2-18",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 58:0-18 -> PSA 59:0-18 against ethiopian_custom maxVerses (17).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 59:0",
+      "target": "PSA 60:1-2",
+      "kind": "split",
+      "note": "Ethiopian Psalm 59 two-verse superscription is unnumbered (verse 0 -> Original PSA 60:1-2), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 59:1-12",
+      "target": "PSA 60:3-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 59:0-14 -> PSA 60:0-14 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 60:0",
+      "target": "PSA 61:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 60 superscription is unnumbered (verse 0 -> Original PSA 61:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (8).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 60:1-8",
+      "target": "PSA 61:2-9",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 60:0-9 -> PSA 61:0-9 against ethiopian_custom maxVerses (8).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 61:0",
+      "target": "PSA 62:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 61 superscription is unnumbered (verse 0 -> Original PSA 62:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 61:1-12",
+      "target": "PSA 62:2-13",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 61:0-13 -> PSA 62:0-13 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 62:0",
+      "target": "PSA 63:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 62 superscription is unnumbered (verse 0 -> Original PSA 63:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 62:1-11",
+      "target": "PSA 63:2-12",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 62:0-12 -> PSA 63:0-12 against ethiopian_custom maxVerses (11).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 63:0",
+      "target": "PSA 64:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 63 superscription is unnumbered (verse 0 -> Original PSA 64:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (10).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 63:1-10",
+      "target": "PSA 64:2-11",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 63:0-11 -> PSA 64:0-11 against ethiopian_custom maxVerses (10).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 64:0",
+      "target": "PSA 65:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 64 superscription is unnumbered (verse 0 -> Original PSA 65:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 64:1-13",
+      "target": "PSA 65:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 64:0-14 -> PSA 65:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 66:0",
+      "target": "PSA 67:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 66 superscription is unnumbered (verse 0 -> Original PSA 67:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 66:1-7",
+      "target": "PSA 67:2-8",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 66:0-8 -> PSA 67:0-8 against ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 67:0",
+      "target": "PSA 68:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 67 superscription is unnumbered (verse 0 -> Original PSA 68:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (35).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 67:1-35",
+      "target": "PSA 68:2-36",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 67:0-36 -> PSA 68:0-36 against ethiopian_custom maxVerses (35).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 68:0",
+      "target": "PSA 69:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 68 superscription is unnumbered (verse 0 -> Original PSA 69:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (36).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 68:1-36",
+      "target": "PSA 69:2-37",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 68:0-37 -> PSA 69:0-37 against ethiopian_custom maxVerses (36).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 69:0",
+      "target": "PSA 70:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 69 superscription is unnumbered (verse 0 -> Original PSA 70:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (5).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 69:1-5",
+      "target": "PSA 70:2-6",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 69:0-6 -> PSA 70:0-6 against ethiopian_custom maxVerses (5).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 74:0",
+      "target": "PSA 75:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 74 superscription is unnumbered (verse 0 -> Original PSA 75:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (10).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 74:1-10",
+      "target": "PSA 75:2-11",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 74:0-11 -> PSA 75:0-11 against ethiopian_custom maxVerses (10).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 75:0",
+      "target": "PSA 76:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 75 superscription is unnumbered (verse 0 -> Original PSA 76:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 75:1-12",
+      "target": "PSA 76:2-13",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 75:0-13 -> PSA 76:0-13 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 76:0",
+      "target": "PSA 77:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 76 superscription is unnumbered (verse 0 -> Original PSA 77:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (20).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 76:1-20",
+      "target": "PSA 77:2-21",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 76:0-21 -> PSA 77:0-21 against ethiopian_custom maxVerses (20).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 79:0",
+      "target": "PSA 80:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 79 superscription is unnumbered (verse 0 -> Original PSA 80:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (19).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 79:1-19",
+      "target": "PSA 80:2-20",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 79:0-20 -> PSA 80:0-20 against ethiopian_custom maxVerses (19).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 80:0",
+      "target": "PSA 81:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 80 superscription is unnumbered (verse 0 -> Original PSA 81:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (16).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 80:1-16",
+      "target": "PSA 81:2-17",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 80:0-17 -> PSA 81:0-17 against ethiopian_custom maxVerses (16).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 82:0",
+      "target": "PSA 83:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 82 superscription is unnumbered (verse 0 -> Original PSA 83:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (18).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 82:1-18",
+      "target": "PSA 83:2-19",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 82:0-19 -> PSA 83:0-19 against ethiopian_custom maxVerses (18).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 83:0",
+      "target": "PSA 84:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 83 superscription is unnumbered (verse 0 -> Original PSA 84:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 83:1-12",
+      "target": "PSA 84:2-13",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 83:0-13 -> PSA 84:0-13 against ethiopian_custom maxVerses (12).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 84:0",
+      "target": "PSA 85:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 84 superscription is unnumbered (verse 0 -> Original PSA 85:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 84:1-13",
+      "target": "PSA 85:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 84:0-14 -> PSA 85:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 87:0",
+      "target": "PSA 88:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 87 superscription is unnumbered (verse 0 -> Original PSA 88:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (18).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 87:1-18",
+      "target": "PSA 88:2-19",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 87:0-19 -> PSA 88:0-19 against ethiopian_custom maxVerses (18).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 88:0",
+      "target": "PSA 89:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 88 superscription is unnumbered (verse 0 -> Original PSA 89:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (52).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 88:1-52",
+      "target": "PSA 89:2-53",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 88:0-53 -> PSA 89:0-53 against ethiopian_custom maxVerses (52).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 91:0",
+      "target": "PSA 92:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 91 superscription is unnumbered (verse 0 -> Original PSA 92:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (15).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 91:1-15",
+      "target": "PSA 92:2-16",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 91:0-16 -> PSA 92:0-16 against ethiopian_custom maxVerses (15).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 101:0",
+      "target": "PSA 102:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 101 superscription is unnumbered (verse 0 -> Original PSA 102:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (28).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 101:1-28",
+      "target": "PSA 102:2-29",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 101:0-29 -> PSA 102:0-29 against ethiopian_custom maxVerses (28).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 107:0",
+      "target": "PSA 108:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 107 superscription is unnumbered (verse 0 -> Original PSA 108:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 107:1-13",
+      "target": "PSA 108:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 107:0-14 -> PSA 108:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 139:0",
+      "target": "PSA 140:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 139 superscription is unnumbered (verse 0 -> Original PSA 140:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 139:1-13",
+      "target": "PSA 140:2-14",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 139:0-14 -> PSA 140:0-14 against ethiopian_custom maxVerses (13).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 141:0",
+      "target": "PSA 142:1",
+      "kind": "renumber",
+      "note": "Ethiopian Psalm 141 superscription is unnumbered (verse 0 -> Original PSA 142:1), matching TVTMS GrkTitleSeparate and ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
+    },
+    {
+      "source": "PSA 141:1-7",
+      "target": "PSA 142:2-8",
+      "kind": "parallel_range",
+      "note": "Repairs upstream out-of-bounds rule PSA 141:0-8 -> PSA 142:0-8 against ethiopian_custom maxVerses (7).",
+      "provenance": "tier_3_scholar_reviewed:tvtms-grktitleseparate"
     },
     {
       "source": "DAG 3:1-23",
