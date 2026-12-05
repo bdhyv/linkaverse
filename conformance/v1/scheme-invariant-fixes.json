@@ -140,12 +140,12 @@
       "expected": { "status": "renumbered", "targets": ["BEL 1:1-42"] }
     },
     {
-      "id": "inv.ethiopian-psa-9-22-roundtrip",
+      "id": "inv.ethiopian-psa-9-21-roundtrip",
       "category": "psalm_superscription",
       "source": "org",
       "sourceRef": "PSA 10:1",
       "target": "ethiopian_custom",
-      "expected": { "status": "renumbered", "targets": ["PSA 9:22"] }
+      "expected": { "status": "renumbered", "targets": ["PSA 9:21"] }
     }
   ]
 }

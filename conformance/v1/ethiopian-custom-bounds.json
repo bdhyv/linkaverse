@@ -30,6 +30,90 @@
           "EXO 21:16"
         ]
       }
+    },
+    {
+      "id": "ethiopian-custom.sparse-restored-isaiah-53",
+      "description": "Restoring sparse chapter maxima for ISA restores all 66 chapters (previously truncated to 2 chapters [21, 11]).",
+      "source": "ethiopian_custom",
+      "sourceRef": "ISA 53:5-6",
+      "target": "org",
+      "category": "range_mapping",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ISA 53:5-6"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.sparse-restored-1sa-17",
+      "description": "Restoring sparse chapter maxima for 1SA restores all 31 chapters with 1SA 17:54 and 18:29 VRS overrides.",
+      "source": "ethiopian_custom",
+      "sourceRef": "1SA 17:54",
+      "target": "org",
+      "category": "range_mapping",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "1SA 17:54"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.psalm-3-unnumbered-superscription",
+      "description": "Ethiopian Psalm 3 follows TVTMS GrkTitleSeparate with unnumbered superscription at verse 0 and body 1-8 -> MT 2-9.",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 3:1",
+      "target": "org",
+      "category": "psalm_superscription",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 3:2"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.psalm-9-last-verse-to-mt-10-18",
+      "description": "Ethiopian Psalm 9 has 38 verses (9:0 -> MT 9:1, 9:1-20 -> MT 9:2-21, 9:21-38 -> MT 10:1-18), repairing the upstream OOB 9:22-39 rule.",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 9:38",
+      "target": "org",
+      "category": "psalm_superscription",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 10:18"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.psalm-50-two-verse-superscription",
+      "description": "Ethiopian Psalm 50 (= MT 51) has 19 body verses with a two-verse unnumbered superscription at verse 0 (50:0 -> 51:1-2, 50:1-19 -> 51:3-21).",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 50:1-19",
+      "target": "org",
+      "category": "psalm_superscription",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PSA 51:3-21"
+        ]
+      }
+    },
+    {
+      "id": "ethiopian-custom.mt-51-1-to-ethiopian-50-0",
+      "description": "MT Psalm 51:1 (first verse of two-verse superscription) resolves to Ethiopian Psalm 50:0 (merged with 51:2).",
+      "source": "org",
+      "sourceRef": "PSA 51:1",
+      "target": "ethiopian_custom",
+      "category": "psalm_superscription",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "PSA 50:0"
+        ]
+      }
     }
   ]
 }
