@@ -1,0 +1,126 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "abstention-and-bounds",
+  "cases": [
+    {
+      "id": "bounds.untranslated-zero-verse-chapter-unmapped",
+      "description": "Target edition with maxVerseOverrides = 0 (untranslated chapter) must honestly abstain as unmapped rather than fabricating an exact match.",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 119:1",
+      "target": "yvp-1214-knf",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "bounds.lxx-short-chapter-point-unmapped",
+      "description": "1SA 17:58 exceeds LXX 1SA 17 max (54) and must return unmapped rather than exact.",
+      "category": "chapter_boundary",
+      "source": "org",
+      "sourceRef": "1SA 17:58",
+      "target": "lxx",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "bounds.lxx-short-chapter-range-partial",
+      "description": "1SA 17:54-58 into LXX retains in-bounds 1SA 17:54 and drops out-of-bounds 17:55-58 as partial.",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "1SA 17:54-58",
+      "target": "lxx",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 17:54"]
+      }
+    },
+    {
+      "id": "bounds.terminal-bridge-preserved-above-index-max",
+      "description": "Explicit target verse bridge 1CO 5:12-13 remains valid even though maxVerseOverrides records only the bridge's opening verse (12).",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:12-13",
+      "target": "yvp-10-apd",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CO 5:12-13"]
+      }
+    },
+    {
+      "id": "bounds.terminal-bridge-single-trailing-verse-preserved",
+      "description": "Resolving the trailing verse of a terminal bridge (1CO 5:13) returns the printed bridge instead of dropping it as out-of-bounds.",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:13",
+      "target": "yvp-10-apd",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CO 5:12-13"]
+      }
+    },
+    {
+      "id": "unmapped.ethiopian-psa-71-source-abstains",
+      "description": "ethiopian_custom Psalm 71 (19 vs MT 72:20) explicitly abstains on upward hop rather than using an out-of-bounds Studge rule.",
+      "category": "psalm_numbering",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 71:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "unmapped.org-psa-72-to-ethiopian-parent-abstains",
+      "description": "Original Psalm 72 explicitly abstains on downward hop into ethiopian_custom (side: parent) while Original Psalm 71 still maps cleanly to ethiopian_custom Psalm 70.",
+      "category": "psalm_numbering",
+      "source": "org",
+      "sourceRef": "PSA 72:1",
+      "target": "ethiopian_custom",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "unmapped.org-psa-71-to-ethiopian-unaffected",
+      "description": "Explicit mapping rule PSA 70:1-24 -> PSA 71:1-24 is unaffected by side-scoped unmapped on ethiopian_custom PSA 71 (source) and org PSA 72 (parent).",
+      "category": "psalm_numbering",
+      "source": "org",
+      "sourceRef": "PSA 71:1",
+      "target": "ethiopian_custom",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 70:1"]
+      }
+    },
+    {
+      "id": "unmapped.ethiopian-psa-135-source-abstains",
+      "description": "ethiopian_custom Psalm 135 (25 vs MT 136:26) explicitly abstains on upward hop.",
+      "category": "psalm_numbering",
+      "source": "ethiopian_custom",
+      "sourceRef": "PSA 135:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "unmapped.org-psa-136-to-ethiopian-parent-abstains",
+      "description": "Original Psalm 136 explicitly abstains on downward hop into ethiopian_custom.",
+      "category": "psalm_numbering",
+      "source": "org",
+      "sourceRef": "PSA 136:1",
+      "target": "ethiopian_custom",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    }
+  ]
+}

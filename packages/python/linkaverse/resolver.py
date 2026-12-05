@@ -18,6 +18,7 @@ from .model import (
     ResolutionResult,
     Scheme,
     TranslationProfile,
+    UnmappedRule,
     VersePoint,
     VerseSpan,
 )
@@ -54,6 +55,45 @@ def _default_repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
+class _UnmappedSet:
+    """Fast book / chapter / point matcher for explicit honest abstentions."""
+
+    def __init__(self) -> None:
+        self.books: dict[str, str | None] = {}
+        self.chapters: dict[tuple[str, int], str | None] = {}
+        self.points: dict[VersePoint, str | None] = {}
+
+    def add(self, ref: str, note: str | None, max_verses: dict[str, list[int]]) -> None:
+        raw = ref.strip()
+        if " " not in raw:
+            self.books.setdefault(raw, note)
+            return
+        book, rest = raw.split(" ", 1)
+        if ":" not in rest:
+            self.chapters.setdefault((book, int(rest)), note)
+            return
+        try:
+            pts = expand_span_points(parse_span(raw), max_verses)
+        except ValueError:
+            return
+        for pt in pts:
+            self.points.setdefault(pt, note)
+
+    def match(self, pt: VersePoint) -> tuple[bool, str | None]:
+        if pt in self.points:
+            return True, self.points[pt]
+        if pt.part is not None:
+            whole = replace(pt, part=None)
+            if whole in self.points:
+                return True, self.points[whole]
+        ch_key = (pt.book, pt.chapter)
+        if ch_key in self.chapters:
+            return True, self.chapters[ch_key]
+        if pt.book in self.books:
+            return True, self.books[pt.book]
+        return False, None
+
+
 class _NodeIndex:
     """Directional mapping index for one scheme or translation profile to its parent."""
 
@@ -68,6 +108,7 @@ class _NodeIndex:
         excluded_verses: tuple[VerseSpan, ...] = (),
         absent_in_parent: tuple[VerseSpan, ...] = (),
         omitted_parent_verses: tuple[VerseSpan, ...] = (),
+        unmapped: tuple[UnmappedRule, ...] = (),
     ) -> None:
         self.node_id = node_id
         self.parent_id = parent_id
@@ -81,6 +122,8 @@ class _NodeIndex:
         self.excluded: set[VersePoint] = set()
         self.absent_in_parent: set[VersePoint] = set()
         self.omitted_parent: set[VersePoint] = set()
+        self.unmapped_source = _UnmappedSet()
+        self.unmapped_parent = _UnmappedSet()
 
         for rule in rules:
             self._index_rule(rule)
@@ -90,6 +133,18 @@ class _NodeIndex:
             self.absent_in_parent.update(expand_span_points(span, self.max_verses))
         for span in omitted_parent_verses:
             self.omitted_parent.update(expand_span_points(span, self.parent_max_verses))
+        for item in unmapped:
+            if item.side in ("both", "source"):
+                self.unmapped_source.add(item.ref, item.note, self.max_verses)
+            if item.side in ("both", "parent"):
+                self.unmapped_parent.add(item.ref, item.note, self.parent_max_verses)
+
+    def in_bounds(self, pt: VersePoint) -> bool:
+        chapters = self.max_verses.get(pt.book)
+        if not chapters or pt.chapter < 1 or pt.chapter > len(chapters):
+            return False
+        max_v = chapters[pt.chapter - 1]
+        return max_v > 0 and pt.verse <= max_v
 
     @staticmethod
     def _in_set(pt: VersePoint, points: set[VersePoint]) -> bool:
@@ -174,6 +229,7 @@ class LinkaverseEngine:
                 excluded_verses=scheme.excluded_verses,
                 absent_in_parent=scheme.absent_in_parent,
                 omitted_parent_verses=scheme.omitted_parent_verses,
+                unmapped=scheme.unmapped,
             )
 
         for pid, profile in profiles.items():
@@ -198,6 +254,7 @@ class LinkaverseEngine:
                 rules=profile.mapping_overrides,
                 profile=profile,
                 parent_max_verses=base.max_verses,
+                unmapped=profile.unmapped,
             )
 
     @classmethod
@@ -239,6 +296,15 @@ class LinkaverseEngine:
                 excluded_verses=tuple(parse_span(s) for s in raw.get("excludedVerses", [])),
                 absent_in_parent=tuple(parse_span(s) for s in raw.get("absentInParent", [])),
                 omitted_parent_verses=tuple(parse_span(s) for s in raw.get("omittedParentVerses", [])),
+                unmapped=tuple(
+                    UnmappedRule(
+                        ref=u["ref"],
+                        side=u.get("side", "both"),
+                        reason=u.get("reason", "unverified_structural_delta"),
+                        note=u.get("note"),
+                    )
+                    for u in raw.get("unmapped", [])
+                ),
             )
 
         profiles: dict[str, TranslationProfile] = {}
@@ -279,6 +345,15 @@ class LinkaverseEngine:
                     book: {int(ch): int(v) for ch, v in ch_map.items()}
                     for book, ch_map in raw.get("maxVerseOverrides", {}).items()
                 }
+                unmapped = tuple(
+                    UnmappedRule(
+                        ref=u["ref"],
+                        side=u.get("side", "both"),
+                        reason=u.get("reason", "unverified_structural_delta"),
+                        note=u.get("note"),
+                    )
+                    for u in raw.get("unmapped", [])
+                )
                 profiles[raw["id"]] = TranslationProfile(
                     id=raw["id"],
                     abbreviation=raw["abbreviation"],
@@ -290,6 +365,7 @@ class LinkaverseEngine:
                     omissions=omissions,
                     bridges=bridges,
                     mapping_overrides=overrides,
+                    unmapped=unmapped,
                 )
 
         return cls(schemes=schemes, profiles=profiles)
@@ -381,6 +457,7 @@ class LinkaverseEngine:
         notes: list[str] = []
         observed_kinds: set[str] = set()
         dropped_absent = False
+        unmapped_books: list[str] = []
 
         src_node = self._nodes[source_id]
         if src_node.excluded:
@@ -413,7 +490,14 @@ class LinkaverseEngine:
                     observed_kinds.add("partial")
                     dropped_absent = True
                 else:
-                    next_points.append(pt)
+                    is_unmapped, u_note = node.unmapped_source.match(pt)
+                    if is_unmapped:
+                        observed_kinds.add("partial")
+                        unmapped_books.append(pt.book)
+                        if u_note:
+                            notes.append(u_note)
+                    else:
+                        next_points.append(pt)
             current_points = next_points
             if node.parent_id is not None:
                 hop_spans = coalesce_points(current_points)
@@ -447,7 +531,14 @@ class LinkaverseEngine:
                     observed_kinds.add("partial")
                     dropped_absent = True
                 else:
-                    next_points.append(pt)
+                    is_unmapped, u_note = node.unmapped_parent.match(pt)
+                    if is_unmapped:
+                        observed_kinds.add("partial")
+                        unmapped_books.append(pt.book)
+                        if u_note:
+                            notes.append(u_note)
+                    else:
+                        next_points.append(pt)
             current_points = next_points
             if node.parent_id is not None:
                 hop_spans = coalesce_points(current_points)
@@ -468,11 +559,23 @@ class LinkaverseEngine:
             current_points = filtered
 
         if not current_points:
+            if not dropped_absent and unmapped_books and all(
+                not self._book_in_node(target_id, b) for b in unmapped_books
+            ):
+                return ResolutionResult(
+                    source=source_id,
+                    source_ref=norm_src,
+                    target=target_id,
+                    status="absent_canon",
+                    targets=(),
+                    hops=tuple(hops),
+                    note=f"Book {unmapped_books[0]} is not present in {target_id}.",
+                )
             return ResolutionResult(
                 source=source_id,
                 source_ref=norm_src,
                 target=target_id,
-                status="absent_textual_variant" if dropped_absent else "unmapped",
+                status="absent_textual_variant" if (dropped_absent and not unmapped_books) else "unmapped",
                 targets=(),
                 hops=tuple(hops),
                 note=notes[0] if notes else None,
@@ -495,8 +598,9 @@ class LinkaverseEngine:
             current_points = present_points
             observed_kinds.add("partial")
 
-        # Check target profile omissions and verse bridges
+        # Check target profile omissions
         target_node = self._nodes[target_id]
+        bridges = target_node.profile.bridges if target_node.profile is not None else ()
         if target_node.profile is not None:
             prof = target_node.profile
             # Omissions
@@ -537,40 +641,48 @@ class LinkaverseEngine:
                 if omitted_matches[0].note:
                     notes.append(omitted_matches[0].note)
 
-            # Bridges
-            if prof.bridges:
-                bridged_spans: list[VerseSpan] = []
-                plain: list[VersePoint] = []
-                seen_bridges: set[VerseSpan] = set()
-                for pt in current_points:
-                    matched_bridge = None
-                    for br in prof.bridges:
-                        if (
-                            br.book == pt.book
-                            and br.start_chapter == pt.chapter == br.end_chapter
-                            and br.start_verse <= pt.verse <= br.end_verse
-                        ):
-                            matched_bridge = br
-                            break
-                    if matched_bridge is not None:
-                        if matched_bridge not in seen_bridges:
-                            bridged_spans.extend(coalesce_points(plain))
-                            plain.clear()
-                            seen_bridges.add(matched_bridge)
-                            bridged_spans.append(matched_bridge)
-                    else:
-                        plain.append(pt)
-                if seen_bridges:
-                    bridged_spans.extend(coalesce_points(plain))
-                    return ResolutionResult(
-                        source=source_id,
-                        source_ref=norm_src,
-                        target=target_id,
-                        status="partial" if "partial" in observed_kinds else "merged",
-                        targets=tuple(bridged_spans),
-                        hops=tuple(hops),
-                        note=notes[0] if notes else None,
-                    )
+        # Check verse bridges alongside target chapter bounds integrity
+        if bridges:
+            bridged_spans: list[VerseSpan] = []
+            plain: list[VersePoint] = []
+            seen_bridges: set[VerseSpan] = set()
+            for pt in current_points:
+                matched_bridge = None
+                for br in bridges:
+                    if (
+                        br.book == pt.book
+                        and br.start_chapter == pt.chapter == br.end_chapter
+                        and br.start_verse <= pt.verse <= br.end_verse
+                    ):
+                        matched_bridge = br
+                        break
+                if matched_bridge is not None:
+                    if matched_bridge not in seen_bridges:
+                        bridged_spans.extend(coalesce_points(plain))
+                        plain.clear()
+                        seen_bridges.add(matched_bridge)
+                        bridged_spans.append(matched_bridge)
+                elif target_node.in_bounds(pt):
+                    plain.append(pt)
+                else:
+                    observed_kinds.add("partial")
+            if seen_bridges:
+                bridged_spans.extend(coalesce_points(plain))
+                return ResolutionResult(
+                    source=source_id,
+                    source_ref=norm_src,
+                    target=target_id,
+                    status="partial" if "partial" in observed_kinds else "merged",
+                    targets=tuple(bridged_spans),
+                    hops=tuple(hops),
+                    note=notes[0] if notes else None,
+                )
+            current_points = plain
+        else:
+            in_bounds_pts = [pt for pt in current_points if target_node.in_bounds(pt)]
+            if len(in_bounds_pts) != len(current_points):
+                observed_kinds.add("partial")
+            current_points = in_bounds_pts
 
         target_spans = coalesce_points(current_points)
         if not target_spans:
@@ -581,6 +693,7 @@ class LinkaverseEngine:
                 status="unmapped",
                 targets=(),
                 hops=tuple(hops),
+                note=notes[0] if notes else None,
             )
 
         # Deduplicated point counts determine split/merged cleanly

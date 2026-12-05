@@ -27,6 +27,11 @@ if str(REPO_ROOT / "tools") not in sys.path:
 from disputes import validate_disputes_dir
 
 VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
+VALID_UNMAPPED_REASONS = {"recension_divergence", "unverified_structural_delta", "editorial_reordering"}
+VALID_UNMAPPED_SIDES = {"both", "source", "parent"}
+UNMAPPED_REF_RE = __import__("re").compile(
+    r"^[A-Z0-9]{3}( [0-9]+(:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?)?)?$"
+)
 VALID_STATUSES = {
     "exact",
     "renumbered",
@@ -50,6 +55,24 @@ VALID_CATEGORIES = {
     "round_trip",
 }
 FORBIDDEN_TEXT_KEYS = {"text", "verseText", "content", "usfm", "usx", "html"}
+
+
+def check_unmapped_list(entries: object, path: Path, errors: list[str]) -> None:
+    if not isinstance(entries, list):
+        errors.append(f"{path}: 'unmapped' must be an array")
+        return
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            errors.append(f"{path}: unmapped[{idx}] must be an object")
+            continue
+        ref = entry.get("ref")
+        if not isinstance(ref, str) or not UNMAPPED_REF_RE.fullmatch(ref):
+            errors.append(f"{path}: unmapped[{idx}] invalid ref {ref!r}")
+        side = entry.get("side", "both")
+        if side not in VALID_UNMAPPED_SIDES:
+            errors.append(f"{path}: unmapped[{idx}] invalid side {side!r}")
+        if entry.get("reason") not in VALID_UNMAPPED_REASONS:
+            errors.append(f"{path}: unmapped[{idx}] invalid reason {entry.get('reason')!r}")
 
 
 def check_no_scripture_text(obj: object, path: Path, errors: list[str]) -> None:
@@ -93,6 +116,8 @@ def main() -> int:
         for idx, rule in enumerate(data.get("add", [])):
             if rule.get("kind") not in VALID_RULE_KINDS:
                 errors.append(f"{rel}: add[{idx}] invalid kind {rule.get('kind')!r}")
+        if "unmapped" in data:
+            check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)
 
     # 3. Validate compiled schemes
@@ -104,6 +129,8 @@ def main() -> int:
         for req in ("schemaVersion", "id", "name", "basedOn", "maxVerses", "mappings"):
             if req not in data:
                 errors.append(f"{rel}: missing required key {req!r}")
+        if "unmapped" in data:
+            check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)
 
     # 4. Validate translation profiles
@@ -117,6 +144,8 @@ def main() -> int:
                 errors.append(f"{rel}: missing required key {req!r}")
         if data.get("id") != p.stem:
             errors.append(f"{rel}: profile id {data.get('id')!r} != filename stem {p.stem!r}")
+        if "unmapped" in data:
+            check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)
 
     # 5. Validate conformance suites

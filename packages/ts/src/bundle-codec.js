@@ -26,6 +26,8 @@ export function decodeBundle(bundle) {
 
   const rules = (tables.rules ?? []).map(decodeRule);
   const ruleList = ids => ids.map(id => lookup(rules, id));
+  const decodeUnmapped = entry =>
+    Array.isArray(entry) ? { r: entry[0], s: entry[1] } : { r: entry };
   const overrides = (tables.overrides ?? []).map(pairs => {
     const chapters = {};
     let chapter = 0;
@@ -38,16 +40,21 @@ export function decodeBundle(bundle) {
   const mvo = (tables.mvo ?? []).map(books => entries(books, i => lookup(overrides, i)));
   const br = (tables.br ?? []).map(ids => ids.map(i => lookup(tables.bridgeRefs, i)));
   const mo = (tables.mo ?? []).map(ruleList);
-  const schemes = entries(bundle.schemes, (raw, id) => ({
-    ...raw, id, maxVerses: entries(raw.maxVerses, i => lookup(tables.chapters, i)),
-    mappings: ruleList(raw.mappings),
-  }));
+  const um = (tables.um ?? []).map(rows => rows.map(decodeUnmapped));
+  const schemes = entries(bundle.schemes, (raw, id) => {
+    const scheme = {
+      ...raw, id, maxVerses: entries(raw.maxVerses, i => lookup(tables.chapters, i)),
+      mappings: ruleList(raw.mappings),
+    };
+    if (raw.um) scheme.um = raw.um.map(decodeUnmapped);
+    return scheme;
+  });
   const profiles = entries(bundle.profiles, (raw, id) => {
     const profile = { id, abbr: raw.abbr, lang: raw.lang, base: raw.base, canon: lookup(tables.canons, raw.canon) };
     const yvp = /^yvp-(\d+)-/.exec(id);
     if (raw.ext) profile.ext = raw.ext;
     else if (raw.ext === undefined && yvp) profile.ext = { youversion: Number(yvp[1]) };
-    for (const [field, pool] of Object.entries({ mvo, br, mo, om: tables.om })) {
+    for (const [field, pool] of Object.entries({ mvo, br, mo, om: tables.om, um })) {
       if (raw[field] !== undefined) profile[field] = lookup(pool, raw[field]);
     }
     return profile;

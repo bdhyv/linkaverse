@@ -74,6 +74,16 @@ class TestSwarmTools(unittest.TestCase):
         self.assertEqual(res["decision"], "rejected_invalid_output")
         self.assertTrue(any("MAL 4:2" in e for e in res["workerAErrors"]))
 
+    def test_adjudicate_allows_consensual_unmapped_abstention(self) -> None:
+        worker_a = {"alignments": [{"source": "JDT 1:1", "targets": [], "kind": "unmapped"}]}
+        worker_b = {"alignments": [{"source": "JDT 1:1", "targets": [], "kind": "unmapped"}]}
+        res = adjudicate.adjudicate(worker_a, worker_b, ["JDT 1:1"], ["JDT 1:1"])
+        self.assertEqual(res["decision"], "consensus")
+        self.assertEqual(res["alignments"][0]["kind"], "unmapped")
+        bad = {"alignments": [{"source": "JDT 1:1", "targets": ["JDT 1:1"], "kind": "unmapped"}]}
+        rejected = adjudicate.adjudicate(bad, worker_b, ["JDT 1:1"], ["JDT 1:1"])
+        self.assertEqual(rejected["decision"], "rejected_invalid_output")
+
     def test_apply_consensus_merges_and_rejects_text(self) -> None:
         import importlib.util
 

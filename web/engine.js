@@ -179,8 +179,55 @@ function pointEntry(pt, direct, reverse) {
   if (whole) return { points: [{ ...whole.points[0], part: pt.part }], kind: "partial", note: whole.note };
 }
 
+class UnmappedSet {
+  constructor() {
+    this.books = new Map();
+    this.chapters = new Map();
+    this.points = new Map();
+  }
+
+  add(ref, note, maxVerses) {
+    const raw = String(ref).trim();
+    const sp = raw.indexOf(" ");
+    if (sp < 0) {
+      if (!this.books.has(raw)) this.books.set(raw, note);
+      return;
+    }
+    const book = raw.slice(0, sp);
+    const rest = raw.slice(sp + 1);
+    if (!rest.includes(":")) {
+      const key = `${book} ${Number.parseInt(rest, 10)}`;
+      if (!this.chapters.has(key)) this.chapters.set(key, note);
+      return;
+    }
+    let pts;
+    try {
+      pts = expandSpanPoints(parseSpan(raw), maxVerses);
+    } catch {
+      return;
+    }
+    for (const pt of pts) {
+      const k = formatPoint(pt);
+      if (!this.points.has(k)) this.points.set(k, note);
+    }
+  }
+
+  match(pt) {
+    const k = formatPoint(pt);
+    if (this.points.has(k)) return { matched: true, note: this.points.get(k) };
+    if (pt.part) {
+      const bk = basePointKey(pt);
+      if (this.points.has(bk)) return { matched: true, note: this.points.get(bk) };
+    }
+    const ck = `${pt.book} ${pt.chapter}`;
+    if (this.chapters.has(ck)) return { matched: true, note: this.chapters.get(ck) };
+    if (this.books.has(pt.book)) return { matched: true, note: this.books.get(pt.book) };
+    return { matched: false };
+  }
+}
+
 class NodeIndex {
-  constructor(nodeId, parentId, maxVerses, rules, profile = null, parentMaxVerses = null, excludedVerses = [], absentInParent = [], omittedParentVerses = []) {
+  constructor(nodeId, parentId, maxVerses, rules, profile = null, parentMaxVerses = null, excludedVerses = [], absentInParent = [], omittedParentVerses = [], unmapped = []) {
     this.nodeId = nodeId;
     this.parentId = parentId;
     this.maxVerses = maxVerses;
@@ -193,6 +240,8 @@ class NodeIndex {
     this.excluded = new Set();
     this.absentInParent = new Set();
     this.omittedParent = new Set();
+    this.unmappedSource = new UnmappedSet();
+    this.unmappedParent = new UnmappedSet();
     for (const r of rules) this._indexRule(r);
     for (const ref of excludedVerses) {
       for (const pt of expandSpanPoints(parseSpan(ref), this.maxVerses)) this.excluded.add(formatPoint(pt));
@@ -203,6 +252,18 @@ class NodeIndex {
     for (const ref of omittedParentVerses) {
       for (const pt of expandSpanPoints(parseSpan(ref), this.parentMaxVerses)) this.omittedParent.add(formatPoint(pt));
     }
+    for (const u of unmapped) {
+      const side = u.s || "both";
+      if (side === "both" || side === "source") this.unmappedSource.add(u.r, u.n, this.maxVerses);
+      if (side === "both" || side === "parent") this.unmappedParent.add(u.r, u.n, this.parentMaxVerses);
+    }
+  }
+
+  inBounds(pt) {
+    const chapters = this.maxVerses[pt.book];
+    if (!chapters || pt.chapter < 1 || pt.chapter > chapters.length) return false;
+    const maxV = chapters[pt.chapter - 1];
+    return maxV > 0 && pt.verse <= maxV;
   }
 
   _inSet(pt, set) {
@@ -282,6 +343,7 @@ export class LinkaverseBundleEngine {
         sch.ex || [],
         sch.ap || [],
         sch.op || [],
+        sch.um || [],
       ));
     }
     for (const [pid, raw] of Object.entries(bundle.profiles || {})) {
@@ -305,7 +367,7 @@ export class LinkaverseBundleEngine {
       const omissions = new Map((raw.om || []).map((o) => [o.ref, o]));
       const bridges = (raw.br || []).map(parseSpan);
       const profile = { ...raw, canonBooks, omissions, bridges };
-      this.nodes.set(pid, new NodeIndex(pid, raw.base, mergedMax, raw.mo || [], profile, base.maxVerses));
+      this.nodes.set(pid, new NodeIndex(pid, raw.base, mergedMax, raw.mo || [], profile, base.maxVerses, [], [], [], raw.um || []));
     }
   }
 
@@ -387,6 +449,7 @@ export class LinkaverseBundleEngine {
     const notes = [];
     const observedKinds = new Set();
     let droppedAbsent = false;
+    const unmappedBooks = [];
 
     if (srcNode.excluded.size > 0) {
       const filtered = currentPoints.filter(pt => !srcNode.isExcluded(pt));
@@ -415,7 +478,14 @@ export class LinkaverseBundleEngine {
           observedKinds.add("partial");
           droppedAbsent = true;
         } else {
-          next.push(pt);
+          const um = node.unmappedSource.match(pt);
+          if (um.matched) {
+            observedKinds.add("partial");
+            unmappedBooks.push(pt.book);
+            if (um.note) notes.push(um.note);
+          } else {
+            next.push(pt);
+          }
         }
       }
       currentPoints = next;
@@ -443,7 +513,14 @@ export class LinkaverseBundleEngine {
           observedKinds.add("partial");
           droppedAbsent = true;
         } else {
-          next.push(pt);
+          const um = node.unmappedParent.match(pt);
+          if (um.matched) {
+            observedKinds.add("partial");
+            unmappedBooks.push(pt.book);
+            if (um.note) notes.push(um.note);
+          } else {
+            next.push(pt);
+          }
         }
       }
       currentPoints = next;
@@ -462,11 +539,17 @@ export class LinkaverseBundleEngine {
     }
 
     if (currentPoints.length === 0) {
+      if (!droppedAbsent && unmappedBooks.length > 0 && unmappedBooks.every((b) => !this._bookInNode(targetId, b))) {
+        return {
+          source: sourceId, sourceRef: normSrc, target: targetId, status: "absent_canon", targets: [],
+          hops, note: `Book ${unmappedBooks[0]} is not present in ${targetId}.`,
+        };
+      }
       return {
         source: sourceId,
         sourceRef: normSrc,
         target: targetId,
-        status: droppedAbsent ? "absent_textual_variant" : "unmapped",
+        status: droppedAbsent && unmappedBooks.length === 0 ? "absent_textual_variant" : "unmapped",
         targets: [],
         hops,
         note: notes[0],
@@ -485,6 +568,7 @@ export class LinkaverseBundleEngine {
       observedKinds.add("partial");
     }
 
+    const bridges = targetNode.profile ? targetNode.profile.bridges : [];
     if (targetNode.profile) {
       const prof = targetNode.profile;
       const omitted = [];
@@ -511,39 +595,47 @@ export class LinkaverseBundleEngine {
         observedKinds.add("partial");
         if (omitted[0].note) notes.push(omitted[0].note);
       }
-      if (prof.bridges.length > 0) {
-        const bridged = [];
-        const seenB = new Set();
-        const plain = [];
-        for (const pt of currentPoints) {
-          const matched = prof.bridges.find(
-            (br) => br.book === pt.book && br.startChapter === pt.chapter && br.endChapter === pt.chapter &&
-              br.startVerse <= pt.verse && pt.verse <= br.endVerse,
-          );
-          if (matched) {
-            const key = formatSpan(matched);
-            if (!seenB.has(key)) {
-              bridged.push(...coalescePoints(plain), matched);
-              plain.length = 0;
-              seenB.add(key);
-            }
-          } else {
-            plain.push(pt);
+    }
+
+    if (bridges.length > 0) {
+      const bridged = [];
+      const seenB = new Set();
+      const plain = [];
+      for (const pt of currentPoints) {
+        const matched = bridges.find(
+          (br) => br.book === pt.book && br.startChapter === pt.chapter && br.endChapter === pt.chapter &&
+            br.startVerse <= pt.verse && pt.verse <= br.endVerse,
+        );
+        if (matched) {
+          const key = formatSpan(matched);
+          if (!seenB.has(key)) {
+            bridged.push(...coalescePoints(plain), matched);
+            plain.length = 0;
+            seenB.add(key);
           }
-        }
-        if (seenB.size > 0) {
-          bridged.push(...coalescePoints(plain));
-          return {
-            source: sourceId, sourceRef: normSrc, target: targetId,
-            status: observedKinds.has("partial") ? "partial" : "merged", targets: bridged.map(formatSpan), hops, note: notes[0],
-          };
+        } else if (targetNode.inBounds(pt)) {
+          plain.push(pt);
+        } else {
+          observedKinds.add("partial");
         }
       }
+      if (seenB.size > 0) {
+        bridged.push(...coalescePoints(plain));
+        return {
+          source: sourceId, sourceRef: normSrc, target: targetId,
+          status: observedKinds.has("partial") ? "partial" : "merged", targets: bridged.map(formatSpan), hops, note: notes[0],
+        };
+      }
+      currentPoints = plain;
+    } else {
+      const inBoundsPts = currentPoints.filter((pt) => targetNode.inBounds(pt));
+      if (inBoundsPts.length !== currentPoints.length) observedKinds.add("partial");
+      currentPoints = inBoundsPts;
     }
 
     const targetSpans = coalescePoints(currentPoints);
     if (targetSpans.length === 0) {
-      return { source: sourceId, sourceRef: normSrc, target: targetId, status: "unmapped", targets: [], hops };
+      return { source: sourceId, sourceRef: normSrc, target: targetId, status: "unmapped", targets: [], hops, note: notes[0] };
     }
     const uniqueKeys = new Set(currentPoints.map(formatPoint));
     const formatted = targetSpans.map(formatSpan);

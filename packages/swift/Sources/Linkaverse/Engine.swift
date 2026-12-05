@@ -5,6 +5,7 @@ private struct ResolutionEffects {
     var split = false
     var merged = false
     var droppedAbsent = false
+    var unmappedBooks: [String] = []
     var note: String?
 
     mutating func observe(_ mapping: MappingEntry) {
@@ -146,11 +147,27 @@ public final class LinkaverseEngine: Sendable {
             } else if upward && CatalogNode.containsPoint(node.absentInParent, p) {
                 effects.partial = true
                 effects.droppedAbsent = true
-            } else if !upward && (CatalogNode.containsPoint(node.omittedParent, p) || CatalogNode.containsPoint(node.excluded, p)) {
+            } else if upward {
+                let um = node.unmappedSource.match(p)
+                if um.matched {
+                    effects.partial = true
+                    effects.unmappedBooks.append(p.book)
+                    if effects.note == nil { effects.note = um.note }
+                } else {
+                    next.append(p)
+                }
+            } else if CatalogNode.containsPoint(node.omittedParent, p) || CatalogNode.containsPoint(node.excluded, p) {
                 effects.partial = true
                 effects.droppedAbsent = true
             } else {
-                next.append(p)
+                let um = node.unmappedParent.match(p)
+                if um.matched {
+                    effects.partial = true
+                    effects.unmappedBooks.append(p.book)
+                    if effects.note == nil { effects.note = um.note }
+                } else {
+                    next.append(p)
+                }
             }
         }
         return next
@@ -249,11 +266,24 @@ public final class LinkaverseEngine: Sendable {
         }
 
         if points.isEmpty {
+            if !effects.droppedAbsent
+                && !effects.unmappedBooks.isEmpty
+                && effects.unmappedBooks.allSatisfy({ !dstNode.includes(book: $0) }) {
+                return Resolution(
+                    source: source,
+                    sourceRef: normSrc,
+                    target: target,
+                    status: .absentCanon,
+                    targets: [],
+                    hops: hops,
+                    note: "Book \(effects.unmappedBooks[0]) is not present in \(target)."
+                )
+            }
             return Resolution(
                 source: source,
                 sourceRef: normSrc,
                 target: target,
-                status: effects.droppedAbsent ? .absentTextualVariant : .unmapped,
+                status: (effects.droppedAbsent && effects.unmappedBooks.isEmpty) ? .absentTextualVariant : .unmapped,
                 targets: [],
                 hops: hops,
                 note: effects.note
@@ -316,13 +346,51 @@ public final class LinkaverseEngine: Sendable {
             }
         }
 
-        if let bridgedSpans = applyBridges(points, bridges: dstNode.bridges) {
+        if !dstNode.bridges.isEmpty {
+            var seen = Set<VerseSpan>()
+            var plain: [VersePoint] = []
+            var output: [VerseSpan] = []
+            for p in points {
+                if let bridge = dstNode.bridges.first(where: { $0.containsMarker(p) }) {
+                    if seen.insert(bridge).inserted {
+                        output.append(contentsOf: coalesceSpans(plain))
+                        plain.removeAll()
+                        output.append(bridge)
+                    }
+                } else if dstNode.inBounds(p) {
+                    plain.append(p)
+                } else {
+                    effects.partial = true
+                }
+            }
+            if !seen.isEmpty {
+                output.append(contentsOf: coalesceSpans(plain))
+                return Resolution(
+                    source: source,
+                    sourceRef: normSrc,
+                    target: target,
+                    status: effects.partial ? .partial : .merged,
+                    targets: output.map(\.description),
+                    hops: hops,
+                    note: effects.note
+                )
+            }
+            points = plain
+        } else {
+            let filtered = points.filter { dstNode.inBounds($0) }
+            if filtered.count != points.count {
+                effects.partial = true
+            }
+            points = filtered
+        }
+
+        if points.isEmpty {
             return Resolution(
                 source: source,
                 sourceRef: normSrc,
                 target: target,
-                status: effects.partial ? .partial : .merged,
-                targets: bridgedSpans.map(\.description),
+                status: .unmapped,
+                targets: [],
                 hops: hops,
                 note: effects.note
             )
@@ -357,25 +425,4 @@ public final class LinkaverseEngine: Sendable {
             note: effects.note
         )
     }
-}
-
-private func applyBridges(_ points: [VersePoint], bridges: [VerseSpan]) -> [VerseSpan]? {
-    guard !bridges.isEmpty else { return nil }
-    var seen = Set<VerseSpan>()
-    var plain: [VersePoint] = []
-    var output: [VerseSpan] = []
-    for p in points {
-        if let bridge = bridges.first(where: { $0.containsMarker(p) }) {
-            if seen.insert(bridge).inserted {
-                output.append(contentsOf: coalesceSpans(plain))
-                plain.removeAll()
-                output.append(bridge)
-            }
-        } else {
-            plain.append(p)
-        }
-    }
-    guard !seen.isEmpty else { return nil }
-    output.append(contentsOf: coalesceSpans(plain))
-    return output
 }

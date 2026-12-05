@@ -30,6 +30,61 @@ struct RuleEntry {
     note: Option<String>,
 }
 
+#[derive(Clone)]
+struct UnmappedEntry {
+    reference: String,
+    side: String,
+    note: Option<String>,
+}
+
+#[derive(Default)]
+pub(crate) struct UnmappedSet {
+    books: HashMap<String, Option<String>>,
+    chapters: HashMap<(String, u16), Option<String>>,
+    points: HashMap<Point, Option<String>>,
+}
+
+impl UnmappedSet {
+    fn add(&mut self, reference: &str, note: Option<String>, maxima: &Maxima) {
+        let raw = reference.trim();
+        let Some((book, rest)) = raw.split_once(' ') else {
+            self.books.entry(raw.to_owned()).or_insert(note);
+            return;
+        };
+        if !rest.contains(':') {
+            if let Ok(ch) = rest.parse::<u16>() {
+                self.chapters.entry((book.to_owned(), ch)).or_insert(note);
+            }
+            return;
+        }
+        if let Ok(span) = Span::parse(raw) {
+            if let Ok(pts) = span.expand(maxima) {
+                for pt in pts {
+                    self.points.entry(pt).or_insert_with(|| note.clone());
+                }
+            }
+        }
+    }
+
+    pub fn match_point(&self, p: &Point) -> Option<Option<&str>> {
+        if let Some(note) = self.points.get(p) {
+            return Some(note.as_deref());
+        }
+        if !p.part.is_empty() {
+            if let Some(note) = self.points.get(&p.whole()) {
+                return Some(note.as_deref());
+            }
+        }
+        if let Some(note) = self.chapters.get(&(p.book.clone(), p.chapter)) {
+            return Some(note.as_deref());
+        }
+        if let Some(note) = self.books.get(&p.book) {
+            return Some(note.as_deref());
+        }
+        None
+    }
+}
+
 #[derive(Default)]
 pub(crate) struct Direction {
     pub direct: HashMap<Point, Mapping>,
@@ -85,12 +140,37 @@ pub(crate) struct Node {
     pub excluded: HashSet<Point>,
     pub absent_in_parent: HashSet<Point>,
     pub omitted_parent: HashSet<Point>,
+    pub unmapped_source: UnmappedSet,
+    pub unmapped_parent: UnmappedSet,
     pub canon: Option<HashSet<String>>,
     pub bridges: Vec<Span>,
     pub omissions: HashMap<String, Omission>,
 }
 
 impl Node {
+    fn index_unmapped(&mut self, rows: &[UnmappedEntry], parent: &Maxima) {
+        for u in rows {
+            if u.side == "both" || u.side == "source" {
+                self.unmapped_source
+                    .add(&u.reference, u.note.clone(), &self.maxima);
+            }
+            if u.side == "both" || u.side == "parent" {
+                self.unmapped_parent
+                    .add(&u.reference, u.note.clone(), parent);
+            }
+        }
+    }
+
+    pub fn in_bounds(&self, p: &Point) -> bool {
+        let Some(chapters) = self.maxima.get(&p.book) else {
+            return false;
+        };
+        if p.chapter == 0 || usize::from(p.chapter) > chapters.len() {
+            return false;
+        }
+        let max_v = chapters[usize::from(p.chapter) - 1];
+        max_v > 0 && p.verse <= max_v
+    }
     fn expand_list(rows: &[Value], maxima: &Maxima) -> Result<HashSet<Point>> {
         let mut pts = HashSet::new();
         for v in rows {
@@ -209,6 +289,36 @@ fn parse_v1_rules(rows: &[Value]) -> Result<Vec<RuleEntry>> {
         .collect()
 }
 
+fn parse_v1_unmapped(rows: &[Value]) -> Result<Vec<UnmappedEntry>> {
+    rows.iter()
+        .map(|u| {
+            Ok(UnmappedEntry {
+                reference: u.get("r")?.text()?.to_owned(),
+                side: u.string("s")?.unwrap_or_else(|| "both".to_owned()),
+                note: u.string("n")?,
+            })
+        })
+        .collect()
+}
+
+fn parse_v2_unmapped(rows: &[Value]) -> Result<Vec<UnmappedEntry>> {
+    rows.iter()
+        .map(|u| match u {
+            Value::String(r) => Ok(UnmappedEntry {
+                reference: r.clone(),
+                side: "both".to_owned(),
+                note: None,
+            }),
+            Value::Array(items) if items.len() == 2 => Ok(UnmappedEntry {
+                reference: items[0].text()?.to_owned(),
+                side: items[1].text()?.to_owned(),
+                note: None,
+            }),
+            _ => Err(Error::new("invalid compact unmapped entry")),
+        })
+        .collect()
+}
+
 fn parse_canon(canon: &Value) -> Result<Option<HashSet<String>>> {
     if let Some(books) = canon.opt("books")? {
         Ok(Some(
@@ -322,6 +432,8 @@ impl Engine {
             node.excluded = Node::expand_list(raw.list("ex")?, &node.maxima)?;
             node.absent_in_parent = Node::expand_list(raw.list("ap")?, &node.maxima)?;
             node.omitted_parent = Node::expand_list(raw.list("op")?, &maxima)?;
+            let um = parse_v1_unmapped(raw.list("um")?)?;
+            node.index_unmapped(&um, &maxima);
         }
         for (id, raw) in bundle.get("profiles")?.object()? {
             let base = raw.get("base")?.text()?;
@@ -358,6 +470,8 @@ impl Engine {
                 .collect::<Result<_>>()?;
             let mo = parse_v1_rules(raw.list("mo")?)?;
             node.index(&mo, table)?;
+            let um = parse_v1_unmapped(raw.list("um")?)?;
+            node.index_unmapped(&um, table);
             if nodes.insert(id.clone(), node).is_some() {
                 return Err(Error::new(format!("duplicate node {id}")));
             }
@@ -456,6 +570,11 @@ impl Engine {
                     .collect::<Result<_>>()
             })
             .collect::<Result<_>>()?;
+        let um_pool: Vec<Vec<UnmappedEntry>> = tables
+            .list("um")?
+            .iter()
+            .map(|v| parse_v2_unmapped(v.array()?))
+            .collect::<Result<_>>()?;
 
         let schemes = bundle.get("schemes")?.object()?;
         let mut nodes = HashMap::new();
@@ -491,6 +610,8 @@ impl Engine {
             node.excluded = Node::expand_list(raw.list("ex")?, &node.maxima)?;
             node.absent_in_parent = Node::expand_list(raw.list("ap")?, &node.maxima)?;
             node.omitted_parent = Node::expand_list(raw.list("op")?, &maxima)?;
+            let um = parse_v2_unmapped(raw.list("um")?)?;
+            node.index_unmapped(&um, &maxima);
         }
         for (id, raw) in bundle.get("profiles")?.object()? {
             let base = raw.get("base")?.text()?;
@@ -519,6 +640,9 @@ impl Engine {
             }
             if let Some(mo_idx) = raw.opt("mo")? {
                 node.index(lookup(&mo_pool, mo_idx.index()?)?, table)?;
+            }
+            if let Some(um_idx) = raw.opt("um")? {
+                node.index_unmapped(lookup(&um_pool, um_idx.index()?)?, table);
             }
             if nodes.insert(id.clone(), node).is_some() {
                 return Err(Error::new(format!("duplicate node {id}")));

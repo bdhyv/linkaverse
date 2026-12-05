@@ -25,7 +25,9 @@ VALID_KINDS = {
     "partial",
     "absent_textual_variant",
     "absent_canon",
+    "unmapped",
 }
+EMPTY_TARGET_KINDS = {"absent_textual_variant", "absent_canon", "unmapped"}
 
 
 def validate_worker(
@@ -56,9 +58,9 @@ def validate_worker(
         if not isinstance(targets, list):
             errors.append(f"row {idx}: 'targets' must be a list")
             continue
-        if kind in ("absent_textual_variant", "absent_canon") and targets:
-            errors.append(f"row {idx}: absent kind {kind!r} must have empty targets")
-        if kind not in ("absent_textual_variant", "absent_canon") and not targets:
+        if kind in EMPTY_TARGET_KINDS and targets:
+            errors.append(f"row {idx}: absent/unmapped kind {kind!r} must have empty targets")
+        if kind not in EMPTY_TARGET_KINDS and not targets:
             errors.append(f"row {idx}: non-absent kind {kind!r} has empty targets")
         if valid_anchor_verses is not None:
             for t in targets:

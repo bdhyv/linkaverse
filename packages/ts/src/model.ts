@@ -50,6 +50,13 @@ export interface MappingRule {
   readonly provenance?: string;
 }
 
+export interface UnmappedRule {
+  readonly ref: string;
+  readonly side?: "both" | "source" | "parent";
+  readonly reason?: "recension_divergence" | "unverified_structural_delta" | "editorial_reordering";
+  readonly note?: string;
+}
+
 export interface Scheme {
   readonly id: string;
   readonly name: string;
@@ -59,6 +66,7 @@ export interface Scheme {
   readonly excludedVerses?: readonly VerseSpan[];
   readonly absentInParent?: readonly VerseSpan[];
   readonly omittedParentVerses?: readonly VerseSpan[];
+  readonly unmapped?: readonly UnmappedRule[];
 }
 
 export interface Omission {
@@ -80,6 +88,7 @@ export interface TranslationProfile {
   readonly omissions: ReadonlyMap<string, Omission>;
   readonly bridges: readonly VerseSpan[];
   readonly mappingOverrides: readonly MappingRule[];
+  readonly unmapped?: readonly UnmappedRule[];
 }
 
 export interface Hop {

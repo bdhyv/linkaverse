@@ -78,6 +78,14 @@
       "license": "CC-BY-4.0"
     },
     {
+      "name": "Linkaverse patch (psalm-unverified-abstentions.json): ethiopian_custom.vrs line 38 (PSA 71:19, PSA 135:25) vs Original MT (PSA 72:20, PSA 136:26). Upstream lines 177 and 241 copy-pasted out-of-bounds LXX rules (PSA 71:0-20 -> PSA 72:0-20, PSA 135:0-26 -> PSA 136:0-26) exceeding ethiopian_custom maxVerses.",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Linkaverse patch (psalm-unverified-abstentions.json): STEPBible TVTMS confirms neither MT Psalm 72 nor MT Psalm 136 has a numbered Hebrew superscription delta. Under spec/dispute-policy.json abstentionPolicy ('no mapping is better than a bad mapping'), both chapters are explicitly marked unmapped until verified against an open-licensed primary Ge'ez / Ethiopian witness.",
+      "license": "CC-BY-4.0"
+    },
+    {
       "name": "Linkaverse patch (remove-dan-stub-and-complete-dag.json): Upstream Paratext ethiopian_custom.vrs lines 22, 44, 73-74, 312, 333: removes corrupted 2-chapter sparse DAN stub ([97, 37]) matching lxx, restores missing DAG 3:1-23 and trailing-space dropped DAG 11:1-45 and REP 5:1-27, and aligns DAG 5:31 / 6:1-28 per vrs line 73 and TVTMS $Dan.5:31--6:28",
       "license": "CC-BY-4.0"
     },
@@ -1099,12 +1107,6 @@
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
     {
-      "source": "PSA 71:0-20",
-      "target": "PSA 72:0-20",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
       "source": "PSA 72:0-28",
       "target": "PSA 73:0-28",
       "kind": "parallel_range",
@@ -1401,12 +1403,6 @@
     {
       "source": "PSA 134:0-21",
       "target": "PSA 135:0-21",
-      "kind": "parallel_range",
-      "provenance": "tier_0_upstream:copenhagen-alliance"
-    },
-    {
-      "source": "PSA 135:0-26",
-      "target": "PSA 136:0-26",
       "kind": "parallel_range",
       "provenance": "tier_0_upstream:copenhagen-alliance"
     },
@@ -2875,5 +2871,31 @@
     "JER 33:14-26",
     "JER 39:4-13",
     "JER 48:45-47"
+  ],
+  "unmapped": [
+    {
+      "ref": "PSA 71",
+      "reason": "unverified_structural_delta",
+      "side": "source",
+      "note": "ethiopian_custom Psalm 71 has 19 verses vs Original Psalm 72 (20 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 72",
+      "reason": "unverified_structural_delta",
+      "side": "parent",
+      "note": "Original Psalm 72 (20 verses) vs ethiopian_custom Psalm 71 (19 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 135",
+      "reason": "unverified_structural_delta",
+      "side": "source",
+      "note": "ethiopian_custom Psalm 135 has 25 verses vs Original Psalm 136 (26 verses); internal verse alignment requires primary Ge'ez verification."
+    },
+    {
+      "ref": "PSA 136",
+      "reason": "unverified_structural_delta",
+      "side": "parent",
+      "note": "Original Psalm 136 (26 verses) vs ethiopian_custom Psalm 135 (25 verses); internal verse alignment requires primary Ge'ez verification."
+    }
   ]
 }

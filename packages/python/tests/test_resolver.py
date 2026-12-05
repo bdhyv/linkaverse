@@ -74,6 +74,51 @@ class TestConformanceSuite(unittest.TestCase):
         back = engine.resolve("NEH 10:1b", "eng", "test-part-carry")
         self.assertEqual([t.format() for t in back.targets], ["NEH 10:2"])
 
+    def test_unmapped_precedence_and_bounds_integrity(self) -> None:
+        from linkaverse.model import MappingRule, Scheme, TranslationProfile, UnmappedRule
+
+        root = Scheme("org", "Original", None, {"EXO": [10, 10], "TOB": [5]}, ())
+        child = Scheme(
+            "vul",
+            "Vulgate",
+            "org",
+            {"EXO": [10, 10], "TOB": [5]},
+            (MappingRule(parse_span("EXO 1:5"), parse_span("EXO 2:5"), "renumber"),),
+            unmapped=(
+                UnmappedRule("EXO 1", "both", "recension_divergence"),
+                UnmappedRule("TOB", "both", "recension_divergence"),
+            ),
+        )
+        p_prot = TranslationProfile(
+            "prot", "PROT", "en", "org", "protestant_66", frozenset({"EXO"}),
+            {"EXO": {2: 3}}, {}, (parse_span("EXO 2:3-4"),), (),
+            unmapped=(UnmappedRule("EXO 2:2", "both", "unverified_structural_delta"),),
+        )
+        eng = LinkaverseEngine({"org": root, "vul": child}, {"prot": p_prot})
+        # Explicit rule beats chapter unmapped
+        r_rule = eng.resolve("EXO 1:5", "vul", "org")
+        self.assertEqual(r_rule.status, "renumbered")
+        self.assertEqual([t.format() for t in r_rule.targets], ["EXO 2:5"])
+        # Non-ruled verse in unmapped chapter abstains
+        r_um = eng.resolve("EXO 1:1", "vul", "org")
+        self.assertEqual(r_um.status, "unmapped")
+        self.assertEqual(r_um.targets, ())
+        # Absent canon beats upward unmapped when book is not in target canon
+        r_canon = eng.resolve("TOB 1:1", "vul", "prot")
+        self.assertEqual(r_canon.status, "absent_canon")
+        # Target present canon returns unmapped
+        r_tob_org = eng.resolve("TOB 1:1", "vul", "org")
+        self.assertEqual(r_tob_org.status, "unmapped")
+        # Profile-level span unmapped
+        r_prof_um = eng.resolve("EXO 2:2", "org", "prot")
+        self.assertEqual(r_prof_um.status, "unmapped")
+        # Terminal bridge preserved above maxVerseOverrides (3), while 2:5 is dropped OOB
+        r_br = eng.resolve("EXO 2:4", "org", "prot")
+        self.assertEqual(r_br.status, "merged")
+        self.assertEqual([t.format() for t in r_br.targets], ["EXO 2:3-4"])
+        r_oob = eng.resolve("EXO 2:5", "org", "prot")
+        self.assertEqual(r_oob.status, "unmapped")
+
     def test_parse_span_validation(self) -> None:
         with self.assertRaises(ValueError):
             parse_span("not a ref")
