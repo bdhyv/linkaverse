@@ -1,15 +1,15 @@
 # YouVersion Platform structural fingerprint clusters
 
-Generated on 2026-12-07 by `tools/yvp/cluster_fingerprints.py` across **1477** extracted YouVersion Platform profiles.
+Generated on 2026-12-07 by `tools/yvp/cluster_fingerprints.py` across **1480** extracted YouVersion Platform profiles.
 
 > Note: A shared fingerprint covers per-chapter verse maxima. Edition-specific omissions, verse bridges, and verse alignments still require their own evidence.
 
 ## Summary
 
-- Extracted YVP profiles: **1477**
-- Distinct structural fingerprints: **908**
+- Extracted YVP profiles: **1480**
+- Distinct structural fingerprints: **909**
 - Deduplication factor: **1.63x**
-- Detected base schemes: `eng` (1371), `org` (88), `rso` (9), `rsc` (6), `vul` (3)
+- Detected base schemes: `eng` (1374), `org` (88), `rso` (9), `rsc` (6), `vul` (3)
 
 ## Clusters (largest first)
 
@@ -22,7 +22,7 @@ Generated on 2026-12-07 by `tools/yvp/cluster_fingerprints.py` across **1477** e
 | `cluster-005` | 27 | `eng` | `protestant_66` | 1 | `NASB1995` (100, en), `NBLA` (103, es), `NIrV` (110, en), `NIV11` (111, en), `NIVUK11` (113, en) +22 more | `REV 12=17` |
 | `cluster-006` | 20 | `eng` | `nt_only` | 1 | `blwNT` (1115, blw), `cgc` (1126, cgc), `cbkNT` (1129, cbk), `kqw` (1252, kqw), `ksc` (1328, ksc) +15 more | `1CO 5=12` |
 | `cluster-007` | 20 | `eng` | `nt_only` | 2 | `zae` (1353, zae), `nsuNT` (1725, nsu), `poi` (227, poi), `nyy` (2326, nyy), `ote` (258, ote) +15 more | `1CO 5=12`, `REV 12=17` |
-| `cluster-008` | 17 | `eng` | `protestant_66` | 2 | `ASV` (12, en), `Bibel1930` (121, nb), `polUBG` (138, pl), `pdcB` (1455, pdc), `RVES` (147, es) +12 more | `3JN 1=14`, `REV 12=17` |
+| `cluster-008` | 19 | `eng` | `protestant_66` | 2 | `KJV` (1, en), `NKJV` (114, en), `ASV` (12, en), `Bibel1930` (121, nb), `polUBG` (138, pl) +14 more | `3JN 1=14`, `REV 12=17` |
 | `cluster-009` | 15 | `eng` | `nt_only` | 2 | `kjs` (1012, kjs), `ptpNT` (1182, ptp), `raiNT` (1186, rai), `xsmDBL` (1303, xsm), `gurDBL` (1323, gur) +10 more | `1CO 5=12`, `2CO 13=13` |
 | `cluster-010` | 14 | `eng` | `custom` | 0 | `arp` (1369, arp), `AreLuke` (1404, mwc), `fad` (1565, fad), `SHJ` (2131, shj), `mlr` (2994, mlr) +9 more | (exact scheme match) |
 | `cluster-011` | 12 | `eng` | `custom` | 0 | `kqf` (1100, kqf), `bmk` (1102, bmk), `tpa` (1258, tpa), `aui` (1413, aui), `wedWDBL` (1414, wed) +7 more | (exact scheme match) |
@@ -76,4 +76,4 @@ Generated on 2026-12-07 by `tools/yvp/cluster_fingerprints.py` across **1477** e
 | `cluster-059` | 2 | `eng` | `nt_only` | 2 | `xuo` (1178, xuo), `sgb` (1282, sgb) | `2CO 13=13`, `ROM 7=24` |
 | `cluster-060` | 2 | `eng` | `nt_only` | 13 | `okv` (1179, okv), `okvh` (3571, okv) | `1CO 5=12`, `1TI 6=20`, `EPH 3=20`, `LUK 11=53` |
 
-*(Showing top 60 of 908 clusters; see JSON output for full list.)*
+*(Showing top 60 of 909 clusters; see JSON output for full list.)*
