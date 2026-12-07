@@ -85,9 +85,12 @@ test("engine loads compiled schemes and all extracted YVP profiles", () => {
   const ids = engine.availableIds();
   assert.ok(ids.includes("eng"));
   assert.ok(ids.includes("org"));
+  assert.ok(ids.includes("yvp-1-kjv"));
   assert.ok(ids.includes("yvp-59-esv"));
   assert.ok(ids.includes("yvp-111-niv11"));
+  assert.ok(ids.includes("yvp-114-nkjv"));
   assert.ok(ids.includes("yvp-116-nlt"));
+  assert.ok(ids.includes("yvp-149-rvr1960"));
   assert.ok(ids.includes("yvp-93-lsg"));
   assert.ok(ids.includes("yvp-823-vulg"));
 });
@@ -187,9 +190,12 @@ test("compact data retains all resolver inputs and matches both engines across t
   // Numeric YouVersion ID lookup parity across directory SDK, compact v2 SDK, and compact v2 browser runtime
   const fullWeb = new LinkaverseBundleEngine(JSON.parse(fs.readFileSync(path.join(repoRoot, "web/bundle.json"), "utf-8")));
   for (const runtime of [engine, sdk, web, fullWeb]) {
+    assert.equal(runtime.profileIdForYouVersion(1), "yvp-1-kjv");
     assert.equal(runtime.profileIdForYouVersion(59), "yvp-59-esv");
-    assert.equal(runtime.profileIdForYouVersion(116), "yvp-116-nlt");
     assert.equal(runtime.profileIdForYouVersion(111), "yvp-111-niv11");
+    assert.equal(runtime.profileIdForYouVersion(114), "yvp-114-nkjv");
+    assert.equal(runtime.profileIdForYouVersion(116), "yvp-116-nlt");
+    assert.equal(runtime.profileIdForYouVersion(149), "yvp-149-rvr1960");
     assert.equal(runtime.profileIdForYouVersion(93), "yvp-93-lsg");
     assert.equal(runtime.profileIdForYouVersion(3034), "yvp-3034-bsb");
     assert.equal(runtime.profileIdForYouVersion(0), undefined);
@@ -211,6 +217,16 @@ test("compact data retains all resolver inputs and matches both engines across t
     const num = runtime.resolveYouVersion("NUM 1:20", 59, 116);
     assert.equal(num.status, "merged");
     assert.deepEqual(num.targets, ["NUM 1:20-21"]);
+
+    const psa47 = runtime.resolveYouVersion("PSA 47:10", 149, 1);
+    assert.equal(psa47.source, "yvp-149-rvr1960");
+    assert.equal(psa47.target, "yvp-1-kjv");
+    assert.equal(psa47.status, "partial");
+    assert.deepEqual(psa47.targets, ["PSA 47:9b"]);
+
+    const jn3 = runtime.resolveYouVersion("3JN 1:15", 149, 114);
+    assert.equal(jn3.status, "partial");
+    assert.deepEqual(jn3.targets, ["3JN 1:14b"]);
 
     assert.throws(() => runtime.resolveYouVersion("JHN 3:16", 999999, 116));
     assert.throws(() => runtime.resolveYouVersion("JHN 3:16", 59, 0));

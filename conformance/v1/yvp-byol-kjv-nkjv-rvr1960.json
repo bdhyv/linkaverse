@@ -1,0 +1,353 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-byol-kjv-nkjv-rvr1960",
+  "description": "Conformance checks for YouVersion Bible IDs 1 (KJV), 114 (NKJV), and 149 (RVR1960): 3 John 1:14-15 split contrast, Revelation 12:17-13:1 subverse alignment, RVR1960 Psalm 47:9-10 split (distinct from org superscription numbering), critical-text retention vs ESV/NLT omissions, and cross-tradition round-trips.",
+  "cases": [
+    {
+      "id": "yvp-1.3jn-1-15.eng-to-kjv",
+      "category": "subverse",
+      "description": "eng 3JN 1:15 maps to the second half of KJV (1) 3JN 1:14 (3JN 1:14b).",
+      "source": "eng",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-1-kjv",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "yvp-1.3jn-1-14.kjv-to-esv",
+      "category": "chapter_boundary",
+      "description": "KJV (1) 3JN 1:14 spans ESV (59) 3JN 1:14-15.",
+      "source": "yvp-1-kjv",
+      "sourceRef": "3JN 1:14",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "yvp-1.rev-12-18.org-to-kjv",
+      "category": "subverse",
+      "description": "org REV 12:18 maps to the opening clause of KJV (1) REV 13:1 (REV 13:1a).",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-1-kjv",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 13:1a"]
+      }
+    },
+    {
+      "id": "yvp-1.rev-13-1.kjv-to-org",
+      "category": "chapter_boundary",
+      "description": "KJV (1) REV 13:1 splits across org REV 12:18 and REV 13:1.",
+      "source": "yvp-1-kjv",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-1.rev-12-17.esv-to-kjv",
+      "category": "subverse",
+      "description": "ESV (59) REV 12:17 spans KJV (1) REV 12:17 and REV 13:1a.",
+      "source": "yvp-59-esv",
+      "sourceRef": "REV 12:17",
+      "target": "yvp-1-kjv",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:17", "REV 13:1a"]
+      }
+    },
+    {
+      "id": "yvp-1.mat-18-11.kjv-to-nlt-omitted",
+      "category": "textual_variant",
+      "description": "KJV (1) retains MAT 18:11 while NLT (116) omits it from body text with a footnote fallback.",
+      "source": "yvp-1-kjv",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 18:10-12",
+        "fallback": {
+          "ref": "MAT 18:10-12",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-1.mat-12-47.kjv-to-esv-omitted",
+      "category": "textual_variant",
+      "description": "KJV (1) retains MAT 12:47 while ESV (59) omits it with a footnote fallback.",
+      "source": "yvp-1-kjv",
+      "sourceRef": "MAT 12:47",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 12:46-48",
+        "fallback": {
+          "ref": "MAT 12:46-48",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-114.3jn-1-15.nlt-to-nkjv",
+      "category": "subverse",
+      "description": "NLT (116) 3JN 1:15 maps to NKJV (114) 3JN 1:14b.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-114-nkjv",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "yvp-114.rev-12-18.nlt-to-nkjv",
+      "category": "subverse",
+      "description": "NLT (116) REV 12:18 maps to NKJV (114) REV 13:1a.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-114-nkjv",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 13:1a"]
+      }
+    },
+    {
+      "id": "yvp-114.rev-13-1.nkjv-to-esv",
+      "category": "chapter_boundary",
+      "description": "NKJV (114) REV 13:1 splits across ESV (59) REV 12:17 and REV 13:1.",
+      "source": "yvp-114-nkjv",
+      "sourceRef": "REV 13:1",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:17", "REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-114.act-8-37.retained",
+      "category": "textual_variant",
+      "description": "NKJV (114) retains ACT 8:37 in body text matching KJV (1).",
+      "source": "yvp-1-kjv",
+      "sourceRef": "ACT 8:37",
+      "target": "yvp-114-nkjv",
+      "expected": {
+        "status": "exact",
+        "targets": ["ACT 8:37"]
+      }
+    },
+    {
+      "id": "yvp-114.mat-12-47.retained",
+      "category": "textual_variant",
+      "description": "NKJV (114) retains MAT 12:47 in body text matching KJV (1).",
+      "source": "yvp-1-kjv",
+      "sourceRef": "MAT 12:47",
+      "target": "yvp-114-nkjv",
+      "expected": {
+        "status": "exact",
+        "targets": ["MAT 12:47"]
+      }
+    },
+    {
+      "id": "yvp-114.psa-51-1.nkjv-to-org",
+      "category": "psalm_superscription",
+      "description": "NKJV (114) keeps Psalm 51 superscription outside verse 1, shifting PSA 51:1 to org PSA 51:3.",
+      "source": "yvp-114-nkjv",
+      "sourceRef": "PSA 51:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 51:3"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-1.rvr1960-to-eng",
+      "category": "psalm_superscription",
+      "description": "RVR1960 (149) keeps Psalm 47 superscription outside verse 1, so PSA 47:1 aligns with eng PSA 47:1 (not org).",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "PSA 47:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["PSA 47:1"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-9.rvr1960-to-eng",
+      "category": "subverse",
+      "description": "RVR1960 (149) PSA 47:9 holds the first half of eng PSA 47:9.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "PSA 47:9",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 47:9a"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-10.rvr1960-to-eng",
+      "category": "subverse",
+      "description": "RVR1960 (149) PSA 47:10 holds the second half of eng PSA 47:9.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "PSA 47:10",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 47:9b"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-9.eng-to-rvr1960",
+      "category": "split_merge",
+      "description": "eng PSA 47:9 splits across RVR1960 (149) PSA 47:9-10.",
+      "source": "eng",
+      "sourceRef": "PSA 47:9",
+      "target": "yvp-149-rvr1960",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 47:9-10"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-10.rvr1960-to-org",
+      "category": "subverse",
+      "description": "Multi-hop subverse propagation: RVR1960 (149) PSA 47:10 maps through eng PSA 47:9b to org PSA 47:10b.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "PSA 47:10",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 47:10b"]
+      }
+    },
+    {
+      "id": "yvp-149.psa-47-10.org-to-rvr1960",
+      "category": "split_merge",
+      "description": "org PSA 47:10 maps through eng PSA 47:9 and splits across RVR1960 (149) PSA 47:9-10.",
+      "source": "org",
+      "sourceRef": "PSA 47:10",
+      "target": "yvp-149-rvr1960",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 47:9-10"]
+      }
+    },
+    {
+      "id": "yvp-149.3jn-1-15.rvr1960-to-eng",
+      "category": "chapter_boundary",
+      "description": "Unlike RVR1909, RVR1960 (149) separates 3JN 1:15 to match eng and ESV (59).",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "exact",
+        "targets": ["3JN 1:15"]
+      }
+    },
+    {
+      "id": "yvp-149.3jn-1-15.rvr1960-to-rvr1909",
+      "category": "subverse",
+      "description": "RVR1960 (149) 3JN 1:15 maps to RVR1909 3JN 1:14b.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "3JN 1:15",
+      "target": "rvr-1909",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "yvp-149.rev-12-18.nlt-to-rvr1960",
+      "category": "subverse",
+      "description": "NLT (116) REV 12:18 maps to RVR1960 (149) REV 13:1a.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-149-rvr1960",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 13:1a"]
+      }
+    },
+    {
+      "id": "yvp-149.rev-13-1.rvr1960-to-org",
+      "category": "chapter_boundary",
+      "description": "RVR1960 (149) REV 13:1 splits across org REV 12:18 and REV 13:1.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-149.mat-18-11.retained",
+      "category": "textual_variant",
+      "description": "RVR1960 (149) retains MAT 18:11 in body text matching KJV (1).",
+      "source": "yvp-1-kjv",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-149-rvr1960",
+      "expected": {
+        "status": "exact",
+        "targets": ["MAT 18:11"]
+      }
+    },
+    {
+      "id": "yvp-149.mal-4-1-6.rvr1960-to-org",
+      "category": "chapter_boundary",
+      "description": "RVR1960 (149) Malachi 4:1-6 maps to org Malachi 3:19-24.",
+      "source": "yvp-149-rvr1960",
+      "sourceRef": "MAL 4:1-6",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 3:19-24"]
+      }
+    },
+    {
+      "id": "yvp-1.tob-1-1.absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit is absent from the Protestant 66-book canon of KJV (1).",
+      "source": "lxx",
+      "sourceRef": "TOB 1:1",
+      "target": "yvp-1-kjv",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-114.tob-1-1.absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit is absent from the Protestant 66-book canon of NKJV (114).",
+      "source": "lxx",
+      "sourceRef": "TOB 1:1",
+      "target": "yvp-114-nkjv",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-149.tob-1-1.absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit is absent from the Protestant 66-book canon of RVR1960 (149).",
+      "source": "lxx",
+      "sourceRef": "TOB 1:1",
+      "target": "yvp-149-rvr1960",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    }
+  ]
+}

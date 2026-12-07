@@ -1,0 +1,169 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-geneva-webus",
+  "description": "Dual-agent verified chapter boundary shifts in Geneva Bible (yvp-2163-enggnv: JOB 38-41, SNG 5-6, HAG 1-2) and Byzantine Romans doxology in World English Bible US (yvp-206-engwebus: ROM 14/16).",
+  "cases": [
+    {
+      "id": "gnv.job.38-38.exact",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 38:38 matches eng Job 38:38 before the Job 38-41 boundary cascade.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 38:38",
+      "target": "eng",
+      "expected": { "status": "exact", "targets": ["JOB 38:38"] }
+    },
+    {
+      "id": "gnv.job.39-1.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 39:1 maps to eng Job 38:39.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 39:1",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOB 38:39"] }
+    },
+    {
+      "id": "gnv.job.38-39.from-eng",
+      "category": "chapter_boundary",
+      "description": "eng Job 38:39 maps to Geneva Job 39:1.",
+      "source": "eng",
+      "sourceRef": "JOB 38:39",
+      "target": "yvp-2163-enggnv",
+      "expected": { "status": "renumbered", "targets": ["JOB 39:1"] }
+    },
+    {
+      "id": "gnv.job.39-4.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 39:4 maps to eng Job 39:1.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 39:4",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOB 39:1"] }
+    },
+    {
+      "id": "gnv.job.39-34-38.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 39:34-38 maps across the chapter boundary to eng Job 40:1-5.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 39:34-38",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOB 40:1-5"] }
+    },
+    {
+      "id": "gnv.job.40-1-5.from-eng",
+      "category": "chapter_boundary",
+      "description": "eng Job 40:1-5 maps back to Geneva Job 39:34-38.",
+      "source": "eng",
+      "sourceRef": "JOB 40:1-5",
+      "target": "yvp-2163-enggnv",
+      "expected": { "status": "renumbered", "targets": ["JOB 39:34-38"] }
+    },
+    {
+      "id": "gnv.job.40-20-28.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 40:20-28 maps to eng Job 41:1-9.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 40:20-28",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOB 41:1-9"] }
+    },
+    {
+      "id": "gnv.job.41-1-25.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Job 41:1-25 maps to eng Job 41:10-34.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 41:1-25",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["JOB 41:10-34"] }
+    },
+    {
+      "id": "gnv.job.41-34.from-esv",
+      "category": "chapter_boundary",
+      "description": "ESV Job 41:34 maps via eng to Geneva Job 41:25.",
+      "source": "yvp-59-esv",
+      "sourceRef": "JOB 41:34",
+      "target": "yvp-2163-enggnv",
+      "expected": { "status": "renumbered", "targets": ["JOB 41:25"] }
+    },
+    {
+      "id": "gnv.sng.5-17.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Song of Solomon 5:17 maps to eng Song of Solomon 6:1.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "SNG 5:17",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["SNG 6:1"] }
+    },
+    {
+      "id": "gnv.sng.6-1-3.from-eng",
+      "category": "chapter_boundary",
+      "description": "eng Song of Solomon 6:1-3 splits across Geneva 5:17 and 6:1-2.",
+      "source": "eng",
+      "sourceRef": "SNG 6:1-3",
+      "target": "yvp-2163-enggnv",
+      "expected": { "status": "renumbered", "targets": ["SNG 5:17", "SNG 6:1-2"] }
+    },
+    {
+      "id": "gnv.sng.6-12.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Song of Solomon 6:12 maps to eng Song of Solomon 6:13.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "SNG 6:12",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["SNG 6:13"] }
+    },
+    {
+      "id": "gnv.hag.2-1.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Haggai 2:1 maps to eng Haggai 1:15.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "HAG 2:1",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["HAG 1:15"] }
+    },
+    {
+      "id": "gnv.hag.1-14-2-1.from-eng",
+      "category": "chapter_boundary",
+      "description": "eng Haggai 1:14-2:1 maps to Geneva Haggai 1:14 and 2:1-2.",
+      "source": "eng",
+      "sourceRef": "HAG 1:14-2:1",
+      "target": "yvp-2163-enggnv",
+      "expected": { "status": "renumbered", "targets": ["HAG 1:14", "HAG 2:1-2"] }
+    },
+    {
+      "id": "gnv.hag.2-24.to-eng",
+      "category": "chapter_boundary",
+      "description": "Geneva Haggai 2:24 maps to eng Haggai 2:23.",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "HAG 2:24",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["HAG 2:23"] }
+    },
+    {
+      "id": "webus.rom.14-24-26.to-eng",
+      "category": "textual_variant",
+      "description": "WEBUS Romans 14:24-26 (Byzantine doxology) maps to eng Romans 16:25-27.",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "ROM 14:24-26",
+      "target": "eng",
+      "expected": { "status": "renumbered", "targets": ["ROM 16:25-27"] }
+    },
+    {
+      "id": "webus.rom.16-25-27.from-esv",
+      "category": "textual_variant",
+      "description": "ESV Romans 16:25-27 resolves to WEBUS Romans 14:24-26.",
+      "source": "yvp-59-esv",
+      "sourceRef": "ROM 16:25-27",
+      "target": "yvp-206-engwebus",
+      "expected": { "status": "renumbered", "targets": ["ROM 14:24-26"] }
+    },
+    {
+      "id": "webus.rom.16-25.source-unmapped",
+      "category": "textual_variant",
+      "description": "WEBUS Romans 16:25 (footnote cross-reference only) abstains honestly as unmapped toward eng.",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "ROM 16:25",
+      "target": "eng",
+      "expected": { "status": "unmapped", "targets": [] }
+    }
+  ]
+}

@@ -142,6 +142,20 @@
       "target": "REV 12:18-13:1",
       "kind": "merge",
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+    },
+    {
+      "source": "ROM 14:24-26",
+      "target": "ROM 16:25-27",
+      "kind": "parallel_range",
+      "note": "Dual-agent verified (tier_1_llm_verified) against open-licensed eBible engwebu/enggnv USFM: WEBUS places the Byzantine Romans doxology at 14:24-26 (= eng 16:25-27)."
+    }
+  ],
+  "unmapped": [
+    {
+      "ref": "ROM 16:25",
+      "side": "source",
+      "reason": "editorial_reordering",
+      "note": "WEBUS Romans 16:25 carries only a footnote cross-reference to the relocated doxology at 14:24-26; source abstention prevents collision with eng ROM 16:25."
     }
   ],
   "fingerprint": "sha256:65034d993a782d963356978ebb2f16e110bf34013838d8a2a1b42246efd6d9e5"
