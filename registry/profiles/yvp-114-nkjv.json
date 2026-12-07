@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-114-nkjv",
+  "abbreviation": "NKJV",
+  "name": "New King James Version",
+  "language": "en",
+  "externalIds": {
+    "youversion": 114
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "3JN": {
+      "1": 14
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "3JN 1:14a",
+      "target": "3JN 1:14",
+      "kind": "partial",
+      "note": "Verified against NKJV edition structure and STEPBible TVTMS: first part of NKJV 3 John 1:14 corresponds to 3 John 1:14 in eng/org."
+    },
+    {
+      "source": "3JN 1:14b",
+      "target": "3JN 1:15",
+      "kind": "partial",
+      "note": "Verified against NKJV edition structure and STEPBible TVTMS: closing part of NKJV 3 John 1:14 corresponds to 3 John 1:15 in eng/org."
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Verified against NKJV edition structure and STEPBible TVTMS: opening clause of NKJV Revelation 13:1 corresponds to Revelation 12:18 in eng/org."
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Verified against NKJV edition structure and STEPBible TVTMS: remainder of NKJV Revelation 13:1 corresponds to Revelation 13:1 in eng/org."
+    }
+  ],
+  "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
+}

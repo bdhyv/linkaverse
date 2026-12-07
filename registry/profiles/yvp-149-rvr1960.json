@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-149-rvr1960",
+  "abbreviation": "RVR1960",
+  "name": "Biblia Reina Valera 1960",
+  "language": "es",
+  "externalIds": {
+    "youversion": 149
+  },
+  "baseScheme": "eng",
+  "canon": {
+    "type": "protestant_66"
+  },
+  "maxVerseOverrides": {
+    "PSA": {
+      "47": 10
+    },
+    "REV": {
+      "12": 17
+    }
+  },
+  "omissions": [],
+  "bridges": [],
+  "mappingOverrides": [
+    {
+      "source": "PSA 47:9",
+      "target": "PSA 47:9a",
+      "kind": "partial",
+      "note": "Verified against RVR1960 edition structure: Psalm 47 keeps its superscription outside verse 1 (matching eng for verses 1-8) and splits eng PSA 47:9 across PSA 47:9 and PSA 47:10."
+    },
+    {
+      "source": "PSA 47:10",
+      "target": "PSA 47:9b",
+      "kind": "partial",
+      "note": "Verified against RVR1960 edition structure: RVR1960 PSA 47:10 holds the second half of eng PSA 47:9 (org PSA 47:10)."
+    },
+    {
+      "source": "REV 13:1a",
+      "target": "REV 12:18",
+      "kind": "partial",
+      "note": "Verified against RVR1960 edition structure: opening clause of RVR1960 Revelation 13:1 corresponds to Revelation 12:18 in eng/org."
+    },
+    {
+      "source": "REV 13:1b",
+      "target": "REV 13:1",
+      "kind": "partial",
+      "note": "Verified against RVR1960 edition structure: remainder of RVR1960 Revelation 13:1 corresponds to Revelation 13:1 in eng/org."
+    }
+  ],
+  "fingerprint": "sha256:a93d565d190f046129d1908301666e0ca48ff39d145022036844a766a6029502"
+}
