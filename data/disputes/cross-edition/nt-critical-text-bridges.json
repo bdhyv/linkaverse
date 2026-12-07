@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cross-edition/nt-critical-text-bridges",
+  "scope": "cross_edition",
+  "category": "edition_policy",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_c_interpretive",
+  "question": "When an edition prints a verse bridge whose second or later verse is one of the classic NT critical-text verses (such as MRK 9:43-44) but the block has content only for the first verse, should a link to the variant verse resolve `merged` to the printed bridge, as profile `bridges` make it do today, or `absent_textual_variant` with the bridge as `fallbackAnchor`, as omission profiles such as yvp-116-nlt do?",
+  "subject": {
+    "target": "yvp-* profile bridges over NT critical-text verses",
+    "anchor": "eng",
+    "refs": [
+      "MRK 9:43-44",
+      "MRK 9:45-46",
+      "MRK 15:27-28",
+      "ACT 15:33-34",
+      "ACT 24:6-7"
+    ],
+    "relatedProfiles": [
+      "yvp-1427-bjp",
+      "yvp-308-ake",
+      "yvp-206-engwebus",
+      "yvp-2163-enggnv",
+      "yvp-116-nlt"
+    ]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "keep_printed_bridge_merged",
+      "label": "Keep the printed bridge and resolve the variant verse as `merged`",
+      "summary": "Leave all 2,285 bridges in profile `bridges` and add no omission. A link to WEB MRK 9:44 in yvp-1427-bjp resolves `merged` to MRK 9:43-44, the block where that edition prints the number. This is the current behaviour, and the vectors in conformance/v1/yvp-triage-nt-bridges.json (PR #60) pin it.",
+      "outcome": "candidate",
+      "rationale": "No profile, schema, runtime or vector changes. All six runtimes (Python resolver.py, TypeScript resolver.ts, Rust lib.rs, Swift Engine.swift, Kotlin Engine.kt, web/engine.js) return `merged` with targets [MRK 9:43-44] for MRK 9:43, MRK 9:44 and MRK 9:43-44, and `merged` [MRK 9:42, MRK 9:43-44, MRK 9:45-46, MRK 9:47-48] for MRK 9:42-48. The reverse direction (yvp-1427-bjp MRK 9:43-44 to WEB) stays `exact`. Field meanings stay as defined: `omissions` lists numbers an edition skips, and these editions print the number. The result is never wrong about location, whether or not a given bridge carries the variant's content, so the 2,278 bridges with no text check stay safe. The costs are two. First, `merged` implies the target block covers the source verse's content, which is false for the seven verified bridges, and a client cannot tell the reader the verse is absent. Second, the same source verse resolves `merged` into the 466 bridge profiles but `absent_textual_variant` into the 128 omission profiles, even where both editions lack the content. 34 profiles have both patterns at different variant verses."
+    },
+    {
+      "id": "absent_variant_with_bridge_fallback",
+      "label": "Resolve the variant verse as `absent_textual_variant` with the printed bridge as `fallbackAnchor`",
+      "summary": "For each bridge text-verified to carry no content for its critical-text verse, add an `omissions` entry (`reason: textual_variant`, `inFootnote` per edition, `fallbackAnchor` set to the printed bridge) and keep the bridge in `bridges`. WEB MRK 9:44 to yvp-1427-bjp would then return `absent_textual_variant` with no targets and fallback MRK 9:43-44 (`surrounding_context`), the same shape yvp-116-nlt returns, where the fallback is MRK 9:43-45.",
+      "outcome": "candidate",
+      "rationale": "All six runtimes already check target-profile omissions before target bridges, so no runtime code changes. Python was simulated on scratch copies of the two profiles; the other five runtimes have the same order by code reading. Consequences: (1) A single-verse link to the variant verse changes from `merged` [bridge] to `absent_textual_variant` with the bridge as fallback. Per spec/link-format.md, clients then explain the status and offer the bridge as context instead of opening it directly. (2) A link to the first verse (MRK 9:43) is unchanged: `merged` [MRK 9:43-44]. (3) A range that includes the variant (MRK 9:43-44, MRK 9:42-48) changes from `merged` to `partial`, with the same targets. (4) The reverse direction, from the bridged edition, is unchanged because all runtimes apply profile omissions and bridges only on the target side. (5) In PR #60's suite, 12 of 43 vectors change. Seven single-verse vectors move to `absent_textual_variant`: yvp-1427-bjp.mrk9.44, yvp-1427-bjp.mrk9.46, yvp-308-ake.mrk9.44, yvp-308-ake.mrk9.46, yvp-1427-bjp.mrk15.28, yvp-1427-bjp.act15.34 and yvp-308-ake.act24.7. Five range vectors move to `partial`: yvp-1427-bjp.mrk9.42-48, yvp-308-ake.mrk9.42-48, yvp-1427-bjp.mrk15.26-29, yvp-1427-bjp.act15.32-35 and yvp-308-ake.act24.5-8. Main has no vector pinning any of these bridges. (6) The profile schema describes `omissions` as verses skipped in an edition's numbering, so its description would need to cover printed numbers with no content. tools/yvp/probe_omissions_batch.py treats a bridged verse as present and uses v-1..v+1 as the fallback, so its convention would need to change too. (7) Rollout: content absence is verified only for 7 of the 2,285 bridges, in 2 editions. Applying this alternative to the rest by bridge label alone would claim a content fact from structure, against AGENTS.md rule 2 and the triage rule that a review is never inherited by a cluster peer. So it would apply per edition after a text-grounded check, and until each edition is checked the registry would mix both behaviours for the same printed pattern. (8) The bridge must stay in `bridges`. If it were replaced by the omission, MRK 9:43 would resolve `exact` to MRK 9:43 instead of the printed 9:43-44 block. Bridges over two variant verses (MRK 9:43-48 in 9 profiles, MRK 9:43-46 in 5, MRK 9:43-47 in 2) would give both omissions the same fallback. ACT 24:6-8 (44 profiles) would give a fallback that also covers verse 8. Bridges that start on a critical-text verse (180 profile-verse pairs, such as LUK 23:17-18 in 42 profiles) are outside this question."
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "yvp-1427-bjp",
+      "kind": "yvp_edition",
+      "ref": "https://www.bible.com/versions/1427",
+      "note": "Fanamaket (Platform 1427). Prints MRK 9:43-44, MRK 9:45-46, MRK 15:27-28 and ACT 15:33-34. Dual-agent comparison found content only for the first verse of each. Its other bridges in those chapters (MRK 9:5-6, MRK 15:42-43, ACT 15:17-18) cover both anchor verses. The profile has 16 bridges over critical-text verses; 4 are text-verified."
+    },
+    {
+      "id": "yvp-308-ake",
+      "kind": "yvp_edition",
+      "ref": "https://www.bible.com/versions/308",
+      "note": "Akawaio (Platform 308). Prints MRK 9:43-44, MRK 9:45-46 and ACT 24:6-7. Dual-agent comparison found content only for the first verse of each. ACT 24:18-19 covers both anchor verses. The profile has 6 bridges over critical-text verses; 3 are text-verified."
+    },
+    {
+      "id": "packet:yvp-1427-bjp:MRK-9",
+      "kind": "yvp_edition",
+      "ref": "yvp-1427-bjp MRK 9 against yvp-206-engwebus MRK 9",
+      "packetSha256": "1b97f7a37e558178cc3eca748ba173f85caf1056b6e0975256cadc148cc3bbdb",
+      "note": "47 rows. Worker confidence (min/median/max): A 90/95/95, B 72/92/92. Adjudicated tier_1_llm_verified."
+    },
+    {
+      "id": "packet:yvp-308-ake:MRK-9",
+      "kind": "yvp_edition",
+      "ref": "yvp-308-ake MRK 9 against yvp-206-engwebus MRK 9",
+      "packetSha256": "8783e28efe276d5f031ba58cf90b627982c6b8f74712d76ca03382c807166c4d",
+      "note": "48 rows. Worker confidence (min/median/max): A 88/93/93, B 70/92/92. Adjudicated tier_1_llm_verified."
+    },
+    {
+      "id": "packet:yvp-1427-bjp:MRK-15",
+      "kind": "yvp_edition",
+      "ref": "yvp-1427-bjp MRK 15 against yvp-206-engwebus MRK 15",
+      "packetSha256": "e00089eed195fb21fb3ca573eb380dc2da466f75fb3bdaa0ad4236b0f0cae7c1",
+      "note": "45 rows. Worker confidence (min/median/max): A 90/96/96, B 78/95/95. Adjudicated tier_1_llm_verified."
+    },
+    {
+      "id": "packet:yvp-1427-bjp:ACT-15",
+      "kind": "yvp_edition",
+      "ref": "yvp-1427-bjp ACT 15 against yvp-2163-enggnv ACT 15",
+      "packetSha256": "40f31778d2dafd7b40f7aba351ec5796e7e628448df5da76ef3ada5d3b2daaed",
+      "note": "39 rows. Worker confidence (min/median/max): A 82/95/95, B 75/93/93. Adjudicated tier_1_llm_verified."
+    },
+    {
+      "id": "packet:yvp-308-ake:ACT-24",
+      "kind": "yvp_edition",
+      "ref": "yvp-308-ake ACT 24 against yvp-2163-enggnv ACT 24",
+      "packetSha256": "c80a373c9aece6283af18efb703c5f32fab7b5a8eeb597e58ee0e046fc7e889e",
+      "note": "25 rows. Worker confidence (min/median/max): A 80/92/92, B 72/90/90. Adjudicated tier_1_llm_verified."
+    },
+    {
+      "id": "yvp-206-engwebus",
+      "kind": "yvp_edition",
+      "ref": "https://www.bible.com/versions/206",
+      "note": "World English Bible, the anchor for the Mark chapters. It has text at MRK 9:44, 9:46 and 15:28. It uses the eng base with no override, bridge or omission in these chapters."
+    },
+    {
+      "id": "yvp-2163-enggnv",
+      "kind": "yvp_edition",
+      "ref": "https://www.bible.com/versions/2163",
+      "note": "Geneva Bible, the anchor for the Acts chapters, because WEB is empty at ACT 15:34 and 24:7. It uses the eng base with no override, bridge or omission in these chapters."
+    },
+    {
+      "id": "yvp-116-nlt",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-116-nlt.json",
+      "note": "Omission-profile precedent. It records MRK 9:44 as a `textual_variant` omission with fallbackAnchor MRK 9:43-45, so WEB MRK 9:44 to yvp-116-nlt returns `absent_textual_variant`."
+    },
+    {
+      "id": "yvp-triage-nt-bridges",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-triage-nt-bridges.md",
+      "commit": "93f5023d4dc6859fb34442d76fcacd33e031ca1d",
+      "note": "Added in PR #60 (branch data/yvp-triage-top5-bridges), which was still open when this dispute was opened."
+    },
+    {
+      "id": "registry-critical-text-bridge-count",
+      "kind": "other",
+      "ref": "registry/profiles/yvp-*.json `bridges`; verse list CRITICAL_TEXT_VERSES in tools/yvp/probe_omissions_batch.py",
+      "commit": "dfc43bea31ea07409d2e1a424b6650156450068c",
+      "note": "Structural count, no text fetched. For each of the 1,480 yvp-* profiles, a bridge 'BOOK C:a-b' counts for verse v when (BOOK, C) lists v and a < v <= b. A bridge covering two variant verses counts once per verse."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-07",
+      "event": "opened",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), side session of the 2026-12-07 NT bridge triage run",
+      "evidenceTier": "witness_verified",
+      "summary": "Opened the policy question left by the five-chapter NT bridge triage. Fanamaket (yvp-1427-bjp) and Akawaio (yvp-308-ake) print MRK 9:43-44, MRK 9:45-46, MRK 15:27-28, ACT 15:33-34 and ACT 24:6-7, and each block has content only for its first verse.",
+      "rationale": "Two independent workers (Claude Opus and Claude Sonnet) compared all five chapters against WEB (Mark) and Geneva (Acts) and agreed on every coordinate. The triage run kept the bridges unchanged, because `omissions` is for numbers an edition skips and these editions print the number. Whether a printed bridge over an absent variant verse should resolve `merged` or `absent_textual_variant` applies to every profile with the pattern, so it needs a cross-edition ruling under class_c_interpretive (currentAuthority human_required). No profile, schema, resolver or vector is changed by opening this dispute.",
+      "prOrCommit": "PR #60 (93f5023)"
+    },
+    {
+      "seq": 2,
+      "date": "2026-12-07",
+      "event": "evidence_added",
+      "actorType": "agent",
+      "actor": "Claude Opus 5.5 (Claude Code), structural count of registry/profiles at dfc43be",
+      "evidenceTier": "deterministic_check",
+      "summary": "466 of 1,480 yvp-* profiles carry 2,285 bridges whose second or later verse is one of the 17 critical-text verses in 16 chapters. Text-grounded checks cover 7 of those bridges, in 2 editions.",
+      "rationale": "Profiles per verse: MAT 12:47 0, MAT 17:21 114, MAT 18:11 108, MAT 23:14 104, MRK 7:16 139, MRK 9:44 282, MRK 9:46 291, MRK 11:26 128, MRK 15:28 124, LUK 17:36 124, LUK 23:17 112, JHN 5:4 144, ACT 8:37 105, ACT 15:34 144, ACT 24:7 136, ACT 28:29 131, ROM 16:24 115. That is 2,301 profile-verse pairs, 16 more than the bridge count, because 16 bridges cover both MRK 9:44 and 9:46. 2,185 bridges have the two-verse shape v-1 to v; the largest other shapes are ACT 24:6-8 (44 profiles), ACT 28:25-29 (12) and MRK 9:43-48 (9). No profile records an omission at a verse it bridges. For comparison, 128 profiles record 826 `textual_variant` omissions at these verses, and 34 profiles have bridges at some variant verses and omissions at others.",
+      "prOrCommit": "dfc43be"
+    }
+  ]
+}
