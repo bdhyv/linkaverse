@@ -1,0 +1,359 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-italian-db1885-boundaries",
+  "description": "Chapter verification evidence: docs/audits/yvp-italian-db1885-boundaries.md. Cross-chapter boundaries and intra-chapter partial clause splits in Italian Diodati Bible 1885 (yvp-54-db1885) across COL 3-4, ECC 11-12, EXO 35-36, NUM 12-13, and JOB 38-40.",
+  "cases": [
+    {
+      "id": "db1885.col3.25.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "COL 3:25",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["COL 3:25"]
+      }
+    },
+    {
+      "id": "db1885.col3.26.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "COL 3:26",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["COL 4:1"]
+      }
+    },
+    {
+      "id": "eng.col4.1.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "COL 4:1",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["COL 3:26"]
+      }
+    },
+    {
+      "id": "db1885.col4.17.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "COL 4:17",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["COL 4:18"]
+      }
+    },
+    {
+      "id": "db1885.ecc11.8.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ECC 11:8",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["ECC 11:8"]
+      }
+    },
+    {
+      "id": "db1885.ecc12.1.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ECC 12:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ECC 11:9"]
+      }
+    },
+    {
+      "id": "db1885.ecc12.3.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ECC 12:3",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ECC 12:1"]
+      }
+    },
+    {
+      "id": "eng.ecc11.9.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ECC 11:9",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ECC 12:1"]
+      }
+    },
+    {
+      "id": "eng.ecc12.14.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ECC 12:14",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ECC 12:16"]
+      }
+    },
+    {
+      "id": "db1885.exo35.36.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 35:36",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EXO 36:1"]
+      }
+    },
+    {
+      "id": "eng.exo36.1.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EXO 36:1",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EXO 35:36"]
+      }
+    },
+    {
+      "id": "db1885.exo36.3.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:3",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:4", "EXO 36:5a"]
+      }
+    },
+    {
+      "id": "db1885.exo36.4.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:4",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:5b"]
+      }
+    },
+    {
+      "id": "eng.exo36.5.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "EXO 36:5",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:3b", "EXO 36:4"]
+      }
+    },
+    {
+      "id": "db1885.exo36.13.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:13",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:14a"]
+      }
+    },
+    {
+      "id": "db1885.exo36.14.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:14",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:14b", "EXO 36:15"]
+      }
+    },
+    {
+      "id": "eng.exo36.14.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "EXO 36:14",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:13", "EXO 36:14a"]
+      }
+    },
+    {
+      "id": "db1885.exo36.36.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:36",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:37", "EXO 36:38a"]
+      }
+    },
+    {
+      "id": "db1885.exo36.37.partial.to.eng",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EXO 36:37",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:38b"]
+      }
+    },
+    {
+      "id": "eng.exo36.38.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "EXO 36:38",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["EXO 36:36b", "EXO 36:37"]
+      }
+    },
+    {
+      "id": "db1885.num12.15.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "NUM 12:15",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["NUM 12:15"]
+      }
+    },
+    {
+      "id": "db1885.num13.1.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "NUM 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["NUM 12:16"]
+      }
+    },
+    {
+      "id": "db1885.num13.34.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "NUM 13:34",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["NUM 13:33"]
+      }
+    },
+    {
+      "id": "eng.num12.16.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "NUM 12:16",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["NUM 13:1"]
+      }
+    },
+    {
+      "id": "db1885.job38.38.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 38:38",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["JOB 38:38"]
+      }
+    },
+    {
+      "id": "db1885.job39.1.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 39:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 38:39"]
+      }
+    },
+    {
+      "id": "db1885.job39.4.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 39:4",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 39:1"]
+      }
+    },
+    {
+      "id": "db1885.job39.34.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 39:34",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 40:1"]
+      }
+    },
+    {
+      "id": "db1885.job40.1.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 40:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 40:6"]
+      }
+    },
+    {
+      "id": "db1885.job40.19.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 40:19",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 40:24"]
+      }
+    },
+    {
+      "id": "eng.job40.1.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "JOB 40:1",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 39:34"]
+      }
+    },
+    {
+      "id": "db1885.job40.19.to.kjv",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JOB 40:19",
+      "target": "yvp-1-kjv",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JOB 40:24"]
+      }
+    }
+  ]
+}

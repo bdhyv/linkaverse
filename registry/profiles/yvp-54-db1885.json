@@ -187,6 +187,144 @@
       "target": "JON 2:1-10",
       "kind": "parallel_range",
       "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+    },
+    {
+      "source": "COL 3:26",
+      "target": "COL 4:1",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng (1189/1189 structural match with yvp-54-db1885). DB1885 places eng COL 4:1 at the end of chapter 3 (COL 3:26). See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "COL 4:1-17",
+      "target": "COL 4:2-18",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 COL 4:1-17 maps +1 to eng COL 4:2-18. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "ECC 12:1-2",
+      "target": "ECC 11:9-10",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens ECC 12 with eng ECC 11:9-10. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "ECC 12:3-16",
+      "target": "ECC 12:1-14",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 ECC 12:3-16 maps -2 to eng ECC 12:1-14. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 35:36",
+      "target": "EXO 36:1",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 places eng EXO 36:1 at the end of chapter 35 (EXO 35:36). See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:1-2",
+      "target": "EXO 36:2-3",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:3a",
+      "target": "EXO 36:4",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EXO 36:3 combines eng EXO 36:4 with the opening clause of EXO 36:5. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:3b",
+      "target": "EXO 36:5a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Second part of DB1885 EXO 36:3 maps to eng EXO 36:5a. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:4",
+      "target": "EXO 36:5b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EXO 36:4 maps to the remainder of eng EXO 36:5. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:5-12",
+      "target": "EXO 36:6-13",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:13",
+      "target": "EXO 36:14a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EXO 36:13 contains the first clause of eng EXO 36:14. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:14a",
+      "target": "EXO 36:14b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Opening clause of DB1885 EXO 36:14 completes eng EXO 36:14. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:14b",
+      "target": "EXO 36:15",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Remainder of DB1885 EXO 36:14 maps to eng EXO 36:15. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:15-35",
+      "target": "EXO 36:16-36",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:36a",
+      "target": "EXO 36:37",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EXO 36:36 combines eng EXO 36:37 with the opening clause of EXO 36:38. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:36b",
+      "target": "EXO 36:38a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Second part of DB1885 EXO 36:36 maps to eng EXO 36:38a. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "EXO 36:37",
+      "target": "EXO 36:38b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EXO 36:37 maps to the remainder of eng EXO 36:38. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "NUM 13:1",
+      "target": "NUM 12:16",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens NUM 13 with eng NUM 12:16. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "NUM 13:2-34",
+      "target": "NUM 13:1-33",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 NUM 13:2-34 maps -1 to eng NUM 13:1-33. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "JOB 39:1-3",
+      "target": "JOB 38:39-41",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens JOB 39 with eng JOB 38:39-41. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "JOB 39:4-33",
+      "target": "JOB 39:1-30",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 JOB 39:4-33 maps -3 to eng JOB 39:1-30. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "JOB 39:34-38",
+      "target": "JOB 40:1-5",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 closes JOB 39 with eng JOB 40:1-5. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "JOB 40:1-19",
+      "target": "JOB 40:6-24",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 JOB 40:1-19 maps +5 to eng JOB 40:6-24. See docs/audits/yvp-italian-db1885-boundaries.md."
     }
   ],
   "fingerprint": "sha256:dbf87f5c023ea2c6c5f9d0adef7cc3d8f6089833a97dd8a7dd7bcad5388c95f2"

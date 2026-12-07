@@ -390,5 +390,82 @@
     "chapter": 24,
     "chapterSignature": "494df179adf21d07729c1ec1d6eeb5bba39daa6927211db5eb86395c8f78e8c2",
     "evidence": "docs/audits/yvp-triage-nt-bridges.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "COL",
+    "chapter": 3,
+    "chapterSignature": "1095733e3f9b3c7fa01214ef1399f9bf5e15278dd6be42ead500675858593231",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "COL",
+    "chapter": 4,
+    "chapterSignature": "59527faf6e2b59834dc6b878923b12346b1d1f7f2f76ef8cbe3cacfb46e6fb9c",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ECC",
+    "chapter": 11,
+    "chapterSignature": "d206241558cb8ffb820c2523cf906e82755eef6f3180709f77c0f3ff6c172b82",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ECC",
+    "chapter": 12,
+    "chapterSignature": "52761d4e0f21bfee538dfa01fde2ff9f2a3b94c89fc88691e958b9aecf73656d",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "EXO",
+    "chapter": 35,
+    "chapterSignature": "6b628b79c08780569213f6ddddc0ff3879c26bca4ae0d87a5c5350ab365921c0",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "EXO",
+    "chapter": 36,
+    "chapterSignature": "c9a5152f31feefcfead64cb71fd1b89fff5aecdee7364beb7be7590f654cc50a",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JOB",
+    "chapter": 38,
+    "chapterSignature": "e8765794740c14ad21565f15b9a28a9689956e8ecf917a72d5d35a3fef5e9668",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JOB",
+    "chapter": 39,
+    "chapterSignature": "3fd91937f55ac01fb7ad18aa7f6c41ed02e0276880c3224145876b36cf80fa81",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JOB",
+    "chapter": 40,
+    "chapterSignature": "f9feb0bb30004de46aa14833d9d25a9d22a050ba748de5d2332d277481abb792",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "NUM",
+    "chapter": 12,
+    "chapterSignature": "f803c8d05f3bc52350c0a41c01d44f6f840a1f4d79486ceac7127e730930d2f4",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "NUM",
+    "chapter": 13,
+    "chapterSignature": "b1b9f3a37298ad32338f8c72222164f0cba8f14cabf27377d3233d15831a5c0a",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
   }
 ]
