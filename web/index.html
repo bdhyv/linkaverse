@@ -419,17 +419,10 @@
 
     const profileIds = Object.keys(bundle.profiles).sort();
 
-    // Index profiles by numeric YouVersion Bible ID, preferring canonical yvp-* entries over curated aliases
+    // Index profiles by numeric YouVersion Bible ID via the engine's canonical index
     const yvpById = new Map();
-    for (const pid of profileIds) {
-      const p = bundle.profiles[pid];
-      const rawId = p.ext?.youversion;
-      if (rawId == null) continue;
-      const numId = Number(rawId);
-      if (!Number.isInteger(numId) || numId <= 0) continue;
-      if (!yvpById.has(numId) || pid.startsWith("yvp-")) {
-        yvpById.set(numId, p);
-      }
+    for (const [numId, pid] of engine.youversionIndex.entries()) {
+      yvpById.set(numId, bundle.profiles[pid]);
     }
     const yvpProfiles = Array.from(yvpById.entries())
       .sort((a, b) => a[0] - b[0])

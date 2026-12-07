@@ -25,6 +25,14 @@ private data class PathStep(
     val upward: Boolean,
 )
 
+private fun preferYouVersionCandidate(existing: String?, candidate: String): Boolean {
+    if (existing == null) return true
+    val candYvp = candidate.startsWith("yvp-")
+    val existYvp = existing.startsWith("yvp-")
+    if (candYvp != existYvp) return candYvp
+    return candidate < existing
+}
+
 /**
  * Immutable, thread-safe offline Bible reference resolver.
  * Load a v1 full (`1.0.0`) or v2 delta-encoded compact (`2.0.0`) bundle once via [fromBundle]
@@ -33,7 +41,17 @@ private data class PathStep(
 class LinkaverseEngine private constructor(
     private val nodes: Map<String, CatalogNode>,
 ) {
+    private val youversionIndex: Map<Int, String>
+
     init {
+        val yvpIdx = HashMap<Int, String>()
+        for ((id, node) in nodes) {
+            val bid = node.youversionId
+            if (bid != null && bid > 0 && preferYouVersionCandidate(yvpIdx[bid], id)) {
+                yvpIdx[bid] = id
+            }
+        }
+        youversionIndex = yvpIdx
         for (id in nodes.keys) {
             ancestors(id)
         }
@@ -41,6 +59,22 @@ class LinkaverseEngine private constructor(
 
     /** Sorted list of all loaded scheme and translation profile IDs. */
     fun availableIds(): List<String> = nodes.keys.sorted()
+
+    /**
+     * Look up the canonical Linkaverse profile ID for a numeric YouVersion Bible ID
+     * (for example, `59` -> `"yvp-59-esv"`).
+     */
+    fun profileIdForYouVersion(bibleId: Int): String? =
+        if (bibleId > 0) youversionIndex[bibleId] else null
+
+    /** Resolve a verse or range using numeric YouVersion Bible IDs (for example, `59` -> `116`). */
+    fun resolveYouVersion(reference: String, sourceBibleId: Int, targetBibleId: Int): Resolution {
+        val source = profileIdForYouVersion(sourceBibleId)
+            ?: throw LinkaverseException("unknown YouVersion Bible ID: $sourceBibleId")
+        val target = profileIdForYouVersion(targetBibleId)
+            ?: throw LinkaverseException("unknown YouVersion Bible ID: $targetBibleId")
+        return resolve(reference, source, target)
+    }
 
     private fun ancestors(id: String): List<String> {
         val chain = ArrayList<String>()

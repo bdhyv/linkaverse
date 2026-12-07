@@ -113,6 +113,7 @@ internal class CatalogNode(
     var canon: Set<String>? = null
     var bridges: List<VerseSpan> = emptyList()
     var omissions: Map<String, OmissionEntry> = emptyMap()
+    var youversionId: Int? = null
 
     fun includes(book: String): Boolean = canon?.contains(book) ?: maxima.containsKey(book)
 
@@ -291,6 +292,20 @@ internal object CatalogLoader {
         maxima[book] = updated
     }
 
+    private fun parseYouVersionFromExt(ext: JsonValue): Int? {
+        val raw = ext.opt("youversion") as? JsonValue.Number ?: return null
+        return raw.raw.toIntOrNull()?.takeIf { it > 0 }
+    }
+
+    private fun inferYouVersionFromProfileId(id: String): Int? {
+        if (!id.startsWith("yvp-")) return null
+        val dash = id.indexOf('-', startIndex = 4)
+        if (dash <= 4) return null
+        val digits = id.substring(4, dash)
+        if (!digits.all { it in '0'..'9' }) return null
+        return digits.toIntOrNull()?.takeIf { it > 0 }
+    }
+
     fun load(input: String): Map<String, CatalogNode> {
         val bundle = JsonParser.parse(input)
         return when (val version = bundle.optString("bundleVersion") ?: "1.0.0") {
@@ -341,6 +356,7 @@ internal object CatalogLoader {
             node.bridges = raw.list("br").map { VerseSpan.parse(it.asText("br[]")) }
             node.index(parseV1Rules(raw.list("mo")), baseMaxima)
             node.indexUnmapped(parseV1Unmapped(raw.list("um")), baseMaxima)
+            raw.opt("ext")?.let { node.youversionId = parseYouVersionFromExt(it) }
             if (nodes.put(id, node) != null) {
                 throw LinkaverseException("duplicate node: $id")
             }
@@ -433,6 +449,12 @@ internal object CatalogLoader {
             raw.opt("br")?.let { node.bridges = lookup(brPool, it.asNonNegativeInt("br")) }
             raw.opt("mo")?.let { node.index(lookup(moPool, it.asNonNegativeInt("mo")), baseMaxima) }
             raw.opt("um")?.let { node.indexUnmapped(lookup(umPool, it.asNonNegativeInt("um")), baseMaxima) }
+            val rawObj = raw.asObject("profile")
+            node.youversionId = when (val ext = rawObj["ext"]) {
+                null -> inferYouVersionFromProfileId(id)
+                is JsonValue.Null -> null
+                else -> parseYouVersionFromExt(ext)
+            }
             if (nodes.put(id, node) != null) {
                 throw LinkaverseException("duplicate node: $id")
             }

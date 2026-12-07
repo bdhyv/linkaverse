@@ -91,6 +91,33 @@ class LinkaverseTest {
             val compact = LinkaverseEngine.fromBundle(compactJson)
 
             assertEquals(full.availableIds(), compact.availableIds())
+            for (eng in listOf(full, compact)) {
+                assertEquals("yvp-59-esv", eng.profileIdForYouVersion(59))
+                assertEquals("yvp-116-nlt", eng.profileIdForYouVersion(116))
+                assertEquals("yvp-111-niv11", eng.profileIdForYouVersion(111))
+                assertEquals("yvp-93-lsg", eng.profileIdForYouVersion(93))
+                assertEquals("yvp-3034-bsb", eng.profileIdForYouVersion(3034))
+                assertNull(eng.profileIdForYouVersion(0))
+                assertNull(eng.profileIdForYouVersion(-1))
+                assertNull(eng.profileIdForYouVersion(999999))
+
+                val rev = eng.resolveYouVersion("REV 12:17", 59, 116)
+                assertEquals(ResolutionStatus.SPLIT, rev.status)
+                assertEquals(listOf("REV 12:17-18"), rev.targets)
+
+                val mat = eng.resolveYouVersion("MAT 12:47", 116, 59)
+                assertEquals(ResolutionStatus.ABSENT_TEXTUAL_VARIANT, mat.status)
+                assertEquals(emptyList(), mat.targets)
+                assertEquals("MAT 12:46-48", mat.fallback?.ref)
+                assertEquals(true, mat.fallback?.inFootnote)
+
+                val num = eng.resolveYouVersion("NUM 1:20", 59, 116)
+                assertEquals(ResolutionStatus.MERGED, num.status)
+                assertEquals(listOf("NUM 1:20-21"), num.targets)
+
+                assertFailsWith<LinkaverseException> { eng.resolveYouVersion("JHN 3:16", 999999, 116) }
+                assertFailsWith<LinkaverseException> { eng.resolveYouVersion("JHN 3:16", 59, 0) }
+            }
             val count = runConformance(compact, compare = full)
             println("Kotlin v2 compact conformance passed: $count vectors with exact v1 parity (${compactJson.length} bytes)")
         } finally {
@@ -202,5 +229,15 @@ class LinkaverseTest {
         assertFailsWith<LinkaverseException> { LinkaverseEngine.fromBundle(compact.replace("\"canon\": 0", "\"canon\": 99")) }
         assertFailsWith<LinkaverseException> { LinkaverseEngine.fromBundle(compact.replace("[[1, 36]]", "[[1, 36, 2]]")) }
         assertFailsWith<LinkaverseException> { LinkaverseEngine.fromBundle(compact.replace("\"basedOn\": null", "\"basedOn\": \"org\"")) }
+
+        // Compact v2 explicit ext: null suppresses yvp-<id>- inference, while omitted ext infers it
+        val withYvp = compact.replace(
+            """"p_eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},""",
+            """"yvp-777-eth": {"base": "eth", "abbr": "ETH", "lang": "amh", "canon": 0, "mvo": 0, "br": 0},
+            "yvp-888-null": {"base": "eth", "abbr": "NUL", "lang": "amh", "canon": 0, "ext": null},""",
+        )
+        val yvpEngine = LinkaverseEngine.fromBundle(withYvp)
+        assertEquals("yvp-777-eth", yvpEngine.profileIdForYouVersion(777))
+        assertNull(yvpEngine.profileIdForYouVersion(888))
     }
 }

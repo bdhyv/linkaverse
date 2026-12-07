@@ -280,12 +280,22 @@ interface RawProfileJson {
     note?: string;
   }>;
   unmapped?: UnmappedRule[];
+  externalIds?: { youversion?: number };
+}
+
+function preferYouVersionCandidate(existing: string | undefined, candidate: string): boolean {
+  if (existing === undefined) return true;
+  const candYvp = candidate.startsWith("yvp-");
+  const existYvp = existing.startsWith("yvp-");
+  if (candYvp !== existYvp) return candYvp;
+  return candidate < existing;
 }
 
 export class LinkaverseEngine {
   readonly schemes: ReadonlyMap<string, Scheme>;
   readonly profiles: ReadonlyMap<string, TranslationProfile>;
   private readonly nodes = new Map<string, NodeIndex>();
+  private readonly youversionIndex = new Map<number, string>();
 
   constructor(
     schemes: ReadonlyMap<string, Scheme>,
@@ -349,6 +359,14 @@ export class LinkaverseEngine {
           profile.unmapped ?? [],
         ),
       );
+      if (
+        typeof profile.youversionId === "number" &&
+        Number.isSafeInteger(profile.youversionId) &&
+        profile.youversionId > 0 &&
+        preferYouVersionCandidate(this.youversionIndex.get(profile.youversionId), pid)
+      ) {
+        this.youversionIndex.set(profile.youversionId, pid);
+      }
     }
   }
 
@@ -383,7 +401,7 @@ export class LinkaverseEngine {
     const profiles = Object.values(packed.profiles).map(p => ({
       id: p.id, abbreviation: p.abbr, language: p.lang, baseScheme: p.base, canon: p.canon,
       omissions: p.om, bridges: p.br, maxVerseOverrides: p.mvo, mappingOverrides: p.mo?.map(expandRule),
-      unmapped: p.um?.map(expandUnmapped),
+      unmapped: p.um?.map(expandUnmapped), externalIds: p.ext,
     }));
     return this.fromRecords(schemes, profiles);
   }
@@ -455,6 +473,12 @@ export class LinkaverseEngine {
         }
       }
 
+      const rawYvp = raw.externalIds?.youversion;
+      const youversionId =
+        typeof rawYvp === "number" && Number.isSafeInteger(rawYvp) && rawYvp > 0
+          ? rawYvp
+          : undefined;
+
       profiles.set(raw.id, {
         id: raw.id,
         abbreviation: raw.abbreviation,
@@ -467,6 +491,7 @@ export class LinkaverseEngine {
         bridges,
         mappingOverrides,
         unmapped: raw.unmapped ?? [],
+        youversionId,
       });
     }
 
@@ -475,6 +500,23 @@ export class LinkaverseEngine {
 
   availableIds(): string[] {
     return [...this.nodes.keys()].sort();
+  }
+
+  profileIdForYouVersion(bibleId: number): string | undefined {
+    if (!Number.isSafeInteger(bibleId) || bibleId <= 0) return undefined;
+    return this.youversionIndex.get(bibleId);
+  }
+
+  resolveYouVersion(
+    sourceRef: string,
+    sourceBibleId: number,
+    targetBibleId: number,
+  ): ResolutionResult {
+    const sourceId = this.profileIdForYouVersion(sourceBibleId);
+    if (!sourceId) throw new Error(`Unknown YouVersion Bible ID: ${sourceBibleId}`);
+    const targetId = this.profileIdForYouVersion(targetBibleId);
+    if (!targetId) throw new Error(`Unknown YouVersion Bible ID: ${targetBibleId}`);
+    return this.resolve(sourceRef, sourceId, targetId);
   }
 
   private ancestors(nodeId: string): string[] {

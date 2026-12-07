@@ -141,6 +141,7 @@ class TranslationProfile:
     bridges: tuple[VerseSpan, ...]
     mapping_overrides: tuple[MappingRule, ...]
     unmapped: tuple[UnmappedRule, ...] = ()
+    youversion_id: int | None = None
 
 
 @dataclass(frozen=True)

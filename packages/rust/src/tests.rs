@@ -100,6 +100,33 @@ fn entire_v2_compact_conformance_suite() -> Result<()> {
     let full = Engine::from_bundle(&full_data)?;
     let compact = Engine::from_bundle(&compact_data)?;
     assert_eq!(compact.available_ids(), full.available_ids());
+    for eng in [&full, &compact] {
+        assert_eq!(eng.profile_id_for_youversion(59), Some("yvp-59-esv"));
+        assert_eq!(eng.profile_id_for_youversion(116), Some("yvp-116-nlt"));
+        assert_eq!(eng.profile_id_for_youversion(111), Some("yvp-111-niv11"));
+        assert_eq!(eng.profile_id_for_youversion(93), Some("yvp-93-lsg"));
+        assert_eq!(eng.profile_id_for_youversion(3034), Some("yvp-3034-bsb"));
+        assert_eq!(eng.profile_id_for_youversion(0), None);
+        assert_eq!(eng.profile_id_for_youversion(999_999), None);
+
+        let rev = eng.resolve_youversion("REV 12:17", 59, 116)?;
+        assert_eq!(rev.status, Status::Split);
+        assert_eq!(rev.targets, ["REV 12:17-18"]);
+
+        let mat = eng.resolve_youversion("MAT 12:47", 116, 59)?;
+        assert_eq!(mat.status, Status::AbsentTextualVariant);
+        assert!(mat.targets.is_empty());
+        let fb = mat.fallback.as_ref().expect("expected MAT 12:47 fallback");
+        assert_eq!(fb.reference, "MAT 12:46-48");
+        assert!(fb.in_footnote);
+
+        let num = eng.resolve_youversion("NUM 1:20", 59, 116)?;
+        assert_eq!(num.status, Status::Merged);
+        assert_eq!(num.targets, ["NUM 1:20-21"]);
+
+        assert!(eng.resolve_youversion("JHN 3:16", 999_999, 116).is_err());
+        assert!(eng.resolve_youversion("JHN 3:16", 59, 0).is_err());
+    }
     let count = run_conformance(&compact, Some(&full))?;
     println!(
         "Passed {count} v2 compact conformance cases with exact v1 parity ({} bytes)",
@@ -199,6 +226,15 @@ fn compact_v2_rules_and_error_handling() -> Result<()> {
     assert!(Engine::from_bundle(&compact.replace("\"canon\": 0", "\"canon\": 99")).is_err());
     // Odd-length override deltas
     assert!(Engine::from_bundle(&compact.replace("[[1, 36]]", "[[1, 36, 2]]")).is_err());
+
+    // Compact v2 explicit ext: null suppresses yvp-<id>- inference, while omitted ext infers it
+    let with_yvp = compact.replace(
+        "\"p_eth\": {\"base\": \"eth\", \"abbr\": \"ETH\", \"lang\": \"amh\", \"canon\": 0, \"mvo\": 0, \"br\": 0},",
+        "\"yvp-777-eth\": {\"base\": \"eth\", \"abbr\": \"ETH\", \"lang\": \"amh\", \"canon\": 0, \"mvo\": 0, \"br\": 0},\n        \"yvp-888-null\": {\"base\": \"eth\", \"abbr\": \"NUL\", \"lang\": \"amh\", \"canon\": 0, \"ext\": null},",
+    );
+    let e_yvp = Engine::from_bundle(&with_yvp)?;
+    assert_eq!(e_yvp.profile_id_for_youversion(777), Some("yvp-777-eth"));
+    assert_eq!(e_yvp.profile_id_for_youversion(888), None);
     Ok(())
 }
 
