@@ -116,6 +116,7 @@ struct CatalogNode: Sendable {
     var canon: Set<String>?
     var bridges: [VerseSpan] = []
     var omissions: [String: OmissionEntry] = [:]
+    var youversionId: Int? = nil
 
     func includes(book: String) -> Bool {
         if let canon {
@@ -299,6 +300,26 @@ private func applyChapterOverride(_ maxima: inout MaximaTable, book: String, cha
     maxima[book] = counts
 }
 
+private func parseYouVersionFromExt(_ ext: JSONValue) throws -> Int? {
+    guard let val = try ext.opt("youversion") else { return nil }
+    if case .number(let raw) = val, let id = Int(raw), id > 0 {
+        return id
+    }
+    return nil
+}
+
+private func inferYouVersionFromProfileId(_ id: String) -> Int? {
+    guard id.hasPrefix("yvp-") else { return nil }
+    let rest = id.dropFirst(4)
+    guard let dash = rest.firstIndex(of: "-") else { return nil }
+    let digits = rest[..<dash]
+    guard !digits.isEmpty, digits.allSatisfy({ $0.isASCII && $0.isNumber }),
+          let val = Int(digits), val > 0 else {
+        return nil
+    }
+    return val
+}
+
 extension LinkaverseEngine {
     static func loadNodes(from data: Data) throws -> [String: CatalogNode] {
         let bundle = try parseJSON(data)
@@ -370,6 +391,9 @@ extension LinkaverseEngine {
             node.bridges = try raw.list("br").map { try VerseSpan.parse(try $0.text("br[]")) }
             try node.index(try parseV1Rules(try raw.list("mo")), parentMaxima: baseMaxima)
             node.indexUnmapped(try parseV1Unmapped(try raw.list("um")), parentMaxima: baseMaxima)
+            if let ext = try raw.opt("ext") {
+                node.youversionId = try parseYouVersionFromExt(ext)
+            }
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")
             }
@@ -488,6 +512,16 @@ extension LinkaverseEngine {
             }
             if let umIdx = try raw.opt("um") {
                 node.indexUnmapped(try lookup(umPool, index: try umIdx.nonNegativeInt("um")), parentMaxima: baseMaxima)
+            }
+            let rawObj = try raw.object("profile")
+            if let ext = rawObj["ext"] {
+                if case .null = ext {
+                    node.youversionId = nil
+                } else {
+                    node.youversionId = try parseYouVersionFromExt(ext)
+                }
+            } else {
+                node.youversionId = inferYouVersionFromProfileId(id)
             }
             guard nodes[id] == nil else {
                 throw LinkaverseError("duplicate node: \(id)")

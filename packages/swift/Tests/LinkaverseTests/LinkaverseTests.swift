@@ -93,6 +93,33 @@ final class LinkaverseTests: XCTestCase {
         let compact = try LinkaverseEngine(bundleData: compactData)
 
         XCTAssertEqual(compact.availableIds(), full.availableIds())
+        for eng in [full, compact] {
+            XCTAssertEqual(eng.profileId(forYouVersionId: 59), "yvp-59-esv")
+            XCTAssertEqual(eng.profileId(forYouVersionId: 116), "yvp-116-nlt")
+            XCTAssertEqual(eng.profileId(forYouVersionId: 111), "yvp-111-niv11")
+            XCTAssertEqual(eng.profileId(forYouVersionId: 93), "yvp-93-lsg")
+            XCTAssertEqual(eng.profileId(forYouVersionId: 3034), "yvp-3034-bsb")
+            XCTAssertNil(eng.profileId(forYouVersionId: 0))
+            XCTAssertNil(eng.profileId(forYouVersionId: -1))
+            XCTAssertNil(eng.profileId(forYouVersionId: 999999))
+
+            let rev = try eng.resolve("REV 12:17", fromYouVersion: 59, toYouVersion: 116)
+            XCTAssertEqual(rev.status, .split)
+            XCTAssertEqual(rev.targets, ["REV 12:17-18"])
+
+            let mat = try eng.resolve("MAT 12:47", fromYouVersion: 116, toYouVersion: 59)
+            XCTAssertEqual(mat.status, .absentTextualVariant)
+            XCTAssertTrue(mat.targets.isEmpty)
+            XCTAssertEqual(mat.fallback?.ref, "MAT 12:46-48")
+            XCTAssertEqual(mat.fallback?.inFootnote, true)
+
+            let num = try eng.resolve("NUM 1:20", fromYouVersion: 59, toYouVersion: 116)
+            XCTAssertEqual(num.status, .merged)
+            XCTAssertEqual(num.targets, ["NUM 1:20-21"])
+
+            XCTAssertThrowsError(try eng.resolve("JHN 3:16", fromYouVersion: 999999, toYouVersion: 116))
+            XCTAssertThrowsError(try eng.resolve("JHN 3:16", fromYouVersion: 59, toYouVersion: 0))
+        }
         let count = try runConformance(engine: compact, compare: full)
         print("Swift v2 compact conformance passed: \(count) vectors with exact v1 parity (\(compactData.count) bytes)")
     }
@@ -204,5 +231,14 @@ final class LinkaverseTests: XCTestCase {
         XCTAssertThrowsError(try LinkaverseEngine(bundleString: compact.replacingOccurrences(of: "\"canon\": 0", with: "\"canon\": 99")))
         XCTAssertThrowsError(try LinkaverseEngine(bundleString: compact.replacingOccurrences(of: "[[1, 36]]", with: "[[1, 36, 2]]")))
         XCTAssertThrowsError(try LinkaverseEngine(bundleString: compact.replacingOccurrences(of: "\"basedOn\": null", with: "\"basedOn\": \"org\"")))
+
+        // Compact v2 explicit ext: null suppresses yvp-<id>- inference, while omitted ext infers it
+        let withYvp = compact.replacingOccurrences(
+            of: "\"p_eth\": {\"base\": \"eth\", \"abbr\": \"ETH\", \"lang\": \"amh\", \"canon\": 0, \"mvo\": 0, \"br\": 0},",
+            with: "\"yvp-777-eth\": {\"base\": \"eth\", \"abbr\": \"ETH\", \"lang\": \"amh\", \"canon\": 0, \"mvo\": 0, \"br\": 0},\n            \"yvp-888-null\": {\"base\": \"eth\", \"abbr\": \"NUL\", \"lang\": \"amh\", \"canon\": 0, \"ext\": null},"
+        )
+        let yvpEngine = try LinkaverseEngine(bundleString: withYvp)
+        XCTAssertEqual(yvpEngine.profileId(forYouVersionId: 777), "yvp-777-eth")
+        XCTAssertNil(yvpEngine.profileId(forYouVersionId: 888))
     }
 }

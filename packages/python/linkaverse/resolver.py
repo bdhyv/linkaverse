@@ -55,6 +55,16 @@ def _default_repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
+def _prefer_youversion_candidate(existing: str | None, candidate: str) -> bool:
+    if existing is None:
+        return True
+    cand_yvp = candidate.startswith("yvp-")
+    exist_yvp = existing.startswith("yvp-")
+    if cand_yvp != exist_yvp:
+        return cand_yvp
+    return candidate < existing
+
+
 class _UnmappedSet:
     """Fast book / chapter / point matcher for explicit honest abstentions."""
 
@@ -257,6 +267,13 @@ class LinkaverseEngine:
                 unmapped=profile.unmapped,
             )
 
+        self._youversion_index: dict[int, str] = {}
+        for pid, profile in profiles.items():
+            bid = profile.youversion_id
+            if isinstance(bid, int) and not isinstance(bid, bool) and bid > 0:
+                if _prefer_youversion_candidate(self._youversion_index.get(bid), pid):
+                    self._youversion_index[bid] = pid
+
     @classmethod
     def from_directories(
         cls,
@@ -354,6 +371,13 @@ class LinkaverseEngine:
                     )
                     for u in raw.get("unmapped", [])
                 )
+                ext = raw.get("externalIds")
+                raw_yvp = ext.get("youversion") if isinstance(ext, dict) else None
+                youversion_id = (
+                    raw_yvp
+                    if isinstance(raw_yvp, int) and not isinstance(raw_yvp, bool) and raw_yvp > 0
+                    else None
+                )
                 profiles[raw["id"]] = TranslationProfile(
                     id=raw["id"],
                     abbreviation=raw["abbreviation"],
@@ -366,12 +390,29 @@ class LinkaverseEngine:
                     bridges=bridges,
                     mapping_overrides=overrides,
                     unmapped=unmapped,
+                    youversion_id=youversion_id,
                 )
 
         return cls(schemes=schemes, profiles=profiles)
 
     def available_ids(self) -> list[str]:
         return sorted(self._nodes.keys())
+
+    def profile_id_for_youversion(self, bible_id: int) -> str | None:
+        if isinstance(bible_id, bool) or not isinstance(bible_id, int) or bible_id <= 0:
+            return None
+        return self._youversion_index.get(bible_id)
+
+    def resolve_youversion(
+        self, source_ref: str, source_bible_id: int, target_bible_id: int
+    ) -> ResolutionResult:
+        source_id = self.profile_id_for_youversion(source_bible_id)
+        if source_id is None:
+            raise KeyError(f"Unknown YouVersion Bible ID: {source_bible_id!r}")
+        target_id = self.profile_id_for_youversion(target_bible_id)
+        if target_id is None:
+            raise KeyError(f"Unknown YouVersion Bible ID: {target_bible_id!r}")
+        return self.resolve(source_ref, source_id, target_id)
 
     def _ancestors(self, node_id: str) -> list[str]:
         chain: list[str] = []

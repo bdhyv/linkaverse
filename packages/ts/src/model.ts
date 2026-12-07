@@ -89,6 +89,7 @@ export interface TranslationProfile {
   readonly bridges: readonly VerseSpan[];
   readonly mappingOverrides: readonly MappingRule[];
   readonly unmapped?: readonly UnmappedRule[];
+  readonly youversionId?: number;
 }
 
 export interface Hop {

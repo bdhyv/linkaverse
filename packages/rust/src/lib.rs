@@ -199,6 +199,7 @@ struct Step<'a> {
 /// In-memory, immutable resolver, shared by all lookups on this catalog.
 pub struct Engine {
     nodes: HashMap<String, Node>,
+    youversion_index: HashMap<u32, String>,
 }
 
 impl Engine {
@@ -206,6 +207,31 @@ impl Engine {
         let mut ids: Vec<_> = self.nodes.keys().map(String::as_str).collect();
         ids.sort_unstable();
         ids
+    }
+
+    /// Look up the canonical Linkaverse profile ID for a numeric YouVersion Bible ID
+    /// (for example, `59` -> `"yvp-59-esv"`).
+    pub fn profile_id_for_youversion(&self, bible_id: u32) -> Option<&str> {
+        if bible_id == 0 {
+            return None;
+        }
+        self.youversion_index.get(&bible_id).map(String::as_str)
+    }
+
+    /// Resolve a verse or range using numeric YouVersion Bible IDs (for example, `59` -> `116`).
+    pub fn resolve_youversion(
+        &self,
+        reference: &str,
+        source_bible_id: u32,
+        target_bible_id: u32,
+    ) -> Result<Resolution> {
+        let source = self
+            .profile_id_for_youversion(source_bible_id)
+            .ok_or_else(|| Error::new(format!("unknown YouVersion Bible ID {source_bible_id}")))?;
+        let target = self
+            .profile_id_for_youversion(target_bible_id)
+            .ok_or_else(|| Error::new(format!("unknown YouVersion Bible ID {target_bible_id}")))?;
+        self.resolve(reference, source, target)
     }
 
     fn ancestors<'a>(&'a self, id: &'a str) -> Result<Vec<&'a str>> {

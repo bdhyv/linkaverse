@@ -379,6 +379,46 @@ fn apply_chapter_override(
     Ok(())
 }
 
+fn parse_youversion_from_ext(ext: &Value) -> Result<Option<u32>> {
+    let Some(val) = ext.opt("youversion")? else {
+        return Ok(None);
+    };
+    match val {
+        Value::Number(s) => match s.parse::<u32>() {
+            Ok(id) if id > 0 => Ok(Some(id)),
+            _ => Ok(None),
+        },
+        _ => Ok(None),
+    }
+}
+
+fn infer_youversion_from_profile_id(id: &str) -> Option<u32> {
+    let rest = id.strip_prefix("yvp-")?;
+    let (digits, _) = rest.split_once('-')?;
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    digits.parse::<u32>().ok().filter(|&v| v > 0)
+}
+
+fn register_youversion(index: &mut HashMap<u32, String>, bible_id: u32, profile_id: &str) {
+    let replace = match index.get(&bible_id) {
+        None => true,
+        Some(existing) => {
+            let cand_yvp = profile_id.starts_with("yvp-");
+            let exist_yvp = existing.starts_with("yvp-");
+            if cand_yvp != exist_yvp {
+                cand_yvp
+            } else {
+                profile_id < existing.as_str()
+            }
+        }
+    };
+    if replace {
+        index.insert(bible_id, profile_id.to_owned());
+    }
+}
+
 impl Engine {
     /// Load either a v1 full bundle (`1.0.0`) or a v2 delta-encoded compact bundle (`2.0.0`)
     /// emitted by `tools/build_bundle.py`.
@@ -399,6 +439,7 @@ impl Engine {
     fn from_v1(bundle: &Value) -> Result<Self> {
         let schemes = bundle.get("schemes")?.object()?;
         let mut nodes = HashMap::new();
+        let mut youversion_index = HashMap::new();
         for (id, raw) in schemes {
             let mut maxima = Maxima::new();
             for (book, values) in raw.get("maxVerses")?.object()? {
@@ -472,11 +513,19 @@ impl Engine {
             node.index(&mo, table)?;
             let um = parse_v1_unmapped(raw.list("um")?)?;
             node.index_unmapped(&um, table);
+            if let Some(ext) = raw.opt("ext")? {
+                if let Some(yvp_id) = parse_youversion_from_ext(ext)? {
+                    register_youversion(&mut youversion_index, yvp_id, id);
+                }
+            }
             if nodes.insert(id.clone(), node).is_some() {
                 return Err(Error::new(format!("duplicate node {id}")));
             }
         }
-        let engine = Self { nodes };
+        let engine = Self {
+            nodes,
+            youversion_index,
+        };
         for id in schemes.keys() {
             engine.ancestors(id)?;
         }
@@ -578,6 +627,7 @@ impl Engine {
 
         let schemes = bundle.get("schemes")?.object()?;
         let mut nodes = HashMap::new();
+        let mut youversion_index = HashMap::new();
         for (id, raw) in schemes {
             let mut maxima = Maxima::new();
             for (book, idx) in raw.get("maxVerses")?.object()? {
@@ -644,11 +694,22 @@ impl Engine {
             if let Some(um_idx) = raw.opt("um")? {
                 node.index_unmapped(lookup(&um_pool, um_idx.index()?)?, table);
             }
+            let yvp_id = match raw.object()?.get("ext") {
+                Some(Value::Null) => None,
+                Some(ext) => parse_youversion_from_ext(ext)?,
+                None => infer_youversion_from_profile_id(id),
+            };
+            if let Some(yvp_id) = yvp_id {
+                register_youversion(&mut youversion_index, yvp_id, id);
+            }
             if nodes.insert(id.clone(), node).is_some() {
                 return Err(Error::new(format!("duplicate node {id}")));
             }
         }
-        let engine = Self { nodes };
+        let engine = Self {
+            nodes,
+            youversion_index,
+        };
         for id in schemes.keys() {
             engine.ancestors(id)?;
         }

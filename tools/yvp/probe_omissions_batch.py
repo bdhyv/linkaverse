@@ -2,8 +2,8 @@
 """Live HTML-marker critical-text omission and bridge probe across YVP full Bibles.
 
 Inspects ONLY <span class="yv-v"> and <span class="yv-vlbl"> markers in memory
-across the 15 NT chapters containing the 16 classic critical-text verses
-(MAT 17:21 through ROM 16:24). All Scripture text is discarded immediately and
+across the 16 NT chapters containing the 17 classic critical-text verses
+(MAT 12:47 through ROM 16:24). All Scripture text is discarded immediately and
 never persisted.
 
 Conservative verification rules:
@@ -37,6 +37,7 @@ API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
+    ("MAT", 12): [47],
     ("MAT", 17): [21],
     ("MAT", 18): [11],
     ("MAT", 23): [14],

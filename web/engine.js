@@ -325,11 +325,20 @@ class NodeIndex {
   }
 }
 
+function preferYouVersionCandidate(existing, candidate) {
+  if (existing === undefined) return true;
+  const candYvp = candidate.startsWith("yvp-");
+  const existYvp = existing.startsWith("yvp-");
+  if (candYvp !== existYvp) return candYvp;
+  return candidate < existing;
+}
+
 export class LinkaverseBundleEngine {
   constructor(wireBundle) {
     const bundle = decodeBundle(wireBundle);
     this.bundle = bundle;
     this.nodes = new Map();
+    this.youversionIndex = new Map();
     const schemes = bundle.schemes || {};
     for (const [sid, sch] of Object.entries(schemes)) {
       const parentMv = sch.basedOn && schemes[sch.basedOn] ? schemes[sch.basedOn].maxVerses : sch.maxVerses;
@@ -368,7 +377,29 @@ export class LinkaverseBundleEngine {
       const bridges = (raw.br || []).map(parseSpan);
       const profile = { ...raw, canonBooks, omissions, bridges };
       this.nodes.set(pid, new NodeIndex(pid, raw.base, mergedMax, raw.mo || [], profile, base.maxVerses, [], [], [], raw.um || []));
+      const rawYvp = raw.ext?.youversion;
+      if (
+        typeof rawYvp === "number" &&
+        Number.isSafeInteger(rawYvp) &&
+        rawYvp > 0 &&
+        preferYouVersionCandidate(this.youversionIndex.get(rawYvp), pid)
+      ) {
+        this.youversionIndex.set(rawYvp, pid);
+      }
     }
+  }
+
+  profileIdForYouVersion(bibleId) {
+    if (typeof bibleId !== "number" || !Number.isSafeInteger(bibleId) || bibleId <= 0) return undefined;
+    return this.youversionIndex.get(bibleId);
+  }
+
+  resolveYouVersion(sourceRef, sourceBibleId, targetBibleId) {
+    const sourceId = this.profileIdForYouVersion(sourceBibleId);
+    if (!sourceId) throw new Error(`Unknown YouVersion Bible ID: ${sourceBibleId}`);
+    const targetId = this.profileIdForYouVersion(targetBibleId);
+    if (!targetId) throw new Error(`Unknown YouVersion Bible ID: ${targetBibleId}`);
+    return this.resolve(sourceRef, sourceId, targetId);
   }
 
   _ancestors(id) {

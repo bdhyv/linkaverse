@@ -125,6 +125,42 @@ class TestConformanceSuite(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_span("GEN 1:5-2")
 
+    def test_youversion_numeric_id_lookup_and_resolution(self) -> None:
+        self.assertEqual(self.engine.profile_id_for_youversion(59), "yvp-59-esv")
+        self.assertEqual(self.engine.profile_id_for_youversion(116), "yvp-116-nlt")
+        self.assertEqual(self.engine.profile_id_for_youversion(111), "yvp-111-niv11")
+        # Collision precedence: canonical yvp-* profiles beat non-yvp aliases
+        self.assertEqual(self.engine.profile_id_for_youversion(93), "yvp-93-lsg")
+        self.assertEqual(self.engine.profile_id_for_youversion(3034), "yvp-3034-bsb")
+        # Unknown and invalid IDs return None
+        self.assertIsNone(self.engine.profile_id_for_youversion(0))
+        self.assertIsNone(self.engine.profile_id_for_youversion(-5))
+        self.assertIsNone(self.engine.profile_id_for_youversion(999999))
+        self.assertIsNone(self.engine.profile_id_for_youversion(True))  # type: ignore[arg-type]
+
+        rev = self.engine.resolve_youversion("REV 12:17", 59, 116)
+        self.assertEqual(rev.source, "yvp-59-esv")
+        self.assertEqual(rev.target, "yvp-116-nlt")
+        self.assertEqual(rev.status, "split")
+        self.assertEqual([t.format() for t in rev.targets], ["REV 12:17-18"])
+
+        mat = self.engine.resolve_youversion("MAT 12:47", 116, 59)
+        self.assertEqual(mat.status, "absent_textual_variant")
+        self.assertEqual(mat.targets, ())
+        self.assertIsNotNone(mat.fallback)
+        assert mat.fallback is not None
+        self.assertEqual(mat.fallback.ref, "MAT 12:46-48")
+        self.assertTrue(mat.fallback.in_footnote)
+
+        num = self.engine.resolve_youversion("NUM 1:20", 59, 116)
+        self.assertEqual(num.status, "merged")
+        self.assertEqual([t.format() for t in num.targets], ["NUM 1:20-21"])
+
+        with self.assertRaises(KeyError):
+            self.engine.resolve_youversion("JHN 3:16", 999999, 116)
+        with self.assertRaises(KeyError):
+            self.engine.resolve_youversion("JHN 3:16", 59, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

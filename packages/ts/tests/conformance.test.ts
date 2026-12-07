@@ -183,4 +183,36 @@ test("compact data retains all resolver inputs and matches both engines across t
       }
     }
   }
+
+  // Numeric YouVersion ID lookup parity across directory SDK, compact v2 SDK, and compact v2 browser runtime
+  const fullWeb = new LinkaverseBundleEngine(JSON.parse(fs.readFileSync(path.join(repoRoot, "web/bundle.json"), "utf-8")));
+  for (const runtime of [engine, sdk, web, fullWeb]) {
+    assert.equal(runtime.profileIdForYouVersion(59), "yvp-59-esv");
+    assert.equal(runtime.profileIdForYouVersion(116), "yvp-116-nlt");
+    assert.equal(runtime.profileIdForYouVersion(111), "yvp-111-niv11");
+    assert.equal(runtime.profileIdForYouVersion(93), "yvp-93-lsg");
+    assert.equal(runtime.profileIdForYouVersion(3034), "yvp-3034-bsb");
+    assert.equal(runtime.profileIdForYouVersion(0), undefined);
+    assert.equal(runtime.profileIdForYouVersion(-1), undefined);
+    assert.equal(runtime.profileIdForYouVersion(999999), undefined);
+
+    const rev = runtime.resolveYouVersion("REV 12:17", 59, 116);
+    assert.equal(rev.source, "yvp-59-esv");
+    assert.equal(rev.target, "yvp-116-nlt");
+    assert.equal(rev.status, "split");
+    assert.deepEqual(rev.targets, ["REV 12:17-18"]);
+
+    const mat = runtime.resolveYouVersion("MAT 12:47", 116, 59);
+    assert.equal(mat.status, "absent_textual_variant");
+    assert.deepEqual(mat.targets, []);
+    assert.equal(mat.fallback?.ref, "MAT 12:46-48");
+    assert.equal(mat.fallback?.inFootnote, true);
+
+    const num = runtime.resolveYouVersion("NUM 1:20", 59, 116);
+    assert.equal(num.status, "merged");
+    assert.deepEqual(num.targets, ["NUM 1:20-21"]);
+
+    assert.throws(() => runtime.resolveYouVersion("JHN 3:16", 999999, 116));
+    assert.throws(() => runtime.resolveYouVersion("JHN 3:16", 59, 0));
+  }
 });

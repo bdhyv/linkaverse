@@ -28,15 +28,34 @@ private struct PathStep {
     let upward: Bool
 }
 
+private func preferYouVersionCandidate(existing: String?, candidate: String) -> Bool {
+    guard let existing else { return true }
+    let candYvp = candidate.hasPrefix("yvp-")
+    let existYvp = existing.hasPrefix("yvp-")
+    if candYvp != existYvp {
+        return candYvp
+    }
+    return candidate < existing
+}
+
 /// Immutable, thread-safe (`Sendable`) offline Bible reference resolver.
 /// Load a v1 full (`1.0.0`) or v2 delta-encoded compact (`2.0.0`) bundle once and reuse across lookups.
 public final class LinkaverseEngine: Sendable {
     private let nodes: [String: CatalogNode]
+    private let youversionIndex: [Int: String]
 
     /// Load a Linkaverse v1 (`1.0.0`) or compact v2 (`2.0.0`) JSON bundle from raw `Data`.
     public init(bundleData: Data) throws {
         let loaded = try Self.loadNodes(from: bundleData)
+        var yvpIdx: [Int: String] = [:]
+        for (id, node) in loaded {
+            if let bid = node.youversionId, bid > 0,
+               preferYouVersionCandidate(existing: yvpIdx[bid], candidate: id) {
+                yvpIdx[bid] = id
+            }
+        }
         self.nodes = loaded
+        self.youversionIndex = yvpIdx
         for id in loaded.keys where loaded[id]?.parent == nil || loaded[id] != nil {
             _ = try self.ancestors(of: id)
         }
@@ -53,6 +72,28 @@ public final class LinkaverseEngine: Sendable {
     /// Sorted list of all loaded scheme and translation profile IDs.
     public func availableIds() -> [String] {
         nodes.keys.sorted()
+    }
+
+    /// Look up the canonical Linkaverse profile ID for a numeric YouVersion Bible ID
+    /// (for example, `59` -> `"yvp-59-esv"`).
+    public func profileId(forYouVersionId bibleId: Int) -> String? {
+        guard bibleId > 0 else { return nil }
+        return youversionIndex[bibleId]
+    }
+
+    /// Resolve a verse or range using numeric YouVersion Bible IDs (for example, `59` -> `116`).
+    public func resolve(
+        _ reference: String,
+        fromYouVersion sourceBibleId: Int,
+        toYouVersion targetBibleId: Int
+    ) throws -> Resolution {
+        guard let source = profileId(forYouVersionId: sourceBibleId) else {
+            throw LinkaverseError("unknown YouVersion Bible ID: \(sourceBibleId)")
+        }
+        guard let target = profileId(forYouVersionId: targetBibleId) else {
+            throw LinkaverseError("unknown YouVersion Bible ID: \(targetBibleId)")
+        }
+        return try resolve(reference, from: source, to: target)
     }
 
     private func ancestors(of id: String) throws -> [String] {
