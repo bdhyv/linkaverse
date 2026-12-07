@@ -19,6 +19,8 @@ Set `YVP_APP_KEY` in your environment (free at https://platform.youversion.com) 
 
 [Five additional Y1–Y4 chapter checks](../docs/audits/yvp-deuteronomy-ecclesiastes-psalms.md) cover Dutch and Japanese Deuteronomy 34, Japanese Ecclesiastes 1, and CPDV Psalms 15 and 92.
 
+[Five Y5 triage-queue chapters](../docs/audits/yvp-triage-nt-bridges.md) cover Fanamaket Mark 9, Mark 15 and Acts 15 and Akawaio Mark 9 and Acts 24. NLT Numbers 1 and 2 remain queued because the Platform key cannot read NLT.
+
 ## Track A: Curated upstream patches (`data/patches/`)
 
 Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audit.md` as your source of truth. One topic per patch file, with citations and provenance tier. After adding a patch, run `python3 tools/compile_schemes.py` and add matching test vectors to `conformance/v1/`.

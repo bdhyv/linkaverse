@@ -355,5 +355,40 @@
     "chapter": 6,
     "chapterSignature": "aa4ef312e6ec22fcca77a78838ebcd483c6f7d1c1f303647b5e6f69b7b7ca5cd",
     "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-1427-bjp",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "6c3ad79d60e32fac9c5eedfd3ea9dc065b24b5c5c07c5bb3b7a2d73f03e077cf",
+    "evidence": "docs/audits/yvp-triage-nt-bridges.md"
+  },
+  {
+    "profile": "yvp-308-ake",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "ad12bacd8f8827182535db7f06e0c791c66f6c1fad923cf4fdc09f173e02d421",
+    "evidence": "docs/audits/yvp-triage-nt-bridges.md"
+  },
+  {
+    "profile": "yvp-1427-bjp",
+    "book": "MRK",
+    "chapter": 15,
+    "chapterSignature": "4a75323d55901213097e8329cf232543a6b4a35cd8e89f03c4fa31d822fea808",
+    "evidence": "docs/audits/yvp-triage-nt-bridges.md"
+  },
+  {
+    "profile": "yvp-1427-bjp",
+    "book": "ACT",
+    "chapter": 15,
+    "chapterSignature": "90d739a2e4ed18a971c6b4634679b149968bd2efd628e2c79467b30279c852f1",
+    "evidence": "docs/audits/yvp-triage-nt-bridges.md"
+  },
+  {
+    "profile": "yvp-308-ake",
+    "book": "ACT",
+    "chapter": 24,
+    "chapterSignature": "494df179adf21d07729c1ec1d6eeb5bba39daa6927211db5eb86395c8f78e8c2",
+    "evidence": "docs/audits/yvp-triage-nt-bridges.md"
   }
 ]

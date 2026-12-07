@@ -1,0 +1,578 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-triage-nt-bridges",
+  "description": "Chapter verification evidence: docs/audits/yvp-triage-nt-bridges.md. Printed verse bridges in Fanamaket (1427) and Akawaio (308) Mark 9, Mark 15, Acts 15 and Acts 24, verified against WEB (206) and Geneva (2163).",
+  "cases": [
+    {
+      "id": "yvp-1427-bjp.mrk9.5",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:5",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:5-6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.6",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:6",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:5-6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.7",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:7",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:7"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.43",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:43",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:43-44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.44",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:43-44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.45",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:45",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:45-46"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.46",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:46",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:45-46"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.47",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:47",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:47"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.42-48",
+      "category": "range_mapping",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:42-48",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:42",
+          "MRK 9:43-44",
+          "MRK 9:45-46",
+          "MRK 9:47-48"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.5",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:5",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:5"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.6",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:6",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:6"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.43",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:43",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:43-44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.44",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:43-44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.45",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:45",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:45-46"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.46",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:46",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:45-46"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.48",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:48",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:48"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.42-48",
+      "category": "range_mapping",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 9:42-48",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 9:42",
+          "MRK 9:43-44",
+          "MRK 9:45-46",
+          "MRK 9:47-48"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.27",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:27",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 15:27-28"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.28",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:28",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 15:27-28"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.29",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:29",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 15:29"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.42",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:42",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 15:42-43"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.43",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:43",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 15:42-43"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.44",
+      "category": "verse_bridge",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:44",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 15:44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.26-29",
+      "category": "range_mapping",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "MRK 15:26-29",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 15:26",
+          "MRK 15:27-28",
+          "MRK 15:29"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.17",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:17",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 15:17-18"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.18",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:18",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 15:17-18"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.19",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:19",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 15:19"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.33",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:33",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 15:33-34"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.34",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:34",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 15:33-34"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.35",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:35",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 15:35"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.32-35",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 15:32-35",
+      "target": "yvp-1427-bjp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 15:32",
+          "ACT 15:33-34",
+          "ACT 15:35"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.6",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:6",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 24:6-7"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.7",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:7",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 24:6-7"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.8",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:8",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 24:8"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.18",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:18",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 24:18-19"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.19",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:19",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 24:18-19"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.20",
+      "category": "verse_bridge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:20",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 24:20"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.5-8",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ACT 24:5-8",
+      "target": "yvp-308-ake",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 24:5",
+          "ACT 24:6-7",
+          "ACT 24:8"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk9.43-44.reverse",
+      "category": "round_trip",
+      "source": "yvp-1427-bjp",
+      "sourceRef": "MRK 9:43-44",
+      "target": "yvp-206-engwebus",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:43-44"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.mrk9.45-46.reverse",
+      "category": "round_trip",
+      "source": "yvp-308-ake",
+      "sourceRef": "MRK 9:45-46",
+      "target": "yvp-206-engwebus",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 9:45-46"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.mrk15.27-28.reverse",
+      "category": "round_trip",
+      "source": "yvp-1427-bjp",
+      "sourceRef": "MRK 15:27-28",
+      "target": "yvp-206-engwebus",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "MRK 15:27-28"
+        ]
+      }
+    },
+    {
+      "id": "yvp-1427-bjp.act15.33-34.reverse",
+      "category": "round_trip",
+      "source": "yvp-1427-bjp",
+      "sourceRef": "ACT 15:33-34",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 15:33-34"
+        ]
+      }
+    },
+    {
+      "id": "yvp-308-ake.act24.6-7.reverse",
+      "category": "round_trip",
+      "source": "yvp-308-ake",
+      "sourceRef": "ACT 24:6-7",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ACT 24:6-7"
+        ]
+      }
+    }
+  ]
+}
