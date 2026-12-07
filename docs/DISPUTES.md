@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **60** (**0 open**: 0 edition chapters, 0 cross-edition policy, 0 base-scheme clusters; **60 closed**).
+Total disputes: **61** (**1 open**: 0 edition chapters, 1 cross-edition policy, 0 base-scheme clusters; **60 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -31,9 +31,11 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 
 None.
 
-## Open cross-edition policy disputes (0)
+## Open cross-edition policy disputes (1)
 
-None.
+| Dispute | Target | Category | Policy class | Question |
+|---|---|---|---|---|
+| [`cross-edition/nt-critical-text-bridges`](../data/disputes/cross-edition/nt-critical-text-bridges.json) | `yvp-* profile bridges over NT critical-text verses` | `edition_policy` | `class_c_interpretive` | When an edition prints a verse bridge whose second or later verse is one of the classic NT critical-text verses (such as MRK 9:43-44) but the block has content only for the first verse, should a link to the variant verse resolve `merged` to the printed bridge, as profile `bridges` make it do today, or `absent_textual_variant` with the bridge as `fallbackAnchor`, as omission profiles such as yvp-116-nlt do? |
 
 ## Open base-scheme scholarly and invariant disputes (0 clusters, 0 findings)
 
