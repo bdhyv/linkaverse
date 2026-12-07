@@ -85,7 +85,9 @@ test("engine loads compiled schemes and all extracted YVP profiles", () => {
   const ids = engine.availableIds();
   assert.ok(ids.includes("eng"));
   assert.ok(ids.includes("org"));
+  assert.ok(ids.includes("yvp-59-esv"));
   assert.ok(ids.includes("yvp-111-niv11"));
+  assert.ok(ids.includes("yvp-116-nlt"));
   assert.ok(ids.includes("yvp-93-lsg"));
   assert.ok(ids.includes("yvp-823-vulg"));
 });

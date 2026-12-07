@@ -34,7 +34,7 @@ Use `docs/audits/copenhagen-alliance-audit.md` and `docs/audits/tvtms-cross-audi
 
 Remember: **zero copyrighted Scripture text.** Commit structural metadata only (baseScheme, canon, maxVerseOverrides, omissions, bridges, mappingOverrides). One file per profile (`registry/profiles/<id>.json`).
 
-- [x] **B1 (`esv-2016`):** [English Standard Version 2016](../docs/audits/esv-2016-profile.md) structural profile (16 critical-text omissions + TVTMS-verified `REV 12:17 -> REV 12:17-18` boundary).
+- [x] **B1 (`esv-2016`):** [English Standard Version 2016](../docs/audits/esv-2016-profile.md) structural profile (17 critical-text omissions including `MAT 12:47` + TVTMS-verified `REV 12:17 -> REV 12:17-18` boundary).
 - [x] **B2 (`nrsv-1989`):** [New Revised Standard Version 1989](../docs/audits/nrsv-1989-profile.md) 66-book structural profile (TVTMS English/Greek standard: `2CO 13:13`, `3JN 1:15`, `REV 12:18` + 16 critical-text omissions).
 - [x] **B3 (`bsb`):** Berean Standard Bible structural profile verified against the [publisher translation table](../docs/audits/bsb-profile.md).
 - [x] **B4 (`web`):** [World English Bible Classic](../docs/audits/web-profile.md), American English with the Apocrypha.
