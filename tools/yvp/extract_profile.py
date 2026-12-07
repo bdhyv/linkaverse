@@ -49,8 +49,9 @@ NT_27 = {
     "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
 }
 
-# Chapters containing the 16 classic critical-text NT omissions.
+# Chapters containing the 17 classic critical-text NT omissions (16 NA/UBS verses + MAT 12:47).
 CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
+    ("MAT", 12): [47],
     ("MAT", 17): [21],
     ("MAT", 18): [11],
     ("MAT", 23): [14],
@@ -259,8 +260,8 @@ def probe_critical_text_omissions(
 
         for v in suspect_verses:
             in_footnote = v in bracketed
-            absent = v not in covered_verses or in_footnote
-            if absent:
+            adjacent_present = (v - 1) in covered_verses and (v + 1) in covered_verses
+            if in_footnote or (v not in covered_verses and adjacent_present):
                 omissions.append(
                     {
                         "ref": f"{book} {ch}:{v}",

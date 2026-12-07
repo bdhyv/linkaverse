@@ -45,6 +45,34 @@ class TestYvpHtmlBridgeParsing(unittest.TestCase):
         self.assertEqual(covered, {22, 23, 24, 25, 26, 27, 28, 29})
         self.assertEqual(bridges, ["23-24", "25-27", "28-29"])
 
+    def test_critical_text_probe_includes_mat_12_47(self) -> None:
+        ext = _load_module("extract_profile", "tools/yvp/extract_profile.py")
+        batch = _load_module("probe_omissions_batch", "tools/yvp/probe_omissions_batch.py")
+        self.assertEqual(ext.CRITICAL_TEXT_VERSES.get(("MAT", 12)), [47])
+        self.assertEqual(batch.CRITICAL_TEXT_VERSES.get(("MAT", 12)), [47])
+        self.assertEqual(ext.CRITICAL_TEXT_VERSES, batch.CRITICAL_TEXT_VERSES)
+        self.assertEqual(sum(len(v) for v in ext.CRITICAL_TEXT_VERSES.values()), 17)
+
+        # Absent MAT 12:47 with adjacent verses 46 and 48 present
+        html_absent = (
+            '<span class="yv-v" v="46"><span class="yv-vlbl">46</span></span>'
+            '<span class="yv-v" v="48"><span class="yv-vlbl">48</span></span>'
+        )
+        covered, bracketed, bridges = batch.parse_chapter_markers(html_absent)
+        self.assertEqual(covered, {46, 48})
+        self.assertEqual(bracketed, set())
+        self.assertEqual(bridges, [])
+
+        # Bridged MAT 12:46-47 covers verse 47 so it is not falsely treated as absent
+        html_bridged = (
+            '<span class="yv-v" v="46" ev="47"><span class="yv-vlbl">46-47</span></span>'
+            '<span class="yv-v" v="48"><span class="yv-vlbl">48</span></span>'
+        )
+        covered_b, bracketed_b, bridges_b = batch.parse_chapter_markers(html_bridged)
+        self.assertIn(47, covered_b)
+        self.assertEqual(bracketed_b, set())
+        self.assertEqual(bridges_b, ["46-47"])
+
 
 if __name__ == "__main__":
     unittest.main()
