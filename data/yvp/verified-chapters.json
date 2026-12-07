@@ -292,5 +292,68 @@
     "chapter": 115,
     "chapterSignature": "5c3220a315ec780fcde558c0bef4e17d47f6cedf72d1fe2419ff556189dce136",
     "evidence": "docs/audits/yvp-vulgate-psalm-acclamations.md"
+  },
+  {
+    "profile": "yvp-206-engwebus",
+    "book": "ROM",
+    "chapter": 14,
+    "chapterSignature": "c5e692e2b00ed4f1a5c17b054d6c249a07e8256102d774115c12d1744287d995",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "HAG",
+    "chapter": 1,
+    "chapterSignature": "8132a400c64be95767606bffa749a405d494f225a81177511a3d85028b0878b8",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "HAG",
+    "chapter": 2,
+    "chapterSignature": "c03bcf8c8340812555fb9ec50694f8656e5a456b08ee48bbbb7d6b533c8964a6",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JOB",
+    "chapter": 38,
+    "chapterSignature": "e8765794740c14ad21565f15b9a28a9689956e8ecf917a72d5d35a3fef5e9668",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JOB",
+    "chapter": 39,
+    "chapterSignature": "3fd91937f55ac01fb7ad18aa7f6c41ed02e0276880c3224145876b36cf80fa81",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JOB",
+    "chapter": 40,
+    "chapterSignature": "37d161d3126d4a5ed20fa76e717a9822d3ff0635bba646434436b9ba8428262e",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JOB",
+    "chapter": 41,
+    "chapterSignature": "81250071e3b6b1eb9e1766aef974fadaac680ee9de6fb97bfd3e68c23bfa0fed",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "SNG",
+    "chapter": 5,
+    "chapterSignature": "5b5ad95a6ca45a782e009c8bd3fe64f20614bdd70d2905f982049689eae69622",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "SNG",
+    "chapter": 6,
+    "chapterSignature": "aa4ef312e6ec22fcca77a78838ebcd483c6f7d1c1f303647b5e6f69b7b7ca5cd",
+    "evidence": "docs/audits/yvp-geneva-webus-triage.md"
   }
 ]
