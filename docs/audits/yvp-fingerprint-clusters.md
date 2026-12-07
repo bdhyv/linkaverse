@@ -1,15 +1,15 @@
 # YouVersion Platform structural fingerprint clusters
 
-Generated on 2026-12-01 by `tools/yvp/cluster_fingerprints.py` across **1475** extracted YouVersion Platform profiles.
+Generated on 2026-12-07 by `tools/yvp/cluster_fingerprints.py` across **1477** extracted YouVersion Platform profiles.
 
 > Note: A shared fingerprint covers per-chapter verse maxima. Edition-specific omissions, verse bridges, and verse alignments still require their own evidence.
 
 ## Summary
 
-- Extracted YVP profiles: **1475**
+- Extracted YVP profiles: **1477**
 - Distinct structural fingerprints: **908**
-- Deduplication factor: **1.62x**
-- Detected base schemes: `eng` (1369), `org` (88), `rso` (9), `rsc` (6), `vul` (3)
+- Deduplication factor: **1.63x**
+- Detected base schemes: `eng` (1371), `org` (88), `rso` (9), `rsc` (6), `vul` (3)
 
 ## Clusters (largest first)
 
@@ -18,8 +18,8 @@ Generated on 2026-12-01 by `tools/yvp/cluster_fingerprints.py` across **1475** e
 | `cluster-001` | 117 | `eng` | `nt_only` | 0 | `dwwNT` (1017, dww), `ZiBT` (1035, ziw), `NdBV` (1038, ndj), `NgBV` (1043, ngp), `att` (1131, att) +112 more | (exact scheme match) |
 | `cluster-002` | 55 | `eng` | `nt_only` | 1 | `mca` (1108, mca), `cya` (1249, cya), `TANT2022` (1304, aeb), `xsb` (1318, xsb), `var` (1347, var) +50 more | `REV 12=17` |
 | `cluster-003` | 38 | `eng` | `nt_only` | 1 | `kud` (1069, kud), `mmo` (1089, mmo), `muy` (1142, muy), `taq` (1144, taq), `fuv` (1159, fuv) +33 more | `2CO 13=13` |
-| `cluster-004` | 27 | `eng` | `protestant_66` | 0 | `cuk` (1028, cuk), `Ikwo` (1599, iqw), `Ezaa` (1600, eza), `CCL` (1618, ny), `LCB` (1625, lg) +22 more | (exact scheme match) |
-| `cluster-005` | 26 | `eng` | `protestant_66` | 1 | `NASB1995` (100, en), `NBLA` (103, es), `NIrV` (110, en), `NIV11` (111, en), `NIVUK11` (113, en) +21 more | `REV 12=17` |
+| `cluster-004` | 28 | `eng` | `protestant_66` | 0 | `cuk` (1028, cuk), `NLT` (116, en), `Ikwo` (1599, iqw), `Ezaa` (1600, eza), `CCL` (1618, ny) +23 more | (exact scheme match) |
+| `cluster-005` | 27 | `eng` | `protestant_66` | 1 | `NASB1995` (100, en), `NBLA` (103, es), `NIrV` (110, en), `NIV11` (111, en), `NIVUK11` (113, en) +22 more | `REV 12=17` |
 | `cluster-006` | 20 | `eng` | `nt_only` | 1 | `blwNT` (1115, blw), `cgc` (1126, cgc), `cbkNT` (1129, cbk), `kqw` (1252, kqw), `ksc` (1328, ksc) +15 more | `1CO 5=12` |
 | `cluster-007` | 20 | `eng` | `nt_only` | 2 | `zae` (1353, zae), `nsuNT` (1725, nsu), `poi` (227, poi), `nyy` (2326, nyy), `ote` (258, ote) +15 more | `1CO 5=12`, `REV 12=17` |
 | `cluster-008` | 17 | `eng` | `protestant_66` | 2 | `ASV` (12, en), `Bibel1930` (121, nb), `polUBG` (138, pl), `pdcB` (1455, pdc), `RVES` (147, es) +12 more | `3JN 1=14`, `REV 12=17` |

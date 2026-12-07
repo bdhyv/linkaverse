@@ -1,10 +1,10 @@
 {
-  "generatedDate": "2026-12-01",
-  "totalProfiles": 1475,
+  "generatedDate": "2026-12-07",
+  "totalProfiles": 1477,
   "uniqueFingerprints": 908,
-  "dedupRatio": 1.62,
+  "dedupRatio": 1.63,
   "baseSchemeBreakdown": {
-    "eng": 1369,
+    "eng": 1371,
     "org": 88,
     "rso": 9,
     "rsc": 6,
@@ -2551,7 +2551,7 @@
       "clusterId": "cluster-004",
       "fingerprint": "sha256:9163486d3a6aa558ce69d07e5b389df7360cb7d7cdcd818924bf0a4bbb538e4c",
       "representative": "yvp-1028-cuk",
-      "memberCount": 27,
+      "memberCount": 28,
       "baseScheme": "eng",
       "canonType": "protestant_66",
       "overrideCount": 0,
@@ -2566,6 +2566,17 @@
           "canonType": "protestant_66",
           "overrideCount": 0,
           "omissionCount": 0,
+          "sampleOverrides": []
+        },
+        {
+          "id": "yvp-116-nlt",
+          "youversionId": 116,
+          "abbreviation": "NLT",
+          "language": "en",
+          "baseScheme": "eng",
+          "canonType": "protestant_66",
+          "overrideCount": 0,
+          "omissionCount": 16,
           "sampleOverrides": []
         },
         {
@@ -2860,7 +2871,7 @@
       "clusterId": "cluster-005",
       "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc",
       "representative": "yvp-100-nasb1995",
-      "memberCount": 26,
+      "memberCount": 27,
       "baseScheme": "eng",
       "canonType": "protestant_66",
       "overrideCount": 1,
@@ -3176,6 +3187,19 @@
           "canonType": "protestant_66",
           "overrideCount": 1,
           "omissionCount": 0,
+          "sampleOverrides": [
+            "REV 12=17"
+          ]
+        },
+        {
+          "id": "yvp-59-esv",
+          "youversionId": 59,
+          "abbreviation": "ESV",
+          "language": "en",
+          "baseScheme": "eng",
+          "canonType": "protestant_66",
+          "overrideCount": 1,
+          "omissionCount": 17,
           "sampleOverrides": [
             "REV 12=17"
           ]
@@ -36218,7 +36242,7 @@
       "memberCount": 1,
       "baseScheme": "org",
       "canonType": "protestant_66",
-      "overrideCount": 54,
+      "overrideCount": 55,
       "sampleOverrides": [
         "1CH 5=26",
         "1CH 6=81",
@@ -36237,7 +36261,7 @@
           "language": "fr",
           "baseScheme": "org",
           "canonType": "protestant_66",
-          "overrideCount": 54,
+          "overrideCount": 55,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 5=26",

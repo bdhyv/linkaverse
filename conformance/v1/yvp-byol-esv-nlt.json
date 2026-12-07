@@ -1,0 +1,380 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-byol-esv-nlt",
+  "description": "Conformance checks for YouVersion Bible IDs 59 (ESV 2025) and 116 (NLT): three-way Revelation 12:17-13:1 contrast, Matthew 12:47 omission difference, critical-text omissions, Numbers 1-2 printed verse bridges, and cross-tradition round-trips.",
+  "cases": [
+    {
+      "id": "yvp-59.rev-12-18.org-to-esv",
+      "category": "chapter_boundary",
+      "description": "org REV 12:18 maps into the end of yvp-59-esv REV 12:17.",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "yvp-59.rev-12-17.esv-to-org",
+      "category": "chapter_boundary",
+      "description": "yvp-59-esv REV 12:17 splits into org REV 12:17-18.",
+      "source": "yvp-59-esv",
+      "sourceRef": "REV 12:17",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "yvp-59.rev-13-1.esv-to-org",
+      "category": "chapter_boundary",
+      "description": "yvp-59-esv REV 13:1 aligns cleanly with org REV 13:1.",
+      "source": "yvp-59-esv",
+      "sourceRef": "REV 13:1",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-59-to-116.rev-12-17",
+      "category": "chapter_boundary",
+      "description": "ESV 59 REV 12:17 splits across NLT 116 REV 12:17-18.",
+      "source": "yvp-59-esv",
+      "sourceRef": "REV 12:17",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "yvp-116-to-59.rev-12-18",
+      "category": "chapter_boundary",
+      "description": "NLT 116 REV 12:18 maps into ESV 59 REV 12:17.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "yvp-116-to-111.rev-12-18",
+      "category": "chapter_boundary",
+      "description": "NLT 116 REV 12:18 merges into the start of NIV11 REV 13:1.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-59-to-111.rev-12-17",
+      "category": "chapter_boundary",
+      "description": "ESV 59 REV 12:17 splits across NIV11 REV 12:17 and REV 13:1.",
+      "source": "yvp-59-esv",
+      "sourceRef": "REV 12:17",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17", "REV 13:1"]
+      }
+    },
+    {
+      "id": "yvp-116.rev-12-18.nlt-to-org",
+      "category": "chapter_boundary",
+      "description": "NLT 116 REV 12:18 matches org REV 12:18.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "REV 12:18",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 12:18"]
+      }
+    },
+    {
+      "id": "yvp-116-to-59.mat-12-47-omitted",
+      "category": "textual_variant",
+      "description": "NLT 116 retains MAT 12:47 while ESV 59 omits it from the main text and places it in a footnote.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "MAT 12:47",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 12:46-48",
+        "fallback": {
+          "ref": "MAT 12:46-48",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "esv-2016.mat-12-47-omitted",
+      "category": "textual_variant",
+      "description": "KJV MAT 12:47 resolves to absent_textual_variant with footnote fallback in esv-2016.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 12:47",
+      "target": "esv-2016",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 12:46-48",
+        "fallback": {
+          "ref": "MAT 12:46-48",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-116.mat-12-47-present",
+      "category": "textual_variant",
+      "description": "NLT 116 keeps MAT 12:47 in the main text.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 12:47",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "exact",
+        "targets": ["MAT 12:47"]
+      }
+    },
+    {
+      "id": "yvp-116-to-59.mat-12-46-48-partial",
+      "category": "range_mapping",
+      "description": "NLT 116 MAT 12:46-48 resolves partially in ESV 59 with omitted verse 47 excluded.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "MAT 12:46-48",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "partial",
+        "targets": ["MAT 12:46", "MAT 12:48"]
+      }
+    },
+    {
+      "id": "yvp-59.mat-18-11-omitted",
+      "category": "textual_variant",
+      "description": "KJV MAT 18:11 resolves to absent_textual_variant with footnote fallback in ESV 59.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 18:10-12",
+        "fallback": {
+          "ref": "MAT 18:10-12",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-116.mat-18-11-omitted",
+      "category": "textual_variant",
+      "description": "KJV MAT 18:11 resolves to absent_textual_variant with footnote fallback in NLT 116.",
+      "source": "kjv-1769",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "MAT 18:10-12",
+        "fallback": {
+          "ref": "MAT 18:10-12",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-116.act-8-37-omitted",
+      "category": "textual_variant",
+      "description": "WEB (206) ACT 8:37 resolves to absent_textual_variant with footnote fallback in NLT 116.",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "ACT 8:37",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackRef": "ACT 8:36-38",
+        "fallback": {
+          "ref": "ACT 8:36-38",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "yvp-116.rom-16-23-25-partial",
+      "category": "range_mapping",
+      "description": "KJV ROM 16:23-25 resolves partially in NLT 116 because ROM 16:24 is omitted from body text.",
+      "source": "kjv-1769",
+      "sourceRef": "ROM 16:23-25",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "partial",
+        "targets": ["ROM 16:23", "ROM 16:25"]
+      }
+    },
+    {
+      "id": "yvp-116.bridge.num-1-20",
+      "category": "verse_bridge",
+      "description": "ESV 59 NUM 1:20 resolves to NLT 116 printed census bridge NUM 1:20-21.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 1:20",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "merged",
+        "targets": ["NUM 1:20-21"]
+      }
+    },
+    {
+      "id": "yvp-116.bridge.num-1-21",
+      "category": "verse_bridge",
+      "description": "ESV 59 NUM 1:21 resolves to NLT 116 printed census bridge NUM 1:20-21.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 1:21",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "merged",
+        "targets": ["NUM 1:20-21"]
+      }
+    },
+    {
+      "id": "yvp-116.bridge.num-1-19-20-range",
+      "category": "verse_bridge",
+      "description": "A range ending inside NLT 116 bridge NUM 1:20-21 expands to include the full printed bridge.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 1:19-20",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "merged",
+        "targets": ["NUM 1:19", "NUM 1:20-21"]
+      }
+    },
+    {
+      "id": "yvp-116.bridge.num-2-3",
+      "category": "verse_bridge",
+      "description": "ESV 59 NUM 2:3 resolves to NLT 116 printed census bridge NUM 2:3-4.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 2:3",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "merged",
+        "targets": ["NUM 2:3-4"]
+      }
+    },
+    {
+      "id": "yvp-116.bridge.num-2-29-31-range",
+      "category": "verse_bridge",
+      "description": "A range starting on NLT 116 bridge NUM 2:29-30 preserves the bridge and the following standalone verse.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 2:29-31",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "merged",
+        "targets": ["NUM 2:29-30", "NUM 2:31"]
+      }
+    },
+    {
+      "id": "yvp-116-to-59.bridge.num-1-20-21",
+      "category": "verse_bridge",
+      "description": "NLT 116 bridge NUM 1:20-21 resolves cleanly back to ESV 59 NUM 1:20-21.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "NUM 1:20-21",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "exact",
+        "targets": ["NUM 1:20-21"]
+      }
+    },
+    {
+      "id": "yvp-116.unbridged.num-2-9",
+      "category": "verse_bridge",
+      "description": "NUM 2:9 sits unbridged between NLT 116 bridges NUM 2:7-8 and NUM 2:10-11.",
+      "source": "yvp-59-esv",
+      "sourceRef": "NUM 2:9",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "exact",
+        "targets": ["NUM 2:9"]
+      }
+    },
+    {
+      "id": "yvp-59.psa-51-1.esv-to-org",
+      "category": "psalm_superscription",
+      "description": "ESV 59 places the Psalm 51 superscription outside verse 1, shifting PSA 51:1 to org PSA 51:3.",
+      "source": "yvp-59-esv",
+      "sourceRef": "PSA 51:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 51:3"]
+      }
+    },
+    {
+      "id": "yvp-116.mal-4-1-6.nlt-to-org",
+      "category": "chapter_boundary",
+      "description": "NLT 116 Malachi 4:1-6 maps to org Malachi 3:19-24.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "MAL 4:1-6",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAL 3:19-24"]
+      }
+    },
+    {
+      "id": "yvp-59-to-116.2co-13-14",
+      "category": "chapter_boundary",
+      "description": "ESV 59 and NLT 116 both use the 14-verse English numbering for 2 Corinthians 13.",
+      "source": "yvp-59-esv",
+      "sourceRef": "2CO 13:14",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "exact",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "yvp-116-to-kjv.3jn-1-15",
+      "category": "subverse",
+      "description": "NLT 116 3JN 1:15 resolves to KJV 3JN 1:14b.",
+      "source": "yvp-116-nlt",
+      "sourceRef": "3JN 1:15",
+      "target": "kjv-1769",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14b"]
+      }
+    },
+    {
+      "id": "yvp-59.tob-1-1.absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit is absent from the Protestant 66-book canon of ESV 59.",
+      "source": "lxx",
+      "sourceRef": "TOB 1:1",
+      "target": "yvp-59-esv",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-116.tob-1-1.absent-canon",
+      "category": "canon_deuterocanon",
+      "description": "Tobit is absent from the Protestant 66-book canon of NLT 116.",
+      "source": "lxx",
+      "sourceRef": "TOB 1:1",
+      "target": "yvp-116-nlt",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    }
+  ]
+}
