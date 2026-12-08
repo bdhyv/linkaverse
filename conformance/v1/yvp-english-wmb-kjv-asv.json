@@ -1,0 +1,183 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-english-wmb-kjv-asv",
+  "description": "Chapter verification evidence: docs/audits/yvp-english-wmb-kjv-asv.md. Complete verification of yvp-1209-wmb, yvp-1207-wmbbe, yvp-1-kjv, and yvp-12-asv, including Byzantine Romans doxology placement at ROM 14:24-26 and ROM 16:25 source abstention in WMB and WMBBE.",
+  "cases": [
+    {
+      "id": "wmb.rom14.24_26.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "ROM 14:24-26",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "eng.rom16.25_27.to.wmb",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ROM 16:25-27",
+      "target": "yvp-1209-wmb",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "wmb.rom16.25.unmapped",
+      "category": "textual_variant",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "ROM 16:25",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "wmb.rom14.24_26.to.rso.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "ROM 14:24-26",
+      "target": "rso",
+      "expected": {
+        "status": "exact",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "wmb.3jn1.14.split",
+      "category": "split_merge",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "wmb.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "wmbbe.rom14.24_26.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-1207-wmbbe",
+      "sourceRef": "ROM 14:24-26",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "eng.rom16.25_27.to.wmbbe",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ROM 16:25-27",
+      "target": "yvp-1207-wmbbe",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "wmbbe.rom16.25.unmapped",
+      "category": "textual_variant",
+      "source": "yvp-1207-wmbbe",
+      "sourceRef": "ROM 16:25",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "wmbbe.3jn1.14.split",
+      "category": "split_merge",
+      "source": "yvp-1207-wmbbe",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "wmbbe.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-1207-wmbbe",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "kjv.3jn1.14.partial",
+      "category": "subverse",
+      "source": "yvp-1-kjv",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "kjv.rev13.1.partial",
+      "category": "subverse",
+      "source": "yvp-1-kjv",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "asv.3jn1.14.split",
+      "category": "split_merge",
+      "source": "yvp-12-asv",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "asv.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-12-asv",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "asv.rev12.17.exact",
+      "category": "split_merge",
+      "source": "yvp-12-asv",
+      "sourceRef": "REV 12:17",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 12:17"]
+      }
+    }
+  ]
+}
