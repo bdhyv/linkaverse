@@ -698,5 +698,145 @@
     "chapter": 16,
     "chapterSignature": "f869335417d7366ee926103873b911181c2000fe83c64debafc7013e6828fb79",
     "evidence": "docs/audits/yvp-bsb-nt-triage.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1CH",
+    "chapter": 20,
+    "chapterSignature": "43e9332fa4d107d4177c43aa747bcb514dd109ed7690bd96d91a5790d19bc02f",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1KI",
+    "chapter": 22,
+    "chapterSignature": "d20b317bc55a669dae3263d33f7f66e3ae438cf2784b3ca9e337c831bff2cec7",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1SA",
+    "chapter": 20,
+    "chapterSignature": "0ac3b0d90681b24dc8007fcf5835539da362ef7b577159302d815f71e271742b",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1SA",
+    "chapter": 30,
+    "chapterSignature": "c36b5bbde6ea6014cd801f427bb0342a9672d857fdd89abed1b57c5617bbf69f",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "2CO",
+    "chapter": 1,
+    "chapterSignature": "43e6f02597f0e3d26f0e11c5567ec7cceea28891974c25298c7d4f5f0139ac88",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "2SA",
+    "chapter": 20,
+    "chapterSignature": "ea3ff3a37f39b1d6cc8858d72a406c2f9492452fa773f9025509f619315d56cd",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ACT",
+    "chapter": 19,
+    "chapterSignature": "9187d62a5aae2e02adbf4f2a6b9fe7708448bebe6c0e4d580593f625aaa39f91",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "DEU",
+    "chapter": 4,
+    "chapterSignature": "351a6585f3413bbf4ab8f67990f1733cb52cce8301b5224adf36367d83380249",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "EZK",
+    "chapter": 16,
+    "chapterSignature": "fe70131c7ba9cf1875edcfcca9cfd77c2540b466a05c54c05bd3504ebe23c450",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "GAL",
+    "chapter": 3,
+    "chapterSignature": "45c52f7de6896b476099636b1b9238de58b8b1291473e9d754ef38f5a4c9ccce",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "GEN",
+    "chapter": 35,
+    "chapterSignature": "027c019b73afa5b28ed58992809e897927c193240e28646a848aee01d647aeca",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ISA",
+    "chapter": 21,
+    "chapterSignature": "b79aab4b3dece7b65e771cfdcb7ddaa13a7d1ba81336aff64b52fb40d23a36ee",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ISA",
+    "chapter": 50,
+    "chapterSignature": "dbad26044e2797ab49924f0ae4dc82841c1049c01c8888500444f327d913b8de",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JDG",
+    "chapter": 5,
+    "chapterSignature": "960ae60dac31d8d3d42142b8bff9d7aea5d6621d9ae344539d0b205a7a8a3100",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JER",
+    "chapter": 16,
+    "chapterSignature": "1e4200da67bb3f46327d1e288c76cd2267d1591e954d62a65449ad80a2a87b39",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JER",
+    "chapter": 20,
+    "chapterSignature": "e3165c4e034e4dad7775477201025f0e4e17782cf462eb5cd0cc37b924771e4d",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "328b61baca6f0bebce8f9dcfa56a2d81dd8145f1cd968b26fd16818dab1c27ea",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "NUM",
+    "chapter": 8,
+    "chapterSignature": "10237ccb88fa391a8f415d82dd6ba16294ef94c24a1cf5dc41f714f3ca5ba385",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "PSA",
+    "chapter": 18,
+    "chapterSignature": "df1549796face7db2ba7ad8a1cf36a84e454ddbb3e62f6cbf7a2a6187a183bf0",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "REV",
+    "chapter": 7,
+    "chapterSignature": "f03f4eab88d159c479d9a425cc07a6714e3af8ad6f82cb94936dc1ac4798a5d5",
+    "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
   }
 ]
