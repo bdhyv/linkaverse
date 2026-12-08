@@ -1,0 +1,249 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-italian-db1885-boundaries-final",
+  "description": "Chapter verification evidence: docs/audits/yvp-italian-db1885-boundaries-final.md. Final 11 chapters completing 100% dual-agent verification of Italian Diodati Bible 1885 (yvp-54-db1885), including newly discovered intra-chapter clause shifts in 1SA 23:15-16, EZK 20:4-5, and EZK 21:7-8.",
+  "cases": [
+    {
+      "id": "db1885.1sa23.15.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1SA 23:15",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 23:15a"]
+      }
+    },
+    {
+      "id": "db1885.1sa23.16.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1SA 23:16",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 23:15b", "1SA 23:16"]
+      }
+    },
+    {
+      "id": "eng.1sa23.15.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "1SA 23:15",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 23:15", "1SA 23:16a"]
+      }
+    },
+    {
+      "id": "db1885.1sa24.1.cross_chapter",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1SA 24:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1SA 23:29"]
+      }
+    },
+    {
+      "id": "eng.1sa23.29.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1SA 23:29",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1SA 24:1"]
+      }
+    },
+    {
+      "id": "db1885.2co13.12.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "2CO 13:12",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "db1885.2co13.13.renumbered",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "2CO 13:13",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "db1885.ezk20.4.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 20:4",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 20:4", "EZK 20:5a"]
+      }
+    },
+    {
+      "id": "db1885.ezk20.5.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 20:5",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 20:5b"]
+      }
+    },
+    {
+      "id": "eng.ezk20.5.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "EZK 20:5",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 20:4b", "EZK 20:5"]
+      }
+    },
+    {
+      "id": "db1885.ezk21.1_5.cross_chapter",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 21:1-5",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EZK 20:45-49"]
+      }
+    },
+    {
+      "id": "db1885.ezk21.6.renumbered",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 21:6",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EZK 21:1"]
+      }
+    },
+    {
+      "id": "db1885.ezk21.7.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 21:7",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 21:2", "EZK 21:3a"]
+      }
+    },
+    {
+      "id": "db1885.ezk21.8.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 21:8",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 21:3b"]
+      }
+    },
+    {
+      "id": "eng.ezk21.3.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "EZK 21:3",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 21:7b", "EZK 21:8"]
+      }
+    },
+    {
+      "id": "db1885.ezk21.9.renumbered",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 21:9",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["EZK 21:4"]
+      }
+    },
+    {
+      "id": "db1885.hos12.1.cross_chapter",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "HOS 12:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["HOS 11:12"]
+      }
+    },
+    {
+      "id": "eng.hos11.12.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "HOS 11:12",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["HOS 12:1"]
+      }
+    },
+    {
+      "id": "db1885.isa8.23.cross_chapter",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ISA 8:23",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ISA 9:1"]
+      }
+    },
+    {
+      "id": "db1885.isa9.1.renumbered",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ISA 9:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ISA 9:2"]
+      }
+    },
+    {
+      "id": "db1885.jon2.1.cross_chapter",
+      "category": "chapter_boundary",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JON 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JON 1:17"]
+      }
+    },
+    {
+      "id": "eng.jon1.17.to.db1885",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "JON 1:17",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["JON 2:1"]
+      }
+    }
+  ]
+}

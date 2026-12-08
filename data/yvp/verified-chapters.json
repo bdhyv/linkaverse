@@ -838,5 +838,82 @@
     "chapter": 7,
     "chapterSignature": "f03f4eab88d159c479d9a425cc07a6714e3af8ad6f82cb94936dc1ac4798a5d5",
     "evidence": "docs/audits/yvp-italian-db1885-single-chapters.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1SA",
+    "chapter": 23,
+    "chapterSignature": "30295dd6c6f4fee8955c741392864579bae526ad62612c1918f7fd6f9f54f729",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "1SA",
+    "chapter": 24,
+    "chapterSignature": "537ec003423c6489eae102bdf68b239fbb46d1ff89e53156990fbb230f75f781",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "2CO",
+    "chapter": 13,
+    "chapterSignature": "80339a54a62daf38a2a8fd570935e42c0ea50cf016283de2d66a9d9262fbeb43",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "EZK",
+    "chapter": 20,
+    "chapterSignature": "b01bd60343110481100cfab0dd972e34fe4ebbb66c619e85255fd79cdaf4a097",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "EZK",
+    "chapter": 21,
+    "chapterSignature": "9e1bbe1ef21d0e23fe8190ecdd05b979a48a36abb52071468a4e4982d83616e3",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "HOS",
+    "chapter": 11,
+    "chapterSignature": "b37b2a713f261f6e39a814284181bb937d01484be39139f470e3a8286654efbb",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "HOS",
+    "chapter": 12,
+    "chapterSignature": "9dbc4eb98642995c26d38b02ef71ca6a57ba27070ae35a3b702175f7fb6cd96b",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ISA",
+    "chapter": 8,
+    "chapterSignature": "9f45bf6c71ae3293eae09ff1c011126e6f98ec4443ab7133f59f365283716803",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "ISA",
+    "chapter": 9,
+    "chapterSignature": "e7f6c22171dddf3bc89918dde86902275325419e33a376d0038e72ae336f80db",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JON",
+    "chapter": 1,
+    "chapterSignature": "af601f6d83227ce0a4c0aa508c928ee68b2e22f557bf02523ce0906f71f72d3c",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-54-db1885",
+    "book": "JON",
+    "chapter": 2,
+    "chapterSignature": "8a13e0b209cc021e03ccb47ad466378361c09be8ccebe9a5654711bcf04c7cfa",
+    "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
   }
 ]
