@@ -915,5 +915,117 @@
     "chapter": 2,
     "chapterSignature": "8a13e0b209cc021e03ccb47ad466378361c09be8ccebe9a5654711bcf04c7cfa",
     "evidence": "docs/audits/yvp-italian-db1885-boundaries-final.md"
+  },
+  {
+    "profile": "yvp-1-kjv",
+    "book": "3JN",
+    "chapter": 1,
+    "chapterSignature": "e1faa72afd60c537188ddd14140e05fc7f4003acdf281604d0a699b3d48aa8b7",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1-kjv",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1-kjv",
+    "book": "REV",
+    "chapter": 13,
+    "chapterSignature": "f7038527d7abd6433085a13b30129b20da545b08d394ac21d68847d62265a50f",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-12-asv",
+    "book": "3JN",
+    "chapter": 1,
+    "chapterSignature": "4ee0952478c9ef1bdc1ef2fd5c9bf6de3827a197027cfd4886697087130d5864",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-12-asv",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-12-asv",
+    "book": "REV",
+    "chapter": 13,
+    "chapterSignature": "a876a81d537f391c5010e0750f634aab293d5257eae75f34e95a08aa0b53c006",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1207-wmbbe",
+    "book": "3JN",
+    "chapter": 1,
+    "chapterSignature": "4ee0952478c9ef1bdc1ef2fd5c9bf6de3827a197027cfd4886697087130d5864",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1207-wmbbe",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1207-wmbbe",
+    "book": "REV",
+    "chapter": 13,
+    "chapterSignature": "a876a81d537f391c5010e0750f634aab293d5257eae75f34e95a08aa0b53c006",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1207-wmbbe",
+    "book": "ROM",
+    "chapter": 14,
+    "chapterSignature": "c5e692e2b00ed4f1a5c17b054d6c249a07e8256102d774115c12d1744287d995",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1207-wmbbe",
+    "book": "ROM",
+    "chapter": 16,
+    "chapterSignature": "b539c0f3b1c371f65abece5696b874aa9ac8577c391eda3fb8b1028cf2bb6c87",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1209-wmb",
+    "book": "3JN",
+    "chapter": 1,
+    "chapterSignature": "4ee0952478c9ef1bdc1ef2fd5c9bf6de3827a197027cfd4886697087130d5864",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1209-wmb",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1209-wmb",
+    "book": "REV",
+    "chapter": 13,
+    "chapterSignature": "a876a81d537f391c5010e0750f634aab293d5257eae75f34e95a08aa0b53c006",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1209-wmb",
+    "book": "ROM",
+    "chapter": 14,
+    "chapterSignature": "c5e692e2b00ed4f1a5c17b054d6c249a07e8256102d774115c12d1744287d995",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
+  },
+  {
+    "profile": "yvp-1209-wmb",
+    "book": "ROM",
+    "chapter": 16,
+    "chapterSignature": "b539c0f3b1c371f65abece5696b874aa9ac8577c391eda3fb8b1028cf2bb6c87",
+    "evidence": "docs/audits/yvp-english-wmb-kjv-asv.md"
   }
 ]

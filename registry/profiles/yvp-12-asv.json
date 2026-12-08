@@ -26,13 +26,13 @@
       "source": "3JN 1:14",
       "target": "3JN 1:14-15",
       "kind": "merge",
-      "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on eng-asv vs eng-lsv (1189/1189 structural match with yvp-12-asv). ASV 3JN 1:14 combines eng 3JN 1:14-15. See docs/audits/yvp-english-wmb-kjv-asv.md."
     },
     {
       "source": "REV 13:1",
       "target": "REV 12:18-13:1",
       "kind": "merge",
-      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on eng-asv vs eng-lsv. ASV REV 12 ends at v.17 and opens REV 13:1 with eng REV 12:18. See docs/audits/yvp-english-wmb-kjv-asv.md."
     }
   ],
   "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"
