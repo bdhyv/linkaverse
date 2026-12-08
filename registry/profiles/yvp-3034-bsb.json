@@ -142,10 +142,10 @@
       "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
     },
     {
-      "source": "REV 13:1",
-      "target": "REV 12:18-13:1",
-      "kind": "split",
-      "note": "Verified against live YVP chapter blocks: REV 13:1 opens with the dragon standing on the seashore (org/eng REV 12:18) followed by the beast rising from the sea (org/eng REV 13:1)."
+      "source": "REV 12:17",
+      "target": "REV 12:17-18",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on BSB CC0 USFM (engbsb, 1189/1189 exact structural match with yvp-3034-bsb). BSB merges eng/org REV 12:18 into the end of REV 12:17 (matching curated bsb.json). Replaces earlier erroneous REV 13:1 rule. See docs/audits/yvp-bsb-nt-triage.md."
     }
   ],
   "fingerprint": "sha256:1ab0b0223f9218166fe2a589e4afd23350b3daf26007419f35c1303f3c1d3ffe"

@@ -1,0 +1,242 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-bsb-nt-triage",
+  "description": "Chapter verification evidence: docs/audits/yvp-bsb-nt-triage.md. Complete NT verification of Berean Standard Bible (yvp-3034-bsb): 3JN 1:14, corrected REV 12:17-18 / REV 13:1 boundary, and all 16 critical-text omissions.",
+  "cases": [
+    {
+      "id": "yvp-bsb.3jn1.14.split",
+      "category": "split_merge",
+      "source": "yvp-3034-bsb",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["3JN 1:14-15"]
+      }
+    },
+    {
+      "id": "eng.3jn1.15.to.yvp-bsb",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "merged",
+        "targets": ["3JN 1:14"]
+      }
+    },
+    {
+      "id": "yvp-bsb.rev12.17.split",
+      "category": "split_merge",
+      "source": "yvp-3034-bsb",
+      "sourceRef": "REV 12:17",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "eng.rev12.18.to.yvp-bsb",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "yvp-bsb.rev13.1.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-3034-bsb",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "eng.act15.34.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 15:34",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "ACT 15:33-35"
+      }
+    },
+    {
+      "id": "eng.act24.7.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 24:7",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "ACT 24:6-8"
+      }
+    },
+    {
+      "id": "eng.act28.29.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 28:29",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "ACT 28:28-30"
+      }
+    },
+    {
+      "id": "eng.jhn5.4.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "JHN 5:3-5"
+      }
+    },
+    {
+      "id": "eng.luk17.36.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "LUK 17:36",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "LUK 17:35-37"
+      }
+    },
+    {
+      "id": "eng.luk23.17.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "LUK 23:17",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "LUK 23:16-18"
+      }
+    },
+    {
+      "id": "eng.mat17.21.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MAT 17:21",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MAT 17:20-22"
+      }
+    },
+    {
+      "id": "eng.mat18.11.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MAT 18:11",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MAT 18:10-12"
+      }
+    },
+    {
+      "id": "eng.mat23.14.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MAT 23:14",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MAT 23:13-15"
+      }
+    },
+    {
+      "id": "eng.mrk7.16.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 7:16",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MRK 7:15-17"
+      }
+    },
+    {
+      "id": "eng.mrk9.44.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MRK 9:43-45"
+      }
+    },
+    {
+      "id": "eng.mrk9.46.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 9:46",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MRK 9:45-47"
+      }
+    },
+    {
+      "id": "eng.mrk11.26.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 11:26",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MRK 11:25-27"
+      }
+    },
+    {
+      "id": "eng.mrk15.28.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 15:28",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "MRK 15:27-29"
+      }
+    },
+    {
+      "id": "eng.rom16.24.absent.yvp-bsb",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ROM 16:24",
+      "target": "yvp-3034-bsb",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallbackAnchor": "ROM 16:23-25"
+      }
+    }
+  ]
+}
