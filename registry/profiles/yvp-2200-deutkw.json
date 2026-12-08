@@ -71,6 +71,198 @@
       "target": "NUM 26:1",
       "kind": "partial",
       "note": "Live HTML-marker verified OT hybrid boundary (NUM 25-26): exact contiguous verse counts match eng with zero bridges."
+    },
+    {
+      "source": "1CH 12:4",
+      "target": "1CH 12:4-5",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org (1189/1189 structural match with yvp-2200-deutkw). See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "1CH 12:5-40",
+      "target": "1CH 12:6-41",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "1CO 14:39",
+      "target": "1CO 14:39-40",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "2CH 21:14",
+      "target": "2CH 21:14-15",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "2CH 21:15-19",
+      "target": "2CH 21:16-20",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "DEU 5:17",
+      "target": "DEU 5:17-20",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. Kautzsch-Weizsaecker combines org DEU 5:17-20 into verse 17. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "DEU 5:18-30",
+      "target": "DEU 5:21-33",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "ISA 31:8",
+      "target": "ISA 31:8-9",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JHN 10:41",
+      "target": "JHN 10:41-42",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JHN 15:3a",
+      "target": "JHN 15:3",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JHN 15:3b",
+      "target": "JHN 15:4a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JHN 15:4",
+      "target": "JHN 15:4b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JHN 15:25",
+      "target": "JHN 15:25-27",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "JON 1:15",
+      "target": "JON 1:15-16",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "MAT 14:34",
+      "target": "MAT 14:34-35",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "MAT 14:35",
+      "target": "MAT 14:36",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 2:12",
+      "target": "PSA 2:12a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 2:13",
+      "target": "PSA 2:12b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 54:3",
+      "target": "PSA 54:3-4",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 54:4-8",
+      "target": "PSA 54:5-9",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 64:5",
+      "target": "PSA 64:5a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 64:6",
+      "target": "PSA 64:5b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 64:7-12",
+      "target": "PSA 64:6-11",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 127:1",
+      "target": "PSA 127:1a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 127:2",
+      "target": "PSA 127:1b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "PSA 127:3-6",
+      "target": "PSA 127:2-5",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:2a",
+      "target": "REV 12:2",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:2b",
+      "target": "REV 12:3a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:3",
+      "target": "REV 12:3b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:7",
+      "target": "REV 12:7a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:8a",
+      "target": "REV 12:7b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
+    },
+    {
+      "source": "REV 12:8b",
+      "target": "REV 12:8",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on deutkw vs org. See docs/audits/yvp-german-deutkw-triage.md."
     }
   ],
   "fingerprint": "sha256:e2ba9b82116d675676e558af00f9de2ae8d0f2753f14c1ee8b555dcd8367059f"

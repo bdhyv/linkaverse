@@ -1,0 +1,403 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-german-deutkw-triage",
+  "description": "Chapter verification evidence: docs/audits/yvp-german-deutkw-triage.md. Sixteen unanimous rubric v2 verified chapters in German Kautzsch und Weizsaecker 1906 (yvp-2200-deutkw) against org.",
+  "cases": [
+    {
+      "id": "deutkw.1ch12.4.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "1CH 12:4",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["1CH 12:4-5"]
+      }
+    },
+    {
+      "id": "org.1ch12.5.to.deutkw",
+      "category": "split_merge",
+      "source": "org",
+      "sourceRef": "1CH 12:5",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CH 12:4"]
+      }
+    },
+    {
+      "id": "deutkw.1ch12.40.renumbered",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "1CH 12:40",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1CH 12:41"]
+      }
+    },
+    {
+      "id": "deutkw.1co14.39.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "1CO 14:39",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["1CO 14:39-40"]
+      }
+    },
+    {
+      "id": "org.1co14.40.to.deutkw",
+      "category": "split_merge",
+      "source": "org",
+      "sourceRef": "1CO 14:40",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CO 14:39"]
+      }
+    },
+    {
+      "id": "deutkw.2ch21.14.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "2CH 21:14",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["2CH 21:14-15"]
+      }
+    },
+    {
+      "id": "deutkw.2ch21.19.renumbered",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "2CH 21:19",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CH 21:20"]
+      }
+    },
+    {
+      "id": "deutkw.deu5.17.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "DEU 5:17",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["DEU 5:17-20"]
+      }
+    },
+    {
+      "id": "org.deu5.19.to.deutkw",
+      "category": "split_merge",
+      "source": "org",
+      "sourceRef": "DEU 5:19",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "merged",
+        "targets": ["DEU 5:17"]
+      }
+    },
+    {
+      "id": "deutkw.deu5.30.renumbered",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "DEU 5:30",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["DEU 5:33"]
+      }
+    },
+    {
+      "id": "deutkw.isa31.8.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "ISA 31:8",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["ISA 31:8-9"]
+      }
+    },
+    {
+      "id": "deutkw.isa38.21.exact",
+      "category": "textual_variant",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "ISA 38:21",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["ISA 38:21"]
+      }
+    },
+    {
+      "id": "org.isa38.22.unmapped.in.deutkw",
+      "category": "textual_variant",
+      "source": "org",
+      "sourceRef": "ISA 38:22",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "deutkw.jhn10.41.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "JHN 10:41",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["JHN 10:41-42"]
+      }
+    },
+    {
+      "id": "deutkw.jhn15.3.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "JHN 15:3",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["JHN 15:3", "JHN 15:4a"]
+      }
+    },
+    {
+      "id": "deutkw.jhn15.4.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "JHN 15:4",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["JHN 15:4b"]
+      }
+    },
+    {
+      "id": "org.jhn15.4.partial.to.deutkw",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "JHN 15:4",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "partial",
+        "targets": ["JHN 15:3b", "JHN 15:4"]
+      }
+    },
+    {
+      "id": "deutkw.jhn15.25.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "JHN 15:25",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["JHN 15:25-27"]
+      }
+    },
+    {
+      "id": "org.jhn15.27.to.deutkw",
+      "category": "split_merge",
+      "source": "org",
+      "sourceRef": "JHN 15:27",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "merged",
+        "targets": ["JHN 15:25"]
+      }
+    },
+    {
+      "id": "deutkw.jon1.15.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "JON 1:15",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["JON 1:15-16"]
+      }
+    },
+    {
+      "id": "deutkw.mat14.34.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "MAT 14:34",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["MAT 14:34-35"]
+      }
+    },
+    {
+      "id": "deutkw.mat14.35.renumbered",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "MAT 14:35",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["MAT 14:36"]
+      }
+    },
+    {
+      "id": "deutkw.num25.18.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "NUM 25:18",
+      "target": "org",
+      "expected": {
+        "status": "exact",
+        "targets": ["NUM 25:18"]
+      }
+    },
+    {
+      "id": "deutkw.psa2.12.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 2:12",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 2:12a"]
+      }
+    },
+    {
+      "id": "deutkw.psa2.13.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 2:13",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 2:12b"]
+      }
+    },
+    {
+      "id": "org.psa2.12.to.deutkw",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "PSA 2:12",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 2:12-13"]
+      }
+    },
+    {
+      "id": "deutkw.psa54.3.split",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 54:3",
+      "target": "org",
+      "expected": {
+        "status": "split",
+        "targets": ["PSA 54:3-4"]
+      }
+    },
+    {
+      "id": "deutkw.psa54.8.renumbered",
+      "category": "split_merge",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 54:8",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 54:9"]
+      }
+    },
+    {
+      "id": "deutkw.psa64.5.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 64:5",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 64:5a"]
+      }
+    },
+    {
+      "id": "deutkw.psa64.12.renumbered",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 64:12",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 64:11"]
+      }
+    },
+    {
+      "id": "deutkw.psa127.1.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 127:1",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["PSA 127:1a"]
+      }
+    },
+    {
+      "id": "deutkw.psa127.6.renumbered",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "PSA 127:6",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 127:5"]
+      }
+    },
+    {
+      "id": "deutkw.rev12.2.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "REV 12:2",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:2", "REV 12:3a"]
+      }
+    },
+    {
+      "id": "deutkw.rev12.7.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "REV 12:7",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:7a"]
+      }
+    },
+    {
+      "id": "deutkw.rev12.8.partial",
+      "category": "subverse",
+      "source": "yvp-2200-deutkw",
+      "sourceRef": "REV 12:8",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:7b", "REV 12:8"]
+      }
+    },
+    {
+      "id": "org.rev12.18.unmapped.in.deutkw",
+      "category": "chapter_boundary",
+      "source": "org",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-2200-deutkw",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    }
+  ]
+}
