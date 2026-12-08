@@ -108,85 +108,133 @@
       "source": "2CO 13:12",
       "target": "2CO 13:12-13",
       "kind": "merge",
-      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:12 combines eng 13:12-13."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng (1189/1189 structural match with yvp-54-db1885). DB1885 2CO 13:12 combines eng 2CO 13:12-13. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "2CO 13:13",
       "target": "2CO 13:14",
       "kind": "renumber",
-      "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 2CO 13:13 maps to eng 2CO 13:14. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "1SA 23:15",
+      "target": "1SA 23:15a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 1SA 23:15 covers the opening clause of eng 1SA 23:15. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "1SA 23:16a",
+      "target": "1SA 23:15b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Opening clause of DB1885 1SA 23:16 completes eng 1SA 23:15. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "1SA 23:16b",
+      "target": "1SA 23:16",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Remainder of DB1885 1SA 23:16 maps to eng 1SA 23:16. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "1SA 24:1",
       "target": "1SA 23:29",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (1SA 23-24): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens 1SA 24 with eng 1SA 23:29. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "1SA 24:2-23",
       "target": "1SA 24:1-22",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (1SA 23-24): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 1SA 24:2-23 maps -1 to eng 1SA 24:1-22. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
-      "source": "EZK 21:1-2",
-      "target": "EZK 20:45-46",
+      "source": "EZK 20:4a",
+      "target": "EZK 20:4",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 20:4 combines eng EZK 20:4 with the opening clause of EZK 20:5. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "EZK 20:4b",
+      "target": "EZK 20:5a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Closing clause of DB1885 EZK 20:4 corresponds to eng EZK 20:5a. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "EZK 20:5",
+      "target": "EZK 20:5b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 20:5 maps to the remainder of eng EZK 20:5. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "EZK 21:1-5",
+      "target": "EZK 20:45-49",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens EZK 21 with eng EZK 20:45-49. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
-      "source": "EZK 21:3",
-      "target": "EZK 20:47",
+      "source": "EZK 21:6",
+      "target": "EZK 21:1",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 21:6 maps to eng EZK 21:1. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
-      "source": "EZK 21:4-5",
-      "target": "EZK 20:48-49",
-      "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+      "source": "EZK 21:7a",
+      "target": "EZK 21:2",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 21:7 combines eng EZK 21:2 with the opening clause of EZK 21:3. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
-      "source": "EZK 21:6-37",
-      "target": "EZK 21:1-32",
+      "source": "EZK 21:7b",
+      "target": "EZK 21:3a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. Closing clause of DB1885 EZK 21:7 corresponds to eng EZK 21:3a. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "EZK 21:8",
+      "target": "EZK 21:3b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 21:8 maps to the remainder of eng EZK 21:3. See docs/audits/yvp-italian-db1885-boundaries-final.md."
+    },
+    {
+      "source": "EZK 21:9-37",
+      "target": "EZK 21:4-32",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (EZK 20-21): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 EZK 21:9-37 maps -5 to eng EZK 21:4-32. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "HOS 12:1",
       "target": "HOS 11:12",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens HOS 12 with eng HOS 11:12. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "HOS 12:2-15",
       "target": "HOS 12:1-14",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (HOS 11-12): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 HOS 12:2-15 maps -1 to eng HOS 12:1-14. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "ISA 8:23",
       "target": "ISA 9:1",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (ISA 8-9): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 places eng ISA 9:1 at the end of chapter 8 (ISA 8:23). See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "ISA 9:1-20",
       "target": "ISA 9:2-21",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (ISA 8-9): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 ISA 9:1-20 maps +1 to eng ISA 9:2-21. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "JON 2:1",
       "target": "JON 1:17",
       "kind": "renumber",
-      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 opens JON 2 with eng JON 1:17. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "JON 2:2-11",
       "target": "JON 2:1-10",
       "kind": "parallel_range",
-      "note": "Live HTML-marker verified OT hybrid boundary (JON 1-2): exact contiguous verse counts match org with zero bridges."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 JON 2:2-11 maps -1 to eng JON 2:1-10. See docs/audits/yvp-italian-db1885-boundaries-final.md."
     },
     {
       "source": "COL 3:26",
