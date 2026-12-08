@@ -1,0 +1,359 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-italian-db1885-single-chapters",
+  "description": "Chapter verification evidence: docs/audits/yvp-italian-db1885-single-chapters.md. All 20 single-chapter overrides in Italian Diodati Bible 1885 (yvp-54-db1885), including terminal merges, verse splits, PSA 18 shift, and four intra-chapter clause-boundary partial pairs.",
+  "cases": [
+    {
+      "id": "db1885.1ch20.7.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1CH 20:7",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["1CH 20:7-8"]
+      }
+    },
+    {
+      "id": "db1885.1ki22.21.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1KI 22:21",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1KI 22:21", "1KI 22:22a"]
+      }
+    },
+    {
+      "id": "eng.1ki22.22.partial.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "1KI 22:22",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["1KI 22:21b", "1KI 22:22"]
+      }
+    },
+    {
+      "id": "db1885.1ki22.43.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1KI 22:43",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1KI 22:43a"]
+      }
+    },
+    {
+      "id": "db1885.1ki22.54.renumbered",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1KI 22:54",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["1KI 22:53"]
+      }
+    },
+    {
+      "id": "db1885.1sa20.43.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1SA 20:43",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42b"]
+      }
+    },
+    {
+      "id": "eng.1sa20.42.to.db1885",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "1SA 20:42",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42-43"]
+      }
+    },
+    {
+      "id": "db1885.1sa30.30.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "1SA 30:30",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["1SA 30:30-31"]
+      }
+    },
+    {
+      "id": "db1885.2co1.14.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "2CO 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["2CO 1:13b", "2CO 1:14"]
+      }
+    },
+    {
+      "id": "db1885.2co1.23.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "2CO 1:23",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 1:23-24"]
+      }
+    },
+    {
+      "id": "db1885.2sa20.25.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "2SA 20:25",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2SA 20:25-26"]
+      }
+    },
+    {
+      "id": "db1885.act19.1.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ACT 19:1",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 19:1", "ACT 19:2a"]
+      }
+    },
+    {
+      "id": "db1885.act19.40.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ACT 19:40",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["ACT 19:40-41"]
+      }
+    },
+    {
+      "id": "db1885.deu4.48.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "DEU 4:48",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["DEU 4:48-49"]
+      }
+    },
+    {
+      "id": "db1885.ezk16.2.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 16:2",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["EZK 16:2", "EZK 16:3a"]
+      }
+    },
+    {
+      "id": "db1885.ezk16.62.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "EZK 16:62",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["EZK 16:62-63"]
+      }
+    },
+    {
+      "id": "db1885.gal3.28.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "GAL 3:28",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["GAL 3:28a"]
+      }
+    },
+    {
+      "id": "db1885.gal3.30.renumbered",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "GAL 3:30",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["GAL 3:29"]
+      }
+    },
+    {
+      "id": "db1885.gen35.22.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "GEN 35:22",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["GEN 35:22a"]
+      }
+    },
+    {
+      "id": "db1885.gen35.30.renumbered",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "GEN 35:30",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["GEN 35:29"]
+      }
+    },
+    {
+      "id": "db1885.isa21.16.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ISA 21:16",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["ISA 21:16-17"]
+      }
+    },
+    {
+      "id": "db1885.isa50.10.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "ISA 50:10",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["ISA 50:10-11"]
+      }
+    },
+    {
+      "id": "db1885.jdg5.32.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JDG 5:32",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["JDG 5:31b"]
+      }
+    },
+    {
+      "id": "db1885.jer16.20.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JER 16:20",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["JER 16:20-21"]
+      }
+    },
+    {
+      "id": "db1885.jer20.17.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "JER 20:17",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["JER 20:17-18"]
+      }
+    },
+    {
+      "id": "db1885.mrk9.51.partial",
+      "category": "subverse",
+      "source": "yvp-54-db1885",
+      "sourceRef": "MRK 9:51",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["MRK 9:50b"]
+      }
+    },
+    {
+      "id": "db1885.num8.25.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "NUM 8:25",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["NUM 8:25-26"]
+      }
+    },
+    {
+      "id": "db1885.psa18.1.split",
+      "category": "psalm_numbering",
+      "source": "yvp-54-db1885",
+      "sourceRef": "PSA 18:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["PSA 18:1-2"]
+      }
+    },
+    {
+      "id": "eng.psa18.2.to.db1885",
+      "category": "psalm_numbering",
+      "source": "eng",
+      "sourceRef": "PSA 18:2",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "merged",
+        "targets": ["PSA 18:1"]
+      }
+    },
+    {
+      "id": "db1885.psa18.49.renumbered",
+      "category": "psalm_numbering",
+      "source": "yvp-54-db1885",
+      "sourceRef": "PSA 18:49",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["PSA 18:50"]
+      }
+    },
+    {
+      "id": "db1885.rev7.16.split",
+      "category": "split_merge",
+      "source": "yvp-54-db1885",
+      "sourceRef": "REV 7:16",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 7:16-17"]
+      }
+    },
+    {
+      "id": "eng.rev7.17.to.db1885",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "REV 7:17",
+      "target": "yvp-54-db1885",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 7:16"]
+      }
+    }
+  ]
+}

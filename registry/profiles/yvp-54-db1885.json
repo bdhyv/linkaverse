@@ -325,6 +325,258 @@
       "target": "JOB 40:6-24",
       "kind": "parallel_range",
       "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 JOB 40:1-19 maps +5 to eng JOB 40:6-24. See docs/audits/yvp-italian-db1885-boundaries.md."
+    },
+    {
+      "source": "1CH 20:7",
+      "target": "1CH 20:7-8",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:21a",
+      "target": "1KI 22:21",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:21b",
+      "target": "1KI 22:22a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:22",
+      "target": "1KI 22:22b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:43",
+      "target": "1KI 22:43a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:44",
+      "target": "1KI 22:43b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1KI 22:45-54",
+      "target": "1KI 22:44-53",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1SA 20:42",
+      "target": "1SA 20:42a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1SA 20:43",
+      "target": "1SA 20:42b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "1SA 30:30",
+      "target": "1SA 30:30-31",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "2CO 1:13",
+      "target": "2CO 1:13a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "2CO 1:14a",
+      "target": "2CO 1:13b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "2CO 1:14b",
+      "target": "2CO 1:14",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "2CO 1:23",
+      "target": "2CO 1:23-24",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "2SA 20:25",
+      "target": "2SA 20:25-26",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ACT 19:1a",
+      "target": "ACT 19:1",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ACT 19:1b",
+      "target": "ACT 19:2a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ACT 19:2",
+      "target": "ACT 19:2b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ACT 19:40",
+      "target": "ACT 19:40-41",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "DEU 4:48",
+      "target": "DEU 4:48-49",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "EZK 16:2a",
+      "target": "EZK 16:2",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "EZK 16:2b",
+      "target": "EZK 16:3a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "EZK 16:3",
+      "target": "EZK 16:3b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "EZK 16:62",
+      "target": "EZK 16:62-63",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GAL 3:28",
+      "target": "GAL 3:28a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GAL 3:29",
+      "target": "GAL 3:28b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GAL 3:30",
+      "target": "GAL 3:29",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GEN 35:22",
+      "target": "GEN 35:22a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GEN 35:23",
+      "target": "GEN 35:22b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "GEN 35:24-30",
+      "target": "GEN 35:23-29",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ISA 21:16",
+      "target": "ISA 21:16-17",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "ISA 50:10",
+      "target": "ISA 50:10-11",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "JDG 5:31",
+      "target": "JDG 5:31a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "JDG 5:32",
+      "target": "JDG 5:31b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "JER 16:20",
+      "target": "JER 16:20-21",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "JER 20:17",
+      "target": "JER 20:17-18",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "MRK 9:50",
+      "target": "MRK 9:50a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "MRK 9:51",
+      "target": "MRK 9:50b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "NUM 8:25",
+      "target": "NUM 8:25-26",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "PSA 18:1",
+      "target": "PSA 18:1-2",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. DB1885 merges eng PSA 18:1-2 into verse 1 and shifts 18:2-49 to 18:3-50. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "PSA 18:2-49",
+      "target": "PSA 18:3-50",
+      "kind": "parallel_range",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
+    },
+    {
+      "source": "REV 7:16",
+      "target": "REV 7:16-17",
+      "kind": "merge",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on ita1885 vs eng. See docs/audits/yvp-italian-db1885-single-chapters.md."
     }
   ],
   "fingerprint": "sha256:dbf87f5c023ea2c6c5f9d0adef7cc3d8f6089833a97dd8a7dd7bcad5388c95f2"
