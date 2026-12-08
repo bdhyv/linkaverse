@@ -467,5 +467,117 @@
     "chapter": 13,
     "chapterSignature": "b1b9f3a37298ad32338f8c72222164f0cba8f14cabf27377d3233d15831a5c0a",
     "evidence": "docs/audits/yvp-italian-db1885-boundaries.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "1CH",
+    "chapter": 12,
+    "chapterSignature": "27680cb0c50b0a84fe07d2ccf71959cabfbc1c2b3f49524591fe20920c5837ac",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "1CO",
+    "chapter": 14,
+    "chapterSignature": "9c26e6cfa70d89d23b52fa1059cdc9d19995295cdde21ab3b04d254491886235",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "2CH",
+    "chapter": 21,
+    "chapterSignature": "43290ad9344e7a4b36316137b9841f842eef1b4730039d0dd4fba4d1b3c533e3",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "DEU",
+    "chapter": 5,
+    "chapterSignature": "c15676f5028b58cdbf337e6692ecb4b6eaa7fa7a7edcb5b5a5df994285003ae6",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "ISA",
+    "chapter": 31,
+    "chapterSignature": "5e643edb1856322903d3de6982fe890b6198de920e7da3d0f17959053462ddb1",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "ISA",
+    "chapter": 38,
+    "chapterSignature": "3df0789f5f5088c73e8799bcdb802d230ed6f5fda7fdf5ccab5d77bddb1218dd",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "JHN",
+    "chapter": 10,
+    "chapterSignature": "d36d4a6a93c55f14bab452cc6fcbe518aff7d1406f082df2d084c12e8ebe9b20",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "JHN",
+    "chapter": 15,
+    "chapterSignature": "786048f7e3e03debedd7e301d90ad454ac1f16522b63ee78a4f1f90b624d6f9e",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "JON",
+    "chapter": 1,
+    "chapterSignature": "1582f82dff2e77aa380c181596960a89d79f99d1d60022242d6acb37e3c18077",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "MAT",
+    "chapter": 14,
+    "chapterSignature": "8d4ba46f085a7c59d742095f66d31629bd00e151c63c06d0b33579956a958c2e",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "NUM",
+    "chapter": 25,
+    "chapterSignature": "b6082edff6324b9b1efbc66dcd09e6966b4858e06ad82f609df0a8c43ff6ba6b",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "PSA",
+    "chapter": 2,
+    "chapterSignature": "7b201fc08dd18a22d00ab409c47ab8f331232e22ad686cc1f4cc8e05a415b24b",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "PSA",
+    "chapter": 54,
+    "chapterSignature": "1e286062d776c0e9cec02f49b8f0eb41f65908f818f45d50832c621101299328",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "PSA",
+    "chapter": 64,
+    "chapterSignature": "a742eddc2de9442ae9994469454816b23abda64530ff46bd7502c049206d9e99",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "PSA",
+    "chapter": 127,
+    "chapterSignature": "a7d479a3adf5308f16a6690df1b920d13e0710e1c4e78b6108fbc11235317ae1",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
+  },
+  {
+    "profile": "yvp-2200-deutkw",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "7573c386861bae61871c12f2c72f63a096ddacf9bd0df3c6641d494bc2103c80",
+    "evidence": "docs/audits/yvp-german-deutkw-triage.md"
   }
 ]
