@@ -23,25 +23,38 @@ Most Bible software assumes every translation fits one of seven `.vrs` files, or
 
 ## SDKs
 
-Linkaverse ships **six zero-dependency runtime SDKs**, all passing the same **682/682** language-agnostic conformance vectors in `conformance/v1/` in CI. Every runtime runs 100% offline with zero embedded Scripture text, supports both string profile IDs (`"yvp-59-esv"`) and numeric YouVersion Bible IDs (`59` for ESV, `116` for NLT), and implements the portable `linkaverse:v1` URI/JSON codec (`spec/link-format.md`).
+Linkaverse ships **six zero-dependency runtime SDKs**, all passing the same **863/863** language-agnostic conformance vectors in `conformance/v1/` in CI. Every runtime executes **100% offline** with zero network calls and zero embedded Scripture text, supports both string profile IDs (`"yvp-59-esv"`) and numeric YouVersion Bible IDs (`59` for ESV, `116` for NLT), and implements the portable `linkaverse:v1` URI/JSON codec (`spec/link-format.md`).
 
-| Runtime | Location | Bundle support | Numeric YouVersion ID API | Test command |
+| Runtime | Location | Data input | Numeric YouVersion ID API | Test command |
 |---|---|---|---|---|
-| **Python** | [`packages/python/`](packages/python/) | Directories (`data/compiled/`, `registry/profiles/`) | `profile_id_for_youversion(id)` / `resolve_youversion(ref, src, dst)` | `python3 tools/validate_repo.py` |
 | **TypeScript / Node** | [`packages/ts/`](packages/ts/) (`@linkaverse/core`) | Directories, v1 JSON, compact v2 JSON | `profileIdForYouVersion(id)` / `resolveYouVersion(ref, src, dst)` | `node --test packages/ts/tests/conformance.test.ts` |
 | **Browser / Edge JS** | [`web/engine.js`](web/engine.js) | v1 JSON, compact v2 JSON | `profileIdForYouVersion(id)` / `resolveYouVersion(ref, src, dst)` | `node --test packages/ts/tests/conformance.test.ts` |
 | **Rust** | [`packages/rust/`](packages/rust/README.md) | v1 JSON, compact v2 JSON | `profile_id_for_youversion(id)` / `resolve_youversion(ref, src, dst)` | `cargo test --locked --offline --manifest-path packages/rust/Cargo.toml` |
 | **Swift** | [`packages/swift/`](packages/swift/README.md) | v1 JSON, compact v2 JSON | `profileId(forYouVersionId:)` / `resolve(_:fromYouVersion:toYouVersion:)` | `swift test --package-path packages/swift` |
 | **Kotlin (JVM / Android)** | [`packages/kotlin/`](packages/kotlin/README.md) | v1 JSON, compact v2 JSON | `profileIdForYouVersion(id)` / `resolveYouVersion(ref, src, dst)` | `gradle -p packages/kotlin test --no-daemon` |
+| **Python** | [`packages/python/`](packages/python/) | Directories (`data/compiled/`, `registry/profiles/`) | `profile_id_for_youversion(id)` / `resolve_youversion(ref, src, dst)` | `python3 tools/validate_repo.py` |
 
-**Data updates do not require SDK upgrades.** All five bundle-backed SDKs load the same data bundle (`web/bundle.json` or the ~78 KB gzipped compact v2 bundle produced by `tools/build_bundle.py --compact`; see [`docs/compact-bundle.md`](docs/compact-bundle.md)). When new translation profiles or verified chapter mappings land, apps only need to refresh the JSON bundle.
+### How data bundles & offline usage work
+
+**SDK packages contain only resolver code—no data bundle is embedded inside them.** You supply the versification data at initialization, which decouples mapping updates from SDK releases:
+
+1. **Get a data bundle** (all 7 schemes + 1,490 profiles):
+   - **Compact v2 (~79 KiB gzipped, recommended for mobile, web, and edge):** download from [`https://bdhyv.github.io/linkaverse/bundle.compact.json`](https://bdhyv.github.io/linkaverse/bundle.compact.json) or build locally with `python3 tools/build_bundle.py --compact --out bundle.compact.json` (see [`docs/compact-bundle.md`](docs/compact-bundle.md)).
+   - **Full v1 (~223 KiB gzipped, includes catalog display names, fingerprints, and prose notes):** download from [`https://bdhyv.github.io/linkaverse/bundle.json`](https://bdhyv.github.io/linkaverse/bundle.json) or use the committed `web/bundle.json`.
+   - **Directory mode (Python & Node):** load directly from a checkout of `data/compiled/schemes/` and `registry/profiles/` without packing a bundle.
+2. **Choose your delivery model:**
+   - **100% offline (zero network ever):** ship `bundle.compact.json` as a local asset inside your app (iOS app bundle, Android `assets/`, Rust `include_str!`, etc.) and swap in a newer JSON file whenever you cut an app build.
+   - **Offline-first with over-the-air data updates:** ship a local copy as your default fallback, and optionally fetch a fresher `bundle.compact.json` in the background when online. New translation profiles and verified chapter mappings then roll out without an SDK upgrade or an app-store release.
 
 ### Quick SDK examples
 
 ```ts
 // TypeScript / Node (packages/ts)
+import fs from "node:fs";
 import { LinkaverseEngine } from "./packages/ts/src/index.ts";
-const engine = LinkaverseEngine.fromBundle(bundleJson);
+
+const bundle = JSON.parse(fs.readFileSync("bundle.compact.json", "utf8"));
+const engine = LinkaverseEngine.fromBundle(bundle);
 
 engine.resolve("PSA 22:31", "eng", "lxx");        // { status: "renumbered", targets: ["PSA 21:32"], ... }
 engine.resolveYouVersion("REV 12:17", 59, 116);   // ESV (59) -> NLT (116): { status: "split", targets: ["REV 12:17-18"], ... }
@@ -49,7 +62,7 @@ engine.resolveYouVersion("MAT 12:47", 116, 59);   // NLT (116) -> ESV (59): { st
 ```
 
 ```python
-# Python (packages/python)
+# Python (packages/python) — loads data/compiled/schemes/ and registry/profiles/
 from linkaverse import LinkaverseEngine
 engine = LinkaverseEngine.from_directories()
 
@@ -59,19 +72,22 @@ engine.resolve_youversion("NUM 1:20", 59, 116)    # ESV (59) -> NLT (116): merge
 
 ```swift
 // Swift (packages/swift)
-let engine = try LinkaverseEngine(bundleData: compactBundleData)
+let bundleData = try Data(contentsOf: bundleURL) // local app asset or cached bundle.compact.json
+let engine = try LinkaverseEngine(bundleData: bundleData)
 let res = try engine.resolve("REV 12:17", fromYouVersion: 59, toYouVersion: 116)
 ```
 
 ```kotlin
 // Kotlin (packages/kotlin)
-val engine = LinkaverseEngine.fromBundle(compactBundleJson)
+val bundleJson = bundleFile.readText() // local app asset or cached bundle.compact.json
+val engine = LinkaverseEngine.fromBundle(bundleJson)
 val res = engine.resolveYouVersion("REV 12:17", 59, 116)
 ```
 
 ```rust
 // Rust (packages/rust)
-let engine = linkaverse::Engine::from_bundle(&compact_bundle_json)?;
+let bundle_json = std::fs::read_to_string("bundle.compact.json")?;
+let engine = linkaverse::Engine::from_bundle(&bundle_json)?;
 let res = engine.resolve_youversion("REV 12:17", 59, 116)?;
 ```
 
@@ -89,9 +105,9 @@ See [`docs/prior-art.md`](docs/prior-art.md) for the full comparison across Para
 
 ## Current coverage
 
-- **7 compiled base schemes (`data/compiled/schemes/`):** Patched from 64 cited files under `data/patches/`, with **0 round-trip failures** across 81,497 checked round trips (`710,135` forward checks; `docs/audits/resolver-invariants.md`) and **60/60** scholarly disputes closed (`docs/DISPUTES.md`).
+- **7 compiled base schemes (`data/compiled/schemes/`):** Patched from 64 cited files under `data/patches/`, with **0 round-trip failures** across 81,497 checked round trips (`710,135` forward checks; `docs/audits/resolver-invariants.md`) and **60/61** scholarly disputes closed (1 open cross-edition policy dispute; `docs/DISPUTES.md`).
 - **1,490 translation profiles (`registry/profiles/`):** 1,480 YouVersion Platform Bibles (1,475 public catalog editions plus KJV 1, ESV 59, NKJV 114, NLT 116, and RVR1960 149 prepared for BYOL) across 1,250+ languages, plus 10 curated public-domain editions, clustered by structural fingerprint (`docs/audits/yvp-fingerprint-clusters.md`), with zero Scripture text committed.
-- **682/682 conformance vectors (`conformance/v1/`):** Verified across all 6 SDKs on both full v1 (`web/bundle.json`) and ~78 KB gzipped compact v2 bundles.
+- **863/863 conformance vectors (`conformance/v1/`):** Verified across all 6 SDKs on both full v1 (`web/bundle.json`) and ~79 KiB gzipped compact v2 bundles.
 - **Interactive web explorer ([Linkaverse Atlas](https://bdhyv.github.io/linkaverse/)):** Test single verses, ranges, and `linkaverse:v1` URIs across all 7 schemes and 1,490 profiles in the browser, with optional client-side YouVersion Platform API verse preview.
 
 ## Quick start

@@ -25,8 +25,10 @@ target/
 # Kotlin / Gradle
 .gradle/
 packages/kotlin/build/
+packages/kotlin/.kotlin/
 
-# Local caches and raw downloaded corpora
+# Local caches, raw downloaded corpora, and local explainer media
 .cache/
 data/raw/
 /web/bundle.compact.json
+docs/media/
