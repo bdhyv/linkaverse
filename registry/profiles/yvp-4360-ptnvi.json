@@ -18,6 +18,19 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "1SA 20:42",
+      "target": "1SA 20:42a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 4360 (ptNVI) vs YVP 1932 (FBV/eng). ptNVI splits eng 1SA 20:42 across 1SA 20:42-43. See docs/audits/yvp-global-9-editions.md."
+    },
+    {
+      "source": "1SA 20:43",
+      "target": "1SA 20:42b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 4360 (ptNVI) vs YVP 1932 (FBV/eng). Second half of eng 1SA 20:42 is numbered 1SA 20:43 in ptNVI. See docs/audits/yvp-global-9-editions.md."
+    }
+  ],
   "fingerprint": "sha256:5ae85247e4d10b5a1c550b33990a1d4773da095d7b2604fca6ab35adaf3f59e7"
 }
