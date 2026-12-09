@@ -1,0 +1,161 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-global-9-editions",
+  "description": "Chapter verification evidence: docs/audits/yvp-global-9-editions.md. Live YouVersion Platform verification completing 9 major global editions across 6 languages to 0 remaining triage chapters.",
+  "cases": [
+    {
+      "id": "ptnvi.1sa20.42.partial",
+      "category": "subverse",
+      "source": "yvp-4360-ptnvi",
+      "sourceRef": "1SA 20:42",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42a"]
+      }
+    },
+    {
+      "id": "ptnvi.1sa20.43.partial",
+      "category": "subverse",
+      "source": "yvp-4360-ptnvi",
+      "sourceRef": "1SA 20:43",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42b"]
+      }
+    },
+    {
+      "id": "eng.1sa20.42.to.ptnvi",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "1SA 20:42",
+      "target": "yvp-4360-ptnvi",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42-43"]
+      }
+    },
+    {
+      "id": "nrt.rom16.25_27.to.rsc",
+      "category": "chapter_boundary",
+      "source": "yvp-143-nrt",
+      "sourceRef": "ROM 16:25-27",
+      "target": "rsc",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["ROM 14:24-26"]
+      }
+    },
+    {
+      "id": "nrt.rom16.25_27.to.eng.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-143-nrt",
+      "sourceRef": "ROM 16:25-27",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["ROM 16:25-27"]
+      }
+    },
+    {
+      "id": "ntr.2co13.12.split",
+      "category": "split_merge",
+      "source": "yvp-126-ntr",
+      "sourceRef": "2CO 13:12",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "ntr.2co13.13.renumbered",
+      "category": "split_merge",
+      "source": "yvp-126-ntr",
+      "sourceRef": "2CO 13:13",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "csbs.2co13.12.split",
+      "category": "split_merge",
+      "source": "yvp-43-csbs",
+      "sourceRef": "2CO 13:12",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "csbs.2co13.13.renumbered",
+      "category": "split_merge",
+      "source": "yvp-43-csbs",
+      "sourceRef": "2CO 13:13",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:14"]
+      }
+    },
+    {
+      "id": "nivuk11.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-113-nivuk11",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "nasb1995.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-100-nasb1995",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "amp.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-1588-amp",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "nvis.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-128-nvi-s",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "nvi.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-129-nvi",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    }
+  ]
+}
