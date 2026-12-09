@@ -1,0 +1,177 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-111-niv11-complete",
+  "description": "Chapter verification evidence: docs/audits/yvp-111-niv11-complete.md. Complete live verification of New International Version 2011 (yvp-111-niv11), including newly discovered intra-chapter clause shifts in ACT 15:17-18, ACT 24:18-19, and MRK 7:21-22.",
+  "cases": [
+    {
+      "id": "niv11.act15.17.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "ACT 15:17",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 15:17", "ACT 15:18a"]
+      }
+    },
+    {
+      "id": "niv11.act15.18.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "ACT 15:18",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 15:18b"]
+      }
+    },
+    {
+      "id": "eng.act15.18.partial.to.niv11",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "ACT 15:18",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 15:17b", "ACT 15:18"]
+      }
+    },
+    {
+      "id": "niv11.act24.18.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "ACT 24:18",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 24:18a"]
+      }
+    },
+    {
+      "id": "niv11.act24.19.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "ACT 24:19",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 24:18b", "ACT 24:19"]
+      }
+    },
+    {
+      "id": "eng.act24.18.partial.to.niv11",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "ACT 24:18",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 24:18", "ACT 24:19a"]
+      }
+    },
+    {
+      "id": "niv11.mrk7.21.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "MRK 7:21",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["MRK 7:21a"]
+      }
+    },
+    {
+      "id": "niv11.mrk7.22.partial",
+      "category": "subverse",
+      "source": "yvp-111-niv11",
+      "sourceRef": "MRK 7:22",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["MRK 7:21b", "MRK 7:22"]
+      }
+    },
+    {
+      "id": "eng.mrk7.21.partial.to.niv11",
+      "category": "subverse",
+      "source": "eng",
+      "sourceRef": "MRK 7:21",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "partial",
+        "targets": ["MRK 7:21", "MRK 7:22a"]
+      }
+    },
+    {
+      "id": "niv11.rev13.1.split",
+      "category": "split_merge",
+      "source": "yvp-111-niv11",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "eng.act8.37.absent.in.niv11",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 8:37",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 8:36-38",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "eng.jhn5.4.absent.in.niv11",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "JHN 5:3-5",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "eng.mrk9.44.absent.in.niv11",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "MRK 9:43-45",
+          "inFootnote": true
+        }
+      }
+    },
+    {
+      "id": "eng.rom16.24.absent.in.niv11",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ROM 16:24",
+      "target": "yvp-111-niv11",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": [],
+        "fallback": {
+          "ref": "ROM 16:23-25",
+          "inFootnote": true
+        }
+      }
+    }
+  ]
+}

@@ -133,10 +133,64 @@
   "bridges": [],
   "mappingOverrides": [
     {
+      "source": "ACT 15:17a",
+      "target": "ACT 15:17",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). NIV11 ACT 15:17 includes the opening clause of eng ACT 15:18. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "ACT 15:17b",
+      "target": "ACT 15:18a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). Closing clause of NIV11 ACT 15:17 maps to eng ACT 15:18a. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "ACT 15:18",
+      "target": "ACT 15:18b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). NIV11 ACT 15:18 maps to the remainder of eng ACT 15:18. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "ACT 24:18",
+      "target": "ACT 24:18a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). NIV11 ACT 24:18 covers eng ACT 24:18a; the closing subject clause moves into NIV11 ACT 24:19. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "ACT 24:19a",
+      "target": "ACT 24:18b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). Opening clause of NIV11 ACT 24:19 completes eng ACT 24:18. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "ACT 24:19b",
+      "target": "ACT 24:19",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). Remainder of NIV11 ACT 24:19 maps to eng ACT 24:19. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "MRK 7:21",
+      "target": "MRK 7:21a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). NIV11 splits the vice list between MRK 7:21 and 7:22 earlier than eng/ASV. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "MRK 7:22a",
+      "target": "MRK 7:21b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). Opening items of NIV11 MRK 7:22 complete eng MRK 7:21. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
+      "source": "MRK 7:22b",
+      "target": "MRK 7:22",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 12 (ASV/eng). Remainder of NIV11 MRK 7:22 maps to eng MRK 7:22. See docs/audits/yvp-111-niv11-complete.md."
+    },
+    {
       "source": "REV 13:1",
       "target": "REV 12:18-13:1",
       "kind": "split",
-      "note": "Verified against live YVP chapter blocks across NIV11, BSB, NBLA, NVI, and NASB2020: REV 13:1 opens with org/eng REV 12:18 followed by REV 13:1."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 111 (NIV11) vs YVP 1932 (FBV/eng). NIV11 REV 12 ends at v.17 and REV 13:1 opens with eng REV 12:18. See docs/audits/yvp-111-niv11-complete.md."
     }
   ],
   "fingerprint": "sha256:81603053bb33d962064daf937bec54aa8af3d0465335e22fc2655dd3189780dc"

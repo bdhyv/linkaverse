@@ -1132,5 +1132,124 @@
     "chapter": 20,
     "chapterSignature": "0ac3b0d90681b24dc8007fcf5835539da362ef7b577159302d815f71e271742b",
     "evidence": "docs/audits/yvp-global-9-editions.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "ACT",
+    "chapter": 8,
+    "chapterSignature": "a8c1d515bd90d866c54373beb3c4669832a100831a94b6858de66d5ec29f6ceb",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "ACT",
+    "chapter": 15,
+    "chapterSignature": "847a4e91af735783e40a3b8efc49166c2c4534f0b3f2bcf48cf3145dbd9719a7",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "ACT",
+    "chapter": 24,
+    "chapterSignature": "4b8ed92f6c07828002cf16495ea7b0eed550695ac2ba5d150be69e7651b1b64c",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "ACT",
+    "chapter": 28,
+    "chapterSignature": "221372c9332c2d11bf855f473939b2b1dcde449cc316c4b570797642fda99bc1",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "JHN",
+    "chapter": 5,
+    "chapterSignature": "1a11f6110215f9a303f80c428d4cd17325ecb615ebef287bf6ded59b02d86e5f",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "LUK",
+    "chapter": 17,
+    "chapterSignature": "95e114d2106ed347e2b4ec2c63802487f9d4bcd88b2e708ab0e157d3f5798645",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "LUK",
+    "chapter": 23,
+    "chapterSignature": "a19c4f8a2f7b35c4598c394caf956ebd68d3b4d96930f31eb7d30dcd29d24d27",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MAT",
+    "chapter": 17,
+    "chapterSignature": "15d2ca98c57c736fc9599011eec5c31250733ba2e8e7a678aa28b666ade186b7",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MAT",
+    "chapter": 18,
+    "chapterSignature": "3aa8ab6569de4c91daa393ae29ffec4767cf06a3a5cf571fdc98016f847f378e",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MAT",
+    "chapter": 23,
+    "chapterSignature": "9ad6f90413836dfc527a3544f07c12b2ffbe6f10359f65b7c1e20b73b2a04bc9",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MRK",
+    "chapter": 7,
+    "chapterSignature": "8ecdc7dd63bf94e0b03470a4040b2ab75ec8a1e717942617c20642d37eead2e2",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "8cad10d4fa2a3c29388317406990455e90c0d9e323a28bb674bdc30e27d5b00b",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MRK",
+    "chapter": 11,
+    "chapterSignature": "9720055546f17311404a0842aba1c4b956f783109155c3dddd2797bb98b94dda",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "MRK",
+    "chapter": 15,
+    "chapterSignature": "df8d8835bea6c430f139e08ad50b7d434e53211f6b45eb3d71ae50855b73f289",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "REV",
+    "chapter": 13,
+    "chapterSignature": "4e066a7c47cc60678da29e4b8e9f3498fbe18fbda6213b2d29bbf70abe6f49d4",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
+  },
+  {
+    "profile": "yvp-111-niv11",
+    "book": "ROM",
+    "chapter": 16,
+    "chapterSignature": "cf86bbdaa6d25ea90d6dd77db1ec11930db76dcc406b8030629c4de75dd831b0",
+    "evidence": "docs/audits/yvp-111-niv11-complete.md"
   }
 ]
