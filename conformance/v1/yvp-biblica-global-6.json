@@ -1,0 +1,216 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-biblica-global-6",
+  "description": "Chapter verification evidence: docs/audits/yvp-biblica-global-6.md. Live verification of six global YVP editions (CSLAV, NBV-P, NAV, CCB, NBLA, LBLA), including repaired NBV-P REV 12:17 merge, removed CCB false truncations on DEU 13/JUD 1/PSA 116, and newly discovered partial splits in CSLAV 2CO 13, NBV-P 1SA 20 & JDG 5, and NAV 1TI 6/ACT 15/REV 12.",
+  "cases": [
+    {
+      "id": "cslav.2co13.12.partial",
+      "category": "subverse",
+      "source": "yvp-45-cslav",
+      "sourceRef": "2CO 13:12",
+      "target": "rso",
+      "expected": {
+        "status": "partial",
+        "targets": ["2CO 13:12a"]
+      }
+    },
+    {
+      "id": "cslav.2co13.13.partial",
+      "category": "subverse",
+      "source": "yvp-45-cslav",
+      "sourceRef": "2CO 13:13",
+      "target": "rso",
+      "expected": {
+        "status": "partial",
+        "targets": ["2CO 13:12b"]
+      }
+    },
+    {
+      "id": "cslav.2co13.14.renumber",
+      "category": "split_merge",
+      "source": "yvp-45-cslav",
+      "sourceRef": "2CO 13:14",
+      "target": "rso",
+      "expected": {
+        "status": "renumbered",
+        "targets": ["2CO 13:13"]
+      }
+    },
+    {
+      "id": "rso.2co13.12.to.cslav",
+      "category": "subverse",
+      "source": "rso",
+      "sourceRef": "2CO 13:12",
+      "target": "yvp-45-cslav",
+      "expected": {
+        "status": "partial",
+        "targets": ["2CO 13:12-13"]
+      }
+    },
+    {
+      "id": "nbvp.1sa20.43.partial",
+      "category": "subverse",
+      "source": "yvp-1966-nbv-p",
+      "sourceRef": "1SA 20:43",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1SA 20:42b"]
+      }
+    },
+    {
+      "id": "nbvp.jdg5.32.partial",
+      "category": "subverse",
+      "source": "yvp-1966-nbv-p",
+      "sourceRef": "JDG 5:32",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["JDG 5:31b"]
+      }
+    },
+    {
+      "id": "nbvp.rev12.17.split.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-1966-nbv-p",
+      "sourceRef": "REV 12:17",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:17-18"]
+      }
+    },
+    {
+      "id": "eng.rev12.18.merged.in.nbvp",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "REV 12:18",
+      "target": "yvp-1966-nbv-p",
+      "expected": {
+        "status": "merged",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "nbvp.rev13.1.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-1966-nbv-p",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 13:1"]
+      }
+    },
+    {
+      "id": "nav.1ti6.22.partial",
+      "category": "subverse",
+      "source": "yvp-101-nav",
+      "sourceRef": "1TI 6:22",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["1TI 6:21b"]
+      }
+    },
+    {
+      "id": "nav.act15.14.partial",
+      "category": "subverse",
+      "source": "yvp-101-nav",
+      "sourceRef": "ACT 15:14",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 15:13b", "ACT 15:14"]
+      }
+    },
+    {
+      "id": "nav.act15.17.partial",
+      "category": "subverse",
+      "source": "yvp-101-nav",
+      "sourceRef": "ACT 15:17",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["ACT 15:17", "ACT 15:18a"]
+      }
+    },
+    {
+      "id": "nav.rev12.8.partial",
+      "category": "subverse",
+      "source": "yvp-101-nav",
+      "sourceRef": "REV 12:8",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": ["REV 12:7b", "REV 12:8"]
+      }
+    },
+    {
+      "id": "nav.rev13.1.split.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-101-nav",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "eng.deu13.18.bridge.in.ccb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "DEU 13:18",
+      "target": "yvp-36-ccb",
+      "expected": {
+        "status": "merged",
+        "targets": ["DEU 13:17-18"]
+      }
+    },
+    {
+      "id": "eng.jud1.25.bridge.in.ccb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "JUD 1:25",
+      "target": "yvp-36-ccb",
+      "expected": {
+        "status": "merged",
+        "targets": ["JUD 1:24-25"]
+      }
+    },
+    {
+      "id": "eng.psa116.19.bridge.in.ccb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "PSA 116:19",
+      "target": "yvp-36-ccb",
+      "expected": {
+        "status": "merged",
+        "targets": ["PSA 116:18-19"]
+      }
+    },
+    {
+      "id": "nbla.rev13.1.split.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-103-nbla",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    },
+    {
+      "id": "lbla.rev13.1.split.to.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-89-lbla",
+      "sourceRef": "REV 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": ["REV 12:18", "REV 13:1"]
+      }
+    }
+  ]
+}
