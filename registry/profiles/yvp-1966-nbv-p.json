@@ -26,10 +26,34 @@
   "bridges": [],
   "mappingOverrides": [
     {
-      "source": "REV 13:1",
-      "target": "REV 12:18-13:1",
+      "source": "1SA 20:42",
+      "target": "1SA 20:42a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 1966 (NBV-P) vs YVP 12 (ASV/eng). NBV-P splits eng 1SA 20:42 across 1SA 20:42-43. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "1SA 20:43",
+      "target": "1SA 20:42b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 1966 (NBV-P) vs YVP 12 (ASV/eng). Second half of eng 1SA 20:42 is numbered 1SA 20:43 in NBV-P. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "JDG 5:31",
+      "target": "JDG 5:31a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 1966 (NBV-P) vs YVP 12 (ASV/eng). NBV-P splits eng JDG 5:31 across JDG 5:31-32. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "JDG 5:32",
+      "target": "JDG 5:31b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 1966 (NBV-P) vs YVP 12 (ASV/eng). Second half of eng JDG 5:31 is numbered JDG 5:32 in NBV-P. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "REV 12:17",
+      "target": "REV 12:17-18",
       "kind": "merge",
-      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 1966 (NBV-P) vs YVP 1932 (FBV/eng). Corrected earlier REV 13:1 heuristic: NBV-P combines eng REV 12:17-18 inside REV 12:17 while REV 13:1 is exact. See docs/audits/yvp-biblica-global-6.md."
     }
   ],
   "fingerprint": "sha256:9255dd6dff6ed17b861ca6ca46d0db6fe029905c4b2f3a04a03d45d51f0df5fb"

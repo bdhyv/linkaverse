@@ -25,10 +25,76 @@
   ],
   "mappingOverrides": [
     {
+      "source": "1TI 6:21",
+      "target": "1TI 6:21a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). NAV splits eng 1TI 6:21 across 1TI 6:21-22. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "1TI 6:22",
+      "target": "1TI 6:21b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). Closing benediction of eng 1TI 6:21 is numbered 1TI 6:22 in NAV. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:13",
+      "target": "ACT 15:13a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). NAV ACT 15:13 covers eng ACT 15:13a. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:14a",
+      "target": "ACT 15:13b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). Opening clause of NAV ACT 15:14 completes eng ACT 15:13. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:14b",
+      "target": "ACT 15:14",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). Remainder of NAV ACT 15:14 maps to eng ACT 15:14. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:17a",
+      "target": "ACT 15:17",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). NAV ACT 15:17 includes the opening clause of eng ACT 15:18. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:17b",
+      "target": "ACT 15:18a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). Closing clause of NAV ACT 15:17 corresponds to eng ACT 15:18a. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "ACT 15:18",
+      "target": "ACT 15:18b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 12 (ASV/eng). NAV ACT 15:18 maps to the remainder of eng ACT 15:18. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "REV 12:7",
+      "target": "REV 12:7a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 1932 (FBV/eng). NAV REV 12:7 covers eng REV 12:7a. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "REV 12:8a",
+      "target": "REV 12:7b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 1932 (FBV/eng). Opening clause of NAV REV 12:8 completes eng REV 12:7. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "REV 12:8b",
+      "target": "REV 12:8",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 1932 (FBV/eng). Remainder of NAV REV 12:8 maps to eng REV 12:8. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
       "source": "REV 13:1",
       "target": "REV 12:18-13:1",
       "kind": "merge",
-      "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 101 (NAV) vs YVP 1932 (FBV/eng). NAV REV 12 ends at v.17 and opens REV 13:1 with eng REV 12:18. See docs/audits/yvp-biblica-global-6.md."
     }
   ],
   "fingerprint": "sha256:5d6001625ab8cf01eea024f48f94db53de7cf7c43e0e5431775e170db14a2ceb"

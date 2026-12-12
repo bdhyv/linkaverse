@@ -18,6 +18,25 @@
   },
   "omissions": [],
   "bridges": [],
-  "mappingOverrides": [],
+  "mappingOverrides": [
+    {
+      "source": "2CO 13:12",
+      "target": "2CO 13:12a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 45 (CSLAV) vs YVP 126 (13-verse rso anchor). CSLAV splits rso 2CO 13:12 across 2CO 13:12-13. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "2CO 13:13",
+      "target": "2CO 13:12b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 45 (CSLAV) vs 13-verse rso anchor. Second half of rso 2CO 13:12 is numbered 2CO 13:13 in CSLAV. See docs/audits/yvp-biblica-global-6.md."
+    },
+    {
+      "source": "2CO 13:14",
+      "target": "2CO 13:13",
+      "kind": "renumber",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 45 (CSLAV) vs 13-verse rso anchor. CSLAV 2CO 13:14 maps to rso 2CO 13:13. See docs/audits/yvp-biblica-global-6.md."
+    }
+  ],
   "fingerprint": "sha256:40bf4a9dba7cc7f058238bcd633d163a15920e8d0caf8a4e666ec05e67470722"
 }
