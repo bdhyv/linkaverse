@@ -11,11 +11,7 @@
   "canon": {
     "type": "protestant_66"
   },
-  "maxVerseOverrides": {
-    "1CH": {
-      "25": 10
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [
     {
       "ref": "ACT 28:29",
@@ -74,7 +70,28 @@
       "note": "Live HTML-marker verified: verse absent between present adjacent verse markers."
     }
   ],
-  "bridges": [],
-  "mappingOverrides": [],
-  "fingerprint": "sha256:5e92de6671d9e9547fcf8f5767d8a36c5cca2b1ee3fa88d4b639254de15db265"
+  "bridges": [
+    "1CH 25:10-31"
+  ],
+  "mappingOverrides": [
+    {
+      "source": "1CH 25:9",
+      "target": "1CH 25:9a",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 21 (BDS) vs YVP 12 (ASV/org). BDS 1CH 25:9 covers org 1CH 25:9a while the second clause opens the terminal bridge 1CH 25:10-31. See docs/audits/yvp-easy-bds.md."
+    },
+    {
+      "source": "1CH 25:10a",
+      "target": "1CH 25:9b",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 21 (BDS) vs YVP 12 (ASV/org). Opening clause of BDS 1CH 25:10-31 corresponds to org 1CH 25:9b. See docs/audits/yvp-easy-bds.md."
+    },
+    {
+      "source": "1CH 25:10b",
+      "target": "1CH 25:10",
+      "kind": "partial",
+      "note": "tier_1_llm_verified (rubric v2): unanimous blind dual-worker consensus on live YVP 21 (BDS) vs YVP 12 (ASV/org). Remainder of BDS 1CH 25:10 within bridge 1CH 25:10-31 maps to org 1CH 25:10. See docs/audits/yvp-easy-bds.md."
+    }
+  ],
+  "fingerprint": "sha256:492af18a7357a7112142639fef87d03ed64769fae17c77f796ea5e2327fdc521"
 }
