@@ -1,0 +1,139 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-easy-bds",
+  "description": "Chapter verification evidence: docs/audits/yvp-easy-bds.md. Complete live verification of EasyEnglish Bible 2024 (yvp-2079-easy) and La Bible du Semeur (yvp-21-bds), repairing 7 false terminal-bridge truncations and capturing the BDS 1CH 25:9/10-31 mid-verse split.",
+  "cases": [
+    {
+      "id": "eng.1ch25.31.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CH 25:31",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CH 25:9-31"]
+      }
+    },
+    {
+      "id": "eng.2ch35.27.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "2CH 35:27",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["2CH 35:26-27"]
+      }
+    },
+    {
+      "id": "eng.ezk36.38.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "EZK 36:38",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["EZK 36:37-38"]
+      }
+    },
+    {
+      "id": "eng.dan10.21.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "DAN 10:21",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["DAN 10:20-21"]
+      }
+    },
+    {
+      "id": "eng.rom8.39.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "ROM 8:39",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["ROM 8:38-39"]
+      }
+    },
+    {
+      "id": "eng.1co5.13.bridge.in.easy",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:13",
+      "target": "yvp-2079-easy",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CO 5:12-13"]
+      }
+    },
+    {
+      "id": "bds.1ch25.9.partial.to.org",
+      "category": "subverse",
+      "source": "yvp-21-bds",
+      "sourceRef": "1CH 25:9",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["1CH 25:9a"]
+      }
+    },
+    {
+      "id": "bds.1ch25.10-31.partial.to.org",
+      "category": "subverse",
+      "source": "yvp-21-bds",
+      "sourceRef": "1CH 25:10-31",
+      "target": "org",
+      "expected": {
+        "status": "partial",
+        "targets": ["1CH 25:9b", "1CH 25:10-31"]
+      }
+    },
+    {
+      "id": "org.1ch25.9.partial.to.bds",
+      "category": "subverse",
+      "source": "org",
+      "sourceRef": "1CH 25:9",
+      "target": "yvp-21-bds",
+      "expected": {
+        "status": "partial",
+        "targets": ["1CH 25:9", "1CH 25:10-31"]
+      }
+    },
+    {
+      "id": "org.1ch25.31.bridge.in.bds",
+      "category": "verse_bridge",
+      "source": "org",
+      "sourceRef": "1CH 25:31",
+      "target": "yvp-21-bds",
+      "expected": {
+        "status": "merged",
+        "targets": ["1CH 25:10-31"]
+      }
+    },
+    {
+      "id": "org.jhn5.4.omitted.in.bds",
+      "category": "textual_variant",
+      "source": "org",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-21-bds",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "org.act28.29.omitted.in.bds",
+      "category": "textual_variant",
+      "source": "org",
+      "sourceRef": "ACT 28:29",
+      "target": "yvp-21-bds",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    }
+  ]
+}

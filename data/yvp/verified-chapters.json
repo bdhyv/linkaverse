@@ -1363,5 +1363,110 @@
     "chapter": 13,
     "chapterSignature": "4e066a7c47cc60678da29e4b8e9f3498fbe18fbda6213b2d29bbf70abe6f49d4",
     "evidence": "docs/audits/yvp-biblica-global-6.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "1CH",
+    "chapter": 25,
+    "chapterSignature": "065f130d435dcdec80a6d6c151f600bda82605ad3ff47347d76074eb2c95975e",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "1CO",
+    "chapter": 5,
+    "chapterSignature": "a4ae90e4949377c5480640c471ab88b27ade98699a513385bdd6b1932dd7b8a0",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "2CH",
+    "chapter": 35,
+    "chapterSignature": "085bfc3a075ebb1535858df38a1c428bee6985a5fd2fe23652b63d5a34c6c39e",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "DAN",
+    "chapter": 10,
+    "chapterSignature": "5db8d527f1d11503fce0b62b1b0ad3b673ca9b6ef896820613a95d7063da57df",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "EZK",
+    "chapter": 36,
+    "chapterSignature": "d53ed7950de634f85bee1cb7bae5515b405ae75168aba810966bc18c40124788",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "ad12bacd8f8827182535db7f06e0c791c66f6c1fad923cf4fdc09f173e02d421",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2079-easy",
+    "book": "ROM",
+    "chapter": 8,
+    "chapterSignature": "d446c472e7be4db279a01f2fa2906117b793aac9b76a071bc22823fe648d3212",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "1CH",
+    "chapter": 25,
+    "chapterSignature": "6d169a4d398060cc4cc8f55d45d75e7412725e2047cb4878ccd792b6b10dc991",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "ACT",
+    "chapter": 28,
+    "chapterSignature": "7a941ceba5ef26976a9703388ddd19ad6e33e9e6b16356f78d7b000886219230",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "JHN",
+    "chapter": 5,
+    "chapterSignature": "04a06dc40e8c068deb609b98f8f3940b4a520d2a02ce346ad917d45f44d5bb00",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "MAT",
+    "chapter": 17,
+    "chapterSignature": "177835af069c13067bca46c7c7884212c40642ab4ce754f7904c3dc9edcaa5ea",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "MAT",
+    "chapter": 18,
+    "chapterSignature": "e43da39307344601611a59924c0a56bd9f03adabc74f86eea5919c12c61b0377",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "537180dfef4aba04f52c5808fa8d34c9da227bcce37df3c332c7d96b3d2e01e8",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "MRK",
+    "chapter": 15,
+    "chapterSignature": "dfbf6c61a82f008d082c9edf074151f94d3c6700db247bf66677f31665a1f9d8",
+    "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-21-bds",
+    "book": "ROM",
+    "chapter": 16,
+    "chapterSignature": "76e526a1cea563c24d4acd44ce7e92cbb5cdc8e0dad2f99fcd2c8f5e79c07a31",
+    "evidence": "docs/audits/yvp-easy-bds.md"
   }
 ]

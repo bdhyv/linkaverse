@@ -11,32 +11,18 @@
   "canon": {
     "type": "protestant_66"
   },
-  "maxVerseOverrides": {
-    "1CH": {
-      "25": 9
-    },
-    "1CO": {
-      "5": 12
-    },
-    "2CH": {
-      "35": 26
-    },
-    "DAN": {
-      "10": 20
-    },
-    "EZK": {
-      "36": 37
-    },
-    "ROM": {
-      "8": 38
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
-    "1CO 5:12-13",
+    "1CH 25:9-31",
+    "2CH 35:26-27",
+    "EZK 36:37-38",
+    "DAN 10:20-21",
     "MRK 9:43-44",
-    "MRK 9:45-46"
+    "MRK 9:45-46",
+    "ROM 8:38-39",
+    "1CO 5:12-13"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:e514b45e41e94d8f5679070df51fb071d33116fdcb5f9341148a22b3b93b3f1d"
+  "fingerprint": "sha256:9163486d3a6aa558ce69d07e5b389df7360cb7d7cdcd818924bf0a4bbb538e4c"
 }
