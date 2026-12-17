@@ -39,8 +39,8 @@ jobs:
       - name: Run TypeScript conformance suite
         run: node --test packages/ts/tests/conformance.test.ts
 
-      - name: Check invariants for an NT-only profile across all three runtimes
-        run: python3 tools/check_invariants.py --node yvp-1000-med
+      - name: Check all schemes and profiles across Python, TypeScript and browser
+        run: python3 tools/check_invariants.py
 
       - name: Run Rust conformance suite offline
         run: cargo test --locked --offline --manifest-path packages/rust/Cargo.toml -- --nocapture

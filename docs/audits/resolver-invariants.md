@@ -7,11 +7,25 @@ mkdir -p .cache
 python3 tools/check_invariants.py --failures .cache/invariant-findings.jsonl
 ```
 
-The summary counts check invocations. The optional JSONL file contains every finding with the source, destination, reference and check name. Exit code 1 means at least one invariant failed. The normal repository gate and CI also run curated conformance cases. CI runs this checker separately on an NT-only edition.
+The optional JSONL file contains each failure with the source, destination, reference and check name. Exit code 1 means at least one check failed. CI runs the full catalog, not just a sample edition.
+
+## Reading order (2026-12-17)
+
+The resolver returns spans in source reading order. For example, `rsc ROM 14:25-15:1` maps to `org ROM 16:26-27` followed by `ROM 15:1`. Sorting numerically would change the passage. No runtime, rule or dispute decision changed in this audit.
+
+At `229ade7` the strict sort check reported 94 such ranges. The gate now **requires** each of these exact sequences: 93 [new vectors](../../conformance/v1/witness-order.json) and the existing [Ethiopian Exodus case](../../conformance/v1/ethiopian-custom-bounds.json). The 78 scheme cases have 11 active human decisions under `data/disputes/`. The 16 profile cases use eight editions' own cited Romans overrides, documented for [WEB](web-profile.md), [WEBUS](yvp-geneva-webus-triage.md), [WMB/WMBBE](yvp-english-wmb-kjv-asv.md) and [four Russian-base profiles](yvp-nt-boundary-verification.md).
+
+`tools/witness_order.py` independently expands the literal rules in each direction, including `JER 49:34a/b`. The projected points must match the vector with no duplicates. An appeal, missing evidence or a change to a rule that invalidates a vector stops the check. A match requires the exact source, destination, input range, status, ordered target spans and no fallback. Sorting, dropping or duplicating a span fails. A new reversal fails even in the same chapter. Bounds, parity and round-trip checks still run.
+
+The full audit passed 712,556 forward checks, 141,866 reverse resolutions, 82,666 round trips and 61,198 declared bijection directions. `verifiedWitnessOrderByEdge` accounts for all 94 windows (80 renumbered, 14 partial). Structural probes that also have witness vectors run once. To reproduce the original 94 `target-order` findings, including the nonzero exit code, run:
+
+```sh
+python3 tools/check_invariants.py --strict-order --failures .cache/strict-order.jsonl
+```
 
 ## Coverage
 
-The corpus covers all seven compiled schemes and 1,485 translation profiles, testing both sides of explicit mapping rules, all covered points, printed bridges, omissions, changes in chapter maxima, and neighboring multi-verse windows. It includes the full conformance corpus and five fixed common-passage references in both directions between each node and Original. These examples are fixtures without traffic measurements.
+The corpus covers all seven compiled schemes and 1,490 translation profiles, testing both sides of explicit mapping rules, all covered points, printed bridges, omissions, changes in chapter maxima, and neighboring multi-verse windows. It includes the full conformance corpus and five fixed common-passage references in both directions between each node and Original. These examples are fixtures without traffic measurements.
 
 Structural differences are enumerated on the direct child/parent edge that introduces them. Multi-hop paths are exercised by the passage and conformance cases. For each parent and excluded book, the scan covers all numbered positions in that book and full-chapter ranges. Profiles with identical unconditional book exclusion share this exhaustive check, with a separate membership probe for each profile. A profile with an explicit inverse mapping from that excluded book receives the complete book scan.
 
@@ -28,7 +42,7 @@ also removed its bridge exemption: 4,081 probes with at least one bad target
 became zero. It counts affected probes, not individual spans.
 
 The 94 target-order findings are identical to `8e5a962` including multiplicity.
-The full scan still exits 1 for those findings. There were no parity, exception,
+The strict scan exits 1 for those findings. There were no parity, exception,
 round-trip or declared-bijection failures.
 
 ## Results on 2026-12-01
@@ -50,4 +64,4 @@ The three engines agree on the following outstanding findings. Counts describe f
 | Round trip | 572 | 535 | 0 | Zero round-trip failures across `81,497` checked round trips (`710,135` forward checks, `140,303` reverse checks; previously fabricated out-of-bounds and unaligned recension hits now abstain honestly as `unmapped`). |
 | Target order | 194 | 197 | 88 | 78 base-scheme alerts plus 10 Byzantine `ROM` 14/16 doxology profile alerts (`web`, `yvp-143-nrt`, `yvp-385-cars`, `yvp-840-cars-a`, `yvp-853-cars-t`). Every remaining alert is a verified ancient textual transposition (`DAN`/`DAG` 3 Song of the Three, LXX `EXO` 20-21 and `DEU` 5, LXX `1KI` 20-21, LXX `JER` 25-51, Byzantine `ROM` 14/16 doxology). |
 
-All 60 scholarly disputes under `data/disputes/` (including every base-scheme invariant dispute) are closed and indexed in [`docs/DISPUTES.md`](../DISPUTES.md). Any contributor or agent with new witness evidence may append a `challenged` or `reopened` event under the symmetric appeal policy in `spec/dispute-policy.json`.
+All 60 scholarly disputes at that snapshot (including every base-scheme invariant dispute) were closed. See [`docs/DISPUTES.md`](../DISPUTES.md) for current decisions and open questions. Any contributor or agent with new witness evidence may append a `challenged` or `reopened` event under the symmetric appeal policy in `spec/dispute-policy.json`.

@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/yvp"))
 from benchmark_profiles import LinkaverseEngine, edge_probes, expand_span_points, maximum, parse_span
+from witness_order import load_cases
 
 # Fixed common-passage fixtures, independent of the structural discovery set.
 PASSAGES = ("GEN 1:1", "PSA 23:1-6", "JHN 3:16-17", "ROM 8:28", "1CO 13:4-7")
@@ -116,11 +117,24 @@ def ordered(spans, book_order):
     return True
 
 
-def run(engine, only, output):
+def order_check(result, book_order, expected):
+    """A newly sorted, shortened or otherwise altered witness sequence also fails."""
+    monotone = ordered(result.targets, book_order)
+    if expected is None:
+        return None if monotone else "target-order"
+    if monotone or result.fallback is not None or (result.status, result.targets) != expected:
+        return "witness-order"
+    return "verified"
+
+
+def run(engine, only, output, *, strict_order=False):
     counts = Counter()
     failed = Counter()
     examples = []
     batch = []
+    pins = load_cases(ROOT, engine)
+    seen_pins = set()
+    reviewed = Counter()
     book_order = {sid: {book: n for n, book in enumerate(node.max_verses)}
                   for sid, node in engine._nodes.items()}
 
@@ -156,6 +170,13 @@ def run(engine, only, output):
 
         try:
             for src, dst, ref in corpus(engine, only):
+                key = src, dst, ref
+                expected = pins.get(key)
+                if expected is not None:
+                    # A structural probe and its new conformance vector are one check.
+                    if key in seen_pins:
+                        continue
+                    seen_pins.add(key)
                 counts["forwardChecks"] += 1
                 r = resolve(src, dst, ref)
                 if r is None:
@@ -165,7 +186,14 @@ def run(engine, only, output):
                     if not destination.in_bounds(span.start_point) or not destination.in_bounds(span.end_point):
                         failure(dict(src=src, dst=dst, ref=ref, check="target-bounds",
                                      target=span.format()))
-                if not ordered(r.targets, book_order[dst]):
+                verdict = order_check(r, book_order[dst], expected)
+                if verdict == "witness-order":
+                    failure(dict(src=src, dst=dst, ref=ref, check="witness-order",
+                                 status=r.status, targets=payload(r)[1], expectedStatus=expected[0],
+                                 expectedTargets=[s.format() for s in expected[1]]))
+                elif verdict == "verified":
+                    reviewed[f"{src}->{dst}"] += 1
+                if verdict == "target-order" or (strict_order and verdict == "verified"):
                     failure(dict(src=src, dst=dst, ref=ref, check="target-order", targets=payload(r)[1]))
                 if r.status not in ("exact", "renumbered") or not r.targets:
                     continue
@@ -196,20 +224,27 @@ def run(engine, only, output):
             worker.stdin.close()
         if worker.wait():
             raise RuntimeError("Node parity worker exited unsuccessfully")
-    return {"checks": counts, "failures": failed, "examples": examples}
+    counts["verifiedWitnessOrder"] = sum(reviewed.values())
+    return {"checks": counts, "verifiedWitnessOrderByEdge": reviewed,
+            "failures": failed, "examples": examples}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--node", action="append", help="Limit edges to a scheme or profile; repeatable")
     parser.add_argument("--failures", type=Path, help="Write every finding to a JSONL file")
+    parser.add_argument("--strict-order", action="store_true",
+                        help="Also report reviewed non-monotone sequences as target-order failures")
     args = parser.parse_args()
     engine = LinkaverseEngine.from_directories()
     if args.node and set(args.node) - set(engine.available_ids()):
         parser.error("Unknown scheme or profile")
     with ExitStack() as stack:
         output = stack.enter_context(args.failures.open("w")) if args.failures else None
-        report = run(engine, set(args.node or ()), output)
+        try:
+            report = run(engine, set(args.node or ()), output, strict_order=args.strict_order)
+        except (ValueError, OSError) as exc:
+            parser.exit(1, f"Invariant check failed: {exc}\n")
     print(json.dumps(report, indent=2))
     return int(bool(report["failures"]))
 
