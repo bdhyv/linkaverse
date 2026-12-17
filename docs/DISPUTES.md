@@ -2,7 +2,7 @@
 
 Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.
 
-Total disputes: **61** (**1 open**: 0 edition chapters, 1 cross-edition policy, 0 base-scheme clusters; **60 closed**).
+Total disputes: **62** (**2 open**: edition chapters: 1, cross-edition policy: 1, base-scheme clusters: 0; **60 closed**).
 
 ## How humans and agents submit or challenge a resolution
 
@@ -27,9 +27,11 @@ Any human scholar or higher-capability swarm with stronger witness evidence can 
 | `class_b_alignment_backed` | `human_required` | 2 | swarm_eligible: >= 25 golden cases, >= 95% blind agreement, 0 silent corruptions |
 | `class_c_interpretive` | `human_required` | 2 | supermajority_with_dissent: >= 30 golden cases, >= 95% blind agreement, 0 silent corruptions |
 
-## Open edition-chapter disputes (0)
+## Open edition-chapter disputes (1)
 
-None.
+| Dispute | Edition | Ref | Category | Policy class | Question |
+|---|---|---|---|---|---|
+| [`yvp-2692-nasb2020/REV-13`](../data/disputes/yvp-2692-nasb2020/REV-13.json) | `yvp-2692-nasb2020` | REV 13 | `clause_boundary` | `class_a_multi_witness` | How should the NASB 2020 REV 13:1 alignment to BSB REV 12:17b and REV 13:1 be classified when the workers agree on coordinates but disagree on partial versus split? |
 
 ## Open cross-edition policy disputes (1)
 

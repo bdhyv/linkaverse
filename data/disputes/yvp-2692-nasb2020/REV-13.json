@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "yvp-2692-nasb2020/REV-13",
+  "scope": "edition_chapter",
+  "category": "clause_boundary",
+  "status": "open",
+  "decision": "dispute",
+  "policyClass": "class_a_multi_witness",
+  "question": "How should the NASB 2020 REV 13:1 alignment to BSB REV 12:17b and REV 13:1 be classified when the workers agree on coordinates but disagree on partial versus split?",
+  "subject": {
+    "target": "yvp-2692-nasb2020",
+    "anchor": "yvp-3034-bsb",
+    "book": "REV",
+    "chapter": 13,
+    "refs": ["REV 13:1"]
+  },
+  "alternativesConsidered": [
+    {
+      "id": "partial_bsb_unit",
+      "label": "Classify the BSB comparison as partial",
+      "summary": "Worker A marked partial because the first anchor covers only the latter part of BSB REV 12:17. Review the clause boundary separately from normalization to the eng scheme.",
+      "outcome": "candidate"
+    },
+    {
+      "id": "split_across_bsb_units",
+      "label": "Classify the BSB comparison as split",
+      "summary": "Worker B marked split because the source spans two BSB coordinates. Review whether the explicit part suffix sufficiently records the partial first unit.",
+      "outcome": "candidate"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "nasb2020-bsb-rev13-packet",
+      "kind": "audit_doc",
+      "ref": "docs/audits/yvp-2692-nasb2020.md",
+      "commit": "8e5a962",
+      "packetSha256": "4eb3cc1b9b4c386341f3287c002f426615253474c76e6ec6b00f1fce5c413dbe",
+      "note": "Rubric v2, 18 rows. REV 13 was held out of the verified ledger."
+    },
+    {
+      "id": "yvp-2692-nasb2020",
+      "kind": "yvp_edition",
+      "ref": "registry/profiles/yvp-2692-nasb2020.json",
+      "note": "The existing REV 13:1 split is against eng, not directly against BSB. No profile change is proposed pending review."
+    },
+    {
+      "id": "yvp-3034-bsb",
+      "kind": "yvp_edition",
+      "ref": "docs/audits/yvp-bsb-nt-triage.md",
+      "note": "BSB REV 12:17 combines eng REV 12:17-18. The BSB and eng anchor coordinates are not interchangeable."
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "date": "2026-12-17",
+      "event": "opened",
+      "actorType": "agent",
+      "actor": "Linkaverse triage audit",
+      "summary": "Registered the held relation-label disagreement recorded at 8e5a962 for human review. No new witness comparison or consensus."
+    }
+  ],
+  "adjudicatorDecision": "dispute",
+  "disputeCount": 1,
+  "disputes": [
+    {
+      "source": "REV 13:1",
+      "workerA": {"targets": ["REV 12:17b", "REV 13:1"], "kind": "partial"},
+      "workerB": {"targets": ["REV 12:17b", "REV 13:1"], "kind": "split"}
+    }
+  ]
+}
