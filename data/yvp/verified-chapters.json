@@ -1468,5 +1468,96 @@
     "chapter": 16,
     "chapterSignature": "76e526a1cea563c24d4acd44ce7e92cbb5cdc8e0dad2f99fcd2c8f5e79c07a31",
     "evidence": "docs/audits/yvp-easy-bds.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "ACT",
+    "chapter": 8,
+    "chapterSignature": "23615abe00f4fae997480af05310fb8ddc02feba62a0e5575711146b08da3911",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "ACT",
+    "chapter": 15,
+    "chapterSignature": "9670ab42f610e6a340129677a92897c2ab1c0e37f9311897469305af556f22aa",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "ACT",
+    "chapter": 24,
+    "chapterSignature": "769a5b2e828274df91758ef60cdef59ae3b6d18195a94efe43ae8c4e818da29c",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "ACT",
+    "chapter": 28,
+    "chapterSignature": "9c1b0a8231b735a90a2ab76d3d006727e22f20ee7a2a00b8e667df0a68584c30",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "JHN",
+    "chapter": 5,
+    "chapterSignature": "9e96881f9c651c6df8d2d4ab0d4653e6eabc2df88a05485561f24121790a92d3",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MAT",
+    "chapter": 17,
+    "chapterSignature": "019440ccdafbbfaec309cd3527ff178b3ce7c1b7772a170ce9c54e2d2172b878",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MAT",
+    "chapter": 18,
+    "chapterSignature": "729c8c648e5ae0bb1ec8681af7bb81d20b472cc8ecc69a35d88b54fd2dc8dd26",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MAT",
+    "chapter": 23,
+    "chapterSignature": "6493657219bd71ac5316639871d665a9e4c2c3c897447630c2ad7ea2b13c42ac",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MRK",
+    "chapter": 7,
+    "chapterSignature": "f8badbb3aef68cba6fa1a216d1b966fc688a76a1f27f6416cdcc2b70d010f9cd",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MRK",
+    "chapter": 9,
+    "chapterSignature": "b4c4c3181cf4fcc524a991e1845bddce9d062f7068bb3f7592bb610443003c03",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "MRK",
+    "chapter": 15,
+    "chapterSignature": "f5d65d885a0e6d3bf96482bcc391452ca6e95f7a87f67631b096589f5890f251",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "REV",
+    "chapter": 12,
+    "chapterSignature": "f75141e6562341054525a8beab645d463ae31bd38145ea48cd27ebe0d324d18f",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
+  },
+  {
+    "profile": "yvp-2692-nasb2020",
+    "book": "ROM",
+    "chapter": 16,
+    "chapterSignature": "f869335417d7366ee926103873b911181c2000fe83c64debafc7013e6828fb79",
+    "evidence": "docs/audits/yvp-2692-nasb2020.md"
   }
 ]
