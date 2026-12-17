@@ -15,11 +15,7 @@
       "ACT"
     ]
   },
-  "maxVerseOverrides": {
-    "MRK": {
-      "15": 46
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "ACT 15:17-18",
@@ -44,5 +40,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:92d2265e76beca32e8bdc0fe2d024d5b0b128add6a411c0adf1cfdb491436529"
+  "fingerprint": "sha256:accad73a1fe5bae0ba24e093e8af922e44e6cc0a36be7c85fcfd4b0891fecc22"
 }

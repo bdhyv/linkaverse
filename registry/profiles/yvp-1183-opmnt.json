@@ -35,9 +35,6 @@
     "MAT": {
       "7": 28
     },
-    "MRK": {
-      "15": 46
-    },
     "REV": {
       "7": 16
     }
@@ -72,5 +69,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:27ddaf6844b548b2d24f977cea0b333edad1d638fce3a1a8108c12c8c5f6e43b"
+  "fingerprint": "sha256:2eec1c680336199c602f91bb1a9793bb67df7f44b62ef857274aa19eb467c55a"
 }

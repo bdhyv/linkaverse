@@ -14,9 +14,6 @@
   "maxVerseOverrides": {
     "2TH": {
       "2": 16
-    },
-    "3JN": {
-      "1": 14
     }
   },
   "omissions": [],
@@ -24,5 +21,5 @@
     "3JN 1:14-15"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:e6837a9062eb534eab0ec534ad3f90e52d7be3f9b346792596b4deee2d774fc0"
+  "fingerprint": "sha256:3fefc6fb0dd752beec09a0493dc6c234d6b97816f4d9fb1286309a049e1f2ccf"
 }

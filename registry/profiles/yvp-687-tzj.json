@@ -14,9 +14,6 @@
   "maxVerseOverrides": {
     "2TH": {
       "2": 16
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -28,5 +25,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:b63101d2d3b3e4e819b6cfc3c73e3bc5762313882ee93e538304f4c01d4c8377"
+  "fingerprint": "sha256:3fefc6fb0dd752beec09a0493dc6c234d6b97816f4d9fb1286309a049e1f2ccf"
 }

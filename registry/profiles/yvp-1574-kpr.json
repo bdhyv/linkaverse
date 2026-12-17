@@ -44,7 +44,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "11": 33
     },
     "1TH": {
@@ -74,9 +73,6 @@
     },
     "MAT": {
       "1": 22
-    },
-    "MRK": {
-      "7": 36
     },
     "ROM": {
       "4": 24,
@@ -118,5 +114,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:3d391b1609e925e907869dccffe1458b64189469f29be1a1ff8b97ae1ca7981b"
+  "fingerprint": "sha256:20afb0d577899ba294418512588ac434c39d4ac5f16e15f7fecb2fdfc7955be5"
 }

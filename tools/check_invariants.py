@@ -160,6 +160,11 @@ def run(engine, only, output):
                 r = resolve(src, dst, ref)
                 if r is None:
                     continue
+                destination = engine._nodes[dst]
+                for span in r.targets:
+                    if not destination.in_bounds(span.start_point) or not destination.in_bounds(span.end_point):
+                        failure(dict(src=src, dst=dst, ref=ref, check="target-bounds",
+                                     target=span.format()))
                 if not ordered(r.targets, book_order[dst]):
                     failure(dict(src=src, dst=dst, ref=ref, check="target-order", targets=payload(r)[1]))
                 if r.status not in ("exact", "renumbered") or not r.targets:

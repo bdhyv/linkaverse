@@ -14,11 +14,7 @@
   "maxVerseOverrides": {
     "1CO": {
       "2": 15,
-      "3": 22,
-      "5": 12
-    },
-    "2CO": {
-      "13": 13
+      "3": 22
     },
     "HEB": {
       "6": 19
@@ -41,5 +37,5 @@
     "MRK 9:12-13"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:5438798810083d8f86b0e984d8054b50efeb550ceb641dc277e0ebd112b45315"
+  "fingerprint": "sha256:ff95fdb33a339ffee634266c3df97b5af996e70c135c50bb6adaeb80b005998d"
 }

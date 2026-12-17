@@ -15,9 +15,6 @@
     "1CH": {
       "1": 51
     },
-    "1CO": {
-      "5": 12
-    },
     "1SA": {
       "30": 27
     },
@@ -79,5 +76,5 @@
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:bd5b6f736ef826ab6b177e9d6d70b58f19de2c3b819d050b76a6680e631bbfcb"
+  "fingerprint": "sha256:b563baa557dc524cabab15bdb2c9eff12f9c7002937df25723e39bca543c41d3"
 }

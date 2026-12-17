@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "HEB": {
       "12": 28
     },
@@ -29,5 +26,5 @@
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:4f3ca1594e4b1959db26ccc501fe8bd13fc4c75969dbd79c4211a40935dfded1"
+  "fingerprint": "sha256:4a940be59b1c8404809ce652d269d876aa18e9652bd42f91bb18d696ab754423"
 }

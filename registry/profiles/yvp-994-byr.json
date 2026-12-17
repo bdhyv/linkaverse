@@ -42,9 +42,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "GEN": {
       "1": 24,
       "2": 21,
@@ -103,5 +100,5 @@
     "GEN 36:1-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:d0addd5605335ffb5ae87373d33f507e151c737fd0f367646608b1f425489d8f"
+  "fingerprint": "sha256:d45149c81d8230def8d612d313123b09bf794f14c4f4d9812a777b61ea81b124"
 }

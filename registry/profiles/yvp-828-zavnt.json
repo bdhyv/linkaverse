@@ -23,8 +23,7 @@
     },
     "ROM": {
       "4": 24,
-      "7": 24,
-      "16": 25
+      "7": 24
     }
   },
   "omissions": [],
@@ -44,5 +43,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:3aed0a7743f210e0d016ebb436f58a2a575349c564165c5f0998543603d29d0e"
+  "fingerprint": "sha256:a515102494622821ba1c1574019c8b486b491254a95b8ffbba8a4d6ac2798ffd"
 }

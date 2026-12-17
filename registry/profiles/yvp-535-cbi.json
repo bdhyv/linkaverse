@@ -42,14 +42,7 @@
       "REV"
     ]
   },
-  "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
-    "2CO": {
-      "13": 13
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "1CO 5:12-13",
@@ -63,5 +56,5 @@
     "MRK 9:47-48"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:7177e57facc17860acd9c5c0cc4a25f907163ff8ae8b66903a32c6b18f9a4080"
+  "fingerprint": "sha256:cc9a2903b29cb69c174523976990e12e51851b5aeff16f153992c8317b6c7b87"
 }

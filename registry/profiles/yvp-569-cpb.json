@@ -11,19 +11,12 @@
   "canon": {
     "type": "nt_only"
   },
-  "maxVerseOverrides": {
-    "3JN": {
-      "1": 14
-    },
-    "REV": {
-      "12": 17
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "3JN 1:14-15",
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:c7c0c27dfd12f0e622e25807b25fc0e1ef162b3e18867eea648fd8098e4623c1"
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

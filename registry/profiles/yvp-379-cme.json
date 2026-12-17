@@ -15,9 +15,6 @@
     "2CO": {
       "13": 13
     },
-    "MRK": {
-      "7": 36
-    },
     "REV": {
       "7": 16,
       "14": 19
@@ -43,5 +40,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:ed270ad90e3f8580df85d4c6d094bceb72bd4bae3e4750de66af0b3b6b76ed25"
+  "fingerprint": "sha256:abca8acb037f2d838df1b7da941ac0c739c1e008be3479eb454aa73eff350f86"
 }

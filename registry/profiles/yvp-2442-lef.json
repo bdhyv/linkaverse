@@ -17,9 +17,6 @@
       "25": 9,
       "26": 31
     },
-    "1CO": {
-      "5": 12
-    },
     "1SA": {
       "4": 21
     },
@@ -61,5 +58,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:1fbc63712c4effb7b101f018cbe82f3cf7c4db9a1902a059cdb5cef2aa848ebc"
+  "fingerprint": "sha256:c0fcf15d6ee5c1545a753db049f52854aedc10a892f9dfa1bb5e28e186904fb3"
 }

@@ -23,7 +23,7 @@
     },
     "1SA": {
       "20": 43,
-      "21": 14
+      "21": 15
     },
     "2CH": {
       "1": 17,
@@ -80,7 +80,7 @@
       "8": 22
     },
     "JOB": {
-      "38": 37,
+      "38": 38,
       "39": 38,
       "40": 28,
       "41": 25
@@ -114,7 +114,7 @@
     },
     "NUM": {
       "16": 50,
-      "17": 12,
+      "17": 13,
       "25": 18,
       "29": 40,
       "30": 16
@@ -449,5 +449,5 @@
       "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:150fc9355cc09b47684c4b073ba97f1d411d53e454113cb48e80046590b4a6b7"
+  "fingerprint": "sha256:7c5a839af0fe57bc1a022dea7bbd82256496c82dddd515b240ba3466c493165d"
 }

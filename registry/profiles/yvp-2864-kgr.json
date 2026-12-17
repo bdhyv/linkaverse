@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2CO": {
       "13": 13
     },
@@ -44,5 +41,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:ce74d8b9c300e6cc0db8d5e0115d75de4178664fa77a6d610a9858ffc60282bf"
+  "fingerprint": "sha256:987baf8df2988fb7fbf621aef7dda9dcf74d8f93d462c082f48ab5b5abb25dbf"
 }

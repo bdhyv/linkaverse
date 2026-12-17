@@ -11,11 +11,7 @@
   "canon": {
     "type": "nt_only"
   },
-  "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "2CO 13:13-14",
@@ -23,5 +19,5 @@
     "LUK 23:44-45"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:6ecaf49b932fe5cbe20025c1074e7ddaa6e631afa7ba2c57f1a7308c1a7547a0"
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

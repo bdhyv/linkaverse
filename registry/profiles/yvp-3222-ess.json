@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 18
     },
     "ACT": {
@@ -21,9 +20,6 @@
     },
     "JAS": {
       "5": 19
-    },
-    "LUK": {
-      "23": 54
     },
     "MAT": {
       "2": 22
@@ -49,5 +45,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:ef91f9087289159b455cc7bbc13091c334e01ec1ab1a3b98a10960d615ebd560"
+  "fingerprint": "sha256:cb4b721b15bdcc77ff3543ff91e15e6f7f4b963440db9d34ce3c87847fb942c5"
 }

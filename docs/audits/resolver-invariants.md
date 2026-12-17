@@ -17,6 +17,20 @@ Structural differences are enumerated on the direct child/parent edge that intro
 
 Python resolves each input first. A persistent Node process independently compares TypeScript and browser outputs with the Python status, target spans, fallback and hop trace. The checker tests target ordering using the destination book table, chapter, verse and part. For exact or renumbered results it resolves each returned span back and compares the entire point sequence when the reverse result also claims to be exact or renumbered. A separate check derives one-to-one pairs directly from declared rules and tests each pair in both directions, even when resolution returns an empty or lossy result.
 
+## Terminal bridge bounds on 2026-12-17
+
+The checker now tests both endpoints of every returned span against the
+destination chapter limits, including printed bridges. Running that check on
+`8e5a962` exposed 4,086 out-of-bounds spans. After the
+[terminal bridge corrections](yvp-terminal-bounds.md) the same check found
+zero across 712,556 forward probes. The [profile benchmark](yvp-profile-benchmark.md)
+also removed its bridge exemption: 4,081 probes with at least one bad target
+became zero. It counts affected probes, not individual spans.
+
+The 94 target-order findings are identical to `8e5a962` including multiplicity.
+The full scan still exits 1 for those findings. There were no parity, exception,
+round-trip or declared-bijection failures.
+
 ## Results on 2026-12-01
 
 The scan on catalog revision `6871b26` exposed a missing NT-only canon check in the Python loader. After the fix, all three runtimes completed the corpus with zero exceptions and zero parity differences.

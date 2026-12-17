@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 19
     },
     "JUD": {
@@ -37,5 +36,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:bcf4c5199681e17888a0a6170958355e56748ff618977264fd64ca817c6994eb"
+  "fingerprint": "sha256:5727bf139f8a437403b1c9c5ff823ca3c71105f8bc21e636317efa92b5ee0bff"
 }

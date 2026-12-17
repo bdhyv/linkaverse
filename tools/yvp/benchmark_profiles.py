@@ -138,9 +138,8 @@ def benchmark(engine):
                 statuses[full.status] += 1
             # Rank still-unmapped single coordinates (honestly abstained or leaked out-of-bounds).
             leaked_oob = any(
-                s.end_verse > maximum(destination, s.book, s.end_chapter)
-                and not (direction == "toProfile" and s in profile.bridges)
-                for s in full.targets
+                not engine._nodes[dst].in_bounds(point)
+                for s in full.targets for point in (s.start_point, s.end_point)
             )
             if leaked_oob:
                 observed["leakedOutOfBoundsPoints"] += 1
@@ -171,7 +170,7 @@ def markdown(report, limit):
                   f"omissions. {observed.get('pointsReturningPrintedBridge', 0):,} point probes returned a "
                   f"printed bridge. {observed.get('changedChapterShiftProbes', 0):,} probes at explicit "
                   f"chapter-shifting mappings changed. {observed.get('leakedOutOfBoundsPoints', 0):,} "
-                  "probes leaked an unbridged out-of-bounds target.", "",
+                  "probes leaked an out-of-bounds target (including printed bridges).", "",
                   "Each probe is unique per edition, direction and reference. Trigger rows overlap. "
                   "Both arms use the edition’s base as the reference system. Each probe compares base-only "
                   "resolution with a single profile hop in the relevant direction. The corpus contains every "

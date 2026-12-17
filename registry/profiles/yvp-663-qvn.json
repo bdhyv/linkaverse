@@ -11,11 +11,7 @@
   "canon": {
     "type": "nt_only"
   },
-  "maxVerseOverrides": {
-    "REV": {
-      "12": 17
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "ACT 15:34-35",
@@ -30,5 +26,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:a14c2d0ca3247eabb4e5c064d916e21d3a606db29bc73ddd0ea970b67582559d"
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

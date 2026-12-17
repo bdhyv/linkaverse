@@ -31,6 +31,9 @@ from typing import Any
 
 API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
+
+from bridge_bounds import normalize_profile, scheme_maxima
 
 SPAN_V_TAG_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
 ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
@@ -245,8 +248,11 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
         except Exception as exc:
             actions.append(f"err:ZEC 12:{type(exc).__name__}")
 
+    data["bridges"] = sorted(set(bridges))
+    for (book, ch), end in normalize_profile(data, scheme_maxima(base)).items():
+        actions.append(f"terminal-bound:{book} {ch}={end}")
+        changed = True
     if changed and not dry_run:
-        data["bridges"] = sorted(set(bridges))
         data["mappingOverrides"] = sorted(
             overrides, key=lambda r: (r["source"], r["target"], r["kind"])
         )

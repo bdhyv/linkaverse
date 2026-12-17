@@ -13,8 +13,7 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "3": 21,
-      "5": 12
+      "3": 21
     },
     "2CO": {
       "13": 13
@@ -45,8 +44,7 @@
       "12": 17
     },
     "ROM": {
-      "8": 38,
-      "16": 25
+      "8": 38
     }
   },
   "omissions": [
@@ -191,5 +189,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:de05c9c1cb16ac2b8e683f67ecf16fafda39b6f64d46e23bec2df381b1ee94c0"
+  "fingerprint": "sha256:8506a85b2154931e028f90f231b57a856c562f080d4220046d71c9a6649b8031"
 }

@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "JHN": {
       "19": 41
     },
@@ -33,5 +30,5 @@
     "MRK 9:45-46"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:65662f3c7b469359f1195e5adb5967b731a99f1d6346319988c0393ce2566cbf"
+  "fingerprint": "sha256:48aacbf6d135154205f2ec90eb85236e218165c5fffda50fe07d3c34f3669551"
 }

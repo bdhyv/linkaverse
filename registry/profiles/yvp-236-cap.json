@@ -17,9 +17,6 @@
     },
     "JUD": {
       "1": 24
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -28,5 +25,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:f6a0ab9a87a24d12c6db73e8921bce8daa96103f5e9df86bad60dc002fae0135"
+  "fingerprint": "sha256:eb1917d3f28f92822a91f82b6495566fa9636b69909b71cc828510b94f2a9b0f"
 }

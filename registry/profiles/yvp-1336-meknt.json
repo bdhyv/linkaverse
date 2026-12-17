@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 19
     },
     "1TI": {
@@ -35,9 +34,6 @@
     },
     "JUD": {
       "1": 24
-    },
-    "REV": {
-      "12": 17
     },
     "ROM": {
       "8": 38
@@ -61,5 +57,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:4cd80945db717ba6bc285df2c233eeb24e3020f1b18007791e33806fe42cf5f7"
+  "fingerprint": "sha256:98518b1c65290c3c668403431ff315821ebed0174ae0e9a6e92c8209d7761a46"
 }

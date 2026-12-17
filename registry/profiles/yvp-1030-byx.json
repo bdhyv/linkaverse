@@ -45,9 +45,6 @@
     "1CO": {
       "3": 22
     },
-    "2CO": {
-      "13": 13
-    },
     "2TH": {
       "2": 16
     },
@@ -80,5 +77,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:e1656171e3d01d15ade06197e66d4265120c7bddbd740e6797eb4b443f3a283f"
+  "fingerprint": "sha256:2a9c49791d7158258fce33ce20a1bfaad66f14fc73faa28a64bea193b6efa433"
 }

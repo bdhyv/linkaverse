@@ -24,9 +24,6 @@
     "MAT": {
       "9": 37
     },
-    "REV": {
-      "12": 17
-    },
     "ROM": {
       "8": 38
     }
@@ -40,5 +37,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:153cc87cb3387e1e935be6e3c772b5100d2777c05a8857af0461e3f982a727ae"
+  "fingerprint": "sha256:6cb6801746dd06e3f1e7f848b1e841b61770ddf9e624b956e99a88b427ea1bfa"
 }

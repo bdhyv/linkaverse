@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 19
     },
     "2PE": {
@@ -77,5 +76,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:97b6581ee299517a5740381933629d87424b482a98e2b68b42a4fba52bf24966"
+  "fingerprint": "sha256:c650a5221a03dc50280b39e3495e2f1a796b900e38bdcff5440c85f263b4cb8f"
 }

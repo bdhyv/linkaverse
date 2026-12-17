@@ -42,9 +42,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "ACT": {
       "4": 36,
       "20": 37
@@ -59,5 +56,5 @@
     "ACT 15:16-17"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:13aeb0641dae2c8c5a6270a26b9c351e46e82197f0214a611d833a8f38fbbb8f"
+  "fingerprint": "sha256:d6e1d280201a2e79ca4bad870986598f3d5b73dbe0af5abd0f7a7d91b9a814ee"
 }

@@ -41,7 +41,6 @@
     "ACT": {
       "2": 46,
       "4": 36,
-      "8": 39,
       "20": 37,
       "23": 34
     },
@@ -99,5 +98,5 @@
     "MRK 7:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:d5da96aa772c8125197b71bef9cabb5d6502f9032e404956ac966a4c1ce77961"
+  "fingerprint": "sha256:a0f9a57ff931a48a68e54523b47fe655b28d4df781255daf095c6b24247e5377"
 }

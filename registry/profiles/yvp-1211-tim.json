@@ -13,11 +13,7 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "10": 32
-    },
-    "JHN": {
-      "5": 45
     },
     "LUK": {
       "3": 23
@@ -28,8 +24,7 @@
       "11": 28
     },
     "REV": {
-      "7": 16,
-      "12": 17
+      "7": 16
     }
   },
   "omissions": [],
@@ -53,5 +48,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:da948be7ccf10e87df7428e437996772cee40c15270a3b62d94fa366077288cd"
+  "fingerprint": "sha256:8813d4f2c0dbadf827c07793cad87ce2e9c49d661f8f965d92f61dcf435029c9"
 }

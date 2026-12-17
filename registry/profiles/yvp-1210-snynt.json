@@ -21,9 +21,6 @@
     "2PE": {
       "1": 20
     },
-    "3JN": {
-      "1": 14
-    },
     "ACT": {
       "26": 31
     },
@@ -39,7 +36,6 @@
       "11": 56
     },
     "REV": {
-      "12": 17,
       "20": 14
     },
     "ROM": {
@@ -71,5 +67,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:09baf718ad9769cdfef20d9a755b33ce2914584e4c6a948a7055cc70081288ec"
+  "fingerprint": "sha256:b65534b4e5f272764a1992862dd463e4838dab9bba79319f08fb9abb7eea8862"
 }

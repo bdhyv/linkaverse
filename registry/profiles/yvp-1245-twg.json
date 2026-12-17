@@ -48,7 +48,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 19
     },
     "EXO": {
@@ -190,5 +189,5 @@
     "MRK 15:42-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:20bd771261354e8db5b5339e4bea75601963268b638c66ccfb3f204e5222ccfa"
+  "fingerprint": "sha256:af980ddc4f899b868b276817c5bb5bd460fd999e489445b6ca6e01f1ca5f1b42"
 }

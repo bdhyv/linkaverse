@@ -12,26 +12,17 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
     "JHN": {
       "11": 56
     },
-    "LUK": {
-      "17": 35
-    },
     "MRK": {
       "12": 43
     },
     "PHM": {
       "1": 24
-    },
-    "REV": {
-      "12": 17
     },
     "ROM": {
       "8": 38
@@ -56,5 +47,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:7c4ed9a608e8bc9f1706928932e872c2e158441b0f507da5bcaea8666c34b3fa"
+  "fingerprint": "sha256:92f5eb35664b038d05fbc83766cae3f5af49fbdc465b93d67762f9404cd1da66"
 }

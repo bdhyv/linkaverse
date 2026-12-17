@@ -43,9 +43,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
@@ -54,9 +51,6 @@
     },
     "JUD": {
       "1": 24
-    },
-    "LUK": {
-      "17": 36
     }
   },
   "omissions": [],
@@ -85,5 +79,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:5e07b206b92f32ffd0a3c15e7f7319dfd18463abef8801a013d4707e1f73c4e5"
+  "fingerprint": "sha256:b6b59a091d941f07860f2771ba295c5f8424a9abd9aab8745330e50b16dce801"
 }

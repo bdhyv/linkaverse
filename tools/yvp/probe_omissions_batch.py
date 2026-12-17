@@ -35,6 +35,9 @@ from typing import Any
 
 API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
+
+from bridge_bounds import normalize_profile, scheme_maxima
 
 CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
     ("MAT", 12): [47],
@@ -196,12 +199,13 @@ def probe_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
                 }
                 added_omissions += 1
 
-    changed = added_omissions > 0 or added_bridges > 0
+    data["bridges"] = sorted(bridges)
+    extended = normalize_profile(data, scheme_maxima(data["baseScheme"]))
+    changed = added_omissions > 0 or added_bridges > 0 or bool(extended)
     if changed and not dry_run:
         data["omissions"] = sorted(
             existing_omissions.values(), key=lambda o: o["ref"]
         )
-        data["bridges"] = sorted(bridges)
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     return {
@@ -213,6 +217,7 @@ def probe_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
         "totalOmissions": len(existing_omissions),
         "addedOmissions": added_omissions,
         "addedBridges": added_bridges,
+        "extendedChapters": len(extended),
         "changed": changed,
     }
 

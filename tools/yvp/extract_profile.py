@@ -19,7 +19,6 @@ Requires YVP_APP_KEY in the environment. Zero external dependencies.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.util
 import json
 import os
@@ -32,6 +31,9 @@ from typing import Any
 
 API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
+
+from bridge_bounds import compute_fingerprint, terminal_extensions
 
 PROTESTANT_66 = {
     "GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA",
@@ -141,11 +143,6 @@ def api_get(path: str, app_key: str) -> dict[str, Any]:
 def slugify(text: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return s or "bible"
-
-
-def compute_fingerprint(max_verses: dict[str, list[int]]) -> str:
-    canonical = json.dumps(max_verses, sort_keys=True, separators=(",", ":"))
-    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def parse_index_structure(index_payload: dict[str, Any]) -> tuple[dict[str, list[int]], list[str]]:
@@ -335,13 +332,17 @@ def main(argv: list[str] | None = None) -> int:
             f"Skipping Bible {args.bible_id} ({meta.get('abbreviation', '')}): /index returned 0 indexed books.\n"
         )
         return 2
-    schemes_dir = REPO_ROOT / "data/compiled/schemes"
-    base_id, base_scheme, overrides = score_against_schemes(max_verses, schemes_dir)
-
     omissions: list[dict[str, Any]] = []
     bridges: list[str] = []
     if args.probe_omissions:
         omissions, bridges = probe_critical_text_omissions(args.bible_id, set(books_order), app_key)
+        # The index can stop at v, while the printed unit runs through ev.
+        # Score, hash and prefilter the same corrected table, including partial books.
+        for (book, ch), end in terminal_extensions(bridges, max_verses).items():
+            max_verses[book][ch - 1] = end
+
+    schemes_dir = REPO_ROOT / "data/compiled/schemes"
+    base_id, base_scheme, overrides = score_against_schemes(max_verses, schemes_dir)
 
     abbr = meta.get("abbreviation") or f"v{args.bible_id}"
     profile_id = f"yvp-{args.bible_id}-{slugify(abbr)}"

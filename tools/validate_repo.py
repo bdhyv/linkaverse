@@ -25,6 +25,7 @@ if str(REPO_ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from disputes import validate_disputes_dir
+from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
 
 VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
 VALID_UNMAPPED_REASONS = {"recension_divergence", "unverified_structural_delta", "editorial_reordering"}
@@ -133,7 +134,10 @@ def main() -> int:
             check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)
 
-    # 4. Validate translation profiles
+    # 4. Validate translation profiles against their actual chapter limits.
+    bases = {p.stem: data["maxVerses"] for p, data in parsed.items()
+             if p.parent == REPO_ROOT / "data/compiled/schemes"
+             and isinstance(data, dict) and "maxVerses" in data}
     for p in sorted((REPO_ROOT / "registry/profiles").glob("*.json")):
         data = parsed.get(p)
         if not isinstance(data, dict):
@@ -144,6 +148,16 @@ def main() -> int:
                 errors.append(f"{rel}: missing required key {req!r}")
         if data.get("id") != p.stem:
             errors.append(f"{rel}: profile id {data.get('id')!r} != filename stem {p.stem!r}")
+        if data.get("baseScheme") not in bases:
+            errors.append(f"{rel}: unknown base scheme {data.get('baseScheme')!r}")
+        elif "bridges" in data:
+            try:
+                maxima = reconstruct_profile_max_verses(data, bases[data["baseScheme"]])
+                for (book, ch), end in terminal_extensions(data["bridges"], maxima).items():
+                    errors.append(f"{rel}: {book} {ch} bridge ends at {end}, "
+                                  f"past chapter maximum {maxima[book][ch - 1]}")
+            except (ValueError, TypeError, AttributeError) as exc:
+                errors.append(f"{rel}: {exc}")
         if "unmapped" in data:
             check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)

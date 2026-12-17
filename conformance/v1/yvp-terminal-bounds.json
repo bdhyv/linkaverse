@@ -1,0 +1,504 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-terminal-bounds",
+  "description": "Structural regressions for every terminal bridge pattern corrected in docs/audits/yvp-terminal-bounds.md. Chapter limits include the printed endpoint, not only the marker start.",
+  "cases": [
+    {
+      "id": "terminal.1co.5.12-13",
+      "category": "verse_bridge",
+      "source": "yvp-10-apd",
+      "sourceRef": "1CO 5:12-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1CO 5:12-13",
+          "1CO 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.1sa.21.14-15",
+      "category": "verse_bridge",
+      "source": "yvp-75-htb",
+      "sourceRef": "1SA 21:14-22:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1SA 21:14-15",
+          "1SA 22:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.2co.13.13-14",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "2CO 13:14",
+      "target": "yvp-1006-abt",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2CO 13:13-14"
+        ]
+      }
+    },
+    {
+      "id": "terminal.3jn.1.14-15",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-1029-kmh",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "3JN 1:14-15"
+        ]
+      }
+    },
+    {
+      "id": "terminal.act.15.40-41",
+      "category": "verse_bridge",
+      "source": "yvp-1342-myw",
+      "sourceRef": "ACT 15:40-16:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ACT 15:40-41",
+          "ACT 16:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.act.24.26-27",
+      "category": "verse_bridge",
+      "source": "yvp-1783-lwo",
+      "sourceRef": "ACT 24:26-25:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ACT 24:26-27",
+          "ACT 25:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.act.28.30-31",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "ACT 28:31",
+      "target": "yvp-1227-spl",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ACT 28:30-31"
+        ]
+      }
+    },
+    {
+      "id": "terminal.act.8.39-40",
+      "category": "verse_bridge",
+      "source": "yvp-1408-kkc",
+      "sourceRef": "ACT 8:39-9:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ACT 8:39-40",
+          "ACT 9:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.jhn.5.45-47",
+      "category": "verse_bridge",
+      "source": "yvp-1211-tim",
+      "sourceRef": "JHN 5:45-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JHN 5:45-47",
+          "JHN 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.jhn.5.46-47",
+      "category": "verse_bridge",
+      "source": "yvp-1139-kyf",
+      "sourceRef": "JHN 5:46-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JHN 5:46-47",
+          "JHN 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.job.38.37-38",
+      "category": "verse_bridge",
+      "source": "yvp-75-htb",
+      "sourceRef": "JOB 38:37-39:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JOB 38:37-38",
+          "JOB 39:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.luk.17.35-37",
+      "category": "verse_bridge",
+      "source": "yvp-1286-wiu",
+      "sourceRef": "LUK 17:35-18:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LUK 17:35-37",
+          "LUK 18:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.luk.17.36-37",
+      "category": "verse_bridge",
+      "source": "yvp-1225-tgp",
+      "sourceRef": "LUK 17:36-18:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LUK 17:36-37",
+          "LUK 18:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.luk.23.53-56",
+      "category": "verse_bridge",
+      "source": "yvp-1355-wbp",
+      "sourceRef": "LUK 23:53-24:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LUK 23:53-56",
+          "LUK 24:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.luk.23.54-56",
+      "category": "verse_bridge",
+      "source": "yvp-3215-ess",
+      "sourceRef": "LUK 23:54-24:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LUK 23:54-56",
+          "LUK 24:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.luk.23.55-56",
+      "category": "verse_bridge",
+      "source": "yvp-1181-nvm",
+      "sourceRef": "LUK 23:55-24:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "LUK 23:55-56",
+          "LUK 24:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mat.17.26-27",
+      "category": "verse_bridge",
+      "source": "yvp-1342-myw",
+      "sourceRef": "MAT 17:26-18:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MAT 17:26-27",
+          "MAT 18:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mat.23.38-39",
+      "category": "verse_bridge",
+      "source": "yvp-1011-aby",
+      "sourceRef": "MAT 23:38-24:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MAT 23:38-39",
+          "MAT 24:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.11.31-33",
+      "category": "verse_bridge",
+      "source": "yvp-1025-yrb",
+      "sourceRef": "MRK 11:31-12:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MRK 11:31-33",
+          "MRK 12:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.11.32-33",
+      "category": "verse_bridge",
+      "source": "yvp-1011-aby",
+      "sourceRef": "MRK 11:32-12:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MRK 11:32-33",
+          "MRK 12:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.15.46-47",
+      "category": "verse_bridge",
+      "source": "yvp-1183-opmnt",
+      "sourceRef": "MRK 15:46-16:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MRK 15:46-47",
+          "MRK 16:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.7.36-37",
+      "category": "verse_bridge",
+      "source": "yvp-1072-kprnt",
+      "sourceRef": "MRK 7:36-8:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MRK 7:36-37",
+          "MRK 8:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.9.49-50",
+      "category": "verse_bridge",
+      "source": "yvp-1003-atd",
+      "sourceRef": "MRK 9:49-10:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "MRK 9:49-50",
+          "MRK 10:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.mrk.9.50-51",
+      "category": "verse_bridge",
+      "source": "yvp-3295-knt",
+      "sourceRef": "MRK 9:50-10:1",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "MRK 9:50",
+          "MRK 10:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.num.17.12-13",
+      "category": "verse_bridge",
+      "source": "yvp-75-htb",
+      "sourceRef": "NUM 17:12-18:1",
+      "target": "org",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 17:12-13",
+          "NUM 18:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.rev.12.17-18",
+      "category": "verse_bridge",
+      "source": "yvp-1001-agg",
+      "sourceRef": "REV 12:17-13:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "REV 12:17-18",
+          "REV 13:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.rom.16.25-27",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "ROM 16:27",
+      "target": "yvp-1009-imo",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ROM 16:25-27"
+        ]
+      }
+    },
+    {
+      "id": "terminal.rom.16.26-27",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "ROM 16:27",
+      "target": "yvp-1451-ntic",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ROM 16:26-27"
+        ]
+      }
+    },
+    {
+      "id": "terminal.zec.12.12-14",
+      "category": "verse_bridge",
+      "source": "yvp-385-cars",
+      "sourceRef": "ZEC 12:12-13:1",
+      "target": "rsc",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ZEC 12:12-14",
+          "ZEC 13:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.inside.1co",
+      "category": "verse_bridge",
+      "source": "yvp-1005-apeant",
+      "sourceRef": "1CO 5:13-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1CO 5:13",
+          "1CO 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.whole.1co",
+      "category": "verse_bridge",
+      "source": "yvp-1005-apeant",
+      "sourceRef": "1CO 4:21-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1CO 4:21",
+          "1CO 5:1-13",
+          "1CO 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.beyond.mrk",
+      "category": "verse_bridge",
+      "source": "yvp-3295-knt",
+      "sourceRef": "MRK 9:51",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "terminal.inverse.1co",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:13-6:1",
+      "target": "yvp-1005-apeant",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1CO 5:12-13",
+          "1CO 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.partial.jhn",
+      "category": "verse_bridge",
+      "source": "yvp-1211-tim",
+      "sourceRef": "JHN 5:46-6:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JHN 5:46-47",
+          "JHN 6:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.short.num",
+      "category": "verse_bridge",
+      "source": "org",
+      "sourceRef": "NUM 17:12-18:1",
+      "target": "yvp-75-htb",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "NUM 17:12-13",
+          "NUM 18:1"
+        ]
+      }
+    },
+    {
+      "id": "terminal.custom.rev",
+      "category": "verse_bridge",
+      "source": "yvp-1295-acu",
+      "sourceRef": "REV 12:18-13:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "REV 12:18",
+          "REV 13:1"
+        ]
+      }
+    }
+  ]
+}

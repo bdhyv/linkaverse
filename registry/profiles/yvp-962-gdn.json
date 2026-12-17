@@ -12,12 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
-    "2CO": {
-      "13": 13
-    },
     "2PE": {
       "1": 20
     },
@@ -45,8 +39,7 @@
       "2": 29
     },
     "REV": {
-      "9": 20,
-      "12": 17
+      "9": 20
     },
     "ROM": {
       "8": 38
@@ -84,5 +77,5 @@
     "ROM 16:1-2"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:f37190fbdfccd061b06595c0ef31d50977c6351303c2b7e0b6964e74cbcd70a6"
+  "fingerprint": "sha256:84ecff801cefe8c6767567670c1b32ec23533e0328452f0fc4fc74b289f55a7b"
 }

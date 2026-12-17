@@ -32,11 +32,9 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO_ROOT / "packages/python"))
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 
-from extract_profile import compute_fingerprint  # noqa: E402
-from linkaverse.model import NT_27_BOOKS, PROTESTANT_66_BOOKS  # noqa: E402
+from bridge_bounds import normalize_profile, reconstruct_profile_max_verses  # noqa: E402
 
 API_BASE = "https://api.youversion.com"
 SPAN_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
@@ -77,74 +75,29 @@ def analyze_chapter_html(
             "clearsTruncation": False,
         }
 
-    # Deduplicate repeated spans (some HTML layouts repeat yv-v wrappers per paragraph)
-    covered: set[int] = set()
-    bridge_set: set[tuple[int, int]] = set()
-    for v1, v2 in spans:
-        covered.update(range(v1, v2 + 1))
-        if v2 > v1:
-            bridge_set.add((v1, v2))
-
-    observed_max = max(covered)
-    sorted_bridges = sorted(bridge_set)
-    # Reject overlapping bridges
-    non_overlapping: list[tuple[int, int]] = []
+    # Repeated paragraph wrappers are harmless. Different, overlapping
+    # markers or backwards jumps are not evidence for a terminal correction.
+    observed_max = max(end for _, end in spans)
+    unique = list(dict.fromkeys(spans))
     last_end = 0
-    for v1, v2 in sorted_bridges:
-        if v1 > last_end:
-            non_overlapping.append((v1, v2))
-            last_end = v2
-
-    bridges = [f"{book} {chapter}:{v1}-{v2}" for v1, v2 in non_overlapping]
-    contiguous = covered == set(range(1, base_max + 1))
-    has_terminal_bridge = any(
-        v1 <= index_max < v2 and v2 == base_max for v1, v2 in non_overlapping
-    )
-    clears_truncation = (
-        index_max < base_max
-        and observed_max == base_max
-        and contiguous
-        and has_terminal_bridge
-    )
+    contiguous = observed_max == base_max
+    bridges = []
+    for v1, v2 in unique:
+        if v1 <= last_end:
+            return {"observedMax": observed_max, "bridges": [], "contiguous": False,
+                    "clearsTruncation": False}
+        if v1 != last_end + 1:
+            contiguous = False
+        if v2 > v1:
+            bridges.append(f"{book} {chapter}:{v1}-{v2}")
+        last_end = v2
+    clears_truncation = contiguous and index_max < base_max and unique[-1] == (index_max, base_max)
     return {
         "observedMax": observed_max,
         "bridges": bridges,
         "contiguous": contiguous,
         "clearsTruncation": clears_truncation,
     }
-
-
-def reconstruct_profile_max_verses(
-    profile: dict[str, Any],
-    base_max_verses: dict[str, list[int]],
-) -> dict[str, list[int]]:
-    """Reconstruct full per-book chapter maxima for deterministic fingerprint calculation."""
-    canon = profile.get("canon", {})
-    ctype = canon.get("type", "full")
-    if ctype == "custom":
-        books = set(canon.get("books", []))
-    elif ctype == "protestant_66":
-        books = set(PROTESTANT_66_BOOKS)
-    elif ctype == "nt_only":
-        books = set(NT_27_BOOKS)
-    else:
-        books = set(base_max_verses.keys())
-
-    overrides = profile.get("maxVerseOverrides", {})
-    books.update(overrides.keys())
-    max_verses: dict[str, list[int]] = {}
-    for book in sorted(books):
-        counts = list(base_max_verses.get(book, []))
-        for ch_str, val in overrides.get(book, {}).items():
-            ch = int(ch_str)
-            if ch > len(counts):
-                counts.extend([0] * (ch - len(counts)))
-            counts[ch - 1] = int(val)
-        while counts and counts[-1] == 0:
-            counts.pop()
-        if counts:
-            max_verses[book] = counts
-    return max_verses
 
 
 def fetch_chapter_html(bible_id: int, book: str, chapter: int, app_key: str) -> str:
@@ -291,28 +244,21 @@ def main(argv: list[str] | None = None) -> int:
             profile = json.loads(path.read_text(encoding="utf-8"))
             orig_bridges = set(profile.get("bridges", []))
             new_bridges = set(orig_bridges)
-            overrides = profile.get("maxVerseOverrides", {})
-            cleared_here = 0
             for r in rows:
                 if r["clearsTruncation"]:
-                    book_map = overrides.get(r["book"], {})
-                    if str(r["chapter"]) in book_map:
-                        del book_map[str(r["chapter"])]
-                        cleared_here += 1
-                    if not book_map and r["book"] in overrides:
-                        del overrides[r["book"]]
                     new_bridges.update(r["bridges"])
-                elif r["bridges"]:
-                    # Only record in-chapter bridges that stay within observed bounds
-                    new_bridges.update(r["bridges"])
+                else:
+                    # A gap or conflicting terminal marker must not silently
+                    # expand the chapter through the generic bridge importer.
+                    new_bridges.update(br for br in r["bridges"]
+                                       if int(br.rsplit("-", 1)[1]) <= r["indexMax"])
 
             added_here = len(new_bridges) - len(orig_bridges)
+            profile["bridges"] = sorted(new_bridges)
+            base = schemes[profile["baseScheme"]]
+            verified = {(r["book"], r["chapter"]) for r in rows if r["clearsTruncation"]}
+            cleared_here = len(normalize_profile(profile, base, only=verified))
             if cleared_here or added_here:
-                profile["bridges"] = sorted(new_bridges)
-                profile["maxVerseOverrides"] = overrides
-                if cleared_here:
-                    mv = reconstruct_profile_max_verses(profile, schemes[profile["baseScheme"]])
-                    profile["fingerprint"] = compute_fingerprint(mv)
                 path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 profiles_updated += 1
                 total_bridges_added += added_here

@@ -42,9 +42,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
@@ -103,5 +100,5 @@
       "note": "Live HTML-marker verified: 3JN 1 ends at plain v=14 (no 14-15 bridge); merges eng/org 3JN 1:14-15."
     }
   ],
-  "fingerprint": "sha256:082d8562c30445ba54ef32aed2857d97cb55eb75092367dfaab093fca72ba605"
+  "fingerprint": "sha256:bf2f394573dd3039b3453f735c4601088e5ac5404799f99d384c2c165ee45065"
 }

@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
@@ -33,5 +30,5 @@
     "ACT 24:18-19"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:282e53ad755cf2ea0beee2ff8340a3a44ade750c46eb5470de85d51a8117b81b"
+  "fingerprint": "sha256:8f7e9b43c4bc014e3dde5fed982254b5f3b274ef3432b75b578660c8c7ca7a1b"
 }

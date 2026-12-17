@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "3JN": {
-      "1": 14
-    },
     "ACT": {
       "16": 39
     },
@@ -53,5 +50,5 @@
     "MRK 15:42-43"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:0044d639d7b65bc9d8d5657b0448ad8f5731f17d8658c1546f7a1707b16ac31b"
+  "fingerprint": "sha256:a739bb77d92b320b6109f155b7cc2760f91b8d490a3aca9c254a12ec57666148"
 }

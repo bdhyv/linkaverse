@@ -42,9 +42,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    },
     "GEN": {
       "35": 28
     }
@@ -61,5 +58,5 @@
     "MAT 23:13-14"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:3582defe8fa9bda401915e259fd2883aa97f6a2368a40721ad1151c649f9ef5b"
+  "fingerprint": "sha256:dc3c6fcd52856441cab3fff82d8349ef8880b46eca8cee5ad960ca1180d26bc5"
 }

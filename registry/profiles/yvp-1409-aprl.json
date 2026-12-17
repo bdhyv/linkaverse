@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
@@ -53,5 +50,5 @@
     "MRK 9:45-46"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:cdd9d7841de257e4c7f7cb7ff4329bedf68fbe112acb71fbfe421ead77807b1a"
+  "fingerprint": "sha256:0627d9d679e024e1c17ffc216b137976fb1835908f0489b331099a3b2d2a1a73"
 }

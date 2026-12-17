@@ -56,6 +56,20 @@ class TestProbeTerminalBridges(unittest.TestCase):
         self.assertEqual(res["bridges"], ["RUT 4:2-3"])
         self.assertTrue(res["clearsTruncation"])
 
+    def test_conflicting_marker_sequences_cannot_prove_a_bridge(self) -> None:
+        for markers in (["1-2", "2-4"], ["1", "2", "2-4"], ["2", "1", "3-4"]):
+            with self.subTest(markers=markers):
+                html = "".join(f'<span class="yv-v" v="{v}"></span>' for v in markers)
+                res = ptb.analyze_chapter_html(html, "GEN", 1, index_max=3, base_max=4)
+                self.assertFalse(res["clearsTruncation"])
+                self.assertEqual(res["bridges"], [])
+
+    def test_index_must_match_the_terminal_marker_start(self) -> None:
+        html = '<span class="yv-v" v="1"></span><span class="yv-v" v="2-4"></span>'
+        res = ptb.analyze_chapter_html(html, "GEN", 1, index_max=3, base_max=4)
+        self.assertTrue(res["contiguous"])
+        self.assertFalse(res["clearsTruncation"])
+
 
 if __name__ == "__main__":
     unittest.main()

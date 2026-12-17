@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "ACT": {
       "4": 36
     },
@@ -42,5 +39,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:7497b3168bd17c33ec0a22158764488c3cbc861b6bbcef9fb28ca53ea7d641fe"
+  "fingerprint": "sha256:81708382685f0b20779d63275b5cdc1d3b5be61161a4749eb59f2548e14a8eb5"
 }

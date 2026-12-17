@@ -42,9 +42,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "ROM": {
       "8": 38
     }
@@ -57,5 +54,5 @@
     "MAT 17:22-23"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:c1f25620194ad034871a3ad4369f0441d261ef245c96b6f7dc951ce5ab3e3349"
+  "fingerprint": "sha256:0281d8b165c09108a1097fa3f2ca32c0eb41df23a530326dc4a34179fff4c539"
 }
