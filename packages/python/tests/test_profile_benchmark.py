@@ -7,11 +7,23 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/yvp"))
 from benchmark_profiles import benchmark, markdown
 from linkaverse import LinkaverseEngine
-from linkaverse.model import MappingRule, Omission, Scheme, TranslationProfile
+from linkaverse.model import MappingRule, Omission, Scheme, TranslationProfile, UnmappedRule
 from linkaverse.ref import parse_span
 
 
 class BenchmarkTest(unittest.TestCase):
+    def test_two_abstentions_are_not_an_improvement_over_base(self):
+        base = Scheme("eng", "English", None, {"MAT": [2]}, ())
+        profile = TranslationProfile(
+            "yvp-1", "TEST", "en", "eng", "custom", frozenset({"MAT"}), {"MAT": {2: 1}},
+            {}, (), (), unmapped=(UnmappedRule("MAT", "source", "unverified_structural_delta"),),
+        )
+        result = benchmark(LinkaverseEngine({"eng": base}, {"yvp-1": profile}))
+        # Both MAT 2:1 and the MAT 1:2-2:1 window are unavailable to both arms.
+        self.assertEqual(result["totals"]["baseRangeUnavailable"], 1)
+        self.assertEqual(result["observed"]["matchingAbstentions"], 2)
+        self.assertEqual(result["totals"]["changed"], 0)
+
     def test_printed_bridges_are_not_exempt_from_target_bounds(self):
         base = Scheme("eng", "English", None, {"MAT": [6, 3]}, ())
         profile = TranslationProfile(

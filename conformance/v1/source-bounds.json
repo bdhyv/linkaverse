@@ -1,0 +1,151 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "source-bounds",
+  "description": "Check the full input before expanding ranges, taking identity shortcuts or projecting to a larger canon. Coordinates use the named profile overrides and compiled chapter tables. See docs/abstention-policy.md.",
+  "cases": [
+    {
+      "id": "source.zero.chapter",
+      "category": "range_mapping",
+      "source": "yvp-1280-ssd", "sourceRef": "PSA 1:1", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.zero.superscription",
+      "category": "psalm_superscription",
+      "source": "yvp-1280-ssd", "sourceRef": "PSA 1:0", "target": "org",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.valid.superscription",
+      "category": "psalm_superscription",
+      "source": "eng", "sourceRef": "PSA 51:0", "target": "eng",
+      "expected": {"status": "exact", "targets": ["PSA 51:0"]}
+    },
+    {
+      "id": "source.zero.identity",
+      "category": "range_mapping",
+      "source": "yvp-93-lsg", "sourceRef": "JOL 4:1", "target": "yvp-93-lsg",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.zero.not-parent",
+      "category": "chapter_boundary",
+      "source": "yvp-93-lsg", "sourceRef": "JOL 4:1", "target": "org",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.zero.valid-inverse",
+      "category": "chapter_boundary",
+      "source": "org", "sourceRef": "JOL 4:1", "target": "yvp-93-lsg",
+      "expected": {"status": "renumbered", "targets": ["JOL 3:1"]}
+    },
+    {
+      "id": "source.gap.interior",
+      "category": "range_mapping",
+      "source": "yvp-1245-twg", "sourceRef": "GEN 4:26-6:1", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.gap.interior-identity",
+      "category": "range_mapping",
+      "source": "yvp-1245-twg", "sourceRef": "GEN 4:26-6:1", "target": "yvp-1245-twg",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.gap.before",
+      "category": "range_mapping",
+      "source": "yvp-1245-twg", "sourceRef": "GEN 4:26", "target": "eng",
+      "expected": {"status": "exact", "targets": ["GEN 4:26"]}
+    },
+    {
+      "id": "source.gap.after",
+      "category": "range_mapping",
+      "source": "yvp-1245-twg", "sourceRef": "GEN 6:1", "target": "eng",
+      "expected": {"status": "exact", "targets": ["GEN 6:1"]}
+    },
+    {
+      "id": "source.short.point",
+      "category": "range_mapping",
+      "source": "bsb", "sourceRef": "3JN 1:15", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.short.valid-parts",
+      "category": "subverse",
+      "source": "bsb", "sourceRef": "3JN 1:14", "target": "eng",
+      "expected": {"status": "partial", "targets": ["3JN 1:14-15"]}
+    },
+    {
+      "id": "source.short.invalid-part",
+      "category": "subverse",
+      "source": "bsb", "sourceRef": "3JN 1:15a", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.short.cross-chapter-start",
+      "category": "chapter_boundary",
+      "source": "yvp-1005-apeant", "sourceRef": "1TH 2:20-3:1", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.short.cross-chapter-neighbor",
+      "category": "chapter_boundary",
+      "source": "yvp-1005-apeant", "sourceRef": "1TH 2:19-3:1", "target": "eng",
+      "expected": {"status": "renumbered", "targets": ["1TH 2:19", "1TH 3:1"]}
+    },
+    {
+      "id": "source.short.range-end",
+      "category": "range_mapping",
+      "source": "yvp-1005-apeant", "sourceRef": "1TH 2:19-20", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.short.reverse-partial",
+      "category": "range_mapping",
+      "source": "eng", "sourceRef": "1TH 2:19-20", "target": "yvp-1005-apeant",
+      "expected": {"status": "partial", "targets": ["1TH 2:19"]}
+    },
+    {
+      "id": "source.unavailable-book",
+      "category": "canon_deuterocanon",
+      "source": "yvp-1000-med", "sourceRef": "GEN 1:1", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.unavailable-book.identity",
+      "category": "canon_deuterocanon",
+      "source": "yvp-1000-med", "sourceRef": "GEN 1:1", "target": "yvp-1000-med",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.unavailable-book.reverse",
+      "category": "canon_deuterocanon",
+      "source": "eng", "sourceRef": "GEN 1:1", "target": "yvp-1000-med",
+      "expected": {"status": "absent_canon", "targets": []}
+    },
+    {
+      "id": "source.bridge.valid-source",
+      "category": "verse_bridge",
+      "source": "eng", "sourceRef": "MRK 9:50", "target": "yvp-3295-knt",
+      "expected": {"status": "merged", "targets": ["MRK 9:50-51"]}
+    },
+    {
+      "id": "source.bridge.cannot-extend-source",
+      "category": "verse_bridge",
+      "source": "eng", "sourceRef": "MRK 9:51", "target": "yvp-3295-knt",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.outside-table.cross-chapter",
+      "category": "chapter_boundary",
+      "source": "eng", "sourceRef": "3JN 1:15-2:1", "target": "org",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "source.outside-table.identity",
+      "category": "range_mapping",
+      "source": "eng", "sourceRef": "3JN 1:16", "target": "eng",
+      "expected": {"status": "unmapped", "targets": []}
+    }
+  ]
+}

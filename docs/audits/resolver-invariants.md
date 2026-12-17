@@ -9,6 +9,29 @@ python3 tools/check_invariants.py --failures .cache/invariant-findings.jsonl
 
 The optional JSONL file contains each failure with the source, destination, reference and check name. Exit code 1 means at least one check failed. CI runs the full catalog, not just a sample edition.
 
+## Source bounds (2026-12-17)
+
+At `87bb1fe`, 1,031 profiles had a chapter shorter than their base. Across
+182,125 parent positions above those profile maxima, Python returned `exact`
+182,054 times **from the shorter edition**. Of those false identities,
+154,235 were in chapters with a recorded maximum of zero. These are synthetic
+probes, not a count of end-user links. No edition data was changed.
+
+CI now derives those 182,125 negative inputs from profile overrides plus
+91,160 excluded-book probes. All 273,285 must abstain before any hop in
+Python, TypeScript and the browser. The [shared vectors](../../conformance/v1/source-bounds.json)
+exercise all six runtimes, including same-edition links, an interior gap,
+chapter overflow, valid adjacent verses, subverses and reverse mappings.
+
+The pre-fix and corrected Python engines produced identical complete results
+on 709,837 in-bounds forward probes (including duplicate conformance inputs).
+The full three-runtime scan, counting each pinned reading-order case once,
+passed 712,580 forward checks, 82,671 round trips and 61,198 declared
+bijection directions. The [profile benchmark](yvp-profile-benchmark.md)
+now compares both arms even when the base lacks the input chapter. For
+example, a link from `eng MRK 9:51` cannot address the KNT bridge because
+the input itself is outside `eng`; `eng MRK 9:50` still reaches the bridge.
+
 ## Reading order (2026-12-17)
 
 The resolver returns spans in source reading order. For example, `rsc ROM 14:25-15:1` maps to `org ROM 16:26-27` followed by `ROM 15:1`. Sorting numerically would change the passage. No runtime, rule or dispute decision changed in this audit.

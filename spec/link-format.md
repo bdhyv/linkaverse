@@ -46,11 +46,12 @@ A v1 parser rejects malformed percent escapes, invalid component values, repeate
 
 For the example above, the v1 conformance suite expects `absent_textual_variant`, an empty target list, and `MAT 18:10-12` as neighboring context. Opening that context must preserve the omission status. For `linkaverse:v1/vul/TOB%201%3A1?target=niv-2011`, the expected result is `absent_canon` with no fallback. If a target is unavailable locally, keep it in the request and let the reader choose another edition. [Conformance vectors](../conformance/v1/canonical-edge-cases.json)
 
-### Honest abstention (`unmapped`) and target-bounds integrity
+### Honest abstention (`unmapped`) and coordinate bounds
 
 Returning `status: "unmapped"` with an empty target list is an intentional, authoritative resolution outcome rather than an engine error. Resolvers return `unmapped` when:
 
+- The source book is outside the source canon, either endpoint exceeds the source table, or any chapter in the input span is missing or has zero numbered verses. Reject the whole span before expansion, even for same-edition requests. This differs from a valid source whose **target** lacks the book (`absent_canon`).
 - A scheme or profile declares an explicit `unmapped` abstention for a book, chapter, or span (for example, distinct ancient textual recensions or an unverified structural delta) and no more-specific explicit mapping rule applies.
-- A resolved coordinate would fall outside the target edition's chapter bounds (for example, an untranslated zero-verse chapter or a shorter chapter) and is not covered by an explicit target verse bridge.
+- All resolved coordinates fall outside the target edition's chapter bounds and are not covered by an explicit target verse bridge. When only some target coordinates are lost, return `partial` with the surviving spans.
 
 Readers should treat `unmapped` honestly: surface the original reference and offer an edition selector or chapter-level navigation instead of jumping to a fabricated verse coordinate. See [Honest Abstention Policy](../docs/abstention-policy.md).

@@ -290,7 +290,7 @@ impl Engine {
     pub fn resolve(&self, reference: &str, source: &str, target: &str) -> Result<Resolution> {
         let steps = self.path(source, target)?;
         let span = Span::parse(reference)?;
-        let mut points = span.expand(&self.nodes[source].maxima)?;
+        let src_node = &self.nodes[source];
         let mut result = Resolution {
             source: source.into(),
             source_ref: span.to_string(),
@@ -301,12 +301,23 @@ impl Engine {
             note: None,
             fallback: None,
         };
+        // Validate before expansion can skip an empty chapter or an invalid start.
+        if !src_node.includes(&span.start.book)
+            || !src_node.in_bounds(&span.start)
+            || !src_node.in_bounds(&span.end)
+            || src_node.maxima[&span.start.book]
+                [usize::from(span.start.chapter) - 1..usize::from(span.end.chapter)]
+                .contains(&0)
+        {
+            return Ok(result);
+        }
         if source == target {
             result.status = Status::Exact;
             result.targets.push(result.source_ref.clone());
             return Ok(result);
         }
 
+        let mut points = span.expand(&src_node.maxima)?;
         // Section labels can skip letters. Select actual labels on the first applicable edge.
         if span.start.whole() == span.end.whole()
             && !span.start.part.is_empty()
@@ -353,7 +364,6 @@ impl Engine {
         }
         let source_count = points.len();
         let mut effects = Effects::default();
-        let src_node = &self.nodes[source];
         if !src_node.excluded.is_empty() {
             let before = points.len();
             points.retain(|p| !Node::contains_point(&src_node.excluded, p));
