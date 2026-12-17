@@ -13,8 +13,7 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "2": 14,
-      "5": 12
+      "2": 14
     },
     "1TH": {
       "1": 9
@@ -45,9 +44,6 @@
     "PHP": {
       "2": 29
     },
-    "REV": {
-      "12": 17
-    },
     "ROM": {
       "2": 28,
       "4": 24,
@@ -76,5 +72,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:20350b870292867102a1c47d729a6a2768f5f701a1cd991b9dd8b31726e1a522"
+  "fingerprint": "sha256:9ba9bfec7ce183c01c18d0a2127ee053590385cab11b20751b96af4b4ba46a91"
 }

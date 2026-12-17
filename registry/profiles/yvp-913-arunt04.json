@@ -28,9 +28,6 @@
     "JAS": {
       "5": 19
     },
-    "MRK": {
-      "15": 46
-    },
     "PHP": {
       "2": 29
     }
@@ -71,5 +68,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:d2308b1212161c43c6124a98a280a7288c1dcd2b043aec7453c2c1c35363fc00"
+  "fingerprint": "sha256:b3820b6365a789f6f9397d304118c09d5f1ba2d61d15006e0846c44cfaf26486"
 }

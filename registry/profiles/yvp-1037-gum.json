@@ -41,19 +41,12 @@
       "GEN"
     ]
   },
-  "maxVerseOverrides": {
-    "3JN": {
-      "1": 14
-    },
-    "REV": {
-      "12": 17
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "3JN 1:14-15",
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:058bf5da83d1cc4426b264acc4a35ed52685ab186f4c5803e0363712c4423510"
+  "fingerprint": "sha256:5b51d55a7290b79be5248589cdd0bb79de6eb014f1fe951cd0dfa30741702a6c"
 }

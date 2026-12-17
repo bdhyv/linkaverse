@@ -28,8 +28,7 @@
       "11": 53
     },
     "MRK": {
-      "3": 34,
-      "9": 49
+      "3": 34
     }
   },
   "omissions": [],
@@ -51,5 +50,5 @@
     "MRK 9:49-50"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:8fd328f589e5858aabba6f21af3090dd8395cf0031a0efb6c8c2d7de22b3054c"
+  "fingerprint": "sha256:bf3ca28b82e17a525e379f340b9b8acbb34d00ad678e1f9481abc7defe2ca400"
 }

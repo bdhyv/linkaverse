@@ -17,9 +17,6 @@
       "6": 80,
       "10": 13
     },
-    "1CO": {
-      "5": 12
-    },
     "1SA": {
       "4": 21,
       "21": 14
@@ -162,5 +159,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:c99b2b18cf452bd1bf5b27082d74aa3d7ae935badf543a91306374e6a2347fac"
+  "fingerprint": "sha256:1b084094d410814b5500657a6c500ce31660b76c370cdd82dd207ab7d51d5c84"
 }

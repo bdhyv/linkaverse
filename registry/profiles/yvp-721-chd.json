@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "9": 26
     },
     "EPH": {
@@ -21,9 +20,6 @@
     },
     "JAS": {
       "5": 19
-    },
-    "ROM": {
-      "16": 25
     }
   },
   "omissions": [],
@@ -37,5 +33,5 @@
     "ROM 16:25-27"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:793717015c8e08023f6dd30fafeb7a95241b6a73c20de9c7beba989fb666f1ff"
+  "fingerprint": "sha256:cda184fde35afa007c04eec1511566d76aa58c1dfad6d976213e06152cd3df94"
 }

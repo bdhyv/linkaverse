@@ -52,9 +52,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    },
     "GEN": {
       "20": 17
     },
@@ -76,5 +73,5 @@
     "MRK 9:45-46"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:5b52d98759cabdcdcaa4e22d20009d0cbe52ca38d8cad9607432656cb586391f"
+  "fingerprint": "sha256:f56aaf21d1114bdb745d2ffcef87d176f7dfc9357682d923be52ef9de5cdc258"
 }

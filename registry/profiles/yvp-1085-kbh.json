@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "JUD": {
       "1": 24
     },
@@ -27,5 +24,5 @@
     "1CO 5:12-13"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:8908c58975e99a72488232b4ac410d330e8ba40f350c32d0f631a9c8822cf5f9"
+  "fingerprint": "sha256:c1f0354774244d03ebe7b1e969066ed4aedc9307397989b15f50026380d8e913"
 }

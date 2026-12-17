@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "10": 30
     },
     "1PE": {
@@ -39,18 +38,13 @@
     "MAT": {
       "25": 45
     },
-    "MRK": {
-      "9": 49
-    },
     "REV": {
-      "12": 17,
       "21": 26
     },
     "ROM": {
       "4": 23,
       "8": 38,
-      "10": 20,
-      "16": 25
+      "10": 20
     }
   },
   "omissions": [],
@@ -79,5 +73,5 @@
     "ROM 16:3-4"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:6d5bfc7376c8373e66181bb0e3628116e86a849964640c3e798c3ddd1b6b7d10"
+  "fingerprint": "sha256:6bddfa29db872ca7c1efd382bd20ddca1f418f66f47dd253f045f57edf7308e2"
 }

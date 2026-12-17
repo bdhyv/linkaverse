@@ -12,15 +12,9 @@
     "type": "protestant_66"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "ROM": {
       "14": 23,
       "16": 27
-    },
-    "ZEC": {
-      "12": 12
     }
   },
   "omissions": [],
@@ -52,5 +46,5 @@
       "note": "Live HTML-marker verified: ROM 14 ends at v=23 and ROM 16 has vv. 25-27 (doxology at ROM 16:25-27 vs rsc ROM 14:24-26)."
     }
   ],
-  "fingerprint": "sha256:b639b040e342fd707fcdaba991aa6891f4f4f8fd78a8830858296f9990cf1a27"
+  "fingerprint": "sha256:bb55d6811cc4f1c3dd66839f93082f77151caf2e8c9804c62eda9389c4c8448c"
 }

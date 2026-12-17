@@ -52,9 +52,6 @@
     "GEN": {
       "35": 28
     },
-    "MRK": {
-      "9": 49
-    },
     "ROM": {
       "2": 28
     }
@@ -69,5 +66,5 @@
     "MRK 9:49-50"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:abd2bc80ea46da954d076773a3310320535620ac3029e99494a13dc479d36317"
+  "fingerprint": "sha256:1fda0eb92390bdc6ec38083cd2642d09b79fad02e2276d0ff1fc2418ab3f0317"
 }

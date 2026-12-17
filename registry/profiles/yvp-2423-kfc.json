@@ -35,9 +35,6 @@
     "PHP": {
       "2": 29
     },
-    "REV": {
-      "12": 17
-    },
     "ROM": {
       "8": 38
     }
@@ -92,5 +89,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:6ca30144c421b6eb0258a2ecbddafab791bbe8af7055a90a3c4cc4057ebf9d14"
+  "fingerprint": "sha256:37d4dde702cbebeef2263d406144f7524b2499adfe99bf5af7843cbd50e7fdce"
 }

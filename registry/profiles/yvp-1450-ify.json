@@ -15,9 +15,6 @@
     "1CH": {
       "25": 9
     },
-    "1CO": {
-      "5": 12
-    },
     "1SA": {
       "30": 27
     },
@@ -138,5 +135,5 @@
     "MRK 9:45-46"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:fb086a890b978c92206c201d4bab0c4a48e148f8a9f3c24d882e013cb6f0eefa"
+  "fingerprint": "sha256:1b677b491cb5626c210424a8febb81ae2e2d6ed38559d0e03cfd6b712d468e50"
 }

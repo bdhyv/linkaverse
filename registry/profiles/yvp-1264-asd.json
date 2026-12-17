@@ -12,9 +12,6 @@
     "type": "protestant_66"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "1SA": {
       "4": 21
     },
@@ -64,5 +61,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:2db897590796920f5f3025ab5d4754bdb95685ba2e8abe33b471a9202af0af2a"
+  "fingerprint": "sha256:c00d132987110f26d1b11f4af7bd71a2a2c6a01f042dd7e69bf8c5c1c5487f9d"
 }

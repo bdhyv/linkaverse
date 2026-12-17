@@ -87,9 +87,6 @@
       "28": 0,
       "29": 28
     },
-    "1CO": {
-      "5": 12
-    },
     "1KI": {
       "1": 0,
       "2": 0,
@@ -365,5 +362,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:6df67c00dceef7991d37278515310177c6ef3b923a07541813758d497be9448e"
+  "fingerprint": "sha256:e923354d7ec4a9a43b78966a0008a4e85ca2ad6b81c92c00ddf1e24d676e740b"
 }

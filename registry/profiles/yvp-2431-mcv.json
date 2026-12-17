@@ -15,9 +15,6 @@
     "2KI": {
       "8": 28
     },
-    "ACT": {
-      "28": 30
-    },
     "EZR": {
       "7": 27
     },
@@ -54,5 +51,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:fbbe78b51dfa6903bf17bdfbc2a161f8c8f8342f3364d1c942b2c10ee488fd00"
+  "fingerprint": "sha256:b42e8250f3143e857c0f70e93ccd57f6d677d0b92d7ca7c6ef5dc74f9df5d7d0"
 }

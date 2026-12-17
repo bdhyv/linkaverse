@@ -18,9 +18,6 @@
     "2PE": {
       "1": 20
     },
-    "ACT": {
-      "15": 40
-    },
     "HEB": {
       "13": 24
     },
@@ -37,8 +34,7 @@
       "21": 37
     },
     "MAT": {
-      "11": 29,
-      "17": 26
+      "11": 29
     },
     "MRK": {
       "12": 43,
@@ -48,8 +44,7 @@
       "12": 17
     },
     "ROM": {
-      "7": 23,
-      "16": 25
+      "7": 23
     }
   },
   "omissions": [],
@@ -107,5 +102,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:a249d197e2e478a4218d5c8a84f987d38c38ef441aab078233756e91a3753952"
+  "fingerprint": "sha256:1f27dc1e27fa49011ae7ab546cc74a0b2db3a6e52ae6902634654f846a63bd5e"
 }

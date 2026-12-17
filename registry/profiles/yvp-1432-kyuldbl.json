@@ -13,7 +13,6 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "5": 12,
       "6": 19
     },
     "2TH": {
@@ -28,5 +27,5 @@
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:67ad1f90ce15fce578537d1b9ec0000119d7ad3ed539d4c69c2831e4913d969d"
+  "fingerprint": "sha256:3193f88d4c8daa7e98d2bb1d93ec2fee60d34ba6c7b8021b838124243d2a2c64"
 }

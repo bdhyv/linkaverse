@@ -67,11 +67,7 @@
       "REV"
     ]
   },
-  "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [
     {
       "ref": "MRK 15:28",
@@ -100,5 +96,5 @@
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:36c4343da3c0fe887bb385089e5f6394b61f26aaa118b01621ccfed82f81d0da"
+  "fingerprint": "sha256:82cf77049dfb6d08da5fd35c3e66bbad6ff916a414a857be3b8fd194954337aa"
 }

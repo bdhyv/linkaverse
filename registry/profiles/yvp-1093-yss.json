@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2PE": {
       "1": 20
     },
@@ -41,5 +38,5 @@
     "MRK 9:5-6"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:eedf9c90f66643ea604ce4ed50aca482c384ac720715292613f6034bbb93f86f"
+  "fingerprint": "sha256:72d0cfc12e57e7bcd183537ef201d68ceca3c59695065b529c9052a263951d1e"
 }

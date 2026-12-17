@@ -12,15 +12,11 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "1PE": {
       "1": 24
     },
     "2CO": {
-      "11": 32,
-      "13": 13
+      "11": 32
     },
     "2PE": {
       "1": 20
@@ -33,8 +29,7 @@
       "4": 36,
       "17": 33,
       "20": 37,
-      "23": 34,
-      "28": 30
+      "23": 34
     },
     "EPH": {
       "2": 20
@@ -58,9 +53,6 @@
     "MAT": {
       "7": 28,
       "9": 37
-    },
-    "MRK": {
-      "11": 32
     },
     "PHP": {
       "2": 29
@@ -114,5 +106,5 @@
     "ROM 16:3-4"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:8a4c12e1dd5d5f9f6a302fd801497b28010aa13c8caf1d21a50e797bcae0bcd5"
+  "fingerprint": "sha256:ebbfcc79d8e594e8627a7ceec8cdb222b0b7e3a6cd708caec73d0d166b2e3c21"
 }

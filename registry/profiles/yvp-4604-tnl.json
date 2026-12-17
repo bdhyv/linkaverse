@@ -11,15 +11,11 @@
   "canon": {
     "type": "nt_only"
   },
-  "maxVerseOverrides": {
-    "3JN": {
-      "1": 14
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "3JN 1:14-15"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:bb9bd8b7308e884842273ffa88881592bc3ebf288834bbb5270ed574986b2b12"
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

@@ -12,6 +12,15 @@ from linkaverse.ref import parse_span
 
 
 class BenchmarkTest(unittest.TestCase):
+    def test_printed_bridges_are_not_exempt_from_target_bounds(self):
+        base = Scheme("eng", "English", None, {"MAT": [6, 3]}, ())
+        profile = TranslationProfile(
+            "yvp-1", "TEST", "en", "eng", "custom", frozenset({"MAT"}), {"MAT": {1: 5}},
+            {}, (parse_span("MAT 1:5-6"),), (),
+        )
+        result = benchmark(LinkaverseEngine({"eng": base}, {"yvp-1": profile}))
+        self.assertGreater(result["observed"]["leakedOutOfBoundsPoints"], 0)
+
     def test_target_markers_and_unresolved_extra_source_verse(self):
         base = Scheme("eng", "English", None, {"MAT": [6, 3]}, ())
         profile = TranslationProfile(

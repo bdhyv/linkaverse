@@ -27,9 +27,6 @@
     "MRK": {
       "2": 27
     },
-    "REV": {
-      "12": 17
-    },
     "ROM": {
       "8": 38
     }
@@ -64,5 +61,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:5335ba7a206a51462abc998f681eaccc31643d5f032077c553e02281d79835c0"
+  "fingerprint": "sha256:5e4a4f053c1b2367a0f2215199b86d29dc64208c7209606312136098706f6901"
 }

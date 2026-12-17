@@ -13,8 +13,7 @@
   },
   "maxVerseOverrides": {
     "ACT": {
-      "4": 36,
-      "8": 39
+      "4": 36
     },
     "LAM": {
       "5": 21
@@ -40,5 +39,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:6dbfac81e62fc49f522efcd2429c59f328913441b974e14f149c8d88671287d5"
+  "fingerprint": "sha256:b4b939a2870bbae7ddbb113d2e1ccb5bccd9471a43e93a463abc38086d79b4f5"
 }

@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    },
     "JHN": {
       "7": 52
     }
@@ -33,5 +30,5 @@
     "ROM 16:1-2"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:95e9314ce84e7d9435715953cecb2adf97b272f63b2cf88fbb9c42747559c493"
+  "fingerprint": "sha256:854f135fb5320abf47e798f5d5dfcd2598cc8684d649d3764fdd54a6981d1951"
 }

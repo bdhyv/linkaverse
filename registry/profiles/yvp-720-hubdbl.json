@@ -63,9 +63,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "1KI": {
       "2": 13,
       "4": 0,
@@ -88,9 +85,6 @@
       "27": 0,
       "29": 0,
       "30": 0
-    },
-    "2CO": {
-      "13": 13
     },
     "2KI": {
       "1": 0,
@@ -449,5 +443,5 @@
     "ROM 16:6-7"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:1e644eb37a2a3efb36d13c3fe0514d1bd643c69805647828b60a1be3a3d96c07"
+  "fingerprint": "sha256:a6b153eb08d51a158cef6c95f91322a71e9972bfe331dda1254becff696d24d3"
 }

@@ -42,15 +42,11 @@
       "REV"
     ]
   },
-  "maxVerseOverrides": {
-    "2CO": {
-      "13": 13
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "2CO 13:13-14"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:d1d66ca0f78e6f3695d21292a33874250170d8dc8b50924d2e157879f0883753"
+  "fingerprint": "sha256:cc9a2903b29cb69c174523976990e12e51851b5aeff16f153992c8317b6c7b87"
 }

@@ -12,21 +12,12 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
-    "3JN": {
-      "1": 14
-    },
     "ACT": {
       "20": 37,
       "25": 26
     },
     "HEB": {
       "1": 13
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -56,5 +47,5 @@
     "ROM 16:23-24"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:ab93c0546ee61f425249352c31f877614a0b9d8527157fffbeba40bc7972d9f9"
+  "fingerprint": "sha256:8cce2558aa7c79641a5932b37b5f4f86e4c5366ccc6d4a0a898e7e74a64bfc62"
 }

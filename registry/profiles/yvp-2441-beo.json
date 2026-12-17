@@ -27,9 +27,6 @@
       "4": 20,
       "5": 11
     },
-    "2CO": {
-      "13": 13
-    },
     "2SA": {
       "23": 24
     },
@@ -71,5 +68,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:bc7bf45ef341531ecefff9bce04d9238db8409bd2ccfcc7ca24784edfb4a1634"
+  "fingerprint": "sha256:3957f4a767c126545654377293d81569cf8518ffb219ec5a69f5ef09774e5518"
 }

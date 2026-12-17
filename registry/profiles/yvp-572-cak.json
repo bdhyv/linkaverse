@@ -14,9 +14,6 @@
   "maxVerseOverrides": {
     "MAT": {
       "11": 29
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -24,5 +21,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:f29b24f2375358edbc6dd2c5736c0b5c11ac4a86d06e5743cfeb3cd3cf0046a8"
+  "fingerprint": "sha256:1309bfb0e277431be72d055b6e60e6c397bec1ad499fc666c3b096325e890b9d"
 }

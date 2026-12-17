@@ -94,7 +94,6 @@
       "69": 35
     },
     "REV": {
-      "12": 17,
       "20": 12
     },
     "ROM": {
@@ -119,5 +118,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:10486f2c559a494e59a6435d7805d1664743abed57eec151ee52bd5095970e08"
+  "fingerprint": "sha256:c99dec0c828fa538684c1f9b99ec43cb9f6b94bc31a55831d0a855831fceff40"
 }

@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "1TH": {
       "2": 19
     },
@@ -39,5 +36,5 @@
     "MAT 17:22-23"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:69ca2af8d70dc08b6626c3d356ebc191a2283e9c3e32e9036586002acbc43a95"
+  "fingerprint": "sha256:77f6c89f8972b7b3617dab15f9306f1b5eb9b0284e3a7e2b66711e781f2ed311"
 }

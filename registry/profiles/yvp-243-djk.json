@@ -11,11 +11,7 @@
   "canon": {
     "type": "nt_only"
   },
-  "maxVerseOverrides": {
-    "MRK": {
-      "9": 49
-    }
-  },
+  "maxVerseOverrides": {},
   "omissions": [],
   "bridges": [
     "LUK 23:24-25",
@@ -29,5 +25,5 @@
     "MRK 9:49-50"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:10b87123f0b4bf1c38f675bd435e64c8f5267165d3c142ad8416ab8f6ba3d891"
+  "fingerprint": "sha256:30fa51729e6eb05958ed8838a7d2ec0afd13cb04a249a76e5b141ba38db5663e"
 }

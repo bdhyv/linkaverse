@@ -23,17 +23,13 @@
       "11": 53
     },
     "MAT": {
-      "11": 29,
-      "17": 26
+      "11": 29
     },
     "MRK": {
       "12": 43
     },
     "REV": {
       "12": 17
-    },
-    "ROM": {
-      "16": 25
     }
   },
   "omissions": [],
@@ -77,5 +73,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:4a6ac55b4270d2c4fefa1f3f88ba22999ec225d295266d6e626a18b1b0967eb4"
+  "fingerprint": "sha256:83663ff8ee73d039908f2e1dd019a61cc93bba0d1562038fcea7015f9546694b"
 }

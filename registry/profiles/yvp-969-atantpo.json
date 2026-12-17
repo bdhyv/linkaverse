@@ -46,15 +46,9 @@
     "1TI": {
       "6": 20
     },
-    "2CO": {
-      "13": 13
-    },
     "GEN": {
       "17": 26,
       "20": 17
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -77,5 +71,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:83df424cfd7fef5a751935b69899abd3875147d5eddfdacbc905618efe83695d"
+  "fingerprint": "sha256:614d351f4d9e02bd3d85505f546b3a569c81b74cd61678e3835a4cdefce092cb"
 }

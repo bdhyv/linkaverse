@@ -12,17 +12,11 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
     "JUD": {
       "1": 24
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [],
@@ -32,5 +26,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:8422176d3fcd9e35ab295087638391308b421e64e5ebb37270e6a561cf6c5258"
+  "fingerprint": "sha256:7e5e7a860627d123c972c295e6b1e9b13fc36af06c80698719f53aef345253a4"
 }

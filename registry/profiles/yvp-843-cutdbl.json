@@ -12,9 +12,6 @@
     "type": "nt_only"
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2CO": {
       "6": 17
     },
@@ -54,5 +51,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:7a4003a32a3fdd0040856e6b7c1711c9180244df423fb094aab66970414eaac9"
+  "fingerprint": "sha256:7b1538d36bcd8df7039440a5635081c67e0100cc4fba7ae49191dc5eccb1b8bc"
 }

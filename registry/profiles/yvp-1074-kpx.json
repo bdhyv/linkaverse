@@ -13,8 +13,7 @@
   },
   "maxVerseOverrides": {
     "1CO": {
-      "3": 21,
-      "5": 12
+      "3": 21
     },
     "1TH": {
       "2": 19
@@ -41,9 +40,6 @@
     },
     "MAT": {
       "24": 50
-    },
-    "MRK": {
-      "9": 49
     },
     "REV": {
       "12": 17
@@ -86,5 +82,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:62091f8d22e7f7e4612af540644ccccec885e03a4f759c295ed8af0ebe7417fa"
+  "fingerprint": "sha256:c85807feab812c33c93b200b5907d3d750aa1d8f8f3206e2e627da6dc23c2c8e"
 }

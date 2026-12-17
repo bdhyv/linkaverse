@@ -43,9 +43,6 @@
     ]
   },
   "maxVerseOverrides": {
-    "1CO": {
-      "5": 12
-    },
     "2TH": {
       "2": 16
     },
@@ -84,5 +81,5 @@
     "MRK 7:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:b28d81105dad5b290a0a2e0bf7238e167302c6ef2d3e99552c47462daa3ebae4"
+  "fingerprint": "sha256:21c03ab2374311fd9b9638dba6c6965ca1b9c9e99acdc26fa8ec95aa677233d8"
 }

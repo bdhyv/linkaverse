@@ -47,8 +47,7 @@
   "maxVerseOverrides": {
     "1CO": {
       "1": 30,
-      "3": 21,
-      "5": 12
+      "3": 21
     },
     "2CO": {
       "6": 17,
@@ -77,7 +76,6 @@
     },
     "LUK": {
       "22": 70,
-      "23": 55,
       "24": 52
     },
     "MAT": {
@@ -87,15 +85,11 @@
       "3": 32,
       "4": 40,
       "10": 51,
-      "11": 32,
       "12": 43,
       "14": 71
     },
     "PSA": {
       "116": 18
-    },
-    "REV": {
-      "12": 17
     }
   },
   "omissions": [
@@ -203,5 +197,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:51dc67a2247b957e6a9edd35147f723850db5569eedb18bf186d67cf254dafdb"
+  "fingerprint": "sha256:1cf7d110b0933a81a2e9e3bebc8d587ffd7c7115a265a38883af9416e92c78ad"
 }

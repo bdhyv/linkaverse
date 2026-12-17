@@ -15,9 +15,6 @@
     "ACT": {
       "20": 37
     },
-    "REV": {
-      "12": 17
-    },
     "ROM": {
       "8": 38
     }
@@ -32,5 +29,5 @@
     "REV 12:17-18"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:a7640a29b1805e8679f18d0d464b3bdd883ff1c53d67683c0e83fae894a00676"
+  "fingerprint": "sha256:49a9a36df3c10314750ac6cfa76d6deb24084b5cfe34c26396dba3f39f0c48c2"
 }
