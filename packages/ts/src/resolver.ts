@@ -568,7 +568,15 @@ export class LinkaverseEngine {
 
     const srcSpan = parseSpan(sourceRef);
     const normSrc = formatSpan(srcSpan);
-    let points = expandSpanPoints(srcSpan, srcNode.maxVerses);
+    // Validate before expansion can skip an empty chapter or an invalid start.
+    const { book, startChapter, startVerse, endChapter, endVerse } = srcSpan;
+    if (!this.bookInNode(sourceId, book) ||
+        !srcNode.inBounds({ book, chapter: startChapter, verse: startVerse }) ||
+        !srcNode.inBounds({ book, chapter: endChapter, verse: endVerse }) ||
+        (endChapter > startChapter + 1 &&
+          srcNode.maxVerses[book].slice(startChapter, endChapter - 1).some(max => max <= 0))) {
+      return { source: sourceId, sourceRef: normSrc, target: targetId, status: "unmapped", targets: [], hops: [] };
+    }
 
     if (sourceId === targetId) {
       return {
@@ -581,6 +589,7 @@ export class LinkaverseEngine {
       };
     }
 
+    let points = expandSpanPoints(srcSpan, srcNode.maxVerses);
     const { up, down } = this.findPath(sourceId, targetId);
     // Some editions skip section letters. Use only labels recorded on the mapping edge.
     const { startPart, endPart } = srcSpan;

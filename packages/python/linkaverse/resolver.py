@@ -458,7 +458,15 @@ class LinkaverseEngine:
         src_span = parse_span(source_ref)
         norm_src = src_span.format()
         src_node = self._nodes[source_id]
-        points = expand_span_points(src_span, src_node.max_verses)
+        # Expansion can silently skip a missing chapter or an invalid start.
+        # Validate the complete source before taking even the identity path.
+        if (not self._book_in_node(source_id, src_span.book)
+                or not src_node.in_bounds(src_span.start_point)
+                or not src_node.in_bounds(src_span.end_point)
+                or any(src_node.max_verses[src_span.book][ch - 1] <= 0
+                       for ch in range(src_span.start_chapter + 1, src_span.end_chapter))):
+            return ResolutionResult(source=source_id, source_ref=norm_src, target=target_id,
+                                    status="unmapped", targets=())
 
         if source_id == target_id:
             return ResolutionResult(
@@ -469,6 +477,7 @@ class LinkaverseEngine:
                 targets=(src_span,),
             )
 
+        points = expand_span_points(src_span, src_node.max_verses)
         up, down, _lca = self._path(source_id, target_id)
         # Same-verse section labels may skip letters (e.g. Greek Esther skips j).
         # Expand from the first applicable mapping edge rather than guessing a sequence.
@@ -500,7 +509,6 @@ class LinkaverseEngine:
         dropped_absent = False
         unmapped_books: list[str] = []
 
-        src_node = self._nodes[source_id]
         if src_node.excluded:
             filtered = [pt for pt in current_points if not src_node.is_excluded(pt)]
             if len(filtered) != len(current_points):

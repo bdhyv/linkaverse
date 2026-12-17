@@ -110,16 +110,17 @@ def benchmark(engine):
             shape = "point" if span.is_single_verse else "range"
             src, dst, destination = (pid, base_id, base) if direction == "fromProfile" else (base_id, pid, edition)
             full = engine.resolve(ref, src, dst)
-            # The base-only arm has no table for some edition-only cross-chapter inputs.
+            # Missing source chapters now abstain even on the identity path.
+            # Compare both results; two identical abstentions are not a change.
             missing_base = span.start_chapter != span.end_chapter and (
                 span.end_chapter > len(base.get(span.book, ())) or
                 any(maximum(base, span.book, ch) == 0 for ch in range(span.start_chapter, span.end_chapter + 1)))
             if missing_base:
-                changed = True
                 counts["baseRangeUnavailable"] += 1
-            else:
-                naive = engine.resolve(ref, base_id, base_id)
-                changed = outcome(naive, base) != outcome(full, destination)
+            naive = engine.resolve(ref, base_id, base_id)
+            changed = outcome(naive, base) != outcome(full, destination)
+            if naive.status == full.status == "unmapped" and not changed:
+                observed["matchingAbstentions"] += 1
             counts["probes"] += 1
             counts["changed"] += changed
             kinds[shape]["probes"] += 1
@@ -170,7 +171,9 @@ def markdown(report, limit):
                   f"omissions. {observed.get('pointsReturningPrintedBridge', 0):,} point probes returned a "
                   f"printed bridge. {observed.get('changedChapterShiftProbes', 0):,} probes at explicit "
                   f"chapter-shifting mappings changed. {observed.get('leakedOutOfBoundsPoints', 0):,} "
-                  "probes leaked an out-of-bounds target (including printed bridges).", "",
+                  "probes leaked an out-of-bounds target (including printed bridges). "
+                  f"Both arms returned the same `unmapped` result for {observed.get('matchingAbstentions', 0):,} "
+                  "probes. These are not counted as changes.", "",
                   "Each probe is unique per edition, direction and reference. Trigger rows overlap. "
                   "Both arms use the edition’s base as the reference system. Each probe compares base-only "
                   "resolution with a single profile hop in the relevant direction. The corpus contains every "

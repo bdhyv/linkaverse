@@ -221,8 +221,14 @@ public final class LinkaverseEngine: Sendable {
         guard let srcNode = nodes[source], let dstNode = nodes[target] else {
             throw LinkaverseError("unknown scheme or profile")
         }
-        var points = try span.expand(maxima: srcNode.maxima)
         let normSrc = span.description
+        // Validate before expansion can skip an empty chapter or an invalid start.
+        guard srcNode.includes(book: span.start.book),
+              srcNode.inBounds(span.start), srcNode.inBounds(span.end),
+              let chapters = srcNode.maxima[span.start.book],
+              chapters[(span.start.chapter - 1)..<span.end.chapter].allSatisfy({ $0 > 0 }) else {
+            return Resolution(source: source, sourceRef: normSrc, target: target, status: .unmapped, targets: [])
+        }
 
         if source == target {
             return Resolution(
@@ -234,6 +240,7 @@ public final class LinkaverseEngine: Sendable {
             )
         }
 
+        var points = try span.expand(maxima: srcNode.maxima)
         // Labeled subverse ranges (e.g. EST 1:1a-1c) select actual defined labels on the first matching edge.
         if span.start.whole == span.end.whole
             && !span.start.part.isEmpty

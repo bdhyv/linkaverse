@@ -6,7 +6,21 @@ Linkaverse prefers returning `status: "unmapped"` with an empty `targets` list o
 
 ## Three layers of honest abstention
 
-### 1. Target-bounds integrity (automatic across all six runtimes)
+### 1. Source and target bounds (automatic across all six runtimes)
+
+Before expanding a range or returning a same-edition result, check the source
+canon, both endpoint coordinates and every intervening chapter. A book outside
+the source canon, a missing or zero-count chapter, or a verse above the source
+maximum invalidates the **whole input**. Return `unmapped`, no targets, no
+fallback and no hops. Do not silently shorten the selection. Verse `0` is
+allowed only in an existing, positive-count chapter. This is a structural
+check; it does not infer content, subverse labels or textual omissions.
+
+For example, `yvp-1005-apeant` has 19 positions in `1TH 2`. Its `1TH 2:20-3:1`
+cannot resolve as just `1TH 3:1`. In the opposite direction, `eng 1TH 2:19-20`
+is a valid input and the edition can return `partial` with `1TH 2:19`.
+See [source-bound conformance cases](../conformance/v1/source-bounds.json).
+
 After traversing the scheme/profile ancestry graph and applying target canon, `omissions`, and explicit `bridges`, every runtime checks every remaining target verse coordinate against the target node's effective `maxVerses` (base scheme merged with `maxVerseOverrides`):
 
 - A verse covered by an explicit target `bridge` is always preserved (even when a catalog index only records the bridge's opening verse in `maxVerseOverrides`).

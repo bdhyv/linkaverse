@@ -204,8 +204,16 @@ class LinkaverseEngine private constructor(
         val span = VerseSpan.parse(reference)
         val srcNode = nodes[source]!!
         val dstNode = nodes[target]!!
-        var points = span.expand(srcNode.maxima).toMutableList()
         val normSrc = span.toString()
+        // Validate before expansion can skip an empty chapter or an invalid start.
+        val chapters = srcNode.maxima[span.start.book]
+        if (chapters == null || !srcNode.includes(span.start.book) ||
+            !srcNode.inBounds(span.start) || !srcNode.inBounds(span.end) ||
+            (span.start.chapter until span.end.chapter - 1).any { chapters[it] <= 0 }
+        ) {
+            return Resolution(source = source, sourceRef = normSrc, target = target,
+                status = ResolutionStatus.UNMAPPED, targets = emptyList())
+        }
 
         if (source == target) {
             return Resolution(
@@ -217,6 +225,7 @@ class LinkaverseEngine private constructor(
             )
         }
 
+        var points = span.expand(srcNode.maxima).toMutableList()
         if (span.start.whole == span.end.whole &&
             span.start.part.isNotEmpty() &&
             span.end.part.isNotEmpty() &&

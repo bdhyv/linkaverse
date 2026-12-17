@@ -70,6 +70,26 @@ def corpus(engine, only):
                 yield case["source"], case["target"], case["sourceRef"]
 
 
+def invalid_sources(engine, only):
+    """Probe parent coordinates which cannot be supplied as profile inputs.
+
+    Derive the gap from raw overrides, independently of runtime bounds helpers.
+    A missing source book needs just one representative point per profile/book.
+    """
+    for pid, profile in sorted(engine.profiles.items()):
+        if only and pid not in only:
+            continue
+        parent = profile.base_scheme
+        base = engine.schemes[parent].max_verses
+        if profile.canon_books is not None:
+            for book in sorted(base.keys() - profile.canon_books):
+                yield pid, parent, f"{book} 1:1"
+        for book, changes in sorted(profile.max_verse_overrides.items()):
+            for chapter, limit in sorted(changes.items()):
+                for verse in range(limit + 1, maximum(base, book, chapter) + 1):
+                    yield pid, parent, f"{book} {chapter}:{verse}"
+
+
 def bijections(engine, only):
     """Derive unambiguous pairs from literal rules, independently of resolver index precedence."""
     for nid, node in sorted(engine._nodes.items()):
@@ -211,6 +231,11 @@ def run(engine, only, output, *, strict_order=False):
                     if points != expand_span_points(parse_span(ref), table):
                         failure(dict(src=src, dst=dst, ref=ref, check="round-trip",
                                      targets=payload(r)[1], returned=[s.format() for s in back]))
+            for src, dst, ref in invalid_sources(engine, only):
+                counts["sourceBoundsChecks"] += 1
+                result = resolve(src, dst, ref)
+                if result and (result.status != "unmapped" or result.targets or result.fallback or result.hops):
+                    failure(dict(src=src, dst=dst, ref=ref, check="source-bounds", actual=payload(result)))
             for src, dst, ref, target in bijections(engine, only):
                 for a, b, inp, expected in ((src, dst, ref, target), (dst, src, target, ref)):
                     counts["declaredBijectionChecks"] += 1
