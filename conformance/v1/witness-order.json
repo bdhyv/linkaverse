@@ -1,0 +1,1433 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "witness-order",
+  "description": "Preserve source reading order, including reviewed cross-book insertions and partial subverse moves. See docs/audits/resolver-invariants.md.",
+  "cases": [
+    {
+      "id": "order.eng.web.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "eng",
+      "sourceRef": "ROM 16:24-26",
+      "target": "web",
+      "description": "registry/profiles/web.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.eng.yvp-1207-wmbbe.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "eng",
+      "sourceRef": "ROM 16:24-26",
+      "target": "yvp-1207-wmbbe",
+      "description": "registry/profiles/yvp-1207-wmbbe.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.eng.yvp-1209-wmb.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "eng",
+      "sourceRef": "ROM 16:24-26",
+      "target": "yvp-1209-wmb",
+      "description": "registry/profiles/yvp-1209-wmb.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.eng.yvp-206-engwebus.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "eng",
+      "sourceRef": "ROM 16:24-26",
+      "target": "yvp-206-engwebus",
+      "description": "registry/profiles/yvp-206-engwebus.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.dag.3.1-97",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 3:1-97",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/DAG-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DAN 3:1-23",
+          "S3Y 1:1-67",
+          "DAN 3:24-30"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.dag.3.89-91",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 3:89-91",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/DAG-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:66-67",
+          "DAN 3:24"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.dag.3.90-92",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "DAG 3:90-92",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/DAG-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:67",
+          "DAN 3:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.exo.21.15-17",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "EXO 21:15-17",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:15",
+          "EXO 21:17",
+          "EXO 21:16"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.exo.21.16-18",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "EXO 21:16-18",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:17",
+          "EXO 21:16",
+          "EXO 21:18"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.25.18-20",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 25:18-20",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:38-39",
+          "JER 49:34b"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.25.19-26.1",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 25:19-26:1",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:39",
+          "JER 49:34b",
+          "JER 46:1"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.25.20-26.2",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 25:20-26:2",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:34b",
+          "JER 46:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.28.63-29.1",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 28:63-29:1",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:63-64",
+          "JER 47:1"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.28.64-29.2",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 28:64-29:2",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:64",
+          "JER 47:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.15-17",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:15-17",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:21-22",
+          "JER 49:1"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.16-18",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:16-18",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:22",
+          "JER 49:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.25-33",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:25-33",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:30-33",
+          "JER 49:23-27"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.27-29",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:27-29",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:32-33",
+          "JER 49:23"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.28-30",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:28-30",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:33",
+          "JER 49:23-24"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.32-31.1",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:32-31:1",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:26-27",
+          "JER 48:1"
+        ]
+      }
+    },
+    {
+      "id": "order.ethiopian_custom.org.jer.30.33-31.2",
+      "category": "range_mapping",
+      "source": "ethiopian_custom",
+      "sourceRef": "JER 30:33-31:2",
+      "target": "org",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:27",
+          "JER 48:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.1ki.20.28-21.1",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "1KI 20:28-21:1",
+      "target": "org",
+      "description": "data/disputes/lxx/1KI-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1KI 21:28-29",
+          "1KI 20:1"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.1ki.20.29-21.2",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "1KI 20:29-21:2",
+      "target": "org",
+      "description": "data/disputes/lxx/1KI-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1KI 21:29",
+          "1KI 20:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.deu.5.16-18",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "DEU 5:16-18",
+      "target": "org",
+      "description": "data/disputes/lxx/DEU-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 5:16",
+          "DEU 5:18",
+          "DEU 5:17"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.deu.5.17-19",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "DEU 5:17-19",
+      "target": "org",
+      "description": "data/disputes/lxx/DEU-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 5:18",
+          "DEU 5:17",
+          "DEU 5:19"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.exo.20.13-15",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "EXO 20:13-15",
+      "target": "org",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 20:14-15",
+          "EXO 20:13"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.exo.20.14-16",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "EXO 20:14-16",
+      "target": "org",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 20:15",
+          "EXO 20:13",
+          "EXO 20:16"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.exo.21.15-17",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "EXO 21:15-17",
+      "target": "org",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:15",
+          "EXO 21:17",
+          "EXO 21:16"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.exo.21.16-18",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "EXO 21:16-18",
+      "target": "org",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:17",
+          "EXO 21:16",
+          "EXO 21:18"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.25.18-20",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 25:18-20",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:38-39",
+          "JER 49:34b"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.25.19-26.1",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 25:19-26:1",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:39",
+          "JER 49:34b",
+          "JER 46:1"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.25.20-26.2",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 25:20-26:2",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 49:34b",
+          "JER 46:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.28.63-29.1",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 28:63-29:1",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:63-64",
+          "JER 47:1"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.28.64-29.2",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 28:64-29:2",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:64",
+          "JER 47:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.15-17",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:15-17",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:21-22",
+          "JER 49:1"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.16-18",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:16-18",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:22",
+          "JER 49:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.25-33",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:25-33",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:30-33",
+          "JER 49:23-27"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.27-29",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:27-29",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:32-33",
+          "JER 49:23"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.28-30",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:28-30",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:33",
+          "JER 49:23-24"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.32-31.1",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:32-31:1",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:26-27",
+          "JER 48:1"
+        ]
+      }
+    },
+    {
+      "id": "order.lxx.org.jer.30.33-31.2",
+      "category": "range_mapping",
+      "source": "lxx",
+      "sourceRef": "JER 30:33-31:2",
+      "target": "org",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 49:27",
+          "JER 48:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.exo.21.15-17",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 21:15-17",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:15",
+          "EXO 21:17",
+          "EXO 21:16"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.exo.21.16-18",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 21:16-18",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:17",
+          "EXO 21:16",
+          "EXO 21:18"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.45.4-46.1",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 45:4-46:1",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:34-35",
+          "JER 26:1"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.45.5-46.2",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 45:5-46:2",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:35",
+          "JER 26:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.23-39",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:23-39",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:29-33",
+          "JER 30:23-28",
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15-19"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.26-28",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:26-28",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:32-33",
+          "JER 30:23"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.27-29",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:27-29",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:33",
+          "JER 30:23-24"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.32-34",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:32-34",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:27-28",
+          "JER 25:14",
+          "JER 25:20"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.33-35",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:33-35",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:28",
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.34-36",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:34-36",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15-16"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.5-7",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:5-7",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:21-22",
+          "JER 30:1"
+        ]
+      }
+    },
+    {
+      "id": "order.org.ethiopian_custom.jer.49.6-8",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:6-8",
+      "target": "ethiopian_custom",
+      "description": "data/disputes/ethiopian_custom/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:22",
+          "JER 30:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.1ki.20.42-21.1",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "1KI 20:42-21:1",
+      "target": "lxx",
+      "description": "data/disputes/lxx/1KI-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1KI 21:42-43",
+          "1KI 20:1"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.1ki.20.43-21.2",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "1KI 20:43-21:2",
+      "target": "lxx",
+      "description": "data/disputes/lxx/1KI-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "1KI 21:43",
+          "1KI 20:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.deu.5.16-18",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "DEU 5:16-18",
+      "target": "lxx",
+      "description": "data/disputes/lxx/DEU-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 5:16",
+          "DEU 5:18",
+          "DEU 5:17"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.deu.5.17-19",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "DEU 5:17-19",
+      "target": "lxx",
+      "description": "data/disputes/lxx/DEU-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "DEU 5:18",
+          "DEU 5:17",
+          "DEU 5:19"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.exo.20.12-14",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 20:12-14",
+      "target": "lxx",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 20:12",
+          "EXO 20:15",
+          "EXO 20:13"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.exo.20.13-15",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 20:13-15",
+      "target": "lxx",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 20:15",
+          "EXO 20:13-14"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.exo.21.15-17",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 21:15-17",
+      "target": "lxx",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:15",
+          "EXO 21:17",
+          "EXO 21:16"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.exo.21.16-18",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "EXO 21:16-18",
+      "target": "lxx",
+      "description": "data/disputes/lxx/EXO-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "EXO 21:17",
+          "EXO 21:16",
+          "EXO 21:18"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.45.4-46.1",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 45:4-46:1",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:34-35",
+          "JER 26:1"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.45.5-46.2",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 45:5-46:2",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 51:35",
+          "JER 26:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.23-39",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:23-39",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:29-33",
+          "JER 30:23-28",
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15-19"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.26-28",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:26-28",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:32-33",
+          "JER 30:23"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.27-29",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:27-29",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:33",
+          "JER 30:23-24"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.32-34",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:32-34",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:27-28",
+          "JER 25:14",
+          "JER 25:20"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.33-35",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:33-35",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 30:28",
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.34-36",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:34-36",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "JER 25:14",
+          "JER 25:20",
+          "JER 25:15-16"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.5-7",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:5-7",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:21-22",
+          "JER 30:1"
+        ]
+      }
+    },
+    {
+      "id": "order.org.lxx.jer.49.6-8",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "JER 49:6-8",
+      "target": "lxx",
+      "description": "data/disputes/lxx/JER-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JER 30:22",
+          "JER 30:1-2"
+        ]
+      }
+    },
+    {
+      "id": "order.org.rsc.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rsc",
+      "description": "data/disputes/rsc/ROM-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.org.rso.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "org",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rso",
+      "description": "data/disputes/rso/ROM-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.rsc.org.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rsc",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "org",
+      "description": "data/disputes/rsc/ROM-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.rsc.yvp-143-nrt.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rsc",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "yvp-143-nrt",
+      "description": "registry/profiles/yvp-143-nrt.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.rsc.yvp-385-cars.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rsc",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "yvp-385-cars",
+      "description": "registry/profiles/yvp-385-cars.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.rsc.yvp-840-cars-a.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rsc",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "yvp-840-cars-a",
+      "description": "registry/profiles/yvp-840-cars-a.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.rsc.yvp-853-cars-t.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rsc",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "yvp-853-cars-t",
+      "description": "registry/profiles/yvp-853-cars-t.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.rso.org.dan.3.34-100",
+      "category": "range_mapping",
+      "source": "rso",
+      "sourceRef": "DAN 3:34-100",
+      "target": "org",
+      "description": "data/disputes/rso/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:11-67",
+          "DAN 3:24-33"
+        ]
+      }
+    },
+    {
+      "id": "order.rso.org.dan.3.89-91",
+      "category": "range_mapping",
+      "source": "rso",
+      "sourceRef": "DAN 3:89-91",
+      "target": "org",
+      "description": "data/disputes/rso/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:66-67",
+          "DAN 3:24"
+        ]
+      }
+    },
+    {
+      "id": "order.rso.org.dan.3.90-92",
+      "category": "range_mapping",
+      "source": "rso",
+      "sourceRef": "DAN 3:90-92",
+      "target": "org",
+      "description": "data/disputes/rso/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:67",
+          "DAN 3:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.rso.org.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "rso",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "org",
+      "description": "data/disputes/rso/ROM-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.vul.org.dan.3.34-100",
+      "category": "range_mapping",
+      "source": "vul",
+      "sourceRef": "DAN 3:34-100",
+      "target": "org",
+      "description": "data/disputes/vul/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:11-67",
+          "DAN 3:24-33"
+        ]
+      }
+    },
+    {
+      "id": "order.vul.org.dan.3.89-91",
+      "category": "range_mapping",
+      "source": "vul",
+      "sourceRef": "DAN 3:89-91",
+      "target": "org",
+      "description": "data/disputes/vul/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:66-67",
+          "DAN 3:24"
+        ]
+      }
+    },
+    {
+      "id": "order.vul.org.dan.3.90-92",
+      "category": "range_mapping",
+      "source": "vul",
+      "sourceRef": "DAN 3:90-92",
+      "target": "org",
+      "description": "data/disputes/vul/DAN-invariants.json",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "S3Y 1:67",
+          "DAN 3:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.web.eng.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "web",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "eng",
+      "description": "registry/profiles/web.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-1207-wmbbe.eng.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "yvp-1207-wmbbe",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "eng",
+      "description": "registry/profiles/yvp-1207-wmbbe.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-1209-wmb.eng.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "yvp-1209-wmb",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "eng",
+      "description": "registry/profiles/yvp-1209-wmb.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-143-nrt.rsc.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "yvp-143-nrt",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rsc",
+      "description": "registry/profiles/yvp-143-nrt.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-206-engwebus.eng.rom.14.25-15.1",
+      "category": "range_mapping",
+      "source": "yvp-206-engwebus",
+      "sourceRef": "ROM 14:25-15:1",
+      "target": "eng",
+      "description": "registry/profiles/yvp-206-engwebus.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:26-27",
+          "ROM 15:1"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-385-cars.rsc.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "yvp-385-cars",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rsc",
+      "description": "registry/profiles/yvp-385-cars.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-840-cars-a.rsc.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "yvp-840-cars-a",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rsc",
+      "description": "registry/profiles/yvp-840-cars-a.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    },
+    {
+      "id": "order.yvp-853-cars-t.rsc.rom.16.24-26",
+      "category": "range_mapping",
+      "source": "yvp-853-cars-t",
+      "sourceRef": "ROM 16:24-26",
+      "target": "rsc",
+      "description": "registry/profiles/yvp-853-cars-t.json: ROM parallel_range",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 16:24",
+          "ROM 14:24-25"
+        ]
+      }
+    }
+  ]
+}
