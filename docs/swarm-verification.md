@@ -126,6 +126,38 @@ Run `python3 tools/swarm/triage.py --limit 10` from the repository root for the 
 * **Human review and scholarly dispute registry.** A chapter with a recorded worker dispute goes to the human queue, even if the registry has no structural delta or a previous review. The queue ranks by distinct disputed source rows first, then by score. All scholarly disputes across edition chapters, base-scheme invariant clusters, and cross-edition policy questions live under `data/disputes/` conforming to `spec/schemas/dispute.schema.json`, indexed in `docs/DISPUTES.md`, and governed by `spec/dispute-policy.json`. Closing a dispute requires meeting the evidence bar for its `policyClass` (currently `human_required` across all three classes until golden-set calibration criteria are met): set `status` and `decision` to `resolved` (or `wontfix_intentional`), keep the runner's output under `adjudicatorDecision`, record `resolution` with `acceptedAlternativeId`, applied rules, witnesses, and rationale, append a new entry to `history[]` (prior entries are immutable and checked in CI), and run `python3 tools/disputes.py render && python3 tools/disputes.py check`. Label disputed rows as `dispute_resolved` in profile notes rather than `tier_1_llm_verified`. Triage reads only `yvp-*` records whose `decision` is `dispute`. Any human scholar or higher-capability swarm with stronger witness evidence can challenge a closed ruling by appending a `challenged` or `reopened` event to `history[]`.
 * **Completed reviews.** After a full chapter reaches consensus, add its profile, book, chapter, emitted `chapterSignature` and audit path to `data/yvp/verified-chapters.json`. A changed chapter maximum, bridge, omission or mapping reopens the item. An edition’s review is never inherited by a cluster peer. Recheck the witness when an edition is revised without structural changes.
 
+### Planning edition-specific work
+
+The default queue groups structurally similar chapters. For scheduling, count
+each edition separately **before** applying `--limit`:
+
+```sh
+python3 tools/swarm/triage.py --summary
+python3 tools/swarm/triage.py --worklist paired --shard 1/4 --limit 10
+python3 tools/swarm/triage.py --worklist humanReview --profile yvp-2692-nasb2020
+```
+
+Every pending edition-chapter has one next action. An edition can have several.
+
+* `humanReview`: an open edition dispute takes precedence over the other actions.
+  Cross-edition policy decisions remain in [the registry](DISPUTES.md).
+* `sourceGap`: the profile has no positive maximum for this chapter. Check the
+  edition index and coverage first. A zero does not establish why the chapter
+  is missing, and a verse comparison needs a source.
+* `anchorGap`: the edition has a chapter but its base has no same-numbered one.
+  Select a suitable witness or boundary window before comparing.
+* `paired`: both tables have positive maxima. This is a candidate for comparison,
+  not proof of alignment, API access or a valid anchor.
+
+The first 1-based shard of four is `1/4`. Every chapter of a profile belongs to
+the same shard (`SHA-256(profile ID) mod N`, plus one), so workers using the
+same denominator can update distinct profiles. Sharding is stable across
+changes in ranking and completed reviews. Coordinate edits to the shared review
+ledger separately. Worklists return one `profile` per item and retain the
+original signature. An evidence file under `docs/audits/` must exist, and the
+ledger may contain only one entry per profile, book and chapter. An outdated
+signature does not prevent the chapter from reappearing.
+
 ### Running a chapter pilot
 
 The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.

@@ -8,7 +8,8 @@ Validates:
 4. Translation profiles conform to required fields and contain zero Scripture text fields.
 5. Conformance suite files conform to allowed categories and statuses.
 6. Scholarly dispute files, dispute policy, and rendered docs/DISPUTES.md are valid.
-7. Python reference resolver unit tests and conformance vectors pass 100%.
+7. Verified chapter records have unique edition coordinates and a local audit.
+8. Python reference resolver unit tests and conformance vectors pass 100%.
 
 Zero external dependencies (Python 3.9+ stdlib only).
 """
@@ -25,6 +26,7 @@ if str(REPO_ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from disputes import validate_disputes_dir
+from swarm.triage import review_index
 from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
 
 VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
@@ -179,13 +181,23 @@ def main() -> int:
     # 6. Validate scholarly disputes registry, policy, and rendered docs/DISPUTES.md
     errors.extend(validate_disputes_dir(REPO_ROOT, check_rendered=True))
 
+    # 7. A changed signature reopens a chapter in triage. A broken ledger is an error.
+    ledger = REPO_ROOT / "data/yvp/verified-chapters.json"
+    try:
+        reviews = review_index(parsed.get(ledger), REPO_ROOT)
+        for pid in sorted({key[0] for key in reviews}):
+            if REPO_ROOT / "registry/profiles" / f"{pid}.json" not in parsed:
+                errors.append(f"{ledger.name}: unknown profile {pid}")
+    except ValueError as exc:
+        errors.append(f"{ledger.name}: {exc}")
+
     if errors:
         sys.stderr.write("Validation failed:\n" + "\n".join(f"  - {e}" for e in errors) + "\n")
         return 1
 
     print(f"JSON & schema checks passed ({len(json_files)} JSON files).")
 
-    # 6. Run Python unit tests and conformance suite
+    # 8. Run Python unit tests and conformance suite
     env = {"PYTHONPATH": str(REPO_ROOT / "packages/python")}
     proc = subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", str(REPO_ROOT / "packages/python/tests"), "-v"],
