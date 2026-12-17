@@ -625,8 +625,8 @@ def render_disputes_markdown(
         "Generated deterministically from `data/disputes/*/*.json` by `python3 tools/disputes.py render`. Do not edit by hand.",
         "",
         f"Total disputes: **{len(records)}** (**{len(open_records)} open**: "
-        f"{len(open_edition)} edition chapters, {len(open_cross)} cross-edition policy, "
-        f"{len(open_scheme)} base-scheme clusters; **{len(closed_records)} closed**).",
+        f"edition chapters: {len(open_edition)}, cross-edition policy: {len(open_cross)}, "
+        f"base-scheme clusters: {len(open_scheme)}; **{len(closed_records)} closed**).",
         "",
         "## How humans and agents submit or challenge a resolution",
         "",

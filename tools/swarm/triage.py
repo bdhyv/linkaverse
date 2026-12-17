@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -16,6 +17,35 @@ sys.path.insert(0, str(ROOT / "tools/yvp"))
 
 from cluster_fingerprints import _load_validated_profiles
 from linkaverse.ref import expand_span_points, parse_span
+
+ROUTES = ("paired", "sourceGap", "anchorGap", "humanReview")
+
+
+def review_index(records, root=ROOT):
+    """A duplicate row or missing audit must not silently suppress a review."""
+    if not isinstance(records, list):
+        raise ValueError("Expected an array of verified chapters")
+    reviews = {}
+    for i, row in enumerate(records, 1):
+        if not isinstance(row, dict) or set(row) != {"profile", "book", "chapter", "chapterSignature", "evidence"}:
+            raise ValueError(f"Invalid review fields at row {i}")
+        pid, book, ch = row["profile"], row["book"], row["chapter"]
+        if (not isinstance(pid, str) or not re.fullmatch(r"yvp-[a-z0-9_-]+", pid)
+                or not isinstance(book, str) or not re.fullmatch(r"[A-Z0-9]{3}", book)
+                or type(ch) is not int or ch < 1):
+            raise ValueError(f"Invalid review coordinate at row {i}")
+        key = pid, book, ch
+        if key in reviews:
+            raise ValueError(f"Duplicate review for {pid} {book} {ch}")
+        digest = row["chapterSignature"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid chapter signature for {pid} {book} {ch}")
+        evidence = row["evidence"]
+        if (not isinstance(evidence, str) or not re.fullmatch(r"docs/audits/[a-zA-Z0-9._-]+\.md", evidence)
+                or not (root / evidence).is_file()):
+            raise ValueError(f"Missing audit for {pid} {book} {ch}")
+        reviews[key] = digest
+    return reviews
 
 
 def chapter_signals(profile, base, disputed=None):
@@ -131,6 +161,59 @@ def build_queue(profiles, schemes, reviews, disputes):
             "queueSizes": {lane: len(rows) for lane, rows in lanes.items()}, **lanes}
 
 
+def route(row):
+    """Distinct next actions, not new verification or mapping decisions."""
+    if row["disputedSources"]:
+        return "humanReview"
+    if not row["evidence"]["profileMaximum"]:
+        return "sourceGap"
+    if not row["evidence"]["baseMaximum"]:
+        return "anchorGap"
+    return "paired"
+
+
+def shard_spec(value):
+    match = re.fullmatch(r"([1-9][0-9]*)/([1-9][0-9]*)", value)
+    if not match or int(match[1]) > int(match[2]):
+        raise argparse.ArgumentTypeError("Expected I/N with 1 <= I <= N")
+    return int(match[1]), int(match[2])
+
+
+def workload(queue, *, select=None, limit=0, shard=(1, 1), profile=None):
+    """Count edition-chapters before limiting; never assign a profile to two shards."""
+    index, total = shard
+    profiles = {route: set() for route in ROUTES}
+    counts = Counter()
+    items = []
+    assigned = {}
+    for lane in ("humanReview", "dualAgentVerification"):
+        for row in queue[lane]:
+            action = route(row)
+            for pid in row["profiles"]:
+                if profile and profile != pid:
+                    continue
+                if pid not in assigned:
+                    assigned[pid] = int(hashlib.sha256(pid.encode()).hexdigest(), 16) % total + 1
+                if assigned[pid] != index:
+                    continue
+                profiles[action].add(pid)
+                counts[action] += 1
+                if action == select and (not limit or len(items) < limit):
+                    items.append({"profile": pid, **{k: row[k] for k in (
+                        "book", "chapter", "chapterSignature", "evidence", "score", "disputedSources")}})
+    result = {
+        "shard": f"{index}/{total}",
+        "pendingProfiles": len(set.union(*profiles.values())),
+        "pendingProfileChapters": sum(counts.values()),
+        "byRoute": {r: {"profiles": len(profiles[r]), "profileChapters": counts[r]} for r in ROUTES},
+    }
+    if profile:
+        result["profile"] = profile
+    if select:
+        result.update(route=select, items=items)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profiles", type=Path, default=ROOT / "registry/profiles")
@@ -138,18 +221,30 @@ def main(argv=None):
     parser.add_argument("--disputes", type=Path, default=ROOT / "data/disputes")
     parser.add_argument("--reviews", type=Path, default=ROOT / "data/yvp/verified-chapters.json")
     parser.add_argument("--limit", type=int, default=25, help="Maximum rows per queue (0 for all)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--summary", action="store_true", help="Count outstanding edition-chapters by action")
+    mode.add_argument("--worklist", choices=ROUTES, help="Expand one action to individual edition-chapters")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--shard", type=shard_spec, metavar="I/N", help="Use one stable partition by profile")
+    scope.add_argument("--profile", help="Limit a summary or worklist to a single profile ID")
     args = parser.parse_args(argv)
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
+    if (args.shard or args.profile is not None) and not (args.summary or args.worklist):
+        parser.error("--shard and --profile require --summary or --worklist")
     try:
         profiles = [p for _, p in _load_validated_profiles(args.profiles)]
+        if args.profile is not None and not any(p["id"] == args.profile for p in profiles):
+            parser.error("Unknown profile")
         schemes = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in args.schemes.glob("*.json")}
-        reviews = {(r["profile"], r["book"], r["chapter"]): r["chapterSignature"]
-                   for r in json.loads(args.reviews.read_text(encoding="utf-8"))}
+        reviews = review_index(json.loads(args.reviews.read_text(encoding="utf-8")))
         result = build_queue(profiles, schemes, reviews, load_disputes(args.disputes))
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
         parser.exit(1, f"Triage failed: {exc}\n")
-    if args.limit:
+    if args.summary or args.worklist:
+        result = workload(result, select=args.worklist, limit=args.limit,
+                          shard=args.shard or (1, 1), profile=args.profile)
+    elif args.limit:
         for lane in ("humanReview", "dualAgentVerification"):
             result[lane] = result[lane][:args.limit]
     print(json.dumps(result, indent=2))
