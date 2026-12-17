@@ -1,0 +1,95 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-2692-nasb2020",
+  "description": "Chapter verification evidence: docs/audits/yvp-2692-nasb2020.md. Live confirmation that NASB 2020 omits the recorded critical-text verses without absorbing them into neighbors, and that REV 12:17 stays exact to eng REV 12:17.",
+  "cases": [
+    {
+      "id": "eng.act8.37.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 8:37",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.act15.34.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ACT 15:34",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.jhn5.4.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.mrk7.16.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 7:16",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.mrk9.44.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "MRK 9:44",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.rom16.24.absent.in.nasb2020",
+      "category": "textual_variant",
+      "source": "eng",
+      "sourceRef": "ROM 16:24",
+      "target": "yvp-2692-nasb2020",
+      "expected": {
+        "status": "absent_textual_variant",
+        "targets": []
+      }
+    },
+    {
+      "id": "nasb2020.rev12.17.exact",
+      "category": "chapter_boundary",
+      "source": "yvp-2692-nasb2020",
+      "sourceRef": "REV 12:17",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["REV 12:17"]
+      }
+    },
+    {
+      "id": "nasb2020.act8.36.exact",
+      "category": "textual_variant",
+      "source": "yvp-2692-nasb2020",
+      "sourceRef": "ACT 8:36",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": ["ACT 8:36"]
+      }
+    }
+  ]
+}
