@@ -203,6 +203,16 @@ preserves the prior note; a conflicting source or inverse fails before writing.
 
 The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
 
+The fetcher requires `--out` inside this checkout's `.cache/`. It never
+prints the blocks. Target and anchor must be distinct editions. By default
+the anchor uses the same book and chapters as the target. Use
+`--anchor-chapters 2,3` to request a different comparison window, or
+`--anchor-book CODE` to select another book when justified by the source
+evidence. Supply each chapter list in increasing order without duplicates.
+These options select witnesses; they do not assert a correspondence.
+The fetcher replaces an existing packet only after both windows have been
+read and checked. After a failed fetch, do not reuse an older packet by mistake.
+
 For example, fetch Vulgata latina and ASV Psalm 147 using the app key already in your environment. The example below obtains the target book’s index using the same key and the repository’s index parser. Both witnesses have consecutive markers in the selected chapter.
 
 ```bash

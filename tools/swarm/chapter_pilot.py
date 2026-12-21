@@ -7,12 +7,12 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PREFIX = r"[A-Z0-9]{3} [1-9][0-9]*:"
-MARKER = re.compile(rf"({PREFIX})(0|[1-9][0-9]*)(?:-([1-9][0-9]*))?")
+sys.path.insert(0, str(ROOT / "tools"))
+from witness_packets import MARKER, PREFIX, cache_path, checked_verses, write_packet
+
 ANCHOR_REF = re.compile(rf"(?:{MARKER.pattern}|{PREFIX}[0-9]+[a-z]+)")
 
 
@@ -38,33 +38,15 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def checked_verses(rows):
-    seen = {}
-    verses = []
-    for row in rows:
-        ref, text = row["ref"], row["text"]
-        marker = MARKER.fullmatch(ref) if isinstance(ref, str) else None
-        if not marker:
-            raise ValueError("Invalid chapter or verse marker")
-        prefix, first, last = marker.groups()
-        low, high = int(first), int(last or first)
-        if low <= seen.get(prefix, -1) or high < low:
-            raise ValueError("Unordered or overlapping verse markers")
-        seen[prefix] = high
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError("Empty verse block in the comparison window")
-        verses.append({"ref": ref, "text": text})
-    if not verses:
-        raise ValueError("Empty comparison window")
-    return verses
-
-
 def prepare(pair, structure, base, book, chapter, prefilter, legacy=False):
     table = structure["maxVerses"].get(book, [])
     if not 1 <= chapter <= len(table) or table[chapter - 1] <= 0:
         raise ValueError("Chapter missing from target structure")
     prefix = f"{book} {chapter}:"
-    target = [v for v in checked_verses(pair["targetVerses"]) if v["ref"].startswith(prefix)]
+    if pair.get("book", book) != book:
+        raise ValueError("Requested book differs from target packet")
+    targets = checked_verses(pair["targetVerses"], book=book, chapters=pair.get("chapters"))
+    target = [v for v in targets if v["ref"].startswith(prefix)]
     expected = {prefix + str(n) for n in range(1, table[chapter - 1] + 1)}
     expected.difference_update(structure.get("skippedVerses", []))
     for bridge in structure.get("bridges", []):
@@ -82,7 +64,8 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False):
     if flag is None:
         return {"decision": "not_flagged", "book": book, "chapter": chapter}, None
 
-    anchor = checked_verses(pair["anchorVerses"])
+    anchor = checked_verses(pair["anchorVerses"], book=pair.get("anchorBook", book),
+                            chapters=pair.get("anchorChapters", pair.get("chapters")))
     packet = {"targetVerses": target, "anchorVerses": anchor, "flag": flag,
               "baseScheme": base["id"]}
     if not legacy:
@@ -162,13 +145,6 @@ def compare(packet, answers, adjudicator):
     return result
 
 
-def cache_path(path):
-    resolved = path.resolve()
-    if (ROOT / ".cache").resolve() not in resolved.parents:
-        raise ValueError("Files containing verse blocks must be under the repository .cache/")
-    return resolved
-
-
 def run_chapter(argv, prefilter, adjudicator):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pair", type=Path, required=True, help="Local verse-block JSON from fetch_chapter_pair.py")
@@ -193,10 +169,7 @@ def run_chapter(argv, prefilter, adjudicator):
             destination = cache_path(args.prepare)
             if destination in {pair_path, args.structure.resolve(), args.base.resolve()}:
                 raise ValueError("Choose a packet destination distinct from the inputs")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) as temp:
-                json.dump(packet, temp, ensure_ascii=False)
-            Path(temp.name).replace(destination)
+            write_packet(destination, packet)
         elif packet is not None:
             paths = args.responses or args.workers
             if paths[0].samefile(paths[1]):
