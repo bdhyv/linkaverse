@@ -39,17 +39,10 @@ verification before applying any rules, even where counts resemble English.
 
 The catalog replay went from 52 to 46 non-reproducing profiles out of 1,480.
 HTB's previous fingerprint already matched the overlong table. A mismatch
-alone does not identify a particular missing chapter. To list profiles for
-fresh index review without rewriting any fingerprints, run from the repo root:
+alone does not identify a particular missing chapter. Use the
+[read-only index audit](yvp-index-reconciliation.md) to list profiles for
+fresh index review without rewriting any fingerprints:
 
 ```sh
-PYTHONPATH=tools/yvp python3 - <<'PY'
-import json
-import bridge_bounds as b
-for path in sorted((b.ROOT / "registry/profiles").glob("yvp-*.json")):
-    p = json.loads(path.read_text(encoding="utf-8"))
-    table = b.reconstruct_profile_max_verses(p, b.scheme_maxima(p["baseScheme"]))
-    if b.compute_fingerprint(table) != p["fingerprint"]:
-        print(p["id"])
-PY
+python3 tools/yvp/index_audit.py
 ```
