@@ -114,6 +114,16 @@ applying the limit. `--refresh` includes them as drafts (the old `--overwrite`
 spelling now has the same safe behavior). New editions still go into the registry.
 The batch exits nonzero if any selected extraction fails, including empty indexes.
 
+The extractor, omission and boundary probes, and chapter-pair fetcher share
+`tools/yvp/passage_markers.py`. A hyphenated `v` and a matching `v`/`ev` pair
+describe the same printed unit. Only consecutive repetitions count as paragraph
+continuations. Nested notes contribute neither markers nor witness text.
+Bracketed labels are omission evidence, not printed witnesses. Conflicting
+endpoints, overlapping units and backwards jumps require review; do not edit
+the packet to force it through. For an expected absent OT chapter, only a 404
+or an explicitly empty `content` string confirms absence. A successful response
+with unfamiliar markup is insufficient.
+
 ```bash
 # 1. Extract a structural draft and flag divergent chapters
 python3 tools/yvp/extract_profile.py --bible-id 111 --probe-omissions

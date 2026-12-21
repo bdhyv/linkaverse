@@ -35,11 +35,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 
 from bridge_bounds import normalize_profile, reconstruct_profile_max_verses  # noqa: E402
+from passage_markers import chapter_spans
+from profile_coordinates import validate_coordinates
 
 API_BASE = "https://api.youversion.com"
-SPAN_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
-V_ATTR_RE = re.compile(r'\bv="(\d+)(?:-(\d+))?"')
-EV_ATTR_RE = re.compile(r'\bev="(\d+)"')
 
 
 def analyze_chapter_html(
@@ -50,22 +49,12 @@ def analyze_chapter_html(
     base_max: int,
 ) -> dict[str, Any]:
     """Extract numeric verse-span structure from YVP chapter HTML (zero text retained)."""
-    spans: list[tuple[int, int]] = []
-    for match in SPAN_RE.finditer(html):
-        tag = match.group(0)
-        mv = V_ATTR_RE.search(tag)
-        if not mv:
-            continue
-        v1 = int(mv.group(1))
-        v2 = int(mv.group(2)) if mv.group(2) else v1
-        mev = EV_ATTR_RE.search(tag)
-        if mev:
-            ev = int(mev.group(1))
-            if ev > v2:
-                v2 = ev
-        if v1 < 1 or v2 < v1:
-            continue
-        spans.append((v1, v2))
+    try:
+        spans = chapter_spans(html)
+    except ValueError:
+        spans = []
+    if spans and spans[0] == (0, 0):
+        spans = spans[1:]  # A separate superscription is outside the 1..base_max proof.
 
     if not spans:
         return {
@@ -75,23 +64,17 @@ def analyze_chapter_html(
             "clearsTruncation": False,
         }
 
-    # Repeated paragraph wrappers are harmless. Different, overlapping
-    # markers or backwards jumps are not evidence for a terminal correction.
-    observed_max = max(end for _, end in spans)
-    unique = list(dict.fromkeys(spans))
+    observed_max = spans[-1][1]
     last_end = 0
     contiguous = observed_max == base_max
     bridges = []
-    for v1, v2 in unique:
-        if v1 <= last_end:
-            return {"observedMax": observed_max, "bridges": [], "contiguous": False,
-                    "clearsTruncation": False}
+    for v1, v2 in spans:
         if v1 != last_end + 1:
             contiguous = False
         if v2 > v1:
             bridges.append(f"{book} {chapter}:{v1}-{v2}")
         last_end = v2
-    clears_truncation = contiguous and index_max < base_max and unique[-1] == (index_max, base_max)
+    clears_truncation = contiguous and index_max < base_max and spans[-1] == (index_max, base_max)
     return {
         "observedMax": observed_max,
         "bridges": bridges,
@@ -114,7 +97,9 @@ def fetch_chapter_html(bible_id: int, book: str, chapter: int, app_key: str) -> 
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
-                return str(payload.get("content") or "")
+                if not isinstance(payload, dict) or not isinstance(payload.get("content"), str):
+                    raise ValueError("Missing chapter markup")
+                return payload["content"]
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
                 retry_after = exc.headers.get("Retry-After")
@@ -211,7 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             html = fetch_chapter_html(item["yvpId"], item["book"], item["chapter"], app_key)
             analysis = analyze_chapter_html(html, item["book"], item["chapter"], item["indexMax"], item["baseMax"])
-            return {**item, "status": "ok", **analysis}
+            status = "ok" if analysis["observedMax"] else "unverified_markers"
+            return {**item, "status": status, **analysis}
         except urllib.error.HTTPError as exc:
             return {**item, "status": f"http_{exc.code}", "observedMax": 0, "bridges": [], "contiguous": False, "clearsTruncation": False}
         except Exception as exc:
@@ -227,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = [r for r in results if r["status"] != "ok"]
     print(
         f"Done: {len(results)} probed | {len(cleared)} terminal-bridge truncations cleared | "
-        f"{len(with_bridges)} chapters with bridges | {len(errors)} HTTP/fetch errors"
+        f"{len(with_bridges)} chapters with bridges | {len(errors)} fetch/marker errors"
     )
 
     profiles_updated = 0
@@ -259,6 +245,7 @@ def main(argv: list[str] | None = None) -> int:
             verified = {(r["book"], r["chapter"]) for r in rows if r["clearsTruncation"]}
             cleared_here = len(normalize_profile(profile, base, only=verified))
             if cleared_here or added_here:
+                validate_coordinates(profile, reconstruct_profile_max_verses(profile, base), base)
                 path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 profiles_updated += 1
                 total_bridges_added += added_here

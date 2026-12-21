@@ -36,6 +36,8 @@ sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from bridge_bounds import terminal_extensions
+from passage_markers import parse_chapter_markers
+from profile_coordinates import validate_coordinates
 from profile_counts import chapter_overrides, compute_fingerprint
 
 PROTESTANT_66 = {
@@ -74,11 +76,6 @@ CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
     ("ROM", 16): [24],
 }
 
-SPAN_V_TAG_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
-ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
-ATTR_EV_RE = re.compile(r'\bev="([^"]+)"')
-SPAN_VLBL_RE = re.compile(r'<span\s+class="yv-vlbl">([^<]+)</span>')
-
 
 def parse_yv_verse_markers(html: str) -> tuple[set[int], list[str]]:
     """Return (covered_verse_numbers, bridge_specs) from YVP passage HTML.
@@ -87,37 +84,30 @@ def parse_yv_verse_markers(html: str) -> tuple[set[int], list[str]]:
     (<span class="yv-v" ev="13" v="12">), and hyphenated spans (v="12-13").
     Discards all text immediately.
     """
-    covered: set[int] = set()
-    bridges: list[str] = []
-    for tag in SPAN_V_TAG_RE.findall(html):
-        m_v = ATTR_V_RE.search(tag)
-        if not m_v:
-            continue
-        v_raw = m_v.group(1).strip()
-        m_ev = ATTR_EV_RE.search(tag)
-        if m_ev:
-            ev_raw = m_ev.group(1).strip()
-            if v_raw.isdigit() and ev_raw.isdigit():
-                start, end = int(v_raw), int(ev_raw)
-                if end > start:
-                    br = f"{start}-{end}"
-                    if br not in bridges:
-                        bridges.append(br)
-                    covered.update(range(start, end + 1))
-                    continue
-        if "-" in v_raw:
-            parts = v_raw.split("-", 1)
-            if parts[0].isdigit() and parts[1].isdigit():
-                start, end = int(parts[0]), int(parts[1])
-                if end > start:
-                    br = f"{start}-{end}"
-                    if br not in bridges:
-                        bridges.append(br)
-                    covered.update(range(start, end + 1))
-                    continue
-        if v_raw.isdigit():
-            covered.add(int(v_raw))
+    covered, _, bridges = parse_chapter_markers(html)
     return covered, bridges
+
+
+def diagnostic_markers(book: str, chapter: int, html: str) -> tuple[list[dict[str, Any]], list[str]]:
+    """Apply identical omission evidence rules to new and existing profiles."""
+    covered, bracketed, spans = parse_chapter_markers(html)
+    prefix = f"{book} {chapter}:"
+    omissions = []
+    for v in CRITICAL_TEXT_VERSES[book, chapter]:
+        footnote = v in bracketed
+        if footnote or (v not in covered and {v - 1, v + 1} <= covered):
+            omissions.append({
+                "ref": f"{prefix}{v}",
+                "reason": "textual_variant",
+                "inFootnote": footnote,
+                "fallbackAnchor": f"{prefix}{v - 1}-{v + 1}",
+                "note": (
+                    "Live HTML-marker verified: verse label bracketed in chapter markup."
+                    if footnote
+                    else "Live HTML-marker verified: verse absent between present adjacent verse markers."
+                ),
+            })
+    return omissions, [prefix + span for span in spans]
 
 
 def _load_prefilter():
@@ -229,39 +219,16 @@ def probe_critical_text_omissions(
     omissions: list[dict[str, Any]] = []
     bridges: list[str] = []
 
-    for (book, ch), suspect_verses in sorted(CRITICAL_TEXT_VERSES.items()):
+    for book, ch in sorted(CRITICAL_TEXT_VERSES):
         if book not in books_present:
             continue
         try:
             payload = api_get(f"/v1/bibles/{bible_id}/passages/{book}.{ch}?format=html", app_key)
         except urllib.error.HTTPError:
             continue
-        html = payload.get("content", "")
-        covered_verses, ch_bridges = parse_yv_verse_markers(html)
-        vlbls = SPAN_VLBL_RE.findall(html)
-        bracketed = {
-            int(lbl.strip("[]"))
-            for lbl in vlbls
-            if lbl.startswith("[") and lbl.endswith("]") and lbl.strip("[]").isdigit()
-        }
-        for br_span in ch_bridges:
-            br = f"{book} {ch}:{br_span}"
-            if br not in bridges:
-                bridges.append(br)
-
-        for v in suspect_verses:
-            in_footnote = v in bracketed
-            adjacent_present = (v - 1) in covered_verses and (v + 1) in covered_verses
-            if in_footnote or (v not in covered_verses and adjacent_present):
-                omissions.append(
-                    {
-                        "ref": f"{book} {ch}:{v}",
-                        "reason": "textual_variant",
-                        "inFootnote": in_footnote,
-                        "fallbackAnchor": f"{book} {ch}:{v - 1}-{v + 1}",
-                        "note": "Detected absent or bracketed in chapter markup during structural probe.",
-                    }
-                )
+        chapter_omissions, chapter_bridges = diagnostic_markers(book, ch, payload.get("content", ""))
+        omissions.extend(chapter_omissions)
+        bridges.extend(chapter_bridges)
     return omissions, sorted(bridges)
 
 
@@ -315,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--probe-omissions",
         action="store_true",
-        help="Probe the 15 critical-text NT chapters for bracketed/missing verses.",
+        help=f"Probe the {len(CRITICAL_TEXT_VERSES)} diagnostic NT chapters for bracketed/missing verses.",
     )
     parser.add_argument(
         "--out-profile",
@@ -396,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         "mappingOverrides": [],
         "fingerprint": compute_fingerprint(max_verses),
     }
+    validate_coordinates(profile, max_verses, base_scheme["maxVerses"])
 
     # Run deterministic swarm pre-filter and emit local task packet
     pf = _load_prefilter()

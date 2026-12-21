@@ -17,12 +17,9 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
-import importlib.util
 import json
 import os
-import re
 import sys
-import threading
 import time
 import urllib.error
 import urllib.request
@@ -33,25 +30,14 @@ API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 
-from bridge_bounds import normalize_profile, scheme_maxima
-
-SPAN_V_TAG_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
-ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
-ATTR_EV_RE = re.compile(r'\bev="([^"]+)"')
+from bridge_bounds import normalize_profile, reconstruct_profile_max_verses, scheme_maxima
+from passage_markers import chapter_spans
+from profile_coordinates import validate_coordinates
 
 
 def parse_chapter_spans(html: str) -> list[tuple[str, str | None]]:
     """Return ordered list of (v, ev_or_none) marker pairs from chapter HTML."""
-    out: list[tuple[str, str | None]] = []
-    for tag in SPAN_V_TAG_RE.findall(html):
-        mv = ATTR_V_RE.search(tag)
-        if not mv:
-            continue
-        v = mv.group(1).strip()
-        mev = ATTR_EV_RE.search(tag)
-        ev = mev.group(1).strip() if mev else None
-        out.append((v, ev))
-    return out
+    return [(str(a), str(b) if b != a else None) for a, b in chapter_spans(html)]
 
 
 def fetch_chapter_spans(bible_id: int, book: str, chapter: int, app_key: str) -> list[tuple[str, str | None]]:
@@ -96,16 +82,12 @@ def _add_bridge(bridges: list[str], span: str) -> bool:
 
 
 def _find_terminal_bridge(spans: list[tuple[str, str | None]], start_v: int, end_v: int) -> bool:
-    for v, ev in spans:
-        if v == str(start_v) and ev == str(end_v):
-            return True
-        if v == f"{start_v}-{end_v}":
-            return True
-    return False
+    return bool(spans) and spans[-1] == (str(start_v), str(end_v))
 
 
-def _has_plain_verse(spans: list[tuple[str, str | None]], verse: int) -> bool:
-    return any(v == str(verse) and ev is None for v, ev in spans)
+def _plain_chapter(spans: list[tuple[str, str | None]], last: int) -> bool:
+    """An isolated marker cannot prove that a chapter follows a numbering scheme."""
+    return spans == [(str(v), None) for v in range(1, last + 1)]
 
 
 def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
@@ -129,7 +111,7 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
                 if _add_bridge(bridges, "REV 12:17-18"):
                     changed = True
                 actions.append("bridge:REV 12:17-18")
-            elif spans and _has_plain_verse(spans, 17) and not _has_plain_verse(spans, 18):
+            elif _plain_chapter(spans, 17):
                 rule = {
                     "source": "REV 13:1",
                     "target": "REV 12:18-13:1",
@@ -152,7 +134,7 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
                 if _add_bridge(bridges, "3JN 1:14-15"):
                     changed = True
                 actions.append("bridge:3JN 1:14-15")
-            elif spans and _has_plain_verse(spans, 14) and not _has_plain_verse(spans, 15):
+            elif _plain_chapter(spans, 14):
                 rule = {
                     "source": "3JN 1:14",
                     "target": "3JN 1:14-15",
@@ -175,7 +157,7 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
                 if _add_bridge(bridges, "2CO 13:13-14"):
                     changed = True
                 actions.append("bridge:2CO 13:13-14")
-            elif spans and _has_plain_verse(spans, 13) and not _has_plain_verse(spans, 14):
+            elif _plain_chapter(spans, 13):
                 r1 = {
                     "source": "2CO 13:12",
                     "target": "2CO 13:12-13",
@@ -217,9 +199,11 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
             s14 = fetch_chapter_spans(int(bid), "ROM", 14, app_key)
             s16 = fetch_chapter_spans(int(bid), "ROM", 16, app_key)
             if (
-                _has_plain_verse(s14, 23)
-                and not _has_plain_verse(s14, 24)
-                and all(_has_plain_verse(s16, v) for v in (25, 26, 27))
+                _plain_chapter(s14, 23)
+                and (_plain_chapter(s16, 27) or (
+                    _plain_chapter(s16[:-4], 22)
+                    and s16[-4:] == [("23", "24"), ("25", None), ("26", None), ("27", None)]
+                ))
             ):
                 rule = {
                     "source": "ROM 16:25-27",
@@ -230,7 +214,7 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
                 if _upsert_override(overrides, rule):
                     changed = True
                 actions.append("override:rsc ROM 16:25-27->14:24-26")
-            if _find_terminal_bridge(s16, 23, 24):
+            if ("23", "24") in s16:
                 if _add_bridge(bridges, "ROM 16:23-24"):
                     changed = True
                 actions.append("bridge:ROM 16:23-24")
@@ -249,13 +233,16 @@ def verify_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
             actions.append(f"err:ZEC 12:{type(exc).__name__}")
 
     data["bridges"] = sorted(set(bridges))
-    for (book, ch), end in normalize_profile(data, scheme_maxima(base)).items():
+    parent = scheme_maxima(base)
+    for (book, ch), end in normalize_profile(data, parent).items():
         actions.append(f"terminal-bound:{book} {ch}={end}")
         changed = True
-    if changed and not dry_run:
+    if changed:
         data["mappingOverrides"] = sorted(
             overrides, key=lambda r: (r["source"], r["target"], r["kind"])
         )
+        validate_coordinates(data, reconstruct_profile_max_verses(data, parent), parent)
+    if changed and not dry_run:
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     return {"id": data["id"], "yvpId": bid, "changed": changed, "actions": actions}
@@ -311,7 +298,8 @@ def main(argv: list[str] | None = None) -> int:
         for act in r.get("actions", []):
             counts[act] = counts.get(act, 0) + 1
 
-    print(f"Verified {len(results)} profiles; updated {changed_count} profile files.")
+    action = "would update" if args.dry_run else "updated"
+    print(f"Inspected {len(results)} profiles; {action} {changed_count} profile files.")
     for act, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
         print(f"  {act}: {n}")
 
@@ -328,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
             "## Summary",
             "",
             f"- Candidate profiles inspected: **{len(results)}**",
-            f"- Profiles updated with verified bridges or overrides: **{changed_count}**",
+            f"- Profiles with changes ({action}): **{changed_count}**",
             "",
             "| Finding | Profiles |",
             "|---|---:|",

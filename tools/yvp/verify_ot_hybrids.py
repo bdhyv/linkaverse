@@ -42,7 +42,10 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "yvp"))
 
-from extract_profile import api_get, parse_yv_verse_markers  # noqa: E402
+from bridge_bounds import reconstruct_profile_max_verses
+from extract_profile import api_get  # noqa: E402
+from passage_markers import parse_chapter_markers
+from profile_coordinates import validate_coordinates
 
 NT_BOOKS = {
     "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH",
@@ -201,28 +204,27 @@ def verify_chapter_markers(
 ) -> tuple[bool, str]:
     """Verify live HTML markers for one chapter match expected_max with zero bridges."""
     ref = f"{book}.{chapter}"
-    if expected_max == 0:
-        try:
-            payload = api_get(f"/v1/bibles/{bible_id}/passages/{ref}?format=html", app_key)
-        except urllib.error.HTTPError as exc:
-            if exc.code in (400, 404):
-                return True, "absent_confirmed"
-            return False, f"http_{exc.code}"
-        except Exception as exc:  # noqa: BLE001
-            return False, f"error:{type(exc).__name__}"
-        present, _ = parse_yv_verse_markers(payload.get("content", ""))
-        if not present:
-            return True, "empty_confirmed"
-        return False, f"unexpected_content({len(present)})"
-
     try:
         payload = api_get(f"/v1/bibles/{bible_id}/passages/{ref}?format=html", app_key)
     except urllib.error.HTTPError as exc:
+        if expected_max == 0 and exc.code == 404:
+            return True, "absent_confirmed"
         return False, f"http_{exc.code}"
     except Exception as exc:  # noqa: BLE001
         return False, f"error:{type(exc).__name__}"
 
-    present, bridges = parse_yv_verse_markers(payload.get("content", ""))
+    if not isinstance(payload, dict) or not isinstance(payload.get("content"), str):
+        return False, "missing_content"
+    if expected_max == 0:
+        if not payload["content"].strip():
+            return True, "empty_confirmed"
+        return False, "unexpected_content"
+    try:
+        present, bracketed, bridges = parse_chapter_markers(payload["content"])
+    except ValueError:
+        return False, "invalid_markers"
+    if bracketed:
+        return False, "bracketed_markers"
     if bridges:
         return False, f"has_bridges({','.join(bridges[:4])})"
     expected_set = set(range(1, expected_max + 1))
@@ -287,6 +289,8 @@ def verify_profile_groups(
 
     bible_id = int(profile["externalIds"]["youversion"])
     base = profile["baseScheme"]
+    parent = (eng_scheme if base == "eng" else org_scheme)["maxVerses"]
+    source = reconstruct_profile_max_verses(profile, parent)
     verified: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     new_rules: list[dict[str, Any]] = []
@@ -306,6 +310,12 @@ def verify_profile_groups(
         label = f"{book} {'-'.join(str(c) for c in chs)}"
         if all_ok:
             rules = build_override_rules(group, base)
+            proposed = [*profile.get("mappingOverrides", []), *new_rules, *rules]
+            try:
+                validate_coordinates({**profile, "mappingOverrides": proposed}, source, parent)
+            except ValueError:
+                rejected.append({"group": label, "checks": [*reasons, "coordinate_conflict"]})
+                continue
             verified.append({"group": label, "checks": reasons, "rulesAdded": len(rules)})
             new_rules.extend(rules)
         else:
@@ -338,15 +348,15 @@ def write_audit_markdown(results: list[dict[str, Any]], out_path: Path) -> None:
         "## Summary",
         "",
         f"- Candidate profiles scanned: **{len(touched)}**",
-        f"- Profiles updated with verified OT `mappingOverrides`: **{updated_profiles}**",
+        f"- Profiles with verified OT `mappingOverrides` proposals: **{updated_profiles}**",
         f"- Multi-chapter OT boundary groups verified live (contiguous `1..N`, zero `ev` bridges): **{total_verified_groups}**",
         f"- Candidate groups rejected (bridges, gaps, or HTTP errors): **{total_rejected_groups}**",
-        f"- Total `mappingOverrides` rules added: **{total_rules}**",
+        f"- Total `mappingOverrides` rules proposed: **{total_rules}**",
         "- Zero Scripture text persisted; verification inspects only `<span class=\"yv-v\">` structural markers in memory.",
         "",
         "## Verified profiles",
         "",
-        "| Profile | Lang | Base | Verified groups | Rules added | Rejected |",
+        "| Profile | Lang | Base | Verified groups | Rules proposed | Rejected |",
         "| --- | --- | --- | ---: | ---: | ---: |",
     ]
     for r in sorted(touched, key=lambda x: (-len(x["verified"]), x["id"])):
@@ -441,6 +451,8 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             existing.extend(added)
             prof["mappingOverrides"] = existing
+            parent = (eng_scheme if prof["baseScheme"] == "eng" else org_scheme)["maxVerses"]
+            validate_coordinates(prof, reconstruct_profile_max_verses(prof, parent), parent)
             path.write_text(json.dumps(prof, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             applied_profiles += 1
             applied_rules += len(added)
