@@ -126,7 +126,7 @@
     {
       "source": "GEN 31:55",
       "target": "GEN 32:1",
-      "kind": "renumbered",
+      "kind": "renumber",
       "note": "Verified against live YVP chapter blocks: LSG follows English chapter boundary at GEN 31:55 (org GEN 32:1)."
     },
     {
@@ -168,7 +168,7 @@
     {
       "source": "JOB 40:28",
       "target": "JOB 41:1",
-      "kind": "renumbered",
+      "kind": "renumber",
       "note": "Verified against live YVP chapter blocks: LSG JOB 40:28 aligns with org JOB 41:1 (eng JOB 41:9)."
     },
     {
@@ -258,7 +258,7 @@
     {
       "source": "NEH 9:38",
       "target": "NEH 10:1",
-      "kind": "renumbered",
+      "kind": "renumber",
       "note": "Verified against live YVP chapter blocks: LSG NEH 9:38 aligns with org NEH 10:1 (eng NEH 9:38)."
     },
     {
