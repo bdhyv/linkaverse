@@ -37,6 +37,40 @@ def write_packet(path: Path, packet: dict) -> None:
         pending.unlink(missing_ok=True)
 
 
+def expected_markers(structure, book, chapter):
+    """One row per printed unit, excluding optional standalone superscriptions."""
+    table = structure["maxVerses"].get(book, [])
+    if not 1 <= chapter <= len(table) or table[chapter - 1] <= 0:
+        raise ValueError("Chapter missing from target structure")
+    return printed_markers(book, chapter, table[chapter - 1], structure.get("skippedVerses", []),
+                           structure.get("bridges", []))
+
+
+def printed_markers(book, chapter, limit, skipped, bridges):
+    prefix = f"{book} {chapter}:"
+    markers = {n: prefix + str(n) for n in range(1, limit + 1)}
+    for ref in skipped:
+        if not ref.startswith(prefix):
+            continue
+        marker = MARKER.fullmatch(ref)
+        if not marker or marker[3] or markers.pop(int(marker[2]), None) is None:
+            raise ValueError("Invalid or duplicate skipped verse in chapter structure")
+    for ref in bridges:
+        if not ref.startswith(prefix):
+            continue
+        marker = MARKER.fullmatch(ref)
+        if not marker or not marker[3] or not 0 <= int(marker[2]) < int(marker[3]) <= limit:
+            raise ValueError("Invalid bridge in chapter structure")
+        first, last = int(marker[2]), int(marker[3])
+        for n in range(max(1, first), last + 1):
+            if markers.pop(n, None) != prefix + str(n):
+                raise ValueError("Bridge overlaps an omission or another bridge")
+        markers[first] = ref
+    if not markers:
+        raise ValueError("No printed markers in target chapter")
+    return [markers[n] for n in sorted(markers)]
+
+
 def checked_verses(rows, *, book=None, chapters=None):
     """Return just ordered ref/text pairs. Never echo malformed input in errors."""
     if not isinstance(rows, list) or not rows:
