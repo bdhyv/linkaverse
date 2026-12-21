@@ -55,13 +55,16 @@ class TestStructuralSniffer(unittest.TestCase):
 
     def test_emits_draft_profile_and_rejects_text_keys(self) -> None:
         res = self._run_sniff(
-            {"maxVerses": {"JHN": [51, 25, 36]}, "skippedVerses": ["JHN 5:4"], "bridges": ["JHN 1:1-2"]},
+            {"maxVerses": {"JHN": [51, 25, 36]}, "skippedVerses": ["JHN 2:4"], "bridges": ["JHN 1:1-2"]},
             ["--id", "sample-nt", "--abbr", "SMP", "--lang", "en"],
         )
         self.assertEqual(res.returncode, 0, res.stderr)
         draft = json.loads(res.stdout)
         self.assertEqual(draft["id"], "sample-nt")
-        self.assertEqual(draft["omissions"][0]["ref"], "JHN 5:4")
+        base = json.loads((ROOT / f"data/compiled/schemes/{draft['baseScheme']}.json").read_text())
+        for chapter in range(4, len(base["maxVerses"]["JHN"]) + 1):
+            self.assertEqual(draft["maxVerseOverrides"]["JHN"][str(chapter)], 0)
+        self.assertEqual(draft["omissions"][0]["ref"], "JHN 2:4")
         self.assertEqual(draft["bridges"], ["JHN 1:1-2"])
         self.assertTrue(draft["fingerprint"].startswith("sha256:"))
 

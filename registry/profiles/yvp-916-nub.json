@@ -99,7 +99,8 @@
     },
     "JOL": {
       "2": 32,
-      "3": 21
+      "3": 21,
+      "4": 0
     },
     "LEV": {
       "5": 19,
@@ -610,5 +611,19 @@
       "note": "Live HTML-marker verified OT hybrid boundary (ZEC 1-2): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:571a3ac66ec1e726af77f9860373bbad67b77782661ca10c9d2bab9168ef8c17"
+  "fingerprint": "sha256:571a3ac66ec1e726af77f9860373bbad67b77782661ca10c9d2bab9168ef8c17",
+  "unmapped": [
+    {
+      "ref": "JOL 2:28-32",
+      "side": "source",
+      "reason": "unverified_structural_delta",
+      "note": "Beyond the org chapter maximum. See docs/audits/yvp-joel-bounds.md."
+    },
+    {
+      "ref": "JOL 3",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "Three indexed chapters vs four in org. No verified alignment for JOL 3. See docs/audits/yvp-joel-bounds.md."
+    }
+  ]
 }

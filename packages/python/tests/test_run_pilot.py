@@ -20,6 +20,27 @@ def _load_pilot():
 
 
 class TestSwarmPilotRunner(unittest.TestCase):
+    def test_forced_base_cannot_extend_an_observed_book(self):
+        from linkaverse.resolver import LinkaverseEngine
+
+        schemes = REPO_ROOT / "data/compiled/schemes"
+        counts = json.loads((schemes / "eng.json").read_text())["maxVerses"]["JOL"]
+        with tempfile.TemporaryDirectory() as tmp:
+            profiles = Path(tmp)
+            result = _load_pilot().run_pilot(
+                structure={"maxVerses": {"JOL": counts}}, profile_id="sample",
+                abbreviation="SMP", language="en", base_scheme_override="org",
+                profiles_dir=profiles,
+            )
+            draft = result["profile"]
+            self.assertEqual(draft["maxVerseOverrides"]["JOL"]["4"], 0)
+            self.assertEqual(result["report"]["prefilter"]["totalChapters"], len(counts))
+            (profiles / "sample.json").write_text(json.dumps(draft))
+            engine = LinkaverseEngine.from_directories(profiles_dir=profiles)
+            for source, target in (("sample", "org"), ("org", "sample"), ("sample", "sample")):
+                self.assertEqual(engine.resolve("JOL 4:1", source, target).status, "unmapped")
+            self.assertEqual(engine.resolve(f"JOL 3:{counts[-1]}", "sample", "sample").status, "exact")
+
     def test_end_to_end_usfm_to_adjudicated_profile(self) -> None:
         pilot = _load_pilot()
         with tempfile.TemporaryDirectory() as tmp:
