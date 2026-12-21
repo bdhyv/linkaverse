@@ -45,53 +45,6 @@ def _assert_no_text_keys(obj: Any, path: str = "$") -> None:
             _assert_no_text_keys(item, f"{path}[{idx}]")
 
 
-def _adjudication_to_consensus_rules(
-    adj: dict[str, Any],
-) -> list[dict[str, Any]]:
-    """Convert non-identity adjudicated alignments into apply_consensus rule dicts."""
-    rules: list[dict[str, Any]] = []
-    for row in adj.get("alignments", []):
-        src = row["source"]
-        targets = row.get("targets", [])
-        kind = row["kind"]
-        if kind == "exact" and targets == [src]:
-            continue
-        if kind in {"absent_textual_variant", "absent_canon"} or not targets:
-            continue
-        if len(targets) == 1:
-            target_span = targets[0]
-        else:
-            # Collapse contiguous same-book multi-verse target list into a range when possible.
-            first_book, first_cv = targets[0].split(" ", 1)
-            last_book, last_cv = targets[-1].split(" ", 1)
-            if first_book == last_book:
-                first_ch = first_cv.split(":", 1)[0]
-                last_ch, last_v = last_cv.split(":", 1)
-                if first_ch == last_ch:
-                    target_span = f"{first_book} {first_cv}-{last_v}"
-                else:
-                    target_span = f"{first_book} {first_cv}-{last_cv}"
-            else:
-                target_span = targets[0]
-
-        mapped_kind = {
-            "renumbered": "renumbered",
-            "merged": "merged",
-            "split": "split",
-            "partial": "partial",
-            "exact": "renumbered",
-        }.get(kind, "renumbered")
-        rules.append(
-            {
-                "source": src,
-                "target": target_span,
-                "kind": mapped_kind,
-                "note": "Dual-worker adjudicated consensus (tier_1_llm_verified).",
-            }
-        )
-    return rules
-
-
 def run_pilot(
     *,
     structure: dict[str, Any],
@@ -143,6 +96,10 @@ def run_pilot(
     rejected_chapters: list[dict[str, Any]] = []
     pending_chapters: list[str] = []
     applied_rule_count = 0
+    abstention_count = 0
+    base_max = base_scheme["maxVerses"]
+    anchors = None
+    claimed_anchors: set[str] = set()
 
     skipped_set = set(structure.get("skippedVerses", []))
     target_max = structure.get("maxVerses", {})
@@ -172,23 +129,42 @@ def run_pilot(
             for v in range(1, ch_max + 1)
             if f"{book} {ch}:{v}" not in skipped_set
         ]
-        adj = adjudicate_mod.adjudicate(wa, wb, expected_verses)
+        if anchors is None:
+            anchors = {f"{b} {c}:{v}" for b, counts in base_max.items()
+                       for c, n in enumerate(counts, 1) if n > 0 for v in range(n + 1)}
+        adj = adjudicate_mod.adjudicate(wa, wb, expected_verses, anchors)
         decision = adj["decision"]
 
         if decision == "consensus":
-            consensus_chapters.append(label)
-            rules = _adjudication_to_consensus_rules(adj)
-            if rules:
-                consensus_payload = {
-                    "status": "consensus",
-                    "mappings": rules,
-                }
-                draft, added = apply_mod.apply_consensus_to_profile(draft, consensus_payload)
+            try:
+                rules, abstentions = apply_mod.chapter_rules(adj, target_max, base_max)
+                # Identities disappear from compact profiles, but their inverse
+                # coordinates must still be reserved across accepted chapters.
+                targets = {t for row in adj["alignments"] for t in row["targets"]}
+                if targets & claimed_anchors:
+                    raise ValueError("Another chapter already claims an anchor coordinate")
+                draft, added = apply_mod.apply_consensus_to_profile(
+                    draft, {"status": "consensus", "mappings": rules}, base_maxima=base_max)
+            except ValueError as exc:
+                rejected_chapters.append({"chapter": label, "decision": "rejected_unrepresentable",
+                                          "reason": str(exc)})
+            else:
+                claimed_anchors.update(targets)
+                if abstentions:
+                    draft.setdefault("unmapped", []).extend(abstentions)
+                abstention_count += len(abstentions)
                 applied_rule_count += added
+                consensus_chapters.append(label)
+                continue
         elif decision == "dispute":
             disputed_chapters.append({"chapter": label, **adj})
         else:
             rejected_chapters.append({"chapter": label, **adj})
+        # A rejected or disputed chapter is not evidence for identity.
+        draft.setdefault("unmapped", []).append({
+            "ref": label, "side": "both", "reason": "unverified_structural_delta",
+            "note": "Chapter proposals require review before applying any alignments.",
+        })
 
     return {
         "profile": draft,
@@ -210,6 +186,7 @@ def run_pilot(
                 "rejectedChapters": [r["chapter"] for r in rejected_chapters],
                 "pendingChapters": pending_chapters,
                 "appliedOverrideCount": applied_rule_count,
+                "consensusAbstentionCount": abstention_count,
             },
         },
         "disputes": disputed_chapters,
