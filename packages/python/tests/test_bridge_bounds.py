@@ -18,9 +18,26 @@ import extract_profile
 import probe_omissions_batch
 import probe_terminal_bridges
 import verify_nt_boundaries
+from profile_counts import chapter_overrides
 
 
 class BridgeBoundsTest(unittest.TestCase):
+    def test_partial_book_round_trip_keeps_gaps_and_extra_chapters(self):
+        base = {"AAA": [1, 2, 3, 4, 0, 6], "BBB": [1], "CCC": [4]}
+        observed = {"AAA": [1, 0, 3], "BBB": [1, 2], "DDD": [0, 4]}
+        changes = chapter_overrides(observed, base)
+        self.assertEqual(changes, {"AAA": {"2": 0, "4": 0, "6": 0},
+                                   "BBB": {"2": 2}, "DDD": {"1": 0, "2": 4}})
+        profile = {"canon": {"type": "custom", "books": list(observed)},
+                   "maxVerseOverrides": changes}
+        self.assertEqual(bounds.reconstruct_profile_max_verses(profile, base), observed)
+        self.assertEqual(base["AAA"], [1, 2, 3, 4, 0, 6])
+
+    def test_malformed_counts_do_not_mask_a_whole_book(self):
+        for counts in ([], [-1], [True], [None], ["1"]):
+            with self.subTest(counts=counts), self.assertRaises(ValueError):
+                chapter_overrides({"AAA": counts}, {"AAA": [3, 4]})
+
     def setUp(self):
         self.base = {"GEN": [5, 7, 9], "EXO": [8]}
         self.profile = {
@@ -75,6 +92,14 @@ class BridgeBoundsTest(unittest.TestCase):
 
 
 class ProfileWriterTest(unittest.TestCase):
+    def test_restored_joel_profiles_reproduce_their_index(self):
+        for suffix in ("44-ces1613", "49-da1871", "75-htb", "131-ost", "916-nub", "1111-skb", "1573-bbb"):
+            with self.subTest(profile=suffix):
+                profile = json.loads((ROOT / f"registry/profiles/yvp-{suffix}.json").read_text())
+                maxima = bounds.reconstruct_profile_max_verses(profile, bounds.scheme_maxima(profile["baseScheme"]))
+                self.assertEqual(len(maxima["JOL"]), 3)
+                self.assertEqual(bounds.compute_fingerprint(maxima), profile["fingerprint"])
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -136,6 +161,8 @@ class ProfileWriterTest(unittest.TestCase):
                                   str(self.path), "--task-out", str(task)])
         result = json.loads(self.path.read_text())
         self.assertEqual(result["fingerprint"], bounds.compute_fingerprint({"MAT": [0] * 16 + [27]}))
+        self.assertEqual(bounds.reconstruct_profile_max_verses(
+            result, bounds.scheme_maxima(result["baseScheme"])), {"MAT": [0] * 16 + [27]})
         flags = json.loads(task.read_text())["prefilter"]["flaggedChapters"]
         self.assertEqual(flags[-1]["targetMax"], 27)
         self.assertIn("bridged_verse", flags[-1]["reasons"])

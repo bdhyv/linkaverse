@@ -15,13 +15,15 @@ Zero external dependencies (Python 3.9+ stdlib only).
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+from profile_counts import chapter_overrides, compute_fingerprint
+
 SCHEMES_DIR = REPO_ROOT / "data/compiled/schemes"
 PROFILES_DIR = REPO_ROOT / "registry/profiles"
 
@@ -53,11 +55,6 @@ def _assert_no_text_keys(obj: Any, path: str = "$") -> None:
     elif isinstance(obj, list):
         for i, item in enumerate(obj):
             _assert_no_text_keys(item, f"{path}[{i}]")
-
-
-def compute_fingerprint(max_verses: dict[str, list[int]]) -> str:
-    canonical = json.dumps(max_verses, sort_keys=True, separators=(",", ":"))
-    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def infer_canon(books: list[str]) -> dict[str, Any]:
@@ -136,16 +133,7 @@ def sniff_structure(
     best_id = best["scheme"]
     best_sch_mv = schemes[best_id]["maxVerses"]
 
-    overrides: dict[str, dict[str, int]] = {}
-    for book, chaps in sorted(max_verses.items()):
-        sch_chaps = best_sch_mv.get(book, [])
-        book_ov: dict[str, int] = {}
-        for idx, mv in enumerate(chaps):
-            smv = sch_chaps[idx] if idx < len(sch_chaps) else None
-            if smv != mv:
-                book_ov[str(idx + 1)] = int(mv)
-        if book_ov:
-            overrides[book] = book_ov
+    overrides = chapter_overrides(max_verses, best_sch_mv)
 
     # Detect hybrid hints (e.g. org Psalms + eng OT boundaries)
     hybrid_hints: list[str] = []

@@ -93,7 +93,8 @@
       "41": 25
     },
     "JOL": {
-      "3": 26
+      "3": 26,
+      "4": 0
     },
     "MAL": {
       "3": 18,
@@ -381,5 +382,13 @@
       "note": "Live HTML-marker verified OT hybrid boundary (SNG 6-7): exact contiguous verse counts match eng with zero bridges."
     }
   ],
-  "fingerprint": "sha256:4a0234fafe2cad186ee532f59f492d8ac1a5ac51789a220ade193fdee3fbec52"
+  "fingerprint": "sha256:4a0234fafe2cad186ee532f59f492d8ac1a5ac51789a220ade193fdee3fbec52",
+  "unmapped": [
+    {
+      "ref": "JOL 3",
+      "side": "both",
+      "reason": "unverified_structural_delta",
+      "note": "Three indexed chapters vs four in org. No verified alignment for JOL 3. See docs/audits/yvp-joel-bounds.md."
+    }
+  ]
 }

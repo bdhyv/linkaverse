@@ -7,7 +7,6 @@ a terminal bridge. It never adds a bridge, a mapping, or a chapter review.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
@@ -16,14 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "packages/python"))
+sys.path.insert(0, str(ROOT / "tools"))
 from linkaverse.model import NT_27_BOOKS, PROTESTANT_66_BOOKS
+from profile_counts import compute_fingerprint
 
 BRIDGE = re.compile(r"([A-Z0-9]{3}) ([1-9][0-9]*):(0|[1-9][0-9]*)-([1-9][0-9]*)")
-
-
-def compute_fingerprint(max_verses: dict[str, list[int]]) -> str:
-    canonical = json.dumps(max_verses, sort_keys=True, separators=(",", ":"))
-    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 @lru_cache(maxsize=None)
@@ -93,8 +89,8 @@ def normalize_profile(profile: dict, base: dict[str, list[int]], *,
     if not changes:
         return changes
 
-    # A partial book may end before its base book. Older sparse profiles
-    # cannot express that tail. Never manufacture a new full-book fingerprint.
+    # Older sparse imports sometimes omitted the zero overrides for the
+    # end of a partial book. Never manufacture a new full-book fingerprint.
     reproducible = profile.get("fingerprint") == compute_fingerprint(maxima)
     overrides = profile.setdefault("maxVerseOverrides", {})
     for (book, ch), end in changes.items():

@@ -1,0 +1,55 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-joel-bounds",
+  "description": "Three indexed chapters cannot inherit a fourth or an unverified boundary alignment. See docs/audits/yvp-joel-bounds.md.",
+  "cases": [
+    {
+      "id": "joel.bounds.source",
+      "category": "chapter_boundary",
+      "source": "yvp-75-htb", "sourceRef": "JOL 4:21", "target": "org",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.target",
+      "category": "chapter_boundary",
+      "source": "org", "sourceRef": "JOL 4:1", "target": "yvp-44-ces1613",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.identity",
+      "category": "chapter_boundary",
+      "source": "yvp-916-nub", "sourceRef": "JOL 4:1", "target": "yvp-916-nub",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.no-truncation",
+      "category": "range_mapping",
+      "source": "yvp-1573-bbb", "sourceRef": "JOL 3:21-4:1", "target": "yvp-1573-bbb",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.distinct-final-verse",
+      "category": "chapter_boundary",
+      "source": "yvp-49-da1871", "sourceRef": "JOL 3:26", "target": "yvp-49-da1871",
+      "expected": {"status": "exact", "targets": ["JOL 3:26"]}
+    },
+    {
+      "id": "joel.bounds.no-unverified-pass-through",
+      "category": "chapter_boundary",
+      "source": "yvp-131-ost", "sourceRef": "JOL 3:1", "target": "org",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.no-unverified-reverse",
+      "category": "chapter_boundary",
+      "source": "org", "sourceRef": "JOL 3:1", "target": "yvp-1111-skb",
+      "expected": {"status": "unmapped", "targets": []}
+    },
+    {
+      "id": "joel.bounds.no-cross-edition-leak",
+      "category": "chapter_boundary",
+      "source": "yvp-75-htb", "sourceRef": "JOL 2:28", "target": "yvp-131-ost",
+      "expected": {"status": "unmapped", "targets": []}
+    }
+  ]
+}

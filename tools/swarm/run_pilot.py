@@ -124,16 +124,7 @@ def run_pilot(
 
     # If the caller explicitly overrode baseScheme, recompute maxVerseOverrides relative to it.
     if chosen_base_id != analysis["baseScheme"]:
-        base_mv = base_scheme.get("maxVerses", {})
-        recomputed: dict[str, dict[str, int]] = {}
-        for book, chaps in sorted(structure.get("maxVerses", {}).items()):
-            b_chaps = base_mv.get(book, [])
-            diffs: dict[str, int] = {}
-            for idx, mv in enumerate(chaps):
-                if idx >= len(b_chaps) or int(b_chaps[idx]) != int(mv):
-                    diffs[str(idx + 1)] = int(mv)
-            if diffs:
-                recomputed[book] = diffs
+        recomputed = sniff.chapter_overrides(structure["maxVerses"], base_scheme["maxVerses"])
         analysis = {**analysis, "baseScheme": chosen_base_id, "maxVerseOverrides": recomputed}
 
     draft = sniff.build_draft_profile(

@@ -32,8 +32,10 @@ from typing import Any
 API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
+sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from bridge_bounds import compute_fingerprint, terminal_extensions
+from bridge_bounds import terminal_extensions
+from profile_counts import chapter_overrides, compute_fingerprint
 
 PROTESTANT_66 = {
     "GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA",
@@ -184,7 +186,8 @@ def score_against_schemes(
     preference = ["eng", "org", "lxx", "vul", "rso", "rsc", "ethiopian_custom"]
     best_id = "eng"
     best_scheme: dict[str, Any] = {}
-    best_score = (-1, -10**9)
+    # A partial edition can score below -1 against every scheme.
+    best_score = None
 
     for sid in preference:
         path = schemes_dir / f"{sid}.json"
@@ -206,24 +209,14 @@ def score_against_schemes(
                 else:
                     mismatched += 1
         score = (matched - mismatched, -preference.index(sid))
-        if score > best_score:
+        if best_score is None or score > best_score:
             best_score = score
             best_id = sid
             best_scheme = scheme
 
-    overrides: dict[str, dict[str, int]] = {}
-    s_max = best_scheme.get("maxVerses", {})
-    for book, chaps in sorted(max_verses.items()):
-        sch_chaps = s_max.get(book, [])
-        book_ov: dict[str, int] = {}
-        for idx, mv in enumerate(chaps):
-            smv = sch_chaps[idx] if idx < len(sch_chaps) else None
-            if smv != mv:
-                book_ov[str(idx + 1)] = mv
-        if book_ov:
-            overrides[book] = book_ov
-
-    return best_id, best_scheme, overrides
+    if best_score is None:
+        raise ValueError(f"No compiled schemes found in {schemes_dir}")
+    return best_id, best_scheme, chapter_overrides(max_verses, best_scheme["maxVerses"])
 
 
 def probe_critical_text_omissions(
