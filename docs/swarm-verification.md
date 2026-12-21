@@ -99,11 +99,24 @@ YouVersion has clearance to use LLMs to compare blocks of verses across YouVersi
 
 ### Running against YouVersion Platform Bibles
 
-The public YouVersion Platform catalog (1,479 Bibles across 1,259 languages) is indexed in `data/yvp/catalog.json`. To process a Bible:
+The public YouVersion Platform catalog (1,479 Bibles across 1,259 languages) is indexed in `data/yvp/catalog.json`. Supply `YVP_APP_KEY` via the environment.
+
+First extraction creates a new registry file and a `.cache/swarm/tasks/` packet.
+For an existing numeric edition ID, even after an abbreviation change, the
+extractor writes a **draft** to `.cache/yvp/drafts/` and a separate packet to
+`.cache/yvp/tasks/`. Their `fingerprint` values should match. A fresh index
+does not include prior mapping decisions, omissions, abstentions or all printed
+bridges. Compare the draft with the registry and review differences in place;
+do not copy the draft over the registered edition.
+
+`python3 tools/yvp/batch_extract.py --limit 10` skips existing IDs before
+applying the limit. `--refresh` includes them as drafts (the old `--overwrite`
+spelling now has the same safe behavior). New editions still go into the registry.
+The batch exits nonzero if any selected extraction fails, including empty indexes.
 
 ```bash
-# 1. Extract structural profile + flag divergent chapters (1 API call, or 16 with --probe-omissions)
-YVP_APP_KEY=... python3 tools/yvp/extract_profile.py --bible-id 111 --probe-omissions
+# 1. Extract a structural draft and flag divergent chapters
+python3 tools/yvp/extract_profile.py --bible-id 111 --probe-omissions
 
 # 2. Fetch a local side-by-side chapter block pair into .cache/ (never committed)
 YVP_APP_KEY=... python3 tools/yvp/fetch_chapter_pair.py \

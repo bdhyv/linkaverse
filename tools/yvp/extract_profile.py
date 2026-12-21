@@ -9,7 +9,7 @@
    to detect omitted verses (e.g., [11] in NIV MAT 18) and bridged verses (v="1-2"),
    discarding all Scripture text immediately.
 5. Emits:
-   - A schema-valid TranslationProfile JSON under registry/profiles/ (zero text).
+   - A new profile in registry/profiles/ or a refresh draft in .cache/yvp/drafts/.
    - A local swarm task packet under .cache/swarm/tasks/ listing flagged chapters
      for dual-agent verse-block comparison.
 
@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -273,6 +274,41 @@ def infer_canon(books_order: list[str]) -> dict[str, Any]:
     return {"type": "custom", "books": books_order}
 
 
+def output_paths(bible_id: int, profile_id: str, out_profile: Path | None,
+                 task_out: Path | None) -> tuple[Path, Path, bool]:
+    """Registry imports are create-only, even after an abbreviation changes."""
+    registry = (REPO_ROOT / "registry/profiles").resolve()
+    existing = next(registry.glob(f"yvp-{bible_id}-*.json"), None)
+    directory = REPO_ROOT / ".cache/yvp/drafts" if existing else registry
+    out = out_profile or directory / f"{profile_id}.json"
+    task_dir = ".cache/yvp/tasks" if existing else ".cache/swarm/tasks"
+    task = task_out or REPO_ROOT / task_dir / f"{profile_id}.json"
+    if out.is_symlink() or task.is_symlink() or out.resolve() == task.resolve():
+        raise ValueError("Profile and task need distinct, non-symlink output files")
+    if registry in task.resolve().parents:
+        raise ValueError("Cannot write a task packet into the profile registry")
+    publish = registry in out.resolve().parents
+    if publish and (existing or out.exists() or out.resolve() != registry / f"{profile_id}.json"):
+        raise ValueError("Registry profiles are create-only; use --out-profile under .cache/ for a draft")
+    return out, task, publish
+
+
+def write_json(path: Path, data: dict, *, create_only: bool = False) -> None:
+    """Publish a complete file; concurrent registry writers cannot clobber each other."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        pending = Path(tmp.name)
+    try:
+        pending.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if create_only:
+            pending.chmod(0o644)
+            os.link(pending, path)
+        else:
+            pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bible-id", type=int, required=True, help="YouVersion Platform Bible ID")
@@ -285,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
         "--out-profile",
         type=Path,
         default=None,
-        help="Explicit output path for profile JSON (default: registry/profiles/yvp-<id>-<abbr>.json).",
+        help="Default: create a new registry profile or refresh a draft in .cache/yvp/drafts/.",
     )
     parser.add_argument(
         "--task-out",
@@ -318,6 +354,14 @@ def main(argv: list[str] | None = None) -> int:
             "languageTag": row.get("language_tag") or "und",
         }
 
+    abbr = meta.get("abbreviation") or f"v{args.bible_id}"
+    profile_id = f"yvp-{args.bible_id}-{slugify(abbr)}"
+    try:
+        out_path, task_path, publish = output_paths(args.bible_id, profile_id, args.out_profile, args.task_out)
+    except ValueError as exc:
+        sys.stderr.write(f"{exc}\n")
+        return 2
+
     index_payload = api_get(f"/v1/bibles/{args.bible_id}/index", app_key)
     max_verses, books_order = parse_index_structure(index_payload)
     if not books_order:
@@ -337,8 +381,6 @@ def main(argv: list[str] | None = None) -> int:
     schemes_dir = REPO_ROOT / "data/compiled/schemes"
     base_id, base_scheme, overrides = score_against_schemes(max_verses, schemes_dir)
 
-    abbr = meta.get("abbreviation") or f"v{args.bible_id}"
-    profile_id = f"yvp-{args.bible_id}-{slugify(abbr)}"
     profile: dict[str, Any] = {
         "schemaVersion": "1.0.0",
         "id": profile_id,
@@ -355,10 +397,6 @@ def main(argv: list[str] | None = None) -> int:
         "fingerprint": compute_fingerprint(max_verses),
     }
 
-    out_path = args.out_profile or (REPO_ROOT / f"registry/profiles/{profile_id}.json")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
     # Run deterministic swarm pre-filter and emit local task packet
     pf = _load_prefilter()
     report = pf.prefilter_structure(
@@ -369,30 +407,22 @@ def main(argv: list[str] | None = None) -> int:
         },
         base_scheme,
     )
-    task_path = args.task_out or (REPO_ROOT / f".cache/swarm/tasks/{profile_id}.json")
-    task_path.parent.mkdir(parents=True, exist_ok=True)
-    task_path.write_text(
-        json.dumps(
-            {
-                "profileId": profile_id,
-                "youversionId": args.bible_id,
-                "language": profile["language"],
-                "baseScheme": base_id,
-                "prefilter": report,
-            },
-            indent=2,
-            ensure_ascii=False,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    write_json(task_path, {
+        "profileId": profile_id,
+        "youversionId": args.bible_id,
+        "language": profile["language"],
+        "baseScheme": base_id,
+        "fingerprint": profile["fingerprint"],
+        "prefilter": report,
+    })
+    write_json(out_path, profile, create_only=publish)
 
     print(
         f"Profile {profile_id}: books={len(books_order)}, baseScheme={base_id}, "
         f"overrides={sum(len(v) for v in overrides.values())}, omissions={len(omissions)}, "
         f"flagged_chapters={report['flaggedCount']}/{report['totalChapters']} ({report['flaggedPercent']}%)"
     )
-    print(f"  wrote profile: {out_path}")
+    print(f"  wrote {'new profile' if publish else 'draft (registry unchanged)'}: {out_path}")
     print(f"  wrote swarm packet: {task_path}")
     return 0
 
