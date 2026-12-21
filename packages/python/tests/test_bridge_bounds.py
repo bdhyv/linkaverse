@@ -142,6 +142,31 @@ class ProfileWriterTest(unittest.TestCase):
             probe_omissions_batch.probe_profile(self.path, "", dry_run=False)
         self.check_repair("MAT 17:26-27", {"1CO": {"5": 12}})
 
+    def test_omission_probe_preserves_curated_records_on_conflicting_bridge(self):
+        self.profile["omissions"] = [{"ref": "MAT 17:21", "reason": "editorial"}]
+        self.write()
+        original = self.path.read_bytes()
+        html = "<span class='yv-v' v='20-21'/>"
+        with patch.object(probe_omissions_batch, "fetch_html",
+                          side_effect=lambda bid, book, ch, key: html if ch == 17 else None):
+            for dry in (True, False):
+                with self.assertRaisesRegex(ValueError, "omitted verse"):
+                    probe_omissions_batch.probe_profile(self.path, "", dry_run=dry)
+                self.assertEqual(self.path.read_bytes(), original)
+
+    def test_extraction_does_not_publish_a_bad_omission_or_task(self):
+        task = self.directory / "task.json"
+        index = {"books": [{"id": "MAT", "chapters": [{"id": "17", "verses": [{"id": "20"}]}]}]}
+        with patch.dict(os.environ, YVP_APP_KEY="fixture"), \
+                patch.object(extract_profile, "api_get", return_value=index), \
+                patch.object(extract_profile, "probe_critical_text_omissions",
+                             return_value=([{"ref": "MAT 17:21", "reason": "editorial"}], [])):
+            with self.assertRaisesRegex(ValueError, "Outside chapter bounds"):
+                extract_profile.main(["--bible-id", "100", "--probe-omissions", "--out-profile",
+                                      str(self.path), "--task-out", str(task)])
+        self.assertFalse(task.exists())
+        self.assertEqual(json.loads(self.path.read_text()), self.profile)
+
     def test_terminal_probe_does_not_write_a_bridge_across_a_gap(self):
         marker = '<span class="yv-v" v="12" ev="13"></span>'
         with patch.dict(os.environ, YVP_APP_KEY="fixture"), contextlib.redirect_stdout(io.StringIO()), \

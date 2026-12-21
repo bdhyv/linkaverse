@@ -25,7 +25,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -37,72 +36,10 @@ API_BASE = "https://api.youversion.com"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 
-from bridge_bounds import normalize_profile, scheme_maxima
-
-CRITICAL_TEXT_VERSES: dict[tuple[str, int], list[int]] = {
-    ("MAT", 12): [47],
-    ("MAT", 17): [21],
-    ("MAT", 18): [11],
-    ("MAT", 23): [14],
-    ("MRK", 7): [16],
-    ("MRK", 9): [44, 46],
-    ("MRK", 11): [26],
-    ("MRK", 15): [28],
-    ("LUK", 17): [36],
-    ("LUK", 23): [17],
-    ("JHN", 5): [4],
-    ("ACT", 8): [37],
-    ("ACT", 15): [34],
-    ("ACT", 24): [7],
-    ("ACT", 28): [29],
-    ("ROM", 16): [24],
-}
-
-SPAN_V_TAG_RE = re.compile(r'<span\b[^>]*\bclass="yv-v"[^>]*>')
-ATTR_V_RE = re.compile(r'\bv="([^"]+)"')
-ATTR_EV_RE = re.compile(r'\bev="([^"]+)"')
-SPAN_VLBL_RE = re.compile(r'<span\s+class="yv-vlbl">([^<]+)</span>')
-
-
-def parse_chapter_markers(html: str) -> tuple[set[int], set[int], list[str]]:
-    """Return (covered_verses, bracketed_verses, bridges) with zero text retained."""
-    covered: set[int] = set()
-    bridges: list[str] = []
-    for tag in SPAN_V_TAG_RE.findall(html):
-        mv = ATTR_V_RE.search(tag)
-        if not mv:
-            continue
-        v_raw = mv.group(1).strip()
-        mev = ATTR_EV_RE.search(tag)
-        if mev:
-            ev_raw = mev.group(1).strip()
-            if v_raw.isdigit() and ev_raw.isdigit():
-                start, end = int(v_raw), int(ev_raw)
-                if end > start:
-                    br = f"{start}-{end}"
-                    if br not in bridges:
-                        bridges.append(br)
-                    covered.update(range(start, end + 1))
-                    continue
-        if "-" in v_raw:
-            parts = v_raw.split("-", 1)
-            if parts[0].isdigit() and parts[1].isdigit():
-                start, end = int(parts[0]), int(parts[1])
-                if end > start:
-                    br = f"{start}-{end}"
-                    if br not in bridges:
-                        bridges.append(br)
-                    covered.update(range(start, end + 1))
-                    continue
-        if v_raw.isdigit():
-            covered.add(int(v_raw))
-
-    bracketed = {
-        int(lbl.strip("[]"))
-        for lbl in SPAN_VLBL_RE.findall(html)
-        if lbl.startswith("[") and lbl.endswith("]") and lbl.strip("[]").isdigit()
-    }
-    return covered, bracketed, bridges
+from bridge_bounds import normalize_profile, reconstruct_profile_max_verses, scheme_maxima
+from extract_profile import CRITICAL_TEXT_VERSES, diagnostic_markers
+from passage_markers import parse_chapter_markers  # Re-export for existing probe callers.
+from profile_coordinates import validate_coordinates
 
 
 def fetch_html(bible_id: int, book: str, chapter: int, app_key: str) -> str | None:
@@ -150,8 +87,8 @@ def has_nt_critical_books(profile: dict[str, Any]) -> bool:
 def probe_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     bid = data.get("externalIds", {}).get("youversion")
-    if bid is None:
-        return {"id": data["id"], "omissions": 0, "bridges_added": 0, "changed": False}
+    if type(bid) is not int or bid <= 0:
+        raise ValueError("Expected a positive numeric edition ID")
 
     existing_omissions: dict[str, dict[str, Any]] = {
         o["ref"]: o for o in data.get("omissions", [])
@@ -165,47 +102,34 @@ def probe_profile(path: Path, app_key: str, dry_run: bool) -> dict[str, Any]:
     canon_type = data.get("canon", {}).get("type")
     restrict_books = canon_type == "custom" and bool(canon_books)
 
-    for (book, ch), suspect_verses in sorted(CRITICAL_TEXT_VERSES.items()):
+    for book, ch in sorted(CRITICAL_TEXT_VERSES):
         if restrict_books and book not in canon_books:
             continue
         html = fetch_html(int(bid), book, ch, app_key)
         if not html:
             continue
         chapters_probed += 1
-        covered, bracketed, ch_bridges = parse_chapter_markers(html)
-        for br_span in ch_bridges:
-            full_br = f"{book} {ch}:{br_span}"
-            if full_br not in bridges:
-                bridges.add(full_br)
+        chapter_omissions, chapter_bridges = diagnostic_markers(book, ch, html)
+        for bridge in chapter_bridges:
+            if bridge not in bridges:
+                bridges.add(bridge)
                 added_bridges += 1
-
-        for v in suspect_verses:
-            ref = f"{book} {ch}:{v}"
-            if ref in existing_omissions:
-                continue
-            in_footnote = v in bracketed
-            adjacent_present = (v - 1) in covered and (v + 1) in covered
-            if in_footnote or (v not in covered and adjacent_present):
-                existing_omissions[ref] = {
-                    "ref": ref,
-                    "reason": "textual_variant",
-                    "inFootnote": in_footnote,
-                    "fallbackAnchor": f"{book} {ch}:{v - 1}-{v + 1}",
-                    "note": (
-                        "Live HTML-marker verified: verse label bracketed in chapter markup."
-                        if in_footnote
-                        else "Live HTML-marker verified: verse absent between present adjacent verse markers."
-                    ),
-                }
+        for omission in chapter_omissions:
+            ref = omission["ref"]
+            if ref not in existing_omissions:
+                existing_omissions[ref] = omission
                 added_omissions += 1
 
     data["bridges"] = sorted(bridges)
-    extended = normalize_profile(data, scheme_maxima(data["baseScheme"]))
+    base = scheme_maxima(data["baseScheme"])
+    extended = normalize_profile(data, base)
     changed = added_omissions > 0 or added_bridges > 0 or bool(extended)
-    if changed and not dry_run:
+    if changed:
         data["omissions"] = sorted(
             existing_omissions.values(), key=lambda o: o["ref"]
         )
+        validate_coordinates(data, reconstruct_profile_max_verses(data, base), base)
+    if changed and not dry_run:
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     return {
@@ -261,11 +185,15 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     results: list[dict[str, Any]] = []
+    rejected = []
     done = 0
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futs = [pool.submit(probe_profile, p, app_key, args.dry_run) for p in candidates]
+        futs = {pool.submit(probe_profile, p, app_key, args.dry_run): p for p in candidates}
         for fut in as_completed(futs):
-            results.append(fut.result())
+            try:
+                results.append(fut.result())
+            except ValueError:
+                rejected.append(futs[fut].stem)
             done += 1
             if done % 100 == 0 or done == len(candidates):
                 om_so_far = sum(r["addedOmissions"] for r in results)
@@ -287,6 +215,9 @@ def main(argv: list[str] | None = None) -> int:
         f"profiles_with_omissions={len(with_om)}, added_omissions={total_added_om}, added_bridges={total_added_br}"
     )
 
+    if rejected:
+        sys.stderr.write(f"Rejected inconsistent profiles; no report written: {', '.join(sorted(rejected))}\n")
+        return 1
     if args.report_out:
         title_scope = {
             "full": "full-Bible",
@@ -298,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
             "",
             f"Generated on {dt.date.today().isoformat()} by `tools/yvp/probe_omissions_batch.py --scope {args.scope}`.",
             "",
-            "Inspected ONLY `<span class=\"yv-v\">` and `<span class=\"yv-vlbl\">` structural markers in memory across the 15 NT chapters containing the 16 classic critical-text verses (`MAT 17:21` through `ROM 16:24`). Zero Scripture text was stored.",
+            f"Checked only structural markers in memory for {sum(map(len, CRITICAL_TEXT_VERSES.values()))} diagnostic coordinates across {len(CRITICAL_TEXT_VERSES)} NT chapters. Zero Scripture text was stored.",
             "",
             "## Summary",
             "",
