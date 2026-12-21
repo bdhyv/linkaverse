@@ -12,11 +12,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "packages/python"))
 sys.path.insert(0, str(ROOT / "tools/yvp"))
 
 from cluster_fingerprints import _load_validated_profiles
 from linkaverse.ref import expand_span_points, parse_span
+from witness_packets import printed_markers
 
 ROUTES = ("paired", "sourceGap", "anchorGap", "humanReview")
 
@@ -179,16 +181,28 @@ def shard_spec(value):
     return int(match[1]), int(match[2])
 
 
+def target_marker_count(row):
+    maximum = row["evidence"]["profileMaximum"]
+    if not maximum:
+        return 0
+    signals = row["evidence"]["markers"]
+    skipped = [m[1] for m in signals if m[0] == "omission"]
+    bridges = [m[1] for m in signals if m[0] == "bridge"]
+    return len(printed_markers(row["book"], row["chapter"], maximum, skipped, bridges))
+
+
 def workload(queue, *, select=None, limit=0, shard=(1, 1), profile=None):
     """Count edition-chapters before limiting; never assign a profile to two shards."""
     index, total = shard
     profiles = {route: set() for route in ROUTES}
     counts = Counter()
+    markers = Counter()
     items = []
     assigned = {}
     for lane in ("humanReview", "dualAgentVerification"):
         for row in queue[lane]:
             action = route(row)
+            size = target_marker_count(row)
             for pid in row["profiles"]:
                 if profile and profile != pid:
                     continue
@@ -198,19 +212,21 @@ def workload(queue, *, select=None, limit=0, shard=(1, 1), profile=None):
                     continue
                 profiles[action].add(pid)
                 counts[action] += 1
+                markers[action] += size
                 if action == select and (not limit or len(items) < limit):
-                    items.append({"profile": pid, **{k: row[k] for k in (
+                    items.append({"profile": pid, "targetMarkerCount": size, **{k: row[k] for k in (
                         "book", "chapter", "chapterSignature", "evidence", "score", "disputedSources")}})
     result = {
         "shard": f"{index}/{total}",
         "pendingProfiles": len(set.union(*profiles.values())),
         "pendingProfileChapters": sum(counts.values()),
-        "byRoute": {r: {"profiles": len(profiles[r]), "profileChapters": counts[r]} for r in ROUTES},
+        "byRoute": {r: {"profiles": len(profiles[r]), "profileChapters": counts[r],
+                        "targetMarkerCount": markers[r]} for r in ROUTES},
     }
     if profile:
         result["profile"] = profile
     if select:
-        result.update(route=select, items=items)
+        result.update(route=select, items=items, selectedMarkerCount=sum(i["targetMarkerCount"] for i in items))
     return result
 
 
@@ -239,14 +255,14 @@ def main(argv=None):
         schemes = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in args.schemes.glob("*.json")}
         reviews = review_index(json.loads(args.reviews.read_text(encoding="utf-8")))
         result = build_queue(profiles, schemes, reviews, load_disputes(args.disputes))
+        if args.summary or args.worklist:
+            result = workload(result, select=args.worklist, limit=args.limit,
+                              shard=args.shard or (1, 1), profile=args.profile)
+        elif args.limit:
+            for lane in ("humanReview", "dualAgentVerification"):
+                result[lane] = result[lane][:args.limit]
     except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
         parser.exit(1, f"Triage failed: {exc}\n")
-    if args.summary or args.worklist:
-        result = workload(result, select=args.worklist, limit=args.limit,
-                          shard=args.shard or (1, 1), profile=args.profile)
-    elif args.limit:
-        for lane in ("humanReview", "dualAgentVerification"):
-            result[lane] = result[lane][:args.limit]
     print(json.dumps(result, indent=2))
     return 0
 

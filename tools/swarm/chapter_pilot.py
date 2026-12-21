@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from witness_packets import MARKER, PREFIX, cache_path, checked_verses, write_packet
+from witness_packets import MARKER, PREFIX, cache_path, checked_verses, expected_markers, write_packet
 
 ANCHOR_REF = re.compile(rf"(?:{MARKER.pattern}|{PREFIX}[0-9]+[a-z]+)")
 
@@ -38,29 +38,27 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def prepare(pair, structure, base, book, chapter, prefilter, legacy=False):
-    table = structure["maxVerses"].get(book, [])
-    if not 1 <= chapter <= len(table) or table[chapter - 1] <= 0:
-        raise ValueError("Chapter missing from target structure")
+def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, context=None):
+    if context:
+        if pair.get("targetBibleId") != context["targetBibleId"]:
+            raise ValueError("Pair target Bible ID does not match the registry profile")
+        if "anchorBibleId" not in pair or pair["anchorBibleId"] == pair["targetBibleId"]:
+            raise ValueError("Registry checks require a distinct anchor Bible ID")
     prefix = f"{book} {chapter}:"
     if pair.get("book", book) != book:
         raise ValueError("Requested book differs from target packet")
     targets = checked_verses(pair["targetVerses"], book=book, chapters=pair.get("chapters"))
     target = [v for v in targets if v["ref"].startswith(prefix)]
-    expected = {prefix + str(n) for n in range(1, table[chapter - 1] + 1)}
-    expected.difference_update(structure.get("skippedVerses", []))
-    for bridge in structure.get("bridges", []):
-        if bridge.startswith(prefix):
-            marker = MARKER.fullmatch(bridge)
-            if not marker or not marker[3] or not 1 <= int(marker[2]) < int(marker[3]) <= table[chapter - 1]:
-                raise ValueError("Invalid bridge in chapter structure")
-            expected.difference_update(prefix + str(n) for n in range(int(marker[2]), int(marker[3]) + 1))
-            expected.add(bridge)
-    if not target or {v["ref"] for v in target if v["ref"] != prefix + "0"} != expected:
+    expected = expected_markers(structure, book, chapter)
+    if [v["ref"] for v in target if v["ref"] != prefix + "0"] != expected:
         raise ValueError("Target markers differ from the supplied chapter structure")
     report = prefilter.prefilter_structure(structure, base)
     flag = next((row for row in report["flaggedChapters"]
                  if (row["book"], row["chapter"]) == (book, chapter)), None)
+    if flag is None and context:
+        # A rule-only change can need review even when the maxima agree.
+        flag = {"book": book, "chapter": chapter, "targetMax": context["profileMaximum"],
+                "baseMax": context["baseMaximum"], "reasons": ["registry_delta"]}
     if flag is None:
         return {"decision": "not_flagged", "book": book, "chapter": chapter}, None
 
@@ -68,6 +66,8 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False):
                             chapters=pair.get("anchorChapters", pair.get("chapters")))
     packet = {"targetVerses": target, "anchorVerses": anchor, "flag": flag,
               "baseScheme": base["id"]}
+    if context:
+        packet["chapterSignature"] = context["chapterSignature"]
     if not legacy:
         packet["rubric"] = RUBRIC
     for key in ("targetBibleId", "anchorBibleId"):
@@ -147,13 +147,17 @@ def compare(packet, answers, adjudicator):
 
 def run_chapter(argv, prefilter, adjudicator):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", type=Path, required=True, help="Local verse-block JSON from fetch_chapter_pair.py")
-    parser.add_argument("--structure", type=Path, required=True, help="Target maxVerses and skippedVerses JSON")
-    parser.add_argument("--base", type=Path, required=True, help="Compiled base scheme JSON")
+    parser.add_argument("--pair", type=Path, help="Local verse-block JSON from fetch_chapter_pair.py")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--structure", type=Path, help="Target maxVerses and skippedVerses JSON")
+    source.add_argument("--profile", help="Use a registered YVP edition and its compiled base")
+    parser.add_argument("--base", type=Path, help="Compiled base scheme JSON (required with --structure)")
+    parser.add_argument("--expect-signature", help="Require the current triage chapterSignature for --profile")
     parser.add_argument("--chapter", required=True, help="Target USFM chapter, e.g. PSA.147")
     parser.add_argument("--legacy-packet", action="store_true",
                         help="Replay a packet prepared before rubric v2 using its original digest")
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--inspect", action="store_true", help="Report registry markers and routing offline")
     mode.add_argument("--prepare", type=Path, help="Write a common packet for two independent workers under .cache/")
     mode.add_argument("--responses", type=Path, nargs=2, help="Adjudicate independent responses to the prepared packet")
     mode.add_argument("--workers", type=Path, nargs=2, help="Two executable model adapters, JSON on stdin/stdout")
@@ -161,13 +165,35 @@ def run_chapter(argv, prefilter, adjudicator):
     match = re.fullmatch(r"([A-Z0-9]{3})\.([1-9][0-9]*)", args.chapter)
     if not match:
         parser.error("--chapter must be BOOK.NUMBER")
+    if args.profile is not None:
+        if args.base or args.legacy_packet:
+            parser.error("--profile supplies its own base and requires the current rubric")
+    elif not args.base or args.expect_signature is not None or args.inspect:
+        parser.error("--structure requires --base; --inspect and --expect-signature require --profile")
+    if args.inspect == bool(args.pair):
+        parser.error("Supply --pair for comparison only, not for --inspect")
+    book, chapter = match[1], int(match[2])
     try:
+        context = None
+        if args.profile is not None:
+            from swarm.registry_chapter import load_chapter
+            structure, base, context = load_chapter(args.profile, book, chapter, args.expect_signature)
+            if args.inspect:
+                refs = expected_markers(structure, book, chapter) if context["profileMaximum"] else []
+                print(json.dumps({**context, "targetMarkers": refs}, indent=2))
+                return 0
+            if context["route"] in ("sourceGap", "humanReview"):
+                raise ValueError(f"Chapter requires {context['route']} triage, not automated comparison")
+        else:
+            structure, base = read(args.structure), read(args.base)
         pair_path = cache_path(args.pair)
-        summary, packet = prepare(read(pair_path), read(args.structure), read(args.base),
-                                  match[1], int(match[2]), prefilter, args.legacy_packet)
+        summary, packet = prepare(read(pair_path), structure, base, book, chapter, prefilter,
+                                  args.legacy_packet, context)
+        if context:
+            summary.update(context, anchorBibleId=packet["anchorBibleId"])
         if packet is not None and args.prepare:
             destination = cache_path(args.prepare)
-            if destination in {pair_path, args.structure.resolve(), args.base.resolve()}:
+            if destination in {p.resolve() for p in (pair_path, args.structure, args.base) if p}:
                 raise ValueError("Choose a packet destination distinct from the inputs")
             write_packet(destination, packet)
         elif packet is not None:

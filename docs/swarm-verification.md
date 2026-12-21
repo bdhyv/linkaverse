@@ -152,6 +152,12 @@ python3 tools/swarm/triage.py --worklist humanReview --profile yvp-2692-nasb2020
 
 Every pending edition-chapter has one next action. An edition can have several.
 
+`targetMarkerCount` estimates source rows per worker, not base verses, elapsed
+time or verified mappings. A bridge contributes one row, an omission contributes
+none and a missing chapter contributes zero. A standalone verse zero is optional
+and is not included in this estimate. Route totals cover all assigned chapters
+before `--limit`; `selectedMarkerCount` covers only the returned worklist items.
+
 * `humanReview`: an open edition dispute takes precedence over the other actions.
   Cross-edition policy decisions remain in [the registry](DISPUTES.md).
 * `sourceGap`: the profile has no positive maximum for this chapter. Check the
@@ -200,6 +206,32 @@ responses or abstentions. Use `--dry-run` first. Replaying the same mapping
 preserves the prior note; a conflicting source or inverse fails before writing.
 
 ### Running a chapter pilot
+
+For a registered YVP edition, inspect a triage chapter without an API key
+or any verse blocks:
+
+```sh
+python3 tools/swarm/run_pilot.py chapter --profile yvp-83-jcb --chapter PSA.123 --inspect
+```
+
+`--profile` loads the actual edition canon, sparse overrides, omissions,
+bridges and base. The inspection prints expected target markers, triage
+route, current review status and `chapterSignature`. `sourceGap` and
+`humanReview` can be inspected but cannot start an automated comparison.
+For `anchorGap`, choose a separately justified witness window. A `reviewed`
+flag is historical evidence, not a new decision.
+
+To prepare a worker packet from an existing pair, replace `--inspect` with
+`--pair .cache/pilot/pair.json --prepare .cache/pilot/work.json`.
+Pass `--expect-signature "$signature"` with the worklist's `chapterSignature`
+to reject stale assignments. The pair must carry the correct numeric target ID
+and a different anchor ID. The signature is bound into the worker packet ID,
+so a changed mapping can invalidate replies even if the verse counts stay
+the same. Use the same arguments with `--responses` or `--workers`. No pilot
+command modifies the review ledger or registry.
+
+For an unregistered structure or historical replay, use `--structure` and
+`--base` instead of `--profile`. Only this mode accepts `--legacy-packet`.
 
 The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
 

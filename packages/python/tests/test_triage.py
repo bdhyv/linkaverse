@@ -84,6 +84,19 @@ class TriageTest(unittest.TestCase):
         self.assertEqual(held["pendingProfileChapters"], 3)
         self.assertEqual(held["items"][0]["disputedSources"], ["GEN 2:1"])
 
+    def test_planning_counts_printed_markers_per_edition_before_limiting(self):
+        profiles = [self.profile(f"yvp-{i}", ["GEN 1:1-3"],
+                                 omissions=[{"ref": "GEN 1:4", "reason": "editorial"}],
+                                 maxVerseOverrides={"GEN": {"2": 0, "3": 2}}) for i in range(3)]
+        queue = triage.build_queue(profiles, self.schemes, {}, {})
+        report = triage.workload(queue, select="paired", limit=1)
+        self.assertEqual(report["byRoute"]["paired"]["targetMarkerCount"], 6)
+        self.assertEqual(report["byRoute"]["sourceGap"]["targetMarkerCount"], 0)
+        self.assertEqual(report["byRoute"]["anchorGap"]["targetMarkerCount"], 6)
+        self.assertEqual(report["items"][0]["targetMarkerCount"], 2)
+        self.assertEqual(report["selectedMarkerCount"], 2)
+        self.assertEqual(triage.workload(queue, select="paired", profile="yvp-1")["selectedMarkerCount"], 2)
+
     def test_shards_are_disjoint_complete_and_stable_across_reviews(self):
         profiles = [self.profile(f"yvp-{i}", ["GEN 1:1-2", "GEN 2:2-3"]) for i in range(20)]
         queue = triage.build_queue(profiles, self.schemes, {}, {})
