@@ -17,21 +17,15 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "packages/python"))
+sys.path.insert(0, str(REPO_ROOT / "tools"))
 sys.path.insert(0, str(REPO_ROOT / "tools/yvp"))
 
 from bridge_bounds import reconstruct_profile_max_verses, scheme_maxima
 from linkaverse.model import VerseSpan
-from linkaverse.ref import expand_span_points, parse_point, parse_span
+from linkaverse.ref import parse_point, parse_span
+from profile_coordinates import VALID_RULE_KINDS, checked_mapping, checked_span, validate_coordinates
 
 FORBIDDEN_KEYS = {"text", "verseText", "content", "scripture", "html"}
-ALLOWED_KINDS = {
-    "parallel_range",
-    "renumber",
-    "split",
-    "merge",
-    "partial",
-    "cross_book",
-}
 ALIASES = {"renumbered": "renumber", "merged": "merge"}
 
 
@@ -46,17 +40,6 @@ def _assert_no_text_keys(obj: Any, path: str = "$") -> None:
             _assert_no_text_keys(item, f"{path}[{i}]")
 
 
-def _checked_span(ref: str, maxima: dict[str, list[int]]) -> VerseSpan:
-    span = parse_span(ref)
-    counts = maxima.get(span.book, [])
-    if (span.start_chapter < 1 or span.end_chapter > len(counts)
-            or not all(counts[span.start_chapter - 1:span.end_chapter])
-            or span.start_verse > counts[span.start_chapter - 1]
-            or span.end_verse > counts[span.end_chapter - 1]):
-        raise ValueError(f"Outside chapter bounds: {span.format()}")
-    return span
-
-
 def _ordered_span(refs: list[str], maxima: dict[str, list[int]]) -> str:
     """A single profile span must expand back to exactly the worker's list."""
     points = [parse_point(ref) for ref in refs]
@@ -65,8 +48,8 @@ def _ordered_span(refs: list[str], maxima: dict[str, list[int]]) -> str:
         raise ValueError("One span cannot cover multiple books")
     span = VerseSpan(first.book, first.chapter, first.verse, last.chapter, last.verse,
                      first.part, last.part)
-    checked = _checked_span(span.format(), maxima)
-    if expand_span_points(checked, maxima) != points:
+    checked, expanded = checked_span(span.format(), maxima)
+    if expanded != points:
         raise ValueError("Coordinates do not form one lossless ordered span")
     return checked.format()
 
@@ -101,7 +84,7 @@ def chapter_rules(adj: dict, source: dict[str, list[int]], anchor: dict[str, lis
         if len(sources) < 2:
             raise ValueError("Incomplete many-to-one merge")
         rules.append({"source": _ordered_span(sources, source), "target": _ordered_span([dst], anchor),
-                      "kind": "merge"})
+                      "kind": "merge" if sources[0][:3] == dst[:3] else "cross_book"})
     for rule in rules:
         rule["note"] = "Dual-worker adjudicated consensus (tier_1_llm_verified)."
     return rules, abstentions
@@ -146,20 +129,12 @@ def apply_consensus_to_profile(
         if not isinstance(rule, dict) or not all(isinstance(rule.get(k), str) for k in ("source", "target", "kind")):
             raise ValueError("Expected a mapping with source, target and kind")
         kind = ALIASES.get(rule["kind"], rule["kind"])
-        if kind not in ALLOWED_KINDS:
+        if kind not in VALID_RULE_KINDS:
             raise ValueError(f"Unsupported mapping kind: {kind!r}")
         if base_maxima is None:
             src, dst = parse_span(rule["source"]), parse_span(rule["target"])
         else:
-            src = _checked_span(rule["source"], source_maxima)
-            dst = _checked_span(rule["target"], base_maxima)
-            left = expand_span_points(src, source_maxima)
-            right = expand_span_points(dst, base_maxima)
-            if (not left or not right or left[-1] != src.end_point or right[-1] != dst.end_point
-                    or (len(left) != len(right) and min(len(left), len(right)) != 1)):
-                raise ValueError("Resolver cannot index this mapping without losing coordinates")
-            if kind in ("parallel_range", "renumber") and len(left) != len(right):
-                raise ValueError("Unequal spans require an explicit non-bijective relation")
+            src, dst, _, _ = checked_mapping({**rule, "kind": kind}, source_maxima, base_maxima)
         if (src, dst, kind) in claimed:
             continue
         if any(_overlap(src, s) or _overlap(dst, d) for s, d, _ in claimed):
@@ -179,6 +154,8 @@ def apply_consensus_to_profile(
 
     updated = dict(profile)
     updated["mappingOverrides"] = existing
+    if changed and base_maxima is not None:
+        validate_coordinates(updated, source_maxima, base_maxima)
     return updated, changed
 
 

@@ -310,6 +310,15 @@
       "expected": { "status": "renumbered", "targets": ["GEN 32:1"] }
     },
     {
+      "id": "hybrid.lsg.gen.32-1.from-org",
+      "category": "round_trip",
+      "description": "Original Genesis 32:1 returns to the last position of LSG chapter 31.",
+      "source": "org",
+      "sourceRef": "GEN 32:1",
+      "target": "yvp-93-lsg",
+      "expected": { "status": "renumbered", "targets": ["GEN 31:55"] }
+    },
+    {
       "id": "hybrid.lsg.gen.31-55.to-niv",
       "category": "chapter_boundary",
       "description": "French LSG Genesis 31:55 aligns cleanly with NIV Genesis 31:55.",
@@ -389,6 +398,42 @@
       "sourceRef": "JOB 41:1",
       "target": "yvp-111-niv11",
       "expected": { "status": "renumbered", "targets": ["JOB 41:10"] }
+    },
+    {
+      "id": "hybrid.lsg.job.40-28.to-org",
+      "category": "chapter_boundary",
+      "description": "The verified LSG Job boundary uses the renumber relation and returns renumbered status.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "JOB 40:28",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["JOB 41:1"] }
+    },
+    {
+      "id": "hybrid.lsg.job.41-1.from-org",
+      "category": "round_trip",
+      "description": "The inverse of the LSG Job boundary preserves the last position of chapter 40.",
+      "source": "org",
+      "sourceRef": "JOB 41:1",
+      "target": "yvp-93-lsg",
+      "expected": { "status": "renumbered", "targets": ["JOB 40:28"] }
+    },
+    {
+      "id": "hybrid.lsg.neh.9-38.to-org",
+      "category": "chapter_boundary",
+      "description": "The verified LSG Nehemiah override reaches the first position of Original chapter 10.",
+      "source": "yvp-93-lsg",
+      "sourceRef": "NEH 9:38",
+      "target": "org",
+      "expected": { "status": "renumbered", "targets": ["NEH 10:1"] }
+    },
+    {
+      "id": "hybrid.lsg.neh.10-1.from-org",
+      "category": "round_trip",
+      "description": "Original Nehemiah 10:1 is the last LSG chapter 9 position, before the subverse rules.",
+      "source": "org",
+      "sourceRef": "NEH 10:1",
+      "target": "yvp-93-lsg",
+      "expected": { "status": "renumbered", "targets": ["NEH 9:38"] }
     },
     {
       "id": "hybrid.lsg.neh.9-38.to-niv",

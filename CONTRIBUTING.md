@@ -16,6 +16,21 @@ Human contributors and AI coding/verification agents follow the same workflow an
    python3 tools/validate_repo.py
    ```
 
+## Profile coordinates
+
+The gate checks mapping sources against the edition's canon and effective
+chapter counts, and mapping targets against its base scheme. Use `renumber`
+for the stored relation; `renumbered` is a result status. A range cannot
+cross an absent chapter, lose a subverse endpoint, or overlap another rule
+on either side. Distinct subverses may have separate rules. Use a single
+explicit split or merge for a one-to-many or many-to-one correspondence.
+
+Omissions use one canonical edition coordinate per entry. A fallback anchor
+must also fit the edition. A verse cannot be both omitted and printed in a
+bridge or claimed by a mapping source. For discrepancies between an edition's
+recorded and reconstructed chapter counts, follow the
+[index audit](docs/audits/yvp-index-reconciliation.md).
+
 ## Getting started (AI agents)
 
 Read `AGENTS.md` first, pick one task from `work/OPEN_TASKS.md`, follow the copyright and provenance rules in `AGENTS.md`, and run `python3 tools/validate_repo.py` before committing.

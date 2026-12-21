@@ -29,8 +29,8 @@ from disputes import validate_disputes_dir
 from swarm.triage import review_index
 from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
 from yvp.index_audit import check_baseline, discrepancies
+from profile_coordinates import VALID_RULE_KINDS, validate_coordinates
 
-VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
 VALID_UNMAPPED_REASONS = {"recension_divergence", "unverified_structural_delta", "editorial_reordering"}
 VALID_UNMAPPED_SIDES = {"both", "source", "parent"}
 UNMAPPED_REF_RE = __import__("re").compile(
@@ -157,12 +157,14 @@ def main() -> int:
             editions.append(data)
         if not isinstance(data.get("baseScheme"), str) or data["baseScheme"] not in bases:
             errors.append(f"{rel}: unknown base scheme {data.get('baseScheme')!r}")
-        elif "bridges" in data:
+        else:
             try:
-                maxima = reconstruct_profile_max_verses(data, bases[data["baseScheme"]])
-                for (book, ch), end in terminal_extensions(data["bridges"], maxima).items():
+                base = bases[data["baseScheme"]]
+                maxima = reconstruct_profile_max_verses(data, base)
+                for (book, ch), end in terminal_extensions(data.get("bridges", []), maxima).items():
                     errors.append(f"{rel}: {book} {ch} bridge ends at {end}, "
                                   f"past chapter maximum {maxima[book][ch - 1]}")
+                validate_coordinates(data, maxima, base)
             except (ValueError, TypeError, AttributeError) as exc:
                 errors.append(f"{rel}: {exc}")
         if "unmapped" in data:
