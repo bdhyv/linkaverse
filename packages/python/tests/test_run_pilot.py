@@ -41,6 +41,82 @@ class TestSwarmPilotRunner(unittest.TestCase):
                 self.assertEqual(engine.resolve("JOL 4:1", source, target).status, "unmapped")
             self.assertEqual(engine.resolve(f"JOL 3:{counts[-1]}", "sample", "sample").status, "exact")
 
+    def _propose(self, chapters):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        schemes = root / "schemes"
+        schemes.mkdir()
+        base = {"id": "anchor", "name": "Anchor", "maxVerses": {"AAA": [4, 3, 0, 2], "BBB": [2]}}
+        (schemes / "anchor.json").write_text(json.dumps(base))
+        self.schemes = schemes
+        self.profiles = root / "profiles"
+        self.profiles.mkdir()
+        for ch, chapter in enumerate(chapters, 1):
+            rows = [{"source": f"AAA {ch}:{v}", "targets": targets, "kind": kind}
+                    for v, (kind, targets) in enumerate(chapter, 1)]
+            for worker in ("a", "b"):
+                (root / f"AAA_{ch}.worker_{worker}.json").write_text(json.dumps({"alignments": rows}))
+        return _load_pilot().run_pilot(
+            structure={"maxVerses": {"AAA": list(map(len, chapters))}},
+            profile_id="example", abbreviation="EX", language="en",
+            schemes_dir=schemes, profiles_dir=self.profiles, proposals_dir=root)
+
+    def _resolve(self, profile, ref, source="example", target="anchor"):
+        from linkaverse.resolver import LinkaverseEngine
+        (self.profiles / "example.json").write_text(json.dumps(profile))
+        engine = LinkaverseEngine.from_directories(self.schemes, self.profiles)
+        return engine.resolve(ref, source, target)
+
+    def test_unrepresentable_chapter_is_held_without_partial_writes(self):
+        for kind, targets in (
+            ("split", ["AAA 1:1", "AAA 1:3"]), ("split", ["AAA 1:2", "AAA 1:1"]),
+            ("split", ["AAA 1:1", "BBB 1:2"]), ("split", ["AAA 1:1", "AAA 1:1"]),
+            ("split", ["AAA 1:1a", "AAA 1:1b"]), ("split", ["AAA 2:3", "AAA 4:1"]),
+            ("split", ["AAA 1:3", "AAA 2:1"]), ("split", ["AAA 1:2"]),
+            ("renumbered", ["AAA 3:0"]), ("renumbered", ["AAA 1:5"]),
+            ("renumbered", ["AAA 2:2"]), ("exact", ["BBB 1:1"]),
+            ("absent_textual_variant", []), ("absent_canon", []),
+        ):
+            with self.subTest(kind=kind, targets=targets):
+                result = self._propose([[("renumbered", ["AAA 2:2"]), (kind, targets)]])
+                report = result["report"]["adjudication"]
+                self.assertEqual(report["rejectedChapters"], ["AAA 1"])
+                self.assertEqual(report["consensusChapters"], [])
+                self.assertEqual(result["profile"]["mappingOverrides"], [])
+                self.assertEqual(result["profile"]["unmapped"][0]["ref"], "AAA 1")
+                self.assertEqual(self._resolve(result["profile"], "AAA 1:1").status, "unmapped")
+
+    def test_lossless_chapter_boundary_and_abstention(self):
+        result = self._propose([[("split", ["AAA 1:4", "AAA 2:1"]), ("unmapped", [])]])
+        profile = result["profile"]
+        self.assertEqual(profile["mappingOverrides"][0]["target"], "AAA 1:4-2:1")
+        self.assertEqual(profile["unmapped"][0]["ref"], "AAA 1:2")
+        self.assertEqual(profile["unmapped"][0]["side"], "source")
+        self.assertEqual(result["report"]["adjudication"]["consensusAbstentionCount"], 1)
+        self.assertEqual(self._resolve(profile, "AAA 1:2").status, "unmapped")
+        inverse = self._resolve(profile, "AAA 2:1", "anchor", "example")
+        self.assertEqual(inverse.targets[0].format(), "AAA 1:1")
+
+    def test_many_to_one_merge_preserves_both_source_points(self):
+        result = self._propose([[("merged", ["AAA 1:3"]), ("merged", ["AAA 1:3"])]])
+        rule, = result["profile"]["mappingOverrides"]
+        self.assertEqual((rule["source"], rule["target"], rule["kind"]), ("AAA 1:1-2", "AAA 1:3", "merge"))
+        inverse = self._resolve(result["profile"], "AAA 1:3", "anchor", "example")
+        self.assertEqual(inverse.targets[0].format(), "AAA 1:1-2")
+
+    def test_an_exact_anchor_cannot_be_reassigned_by_another_chapter(self):
+        result = self._propose([[("exact", ["AAA 1:1"])], [("renumbered", ["AAA 1:1"])]])
+        self.assertEqual(result["report"]["adjudication"]["rejectedChapters"], ["AAA 2"])
+        self.assertEqual(result["profile"]["mappingOverrides"], [])
+
+    def test_canonical_renumber_cross_book_and_subverse(self):
+        result = self._propose([[("renumbered", ["AAA 1:4"]), ("renumbered", ["BBB 1:1"]),
+                                 ("partial", ["AAA 2:1b"])]])
+        rules = result["profile"]["mappingOverrides"]
+        self.assertEqual([r["kind"] for r in rules], ["renumber", "cross_book", "partial"])
+        self.assertEqual(rules[-1]["target"], "AAA 2:1b")
+
     def test_end_to_end_usfm_to_adjudicated_profile(self) -> None:
         pilot = _load_pilot()
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,6 +175,7 @@ class TestSwarmPilotRunner(unittest.TestCase):
             self.assertEqual(len(profile["mappingOverrides"]), 1)
             self.assertEqual(profile["mappingOverrides"][0]["source"], "3JN 1:14")
             self.assertEqual(profile["mappingOverrides"][0]["target"], "3JN 1:14-15")
+            self.assertEqual(profile["mappingOverrides"][0]["kind"], "merge")
 
             self.assertEqual(report["prefilter"]["totalChapters"], 4)
             self.assertEqual(report["prefilter"]["mechanicalCount"], 3)

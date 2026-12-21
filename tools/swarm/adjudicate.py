@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,7 @@ VALID_KINDS = {
     "unmapped",
 }
 EMPTY_TARGET_KINDS = {"absent_textual_variant", "absent_canon", "unmapped"}
+ANCHOR = re.compile(r"[A-Z0-9]{3} [1-9][0-9]*:(?:0|[1-9][0-9]*)(?:[a-z]+|-[1-9][0-9]*)?")
 
 
 def validate_worker(
@@ -36,28 +38,41 @@ def validate_worker(
     valid_anchor_verses: set[str] | None,
 ) -> list[str]:
     errors: list[str] = []
+    if not isinstance(worker, dict):
+        return ["expected a worker object"]
     alignments = worker.get("alignments")
     if not isinstance(alignments, list):
         return ["missing or non-list 'alignments' field"]
 
     covered: set[str] = set()
     for idx, row in enumerate(alignments):
+        if not isinstance(row, dict):
+            errors.append(f"row {idx}: expected an alignment object")
+            continue
         src = row.get("source")
         targets = row.get("targets")
         kind = row.get("kind")
-        if not isinstance(src, str):
-            errors.append(f"row {idx}: missing string 'source'")
+        if not isinstance(src, str) or not ANCHOR.fullmatch(src):
+            errors.append(f"row {idx}: invalid source coordinate")
             continue
         if src not in expected_target_verses:
             errors.append(f"row {idx}: source {src!r} is outside expected target chapter verses")
         if src in covered:
             errors.append(f"row {idx}: duplicate source {src!r}")
         covered.add(src)
-        if kind not in VALID_KINDS:
-            errors.append(f"row {idx}: invalid kind {kind!r}")
+        if not isinstance(kind, str) or kind not in VALID_KINDS:
+            errors.append(f"row {idx}: invalid kind")
+            continue
         if not isinstance(targets, list):
             errors.append(f"row {idx}: 'targets' must be a list")
             continue
+        if not all(isinstance(t, str) and ANCHOR.fullmatch(t) for t in targets):
+            errors.append(f"row {idx}: invalid anchor coordinate")
+            continue
+        if len(set(targets)) != len(targets):
+            errors.append(f"row {idx}: duplicate anchor coordinate")
+        if kind == "exact" and targets != [src]:
+            errors.append(f"row {idx}: exact requires one identical anchor coordinate")
         if kind in EMPTY_TARGET_KINDS and targets:
             errors.append(f"row {idx}: absent/unmapped kind {kind!r} must have empty targets")
         if kind not in EMPTY_TARGET_KINDS and not targets:
@@ -65,7 +80,7 @@ def validate_worker(
         if valid_anchor_verses is not None:
             for t in targets:
                 base_ref = t.rstrip("abcdefghijklmnopqrstuvwxyz")
-                if base_ref not in valid_anchor_verses:
+                if t not in valid_anchor_verses and base_ref not in valid_anchor_verses:
                     errors.append(f"row {idx}: anchor target {t!r} outside valid anchor verses")
 
     missing = sorted(expected_target_verses - covered)
@@ -85,10 +100,19 @@ def adjudicate(
     worker_a: dict[str, Any],
     worker_b: dict[str, Any],
     expected_target_verses: list[str],
-    valid_anchor_verses: list[str] | None = None,
+    valid_anchor_verses: list[str] | set[str] | None = None,
 ) -> dict[str, Any]:
+    if (not isinstance(expected_target_verses, list) or not expected_target_verses
+            or not all(isinstance(ref, str) and ANCHOR.fullmatch(ref) for ref in expected_target_verses)
+            or len(set(expected_target_verses)) != len(expected_target_verses)):
+        return {"decision": "rejected_invalid_output",
+                "manifestErrors": ["Expected a nonempty list of distinct source coordinates"]}
     target_set = set(expected_target_verses)
-    anchor_set = set(valid_anchor_verses) if valid_anchor_verses is not None else None
+    if valid_anchor_verses is not None and not isinstance(valid_anchor_verses, set):
+        if (not isinstance(valid_anchor_verses, list)
+                or not all(isinstance(ref, str) and ANCHOR.fullmatch(ref) for ref in valid_anchor_verses)):
+            return {"decision": "rejected_invalid_output", "manifestErrors": ["Invalid anchor coordinates"]}
+    anchor_set = set(valid_anchor_verses) if isinstance(valid_anchor_verses, list) else valid_anchor_verses
 
     err_a = validate_worker(worker_a, target_set, anchor_set)
     err_b = validate_worker(worker_b, target_set, anchor_set)

@@ -158,6 +158,34 @@ original signature. An evidence file under `docs/audits/` must exist, and the
 ledger may contain only one entry per profile, book and chapter. An outdated
 signature does not prevent the chapter from reappearing.
 
+### Applying chapter proposals to a draft
+
+Use `tools/swarm/run_pilot.py --proposals-dir ...` with the **complete**
+edition structure and a pair of `<BOOK>_<CH>.worker_a.json` and
+`<BOOK>_<CH>.worker_b.json` files per flagged chapter. Target coordinates
+must refer to the selected base scheme. A proposal pair is not a substitute
+for collecting independent witness evidence.
+
+- The runner checks the complete source list and anchor bounds. A proposed
+  range must expand to exactly the ordered coordinates supplied by both
+  workers. A gap, reversal, duplicate, missing chapter, mixed-book target
+  list or collision with an earlier rule prevents application of the chapter.
+- Multiple adjacent `merged` sources sharing one target become one `merge`
+  range so that the inverse keeps every source. The older one-source
+  `merged` form with multiple contiguous targets is also supported.
+- A unanimous `unmapped` row becomes a source-side abstention, counted in
+  `consensusAbstentionCount`. An `absent_canon` or `absent_textual_variant`
+  claim requires separate structural evidence. The runner holds that chapter
+  for review instead of inferring a canon change or an omission.
+- Rejected and disputed chapters receive a chapter-level `unmapped` guard.
+  Missing proposal pairs remain pending. Check `rejectedChapters`,
+  `disputedChapters` and `pendingChapters` before using any draft.
+
+The separate `tools/swarm/apply_consensus.py` CLI accepts **prepared mapping
+rules** (`status: "consensus"`, `mappings: [...]`), not raw adjudicator
+responses or abstentions. Use `--dry-run` first. Replaying the same mapping
+preserves the prior note; a conflicting source or inverse fails before writing.
+
 ### Running a chapter pilot
 
 The `chapter` subcommand of `tools/swarm/run_pilot.py` takes the output of `fetch_chapter_pair.py`, the target edition’s structure JSON (`maxVerses`, optional `skippedVerses` and `bridges`), and a compiled base scheme. A structure exported by `tools/extract_structure.py` from the matching edition also works. Keep verse blocks in the repository’s ignored `.cache/` directory.
