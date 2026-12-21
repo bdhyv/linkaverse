@@ -5,7 +5,7 @@ Validates:
 1. All committed JSON files parse cleanly.
 2. Patch files conform to required fields and valid rule kinds.
 3. Compiled schemes conform to required schema fields.
-4. Translation profiles conform to required fields and contain zero Scripture text fields.
+4. Translation profiles have valid bounds, no new YVP index discrepancies and no Scripture text.
 5. Conformance suite files conform to allowed categories and statuses.
 6. Scholarly dispute files, dispute policy, and rendered docs/DISPUTES.md are valid.
 7. Verified chapter records have unique edition coordinates and a local audit.
@@ -28,6 +28,7 @@ if str(REPO_ROOT / "tools") not in sys.path:
 from disputes import validate_disputes_dir
 from swarm.triage import review_index
 from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
+from yvp.index_audit import check_baseline, discrepancies
 
 VALID_RULE_KINDS = {"renumber", "parallel_range", "split", "merge", "partial", "cross_book"}
 VALID_UNMAPPED_REASONS = {"recension_divergence", "unverified_structural_delta", "editorial_reordering"}
@@ -140,9 +141,11 @@ def main() -> int:
     bases = {p.stem: data["maxVerses"] for p, data in parsed.items()
              if p.parent == REPO_ROOT / "data/compiled/schemes"
              and isinstance(data, dict) and "maxVerses" in data}
+    editions = []
     for p in sorted((REPO_ROOT / "registry/profiles").glob("*.json")):
         data = parsed.get(p)
         if not isinstance(data, dict):
+            errors.append(f"{p.name}: expected a profile object")
             continue
         rel = p.relative_to(REPO_ROOT)
         for req in ("schemaVersion", "id", "abbreviation", "language", "baseScheme", "canon"):
@@ -150,7 +153,9 @@ def main() -> int:
                 errors.append(f"{rel}: missing required key {req!r}")
         if data.get("id") != p.stem:
             errors.append(f"{rel}: profile id {data.get('id')!r} != filename stem {p.stem!r}")
-        if data.get("baseScheme") not in bases:
+        if p.stem.startswith("yvp-"):
+            editions.append(data)
+        if not isinstance(data.get("baseScheme"), str) or data["baseScheme"] not in bases:
             errors.append(f"{rel}: unknown base scheme {data.get('baseScheme')!r}")
         elif "bridges" in data:
             try:
@@ -163,6 +168,12 @@ def main() -> int:
         if "unmapped" in data:
             check_unmapped_list(data["unmapped"], rel, errors)
         check_no_scripture_text(data, rel, errors)
+
+    baseline = REPO_ROOT / "data/yvp/index-discrepancies.json"
+    try:
+        errors.extend(check_baseline(discrepancies(editions, bases), parsed.get(baseline)))
+    except (KeyError, ValueError) as exc:
+        errors.append(f"YVP index audit: {exc}")
 
     # 5. Validate conformance suites
     for p in sorted((REPO_ROOT / "conformance/v1").glob("*.json")):
