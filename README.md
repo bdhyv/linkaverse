@@ -123,8 +123,9 @@ PYTHONPATH=packages/python python3 -m linkaverse map "MAT 18:11" --from kjv-1769
 # 3. Build the ~78 KB gzipped compact v2 bundle for mobile, web, and edge SDKs
 python3 tools/build_bundle.py --compact --out bundle.compact.json
 
-# 4. Extract a structural profile + swarm task packet for any YouVersion Platform Bible
-YVP_APP_KEY=... python3 tools/yvp/extract_profile.py --bible-id 93 --probe-omissions
+# 4. Refresh an existing edition into .cache/yvp/drafts/ without replacing reviewed rules
+# Supply YVP_APP_KEY via the environment.
+python3 tools/yvp/extract_profile.py --bible-id 93 --probe-omissions
 
 # 5. Fetch a transient chapter comparison pair into .cache/ for LLM alignment
 YVP_APP_KEY=... python3 tools/yvp/fetch_chapter_pair.py --target-id 93 --anchor-id 3034 --book PSA --chapters 51 --out .cache/swarm/pairs/yvp-93-PSA-51.json

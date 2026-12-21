@@ -2,7 +2,7 @@
 """Batch-extract structural TranslationProfiles across filtered YouVersion Platform Bibles.
 
 Reads data/yvp/catalog.json, filters by publisher, language prefix, minimum book
-count, or ID range, skips profiles that already exist (unless --overwrite), handles
+count, or ID range, skips profiles that already exist (unless --refresh), handles
 HTTP 429 Retry-After politely, and calls tools/yvp/extract_profile.py logic directly.
 
 Requires YVP_APP_KEY in the environment. Zero external dependencies.
@@ -80,8 +80,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=0.15, help="Delay between requests in seconds.")
     parser.add_argument("--workers", type=int, default=1, help="Concurrent extraction workers (default: 1).")
     parser.add_argument("--probe-omissions", action="store_true")
-    parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--refresh", "--overwrite", action="store_true",
+                        help="Include existing editions as .cache/yvp/drafts/ only; never replace registry files.")
     args = parser.parse_args(argv)
+    if args.limit is not None and args.limit < 0:
+        parser.error("--limit must be nonnegative")
 
     app_key = os.environ.get("YVP_APP_KEY", "").strip()
     if not app_key:
@@ -107,23 +110,24 @@ def main(argv: list[str] | None = None) -> int:
             args.union,
         )
     ]
-    if args.limit is not None:
-        selected = selected[: args.limit]
-
     ext = _load_extractor()
     profiles_dir = REPO_ROOT / "registry/profiles"
     existing_yvp_ids: set[int] = set()
-    if not args.overwrite and profiles_dir.exists():
+    if profiles_dir.exists():
         for p in profiles_dir.glob("yvp-*.json"):
             try:
                 data = json.loads(p.read_text(encoding="utf-8"))
-                yid = data.get("externalIds", {}).get("youversion")
-                if yid is not None:
-                    existing_yvp_ids.add(int(yid))
-            except Exception:
-                pass
+                yid = data["externalIds"]["youversion"]
+                if (type(yid) is not int or not p.stem.startswith(f"yvp-{yid}-")
+                        or yid in existing_yvp_ids):
+                    raise ValueError("inconsistent or duplicate YouVersion ID")
+                existing_yvp_ids.add(yid)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                sys.stderr.write(f"Invalid registry profile {p.name}: {exc}\n")
+                return 1
 
     extracted = 0
+    drafts = 0
     skipped = 0
     failed = 0
     lock = threading.Lock()
@@ -135,10 +139,14 @@ def main(argv: list[str] | None = None) -> int:
     to_process: list[tuple[int, dict[str, Any]]] = []
     for idx, row in enumerate(selected, 1):
         bid = int(row["id"])
-        if not args.overwrite and bid in existing_yvp_ids:
+        if not args.refresh and bid in existing_yvp_ids:
             skipped += 1
             continue
         to_process.append((idx, row))
+    if args.limit is not None:
+        to_process = to_process[:args.limit]
+    if args.refresh:
+        print("Existing editions will be written to .cache/yvp/drafts/; registry files are protected.")
 
     def process_one(item: tuple[int, dict[str, Any]]) -> str:
         idx, row = item
@@ -151,7 +159,8 @@ def main(argv: list[str] | None = None) -> int:
         for attempt in range(4):
             try:
                 rc = ext.main(cli_args)
-                status = "extracted" if rc == 0 else "failed"
+                if rc == 0:
+                    status = "draft" if bid in existing_yvp_ids else "extracted"
                 break
             except urllib.error.HTTPError as exc:
                 if exc.code == 429:
@@ -179,24 +188,19 @@ def main(argv: list[str] | None = None) -> int:
         return status
 
     workers = max(1, args.workers)
-    if workers == 1:
-        for item in to_process:
-            res = process_one(item)
-            if res == "extracted":
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(process_one, item) for item in to_process]
+        for fut in as_completed(futures):
+            result = fut.result()
+            if result == "extracted":
                 extracted += 1
+            elif result == "draft":
+                drafts += 1
             else:
                 failed += 1
-    else:
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(process_one, item) for item in to_process]
-            for fut in as_completed(futures):
-                if fut.result() == "extracted":
-                    extracted += 1
-                else:
-                    failed += 1
 
-    print(f"Done: extracted={extracted}, skipped={skipped}, failed={failed}")
-    return 0
+    print(f"Done: extracted={extracted}, drafts={drafts}, skipped={skipped}, failed={failed}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
