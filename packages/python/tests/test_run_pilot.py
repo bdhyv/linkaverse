@@ -110,6 +110,27 @@ class TestSwarmPilotRunner(unittest.TestCase):
         self.assertEqual(result["report"]["adjudication"]["rejectedChapters"], ["AAA 2"])
         self.assertEqual(result["profile"]["mappingOverrides"], [])
 
+    def test_dropped_identity_still_conflicts_with_a_later_part(self):
+        result = self._propose([[("exact", ["AAA 1:1"])], [("partial", ["AAA 1:1b"])]])
+        self.assertEqual(result["report"]["adjudication"]["rejectedChapters"], ["AAA 2"])
+        self.assertEqual(result["profile"]["mappingOverrides"], [])
+        parts = self._propose([[("partial", ["AAA 1:1a"])], [("partial", ["AAA 1:1b"])]])
+        self.assertEqual(parts["report"]["adjudication"]["consensusChapters"], ["AAA 1", "AAA 2"])
+
+    def test_draft_rejects_reused_response_and_duplicate_decision_keys(self):
+        self._propose([[("exact", ["AAA 1:1"])]])
+        root = self.profiles.parent
+        args = dict(structure={"maxVerses": {"AAA": [1]}}, profile_id="example", abbreviation="EX",
+                    language="en", schemes_dir=self.schemes, profiles_dir=self.profiles, proposals_dir=root)
+        a, b = root / "AAA_1.worker_a.json", root / "AAA_1.worker_b.json"
+        b.write_text('{"alignments": [], "alignments": []}')
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            _load_pilot().run_pilot(**args)
+        b.unlink()
+        b.symlink_to(a)
+        with self.assertRaisesRegex(ValueError, "independent worker"):
+            _load_pilot().run_pilot(**args)
+
     def test_canonical_renumber_cross_book_and_subverse(self):
         result = self._propose([[("renumbered", ["AAA 1:4"]), ("renumbered", ["BBB 1:1"]),
                                  ("partial", ["AAA 2:1b"])]])

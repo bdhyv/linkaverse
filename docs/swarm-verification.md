@@ -77,7 +77,7 @@ For a typical 66-book Bible, this shrinks verification from 1,189 chapters (~31,
 Every worker receives **only** the chapter text from the target open-licensed translation and the corresponding anchor text (plus adjacent boundary chapters when a chapter boundary shift is possible, such as Malachi 3-4 or Joel 2-4).
 
 Workers must:
-1. Map every verse in the target chapter to its exact counterpart(s) in the anchor (`exact`, `renumbered`, `split`, `merge`, `partial`, `absent_textual_variant`, `absent_canon`).
+1. Map every printed unit in the target chapter to its counterpart(s) in the anchor (`exact`, `renumbered`, `split`, `merged`, `partial`, `absent_textual_variant`, `absent_canon`), or use `unmapped` with empty targets when evidence is insufficient.
 2. Cite the opening and closing anchor words (short non-redistributed snippet used only in local verification logs, never committed to the repo) that justify any non-1:1 boundary.
 3. Explicitly report any verse present in one text and missing from the other, rather than stretching an adjacent verse to hide the gap.
 
@@ -187,6 +187,68 @@ original signature. An evidence file under `docs/audits/` must exist, and the
 ledger may contain only one entry per profile, book and chapter. An outdated
 signature does not prevent the chapter from reappearing.
 
+### Plan and rehearse comparison batches
+
+`review_plan.py` starts from the same pending assignments and stable shards as
+triage. It proposes a second edition, not a new mapping. No key is needed:
+
+```sh
+python3 tools/swarm/review_plan.py
+python3 tools/swarm/review_plan.py --shard 1/4 --list candidate --limit 10
+mkdir -p .cache/swarm
+python3 tools/swarm/review_plan.py --profile yvp-83-jcb --chapter PSA.123 > .cache/swarm/plan.json
+python3 tools/swarm/review_batch.py --rehearse --manifest .cache/swarm/plan.json
+```
+
+Omit the manifest on `--rehearse` to exercise every current candidate through
+synthetic HTML, both marker checks and the pilot's packet builder. No files,
+workers, requests, ledger entries or verification claims result. Totals in a
+plan cover the chosen scope before `--list` and `--limit`; only `items` are
+selected for a batch. Marker totals exclude optional standalone verse zero.
+
+The planner keeps `humanReview` and `sourceGap` on hold. `indexDrift` needs
+[fresh structural evidence](audits/yvp-index-reconciliation.md), and
+`outsideCatalog` needs separate access checks. To choose a window, it starts
+with the base chapter and includes chapters named in registered mapping
+destinations. If the base lacks that chapter, it requires existing whole-verse
+rules covering all numbered source positions. Multi-book or incomplete
+windows need `manualWindow` review. It never derives an offset from counts.
+
+A `candidate` uses a different public catalog ID on the same base, matching
+base maxima across the entire window, without index drift, recorded bridges,
+omissions, abstentions, disputes or overrides touching either side of those
+chapters. Preference is same language, then English, then other languages,
+breaking ties by numeric ID. `noPlainAnchor` means no such edition was found.
+Catalog membership is not a license or guarantee of access. Check the witness
+choice before fetching. Use the manual pilot for a different window, and
+report `insufficient_context` whenever the proposed window is too narrow.
+
+After authorizing the witnesses and supplying `YVP_APP_KEY` in the environment:
+
+```sh
+python3 tools/swarm/review_batch.py --fetch --manifest .cache/swarm/plan.json
+python3 tools/swarm/review_batch.py --check --manifest .cache/swarm/plan.json
+plan_id=$(python3 -c 'import json; print(json.load(open(".cache/swarm/plan.json"))["items"][0]["planId"])')
+python3 tools/swarm/run_pilot.py chapter --profile yvp-83-jcb --chapter PSA.123 \
+  --expect-plan "$plan_id" --pair ".cache/swarm/planned/$plan_id.json" \
+  --prepare .cache/swarm/work.json
+```
+
+Only `--fetch` contacts the Platform. It accepts 1–25 distinct current
+candidates, validates the entire selection before fetching and reuses shared
+anchor chapters in memory during that run. Each successful pair is saved
+privately under `.cache/swarm/planned/` after both marker checks. A failure
+stops the batch; earlier pairs remain. Use `--resume` with `--fetch` only
+when those pairs are still current. It rechecks existing files but cannot
+detect a new textual revision with unchanged structure. `--check` is offline.
+Discard private pairs and worker packets after review.
+
+The chapter pilot recomputes the plan automatically for a pair carrying
+`planId`. `--expect-plan` also pins the assignment externally. The digest
+binds the target signature, both editions and the entire anchor window into
+the worker packet ID. Do not edit a manifest, remove its ID or replace
+missing markers to bypass a check. Regenerate plans after registry changes.
+
 ### Applying chapter proposals to a draft
 
 Use `tools/swarm/run_pilot.py --proposals-dir ...` with the **complete**
@@ -209,6 +271,13 @@ for collecting independent witness evidence.
 - Rejected and disputed chapters receive a chapter-level `unmapped` guard.
   Missing proposal pairs remain pending. Check `rejectedChapters`,
   `disputedChapters` and `pendingChapters` before using any draft.
+
+Both worker files must be distinct, without duplicate JSON fields. If
+either supplies review checks, both must supply complete checks for every
+row. `verifiedCount` counts covered source units; `mappedCount` counts
+nonempty target lists and `abstentionCount` counts `unmapped` rows only.
+The draft runner also reserves identities when checking later subverse
+claims, even though an identity is not stored as an override.
 
 The separate `tools/swarm/apply_consensus.py` CLI accepts **prepared mapping
 rules** (`status: "consensus"`, `mappings: [...]`), not raw adjudicator

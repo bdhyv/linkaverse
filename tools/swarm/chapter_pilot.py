@@ -31,7 +31,6 @@ RUBRIC = {
         "Confidence measures your own certainty and cannot establish agreement.",
     ],
 }
-CHECK_RESULTS = {"verified", "ambiguous", "insufficient_context"}
 
 
 def read(path):
@@ -39,10 +38,19 @@ def read(path):
 
 
 def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, context=None):
+    if not isinstance(pair, dict):
+        raise ValueError("Expected a chapter pair object")
+    if "planId" in pair and not (context and context.get("planId")):
+        raise ValueError("Planned pairs require a current registry plan")
+    if context and "planId" in context:
+        from swarm.review_plan import check_pair
+        check_pair(context, pair)
+    if "targetBibleId" in pair and pair["targetBibleId"] == pair.get("anchorBibleId"):
+        raise ValueError("Comparison requires a distinct anchor Bible ID")
     if context:
         if pair.get("targetBibleId") != context["targetBibleId"]:
             raise ValueError("Pair target Bible ID does not match the registry profile")
-        if "anchorBibleId" not in pair or pair["anchorBibleId"] == pair["targetBibleId"]:
+        if "anchorBibleId" not in pair:
             raise ValueError("Registry checks require a distinct anchor Bible ID")
     prefix = f"{book} {chapter}:"
     if pair.get("book", book) != book:
@@ -68,6 +76,8 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, conte
               "baseScheme": base["id"]}
     if context:
         packet["chapterSignature"] = context["chapterSignature"]
+        if "planId" in context:
+            packet["planId"] = context["planId"]
     if not legacy:
         packet["rubric"] = RUBRIC
     for key in ("targetBibleId", "anchorBibleId"):
@@ -82,6 +92,11 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, conte
 
 
 def compare(packet, answers, adjudicator):
+    if not isinstance(answers, (list, tuple)) or len(answers) != 2:
+        raise ValueError("Expected exactly two worker responses")
+    if "rubric" in packet and (not isinstance(packet["rubric"], dict)
+                               or packet["rubric"].get("version") != RUBRIC["version"]):
+        raise ValueError("Unsupported worker rubric")
     anchors = [v["ref"] for v in packet["anchorVerses"]]
     anchor_order = {ref: i for i, ref in enumerate(anchors)}
     for answer in answers:
@@ -112,36 +127,12 @@ def compare(packet, answers, adjudicator):
                               ref[len(ref.rstrip("abcdefghijklmnopqrstuvwxyz")):]) for ref in targets]
                 if positions != sorted(positions):
                     raise ValueError("Worker range targets must follow anchor reading order")
-                confidence = row.get("confidence")
-                if type(confidence) is not int or not 0 <= confidence <= 100:
-                    raise ValueError("Worker confidence must be an integer from 0 to 100")
-                for key in ("adjacentCheck", "boundaryCheck"):
-                    if row.get(key) not in CHECK_RESULTS:
-                        raise ValueError(f"Invalid worker {key}")
+                adjudicator.check_evidence(row)
 
     sources = [v["ref"] for v in packet["targetVerses"]]
     result = adjudicator.adjudicate(*answers, sources, anchors)
-    if "rubric" not in packet or result["decision"] == "rejected_invalid_output":
-        return result
-
-    # Copy only validated coordinates, controlled check outcomes and scores into evidence.
-    worker_rows = [{r["source"]: r for r in a["alignments"]} for a in answers]
-    disputes = {d["source"]: d for d in result.get("disputes", [])}
-    evidence = []
-    for ref in sources:
-        rows = [worker[ref] for worker in worker_rows]
-        checks = [{k: row[k] for k in ("confidence", "adjacentCheck", "boundaryCheck")} for row in rows]
-        evidence.append({"source": ref, "workerA": checks[0], "workerB": checks[1]})
-        if any(c[key] != "verified" for c in checks for key in ("adjacentCheck", "boundaryCheck")):
-            disputes[ref] = {
-                "source": ref,
-                "workerA": {k: rows[0][k] for k in ("targets", "kind")},
-                "workerB": {k: rows[1][k] for k in ("targets", "kind")},
-            }
-    if disputes:
-        result = {"decision": "dispute", "tier": None, "disputeCount": len(disputes),
-                  "disputes": [disputes[ref] for ref in sources if ref in disputes]}
-    result.update(rubricVersion=RUBRIC["version"], reviewChecks=evidence)
+    if "rubric" in packet and "reviewChecks" in result:
+        result["rubricVersion"] = packet["rubric"]["version"]
     return result
 
 
@@ -153,6 +144,7 @@ def run_chapter(argv, prefilter, adjudicator):
     source.add_argument("--profile", help="Use a registered YVP edition and its compiled base")
     parser.add_argument("--base", type=Path, help="Compiled base scheme JSON (required with --structure)")
     parser.add_argument("--expect-signature", help="Require the current triage chapterSignature for --profile")
+    parser.add_argument("--expect-plan", help="Require this current planId and complete anchor window")
     parser.add_argument("--chapter", required=True, help="Target USFM chapter, e.g. PSA.147")
     parser.add_argument("--legacy-packet", action="store_true",
                         help="Replay a packet prepared before rubric v2 using its original digest")
@@ -172,6 +164,8 @@ def run_chapter(argv, prefilter, adjudicator):
         parser.error("--structure requires --base; --inspect and --expect-signature require --profile")
     if args.inspect == bool(args.pair):
         parser.error("Supply --pair for comparison only, not for --inspect")
+    if args.expect_plan is not None and (not args.profile or args.inspect):
+        parser.error("--expect-plan needs --profile and a comparison pair")
     book, chapter = match[1], int(match[2])
     try:
         context = None
@@ -187,8 +181,17 @@ def run_chapter(argv, prefilter, adjudicator):
         else:
             structure, base = read(args.structure), read(args.base)
         pair_path = cache_path(args.pair)
-        summary, packet = prepare(read(pair_path), structure, base, book, chapter, prefilter,
-                                  args.legacy_packet, context)
+        pair = adjudicator.load_response(pair_path.read_text(encoding="utf-8"))
+        if args.expect_plan is not None or (isinstance(pair, dict) and "planId" in pair):
+            from swarm.review_plan import current_plan
+            if not context or not isinstance(pair, dict):
+                raise ValueError("Planned pairs require --profile and a valid pair")
+            digest = args.expect_plan if args.expect_plan is not None else pair["planId"]
+            plan = current_plan(args.profile, book, chapter, digest)
+            if context["chapterSignature"] != plan["chapterSignature"]:
+                raise ValueError("Registry changed during plan lookup")
+            context.update(plan)
+        summary, packet = prepare(pair, structure, base, book, chapter, prefilter, args.legacy_packet, context)
         if context:
             summary.update(context, anchorBibleId=packet["anchorBibleId"])
         if packet is not None and args.prepare:
@@ -201,13 +204,13 @@ def run_chapter(argv, prefilter, adjudicator):
             if paths[0].samefile(paths[1]):
                 raise ValueError("Supply separate responses or adapters for the two workers")
             if args.responses:
-                answers = [read(p) for p in paths]
+                answers = [adjudicator.load_response(p.read_text(encoding="utf-8")) for p in paths]
             else:
                 answers = []
                 for path in paths:
                     result = subprocess.run([str(path.resolve())], input=json.dumps(packet),
                                             text=True, capture_output=True, timeout=600, check=True)
-                    answers.append(json.loads(result.stdout))
+                    answers.append(adjudicator.load_response(result.stdout))
             summary.update(compare(packet, answers, adjudicator))
         print(json.dumps(summary, indent=2))
         return 0 if summary["decision"] in ("not_flagged", "flagged", "consensus") else 2
