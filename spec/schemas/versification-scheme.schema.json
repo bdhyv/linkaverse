@@ -65,10 +65,11 @@
     },
     "partialVerses": {
       "type": "object",
-      "description": "Map of verse reference (BOOK C:V) to ordered sub-verse part identifiers.",
+      "description": "Ordered sub-verse identifiers. Preserve the upstream '-' marker only at the start of a list.",
+      "propertyNames": { "$ref": "#/$defs/verseRef" },
       "additionalProperties": {
         "type": "array",
-        "items": { "type": "string", "pattern": "^[a-z]+$" },
+        "items": { "type": "string", "pattern": "^(-|[a-z]+)$" },
         "minItems": 2
       }
     },
@@ -125,7 +126,7 @@
     },
     "mappingRule": {
       "type": "object",
-      "required": ["source", "target", "kind"],
+      "required": ["source", "target", "kind", "provenance"],
       "additionalProperties": false,
       "properties": {
         "source": { "$ref": "#/$defs/verseRef" },
@@ -135,7 +136,7 @@
           "enum": ["renumber", "parallel_range", "split", "merge", "partial", "cross_book"]
         },
         "note": { "type": "string" },
-        "provenance": { "type": "string" }
+        "provenance": { "type": "string", "pattern": "\\S" }
       }
     }
   }
