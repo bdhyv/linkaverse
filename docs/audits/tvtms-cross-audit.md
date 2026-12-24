@@ -1,6 +1,6 @@
 # STEPBible TVTMS cross-audit against Copenhagen Alliance
 
-Generated on 2026-12-01 by `tools/audit_tvtms.py` from STEPBible TVTMS (CC BY 4.0) and `nida-institute/versification` (`eng.json`).
+Generated on 2026-12-24 by `tools/audit_tvtms.py` from STEPBible TVTMS at `5de0a47f35f0fc13dfe1430d104e5db8a4285f9c` (CC BY 4.0) and `nida-institute/versification` at `519af776ab65d89a51e37f750779250f940459ef` (`eng.json`).
 
 ## TVTMS corpus overview
 

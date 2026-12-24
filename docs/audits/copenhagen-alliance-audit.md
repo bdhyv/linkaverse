@@ -1,6 +1,6 @@
 # Copenhagen Alliance standard versification audit
 
-Generated on 2026-12-01 by `tools/audit_upstream.py` against `nida-institute/versification` (`versification-mappings/standard-mappings/*.json`).
+Generated on 2026-12-24 by `tools/audit_upstream.py` against `nida-institute/versification` at `519af776ab65d89a51e37f750779250f940459ef` (`versification-mappings/standard-mappings/*.json`).
 
 ## Summary
 

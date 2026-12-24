@@ -12,27 +12,30 @@ Zero external dependencies (Python 3.9+ stdlib only).
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 import urllib.parse
-import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .copenhagen import REVISION, fetch_scheme
+    from .standard_inputs import verified_bytes
+else:
+    from copenhagen import REVISION, fetch_scheme
+    from standard_inputs import verified_bytes
+
+TVTMS_REVISION = "5de0a47f35f0fc13dfe1430d104e5db8a4285f9c"
+TVTMS_SHA256 = "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78"
 TVTMS_RAW_URL = (
-    "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Versification/"
+    f"https://raw.githubusercontent.com/STEPBible/STEPBible-Data/{TVTMS_REVISION}/Versification/"
     + urllib.parse.quote(
         "TVTMS - Translators Versification Traditions with Methodology for "
         "Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY.txt"
     )
-)
-CA_RAW_BASE = (
-    "https://raw.githubusercontent.com/nida-institute/versification/master/"
-    "versification-mappings/standard-mappings"
 )
 
 TVTMS_REF_RE = re.compile(
@@ -51,16 +54,6 @@ class TvtmsRow:
     standard_ref: str
     action: str
     note: str
-
-
-def fetch_text(url: str, cache_path: Path) -> str:
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    if cache_path.exists():
-        return cache_path.read_text(encoding="utf-8", errors="replace")
-    with urllib.request.urlopen(url, timeout=60) as resp:
-        text = resp.read().decode("utf-8", errors="replace")
-    cache_path.write_text(text, encoding="utf-8")
-    return text
 
 
 def normalize_tvtms_ref(raw: str) -> str | None:
@@ -205,7 +198,7 @@ def render_markdown(rows: list[TvtmsRow], cross: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         f"Generated on {date.today().isoformat()} by `tools/audit_tvtms.py` from STEPBible TVTMS "
-        "(CC BY 4.0) and `nida-institute/versification` (`eng.json`)."
+        f"at `{TVTMS_REVISION}` (CC BY 4.0) and `nida-institute/versification` at `{REVISION}` (`eng.json`)."
     )
     lines.append("")
     lines.append("## TVTMS corpus overview")
@@ -303,14 +296,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Write Markdown cross-audit report to this path.",
     )
+    parser.add_argument("--offline", action="store_true", help="Require both datasets in the cache.")
     args = parser.parse_args(argv)
 
-    tvtms_text = fetch_text(TVTMS_RAW_URL, args.cache_dir / "stepbible/tvtms.txt")
-    eng_text = fetch_text(
-        f"{CA_RAW_BASE}/eng.json", args.cache_dir / "copenhagen-alliance/eng.json"
-    )
+    tvtms_path = args.cache_dir / "stepbible/tvtms.txt"
+    try:
+        eng = fetch_scheme("eng", args.cache_dir / "copenhagen-alliance", offline=args.offline)
+        tvtms_text = verified_bytes(TVTMS_RAW_URL, tvtms_path, TVTMS_SHA256, offline=args.offline).decode("utf-8")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     rows = parse_tvtms_expanded(tvtms_text)
-    cross = cross_audit_hebrew_vs_ca_eng(rows, json.loads(eng_text))
+    cross = cross_audit_hebrew_vs_ca_eng(rows, eng)
     md = render_markdown(rows, cross)
 
     if args.markdown_out:

@@ -12,14 +12,16 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from pathlib import Path
 from typing import Any
 
-UPSTREAM_RAW_BASE = (
-    "https://raw.githubusercontent.com/nida-institute/versification/master/"
-    "versification-mappings/standard-mappings"
-)
+if __package__:
+    from .copenhagen import REVISION, SOURCE, fetch_scheme
+    from .schema_checks import Schema, read_json
+else:
+    from copenhagen import REVISION, SOURCE, fetch_scheme
+    from schema_checks import Schema, read_json
+
 SCHEME_META = {
     "org": ("Original (BHS / UBS GNT / Catholic DC)", None),
     "eng": ("English Standard", "org"),
@@ -37,16 +39,9 @@ SPAN_RE = re.compile(
 )
 
 
-def fetch_upstream(name: str, cache_dir: Path) -> dict[str, Any]:
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    cached = cache_dir / f"{name}.json"
-    if cached.exists():
-        return json.loads(cached.read_text(encoding="utf-8"))
-    url = f"{UPSTREAM_RAW_BASE}/{name}.json"
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        raw = resp.read().decode("utf-8")
-    cached.write_text(raw, encoding="utf-8")
-    return json.loads(raw)
+SCHEMAS = Path(__file__).resolve().parents[1] / "spec/schemas"
+SCHEME = Schema(read_json(SCHEMAS / "versification-scheme.schema.json"))
+PATCH = Schema(read_json(SCHEMAS / "scheme-patch.schema.json"), [SCHEME])
 
 
 def infer_rule_kind(src: str, dst: str) -> str:
@@ -82,7 +77,8 @@ def compile_scheme(
     sources: list[dict[str, str]] = [
         {
             "name": f"Copenhagen Alliance standard-mappings/{scheme_id}.json",
-            "url": f"https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/{scheme_id}.json",
+            "url": f"{SOURCE}/{scheme_id}.json",
+            "commit": REVISION,
             "license": "CC-BY-SA-4.0",
         }
     ]
@@ -93,9 +89,8 @@ def compile_scheme(
         max_verses[book] = [int(c) for c in counts]
 
     # Collect patches sequentially so later patches can supersede earlier patch rules
-    remove_keys: set[str] = set()
-    removed_books: set[str] = set()
-    added_rules: list[dict[str, Any]] = []
+    originals = dict(upstream.get("mappedVerses", {}))
+    added_rules: dict[str, dict[str, Any]] = {}
     excluded_verses: list[str] = list(upstream.get("excludedVerses", []))
     absent_in_parent: list[str] = []
     omitted_parent_verses: list[str] = []
@@ -104,7 +99,10 @@ def compile_scheme(
     scheme_patch_dir = patches_dir / scheme_id
     if scheme_patch_dir.exists():
         for patch_file in sorted(scheme_patch_dir.glob("*.json")):
-            patch = json.loads(patch_file.read_text(encoding="utf-8"))
+            patch = read_json(patch_file)
+            error = next(PATCH.errors(patch), None)
+            if error:
+                raise ValueError(f"{patch_file}: {error}")
             if patch.get("scheme") != scheme_id:
                 raise ValueError(f"Patch {patch_file} scheme mismatch: {patch.get('scheme')}")
             patch_removed_books = set(patch.get("removeBooks", []))
@@ -113,24 +111,28 @@ def compile_scheme(
                     raise ValueError(f"{patch_file}: removeBooks references absent book {book}")
                 max_verses.pop(book)
             if patch_removed_books:
-                removed_books.update(patch_removed_books)
-                added_rules = [
-                    r for r in added_rules
-                    if r["source"].strip().split()[0] not in patch_removed_books
-                ]
+                for rules in (originals, added_rules):
+                    for ref in list(rules):
+                        if ref.split()[0] in patch_removed_books:
+                            del rules[ref]
             for book, counts in patch.get("replaceMaxVerses", {}).items():
                 if book not in max_verses or not isinstance(counts, list) or not counts:
                     raise ValueError(f"{patch_file}: expected chapter maxima for an existing book")
                 if any(type(n) is not int or n < 1 for n in counts):
                     raise ValueError(f"{patch_file}: invalid chapter maximum for {book}")
                 max_verses[book] = counts
-            patch_removes = {k.strip() for k in patch.get("remove", [])}
-            remove_keys.update(patch_removes)
-            if patch_removes:
-                added_rules = [
-                    r for r in added_rules if r["source"].strip() not in patch_removes
-                ]
-            added_rules.extend(patch.get("add", []))
+            for ref in patch["remove"]:
+                if ref in originals:
+                    del originals[ref]
+                elif ref in added_rules:
+                    del added_rules[ref]
+                else:
+                    raise ValueError(f"{patch_file}: remove references no active rule at {ref}")
+            for rule in patch["add"]:
+                ref = rule["source"]
+                if ref in originals or ref in added_rules:
+                    raise ValueError(f"{patch_file}: explicitly remove the existing rule at {ref} first")
+                added_rules[ref] = rule
             for ref in patch.get("excludedVerses", []):
                 norm = ref.strip()
                 if norm and norm not in excluded_verses:
@@ -147,17 +149,15 @@ def compile_scheme(
                 ref = item["ref"].strip()
                 side = item.get("side", "both")
                 key = (ref, side)
-                if ref and key not in seen_unmapped:
-                    seen_unmapped.add(key)
-                    entry_u: dict[str, Any] = {
-                        "ref": ref,
-                        "reason": item["reason"],
-                    }
-                    if side != "both":
-                        entry_u["side"] = side
-                    if item.get("note"):
-                        entry_u["note"] = item["note"]
-                    unmapped_entries.append(entry_u)
+                if key in seen_unmapped:
+                    raise ValueError(f"{patch_file}: duplicate unmapped entry at {ref} ({side})")
+                seen_unmapped.add(key)
+                entry_u: dict[str, Any] = {"ref": ref, "reason": item["reason"]}
+                if side != "both":
+                    entry_u["side"] = side
+                if item.get("note"):
+                    entry_u["note"] = item["note"]
+                unmapped_entries.append(entry_u)
             for src_note in patch.get("sources", []):
                 sources.append(
                     {
@@ -168,13 +168,10 @@ def compile_scheme(
 
     mappings: list[dict[str, Any]] = []
     if based_on is None:
-        unreviewed = set(upstream.get("mappedVerses", {})) - remove_keys
-        if unreviewed or added_rules:
+        if originals or added_rules:
             raise ValueError(f"{scheme_id}: root has no parent; review outgoing mappings in a root patch")
     else:
-        for src_raw, dst_raw in upstream.get("mappedVerses", {}).items():
-            if src_raw in remove_keys or src_raw.strip().split()[0] in removed_books:
-                continue
+        for src_raw, dst_raw in originals.items():
             mappings.append(
                 {
                     "source": src_raw.strip(),
@@ -183,16 +180,11 @@ def compile_scheme(
                     "provenance": "tier_0_upstream:copenhagen-alliance",
                 }
             )
-        for rule in added_rules:
-            entry: dict[str, Any] = {
-                "source": rule["source"].strip(),
-                "target": rule["target"].strip(),
-                "kind": rule["kind"],
-            }
+        for rule in added_rules.values():
+            entry = {k: rule[k] for k in ("source", "target", "kind")}
             if "note" in rule:
                 entry["note"] = rule["note"]
-            if "provenance" in rule:
-                entry["provenance"] = rule["provenance"]
+            entry["provenance"] = rule["provenance"]
             mappings.append(entry)
 
     out: dict[str, Any] = {
@@ -219,6 +211,9 @@ def compile_scheme(
         out["omittedParentVerses"] = omitted_parent_verses
     if unmapped_entries:
         out["unmapped"] = unmapped_entries
+    error = next(SCHEME.errors(out), None)
+    if error:
+        raise ValueError(f"{scheme_id}: invalid compiled scheme: {error}")
     return out
 
 
@@ -244,25 +239,36 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Verify compiled files are up to date instead of writing.",
     )
+    parser.add_argument("--offline", action="store_true", help="Use only verified, previously cached inputs.")
     args = parser.parse_args(argv)
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    stale: list[str] = []
+    # Preflight every input and patch before publishing any scheme.
+    rendered = {}
+    try:
+        if not args.patches_dir.is_dir():
+            raise ValueError(f"missing patches directory: {args.patches_dir}")
+        for path in sorted(args.patches_dir.rglob("*.json")):
+            if path.parent.parent != args.patches_dir or path.parent.name not in SCHEME_META:
+                raise ValueError(f"unrecognized patch path: {path}")
+        for scheme_id in SCHEME_META:
+            upstream = fetch_scheme(scheme_id, args.cache_dir, offline=args.offline)
+            compiled = compile_scheme(scheme_id, upstream, args.patches_dir)
+            rendered[args.out_dir / f"{scheme_id}.json"] = (
+                json.dumps(compiled, indent=2, ensure_ascii=False) + "\n"
+            ).encode("utf-8")
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
-    for scheme_id in SCHEME_META:
-        upstream = fetch_upstream(scheme_id, args.cache_dir)
-        compiled = compile_scheme(scheme_id, upstream, args.patches_dir)
-        rendered = json.dumps(compiled, indent=2, ensure_ascii=False) + "\n"
-        out_path = args.out_dir / f"{scheme_id}.json"
-        if args.check:
-            if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered:
-                stale.append(str(out_path))
-        else:
-            out_path.write_text(rendered, encoding="utf-8")
-
-    if args.check and stale:
-        sys.stderr.write("Stale compiled scheme files:\n" + "\n".join(stale) + "\n")
-        return 1
+    if args.check:
+        stale = [p for p, raw in rendered.items() if not p.is_file() or p.read_bytes() != raw]
+        stale.extend(sorted(set(args.out_dir.glob("*.json")) - rendered.keys()))
+        if stale:
+            sys.stderr.write("Stale compiled scheme files:\n" + "\n".join(map(str, stale)) + "\n")
+            return 1
+    else:
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        for path, raw in rendered.items():
+            path.write_bytes(raw)
     return 0
 
 
