@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "suite": "yvp-ot-hybrids",
+  "suiteVersion": "1.0.0",
+  "name": "yvp-ot-hybrids",
   "description": "Live HTML-marker verified Old Testament hybrid boundary vectors across European and international YouVersion Platform profiles (tools/yvp/verify_ot_hybrids.py).",
   "cases": [
     {

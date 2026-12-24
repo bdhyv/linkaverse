@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linkaverse.org/schemas/v1/scheme-patch.schema.json",
+  "title": "Linkaverse Scheme Patch",
+  "type": "object",
+  "required": ["schemaVersion", "scheme", "topic", "tier", "sources", "remove", "add"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "scheme": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "topic": { "type": "string", "pattern": "\\S" },
+    "tier": {
+      "enum": ["tier_0_mechanical", "tier_1_llm_verified", "tier_2_alignment_backed", "tier_3_scholar_reviewed"]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "\\S" }
+    },
+    "remove": { "$ref": "#/$defs/refs" },
+    "add": {
+      "type": "array",
+      "items": { "$ref": "https://linkaverse.org/schemas/v1/versification-scheme.schema.json#/$defs/mappingRule" }
+    },
+    "removeBooks": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z0-9]{3}$" }
+    },
+    "replaceMaxVerses": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z0-9]{3}$" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "excludedVerses": { "$ref": "#/$defs/refs" },
+    "absentInParent": { "$ref": "#/$defs/refs" },
+    "omittedParentVerses": { "$ref": "#/$defs/refs" },
+    "unmapped": {
+      "type": "array",
+      "items": { "$ref": "https://linkaverse.org/schemas/v1/versification-scheme.schema.json#/$defs/unmappedEntry" }
+    }
+  },
+  "$defs": {
+    "refs": {
+      "type": "array",
+      "items": { "$ref": "https://linkaverse.org/schemas/v1/versification-scheme.schema.json#/$defs/verseRef" }
+    }
+  }
+}

@@ -66,7 +66,19 @@
                 "type": "array",
                 "items": { "type": "string" }
               },
-              "fallbackRef": { "type": ["string", "null"] }
+              "fallbackRef": {
+                "type": ["string", "null"],
+                "description": "Reference-only assertion. Explicit null requires no fallback."
+              },
+              "fallback": {
+                "type": "object",
+                "required": ["ref"],
+                "additionalProperties": false,
+                "properties": {
+                  "ref": { "type": "string", "minLength": 1 },
+                  "inFootnote": { "type": "boolean" }
+                }
+              }
             }
           }
         }

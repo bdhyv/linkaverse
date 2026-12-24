@@ -16,6 +16,22 @@ Human contributors and AI coding/verification agents follow the same workflow an
    python3 tools/validate_repo.py
    ```
 
+## Structural contracts
+
+The offline gate parses source JSON strictly, including new files before staging.
+It applies the [published schemas](spec/schemas/) to profiles, schemes, patches,
+disputes and conformance suites. Tests also check the Python resolver's serialized
+output for each vector. `tools/schema_checks.py` implements just the repository's
+schema vocabulary, not general Draft 2020-12. It rejects unsupported keywords and
+unregistered references, treats `format` as an annotation, and requires integer
+syntax for integers. Patch rules reuse the scheme definitions locally.
+
+Use unique case IDs across all suites. `expected.fallbackRef` checks a reference
+only; explicit `null` asserts that no fallback exists. To check the footnote flag
+too, use `expected.fallback` with `ref` and `inFootnote` (including `false`).
+If both assertions appear, they must agree. `fallbackAnchor` belongs to profile
+omissions, not conformance expectations.
+
 ## Profile coordinates
 
 The gate checks mapping sources against the edition's canon and effective

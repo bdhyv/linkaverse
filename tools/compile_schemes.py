@@ -205,7 +205,12 @@ def compile_scheme(
         "mappings": mappings,
     }
     if upstream.get("partialVerses"):
-        out["partialVerses"] = upstream["partialVerses"]
+        # Copenhagen's LXX labels include trailing spaces. Keep the order and
+        # leading '-' marker verbatim; whitespace isn't part of a part ID.
+        out["partialVerses"] = {
+            ref: [part.strip() for part in parts]
+            for ref, parts in upstream["partialVerses"].items()
+        }
     if excluded_verses:
         out["excludedVerses"] = excluded_verses
     if absent_in_parent:

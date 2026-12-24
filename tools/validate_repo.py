@@ -16,7 +16,7 @@ Zero external dependencies (Python 3.9+ stdlib only).
 
 from __future__ import annotations
 
-import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -29,54 +29,90 @@ from disputes import validate_disputes_dir
 from swarm.triage import review_index
 from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
 from yvp.index_audit import check_baseline, discrepancies
-from profile_coordinates import VALID_RULE_KINDS, validate_coordinates
+from profile_coordinates import validate_coordinates
+from schema_checks import Schema, read_json
 
-VALID_UNMAPPED_REASONS = {"recension_divergence", "unverified_structural_delta", "editorial_reordering"}
-VALID_UNMAPPED_SIDES = {"both", "source", "parent"}
-UNMAPPED_REF_RE = __import__("re").compile(
-    r"^[A-Z0-9]{3}( [0-9]+(:[0-9]+([a-z]+)?(-([0-9]+:)?[0-9]+([a-z]+)?)?)?)?$"
-)
-VALID_STATUSES = {
-    "exact",
-    "renumbered",
-    "split",
-    "merged",
-    "partial",
-    "absent_textual_variant",
-    "absent_canon",
-    "unmapped",
-}
-VALID_CATEGORIES = {
-    "psalm_superscription",
-    "psalm_numbering",
-    "chapter_boundary",
-    "split_merge",
-    "subverse",
-    "textual_variant",
-    "canon_deuterocanon",
-    "verse_bridge",
-    "range_mapping",
-    "round_trip",
+SCHEMAS = {
+    "data/compiled/schemes": ("versification-scheme", "*.json"),
+    "data/patches": ("scheme-patch", "*/*.json"),
+    "data/disputes": ("dispute", "*/*.json"),
+    "registry/profiles": ("translation-profile", "*.json"),
+    "conformance/v1": ("conformance-suite", "*.json"),
 }
 FORBIDDEN_TEXT_KEYS = {"text", "verseText", "content", "usfm", "usx", "html"}
 
 
-def check_unmapped_list(entries: object, path: Path, errors: list[str]) -> None:
-    if not isinstance(entries, list):
-        errors.append(f"{path}: 'unmapped' must be an array")
-        return
-    for idx, entry in enumerate(entries):
-        if not isinstance(entry, dict):
-            errors.append(f"{path}: unmapped[{idx}] must be an object")
+def json_sources(root: Path):
+    """Include new files before staging, without opening caches or nested checkouts."""
+    ignored = {".cache", ".git", ".venv", ".build", ".gradle", ".swiftpm", ".kotlin",
+               "node_modules", "dist", "target", "coverage"}
+    for directory, dirs, files in os.walk(root):
+        path = Path(directory)
+        if path != root and (".git" in files or ".git" in dirs):
+            dirs.clear()
             continue
-        ref = entry.get("ref")
-        if not isinstance(ref, str) or not UNMAPPED_REF_RE.fullmatch(ref):
-            errors.append(f"{path}: unmapped[{idx}] invalid ref {ref!r}")
-        side = entry.get("side", "both")
-        if side not in VALID_UNMAPPED_SIDES:
-            errors.append(f"{path}: unmapped[{idx}] invalid side {side!r}")
-        if entry.get("reason") not in VALID_UNMAPPED_REASONS:
-            errors.append(f"{path}: unmapped[{idx}] invalid reason {entry.get('reason')!r}")
+        dirs[:] = sorted(d for d in dirs if d not in ignored and path / d not in
+                         {root / "data/raw", root / "packages/kotlin/build", root / ".claude/worktrees"})
+        for name in sorted(files):
+            if name.endswith(".json") and path / name != root / "web/bundle.compact.json":
+                yield path / name
+
+
+def check_schemas(root: Path, parsed: dict, errors: list[str]) -> int:
+    schemas = {}
+    for name in [v[0] for v in SCHEMAS.values()] + ["resolution-result"]:
+        path = root / "spec/schemas" / f"{name}.schema.json"
+        try:
+            schemas[name] = Schema(parsed[path], schemas.values())
+        except (ValueError, KeyError) as exc:
+            errors.append(f"{path.relative_to(root)}: invalid or missing schema ({exc})")
+            return 0
+    count = 0
+    for directory, (name, pattern) in SCHEMAS.items():
+        folder = root / directory
+        for path, data in parsed.items():
+            if folder not in path.parents:
+                continue
+            rel = path.relative_to(root)
+            local = path.relative_to(folder)
+            if len(local.parts) != len(Path(pattern).parts) or not local.match(pattern):
+                errors.append(f"{rel}: expected {directory}/{pattern}")
+                continue
+            count += 1
+            errors.extend(f"{rel}: {msg}" for msg in schemas[name].errors(data))
+    return count
+
+
+def check_cases(suites: dict, identifiers: set[str], errors: list[str]) -> None:
+    seen = {}
+    for path, suite in suites.items():
+        for case in suite["cases"]:
+            cid = case["id"]
+            where = f"{path} ({cid})"
+            if cid in seen:
+                errors.append(f"{where}: duplicate case ID (first in {seen[cid]})")
+            seen[cid] = path
+            for side in ("source", "target"):
+                if case[side] not in identifiers:
+                    errors.append(f"{where}: unknown {side} {case[side]!r}")
+            exp = case["expected"]
+            empty = exp["status"] in {"absent_canon", "absent_textual_variant", "unmapped"}
+            if empty == bool(exp["targets"]):
+                errors.append(f"{where}: targets inconsistent with {exp['status']}")
+            if "fallback" in exp and "fallbackRef" in exp and exp["fallback"]["ref"] != exp["fallbackRef"]:
+                errors.append(f"{where}: conflicting fallback assertions")
+    if not seen:
+        errors.append("No conformance cases found")
+
+
+def check_summary(data: dict, path: Path, errors: list[str]) -> None:
+    summary = data.get("invariantSummary")
+    if summary is None:
+        return
+    if summary["totalFindings"] != sum(summary["checks"].values()):
+        errors.append(f"{path}: totalFindings does not match checks")
+    if data["status"] != "resolved" and (not summary["totalFindings"] or not summary["sampleRefs"]):
+        errors.append(f"{path}: unresolved summary requires findings and sample references")
 
 
 def check_no_scripture_text(obj: object, path: Path, errors: list[str]) -> None:
@@ -90,70 +126,55 @@ def check_no_scripture_text(obj: object, path: Path, errors: list[str]) -> None:
             check_no_scripture_text(item, path, errors)
 
 
+def report_failure(errors: list[str]) -> int:
+    sys.stderr.write("Validation failed:\n" + "\n".join(f"  - {e}" for e in errors) + "\n")
+    return 1
+
+
 def main() -> int:
     errors: list[str] = []
 
-    # 1. All committed JSON files parse cleanly
-    json_files = [
-        p
-        for p in sorted(REPO_ROOT.rglob("*.json"))
-        if ".cache" not in p.parts and "node_modules" not in p.parts
-    ]
-    parsed: dict[Path, object] = {}
-    for p in json_files:
+    # Shape checks must succeed before passing data to semantic validators.
+    parsed = {}
+    for p in json_sources(REPO_ROOT):
+        rel = p.relative_to(REPO_ROOT)
         try:
-            parsed[p] = json.loads(p.read_text(encoding="utf-8"))
-        except Exception as exc:
-            errors.append(f"{p.relative_to(REPO_ROOT)}: invalid JSON ({exc})")
-
-    # 2. Validate patches
-    for p in sorted((REPO_ROOT / "data/patches").glob("*/*.json")):
-        data = parsed.get(p)
-        if not isinstance(data, dict):
+            parsed[p] = read_json(p)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{rel}: invalid JSON ({exc})")
             continue
-        rel = p.relative_to(REPO_ROOT)
-        for req in ("schemaVersion", "scheme", "topic", "tier", "sources", "remove", "add"):
-            if req not in data:
-                errors.append(f"{rel}: missing required key {req!r}")
-        if data.get("scheme") != p.parent.name:
-            errors.append(f"{rel}: scheme {data.get('scheme')!r} != directory {p.parent.name!r}")
-        for idx, rule in enumerate(data.get("add", [])):
-            if rule.get("kind") not in VALID_RULE_KINDS:
-                errors.append(f"{rel}: add[{idx}] invalid kind {rule.get('kind')!r}")
-        if "unmapped" in data:
-            check_unmapped_list(data["unmapped"], rel, errors)
-        check_no_scripture_text(data, rel, errors)
+        if rel.parts[0] in {"registry", "data", "conformance"} or rel == Path("web/bundle.json"):
+            check_no_scripture_text(parsed[p], rel, errors)
+    checked = check_schemas(REPO_ROOT, parsed, errors)
+    if errors:
+        return report_failure(errors)
 
-    # 3. Validate compiled schemes
-    for p in sorted((REPO_ROOT / "data/compiled/schemes").glob("*.json")):
-        data = parsed.get(p)
-        if not isinstance(data, dict):
-            continue
-        rel = p.relative_to(REPO_ROOT)
-        for req in ("schemaVersion", "id", "name", "basedOn", "maxVerses", "mappings"):
-            if req not in data:
-                errors.append(f"{rel}: missing required key {req!r}")
-        if "unmapped" in data:
-            check_unmapped_list(data["unmapped"], rel, errors)
-        check_no_scripture_text(data, rel, errors)
+    def documents(directory):
+        return {p.relative_to(REPO_ROOT): data for p, data in parsed.items()
+                if REPO_ROOT / directory in p.parents}
+
+    schemes = documents("data/compiled/schemes")
+    bases = {p.stem: data["maxVerses"] for p, data in schemes.items()}
+    for rel, data in documents("data/patches").items():
+        if data["scheme"] != rel.parent.name or data["scheme"] not in bases:
+            errors.append(f"{rel}: unknown or misplaced scheme {data['scheme']!r}")
+
+    for rel, data in schemes.items():
+        if data["id"] != rel.stem:
+            errors.append(f"{rel}: scheme id {data['id']!r} != filename stem {rel.stem!r}")
+        for ref, labels in data.get("partialVerses", {}).items():
+            if "-" in labels[1:] or len(set(labels)) != len(labels):
+                errors.append(f"{rel}: invalid part order or repeated label at {ref}")
 
     # 4. Validate translation profiles against their actual chapter limits.
-    bases = {p.stem: data["maxVerses"] for p, data in parsed.items()
-             if p.parent == REPO_ROOT / "data/compiled/schemes"
-             and isinstance(data, dict) and "maxVerses" in data}
+    profiles = documents("registry/profiles")
     editions = []
-    for p in sorted((REPO_ROOT / "registry/profiles").glob("*.json")):
-        data = parsed.get(p)
-        if not isinstance(data, dict):
-            errors.append(f"{p.name}: expected a profile object")
-            continue
-        rel = p.relative_to(REPO_ROOT)
-        for req in ("schemaVersion", "id", "abbreviation", "language", "baseScheme", "canon"):
-            if req not in data:
-                errors.append(f"{rel}: missing required key {req!r}")
-        if data.get("id") != p.stem:
-            errors.append(f"{rel}: profile id {data.get('id')!r} != filename stem {p.stem!r}")
-        if p.stem.startswith("yvp-"):
+    for rel, data in profiles.items():
+        if data["id"] != rel.stem:
+            errors.append(f"{rel}: profile id {data['id']!r} != filename stem {rel.stem!r}")
+        if rel.stem in bases:
+            errors.append(f"{rel}: profile shadows a scheme id")
+        if rel.stem.startswith("yvp-"):
             editions.append(data)
         if not isinstance(data.get("baseScheme"), str) or data["baseScheme"] not in bases:
             errors.append(f"{rel}: unknown base scheme {data.get('baseScheme')!r}")
@@ -167,9 +188,6 @@ def main() -> int:
                 validate_coordinates(data, maxima, base)
             except (ValueError, TypeError, AttributeError) as exc:
                 errors.append(f"{rel}: {exc}")
-        if "unmapped" in data:
-            check_unmapped_list(data["unmapped"], rel, errors)
-        check_no_scripture_text(data, rel, errors)
 
     baseline = REPO_ROOT / "data/yvp/index-discrepancies.json"
     try:
@@ -178,20 +196,11 @@ def main() -> int:
         errors.append(f"YVP index audit: {exc}")
 
     # 5. Validate conformance suites
-    for p in sorted((REPO_ROOT / "conformance/v1").glob("*.json")):
-        data = parsed.get(p)
-        if not isinstance(data, dict):
-            continue
-        rel = p.relative_to(REPO_ROOT)
-        for case in data.get("cases", []):
-            cid = case.get("id", "<missing>")
-            if case.get("category") not in VALID_CATEGORIES:
-                errors.append(f"{rel} ({cid}): invalid category {case.get('category')!r}")
-            exp = case.get("expected", {})
-            if exp.get("status") not in VALID_STATUSES:
-                errors.append(f"{rel} ({cid}): invalid expected status {exp.get('status')!r}")
+    check_cases(documents("conformance/v1"), set(bases) | {p.stem for p in profiles}, errors)
 
     # 6. Validate scholarly disputes registry, policy, and rendered docs/DISPUTES.md
+    for rel, data in documents("data/disputes").items():
+        check_summary(data, rel, errors)
     errors.extend(validate_disputes_dir(REPO_ROOT, check_rendered=True))
 
     # 7. A changed signature reopens a chapter in triage. A broken ledger is an error.
@@ -205,10 +214,9 @@ def main() -> int:
         errors.append(f"{ledger.name}: {exc}")
 
     if errors:
-        sys.stderr.write("Validation failed:\n" + "\n".join(f"  - {e}" for e in errors) + "\n")
-        return 1
+        return report_failure(errors)
 
-    print(f"JSON & schema checks passed ({len(json_files)} JSON files).")
+    print(f"Parsed {len(parsed)} JSON files; validated {checked} structural documents against schemas.")
 
     # 8. Run Python unit tests and conformance suite
     env = {"PYTHONPATH": str(REPO_ROOT / "packages/python")}

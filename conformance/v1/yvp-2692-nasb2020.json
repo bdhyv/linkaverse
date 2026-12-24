@@ -11,7 +11,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 8:36-38",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -22,7 +26,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 15:33-35",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -33,7 +41,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "JHN 5:3-5",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -44,7 +56,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "MRK 7:15-17",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -55,7 +71,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "MRK 9:43-45",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -66,7 +86,11 @@
       "target": "yvp-2692-nasb2020",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "ROM 16:23-25",
+          "inFootnote": false
+        }
       }
     },
     {

@@ -32,6 +32,17 @@ def cmd_schemes(_args: argparse.Namespace) -> int:
     return 0
 
 
+def matches_fallback(result, expected: dict) -> bool:
+    fallback = result.fallback
+    if "fallbackRef" in expected and (fallback.ref if fallback else None) != expected["fallbackRef"]:
+        return False
+    if "fallback" not in expected:
+        return True
+    detail = expected["fallback"]
+    return (fallback is not None and fallback.ref == detail["ref"]
+            and ("inFootnote" not in detail or fallback.in_footnote is detail["inFootnote"]))
+
+
 def cmd_conformance(args: argparse.Namespace) -> int:
     engine = LinkaverseEngine.from_directories()
     suite_dir = args.suite_dir or (_default_repo_root() / "conformance/v1")
@@ -44,15 +55,15 @@ def cmd_conformance(args: argparse.Namespace) -> int:
             res = engine.resolve(case["sourceRef"], case["source"], case["target"])
             got_targets = [t.format() for t in res.targets]
             exp = case["expected"]
-            ok = res.status == exp["status"] and got_targets == exp["targets"]
-            if "fallbackRef" in exp:
-                got_fb = res.fallback.ref if res.fallback else None
-                ok = ok and (got_fb == exp["fallbackRef"])
+            ok = res.status == exp["status"] and got_targets == exp["targets"] and matches_fallback(res, exp)
             if not ok:
                 failed += 1
                 print(f"FAIL {case['id']}:")
                 print(f"  expected: {exp}")
                 print(f"  got:      status={res.status} targets={got_targets} fallback={res.fallback}")
+    if not total:
+        print("Conformance: no cases found.", file=sys.stderr)
+        return 1
     print(f"Conformance: {total - failed}/{total} passed.")
     return 1 if failed else 0
 
