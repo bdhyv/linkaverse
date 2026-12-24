@@ -91,12 +91,17 @@ def collect(campaign, directory, *, profile=None, all_profiles=False):
         write_packet(path, table, create_only=True)
 
 
-def _receipt(profile, observed):
+def _receipt(profile, observed, markers=None):
     audit = index_audit.compare(profile, observed)
     if audit["recordedMatchesObserved"]:
         status = "rawMatch"
     elif audit["recordedMatchesAdjusted"]:
         status = "bridgeAdjustedMatch"
+    elif (markers and markers["observed"] == audit["observed"]
+          and not audit["bridgeConflicts"] and not audit["decisionConflicts"]):
+        # A separately validated numeric replay, not a raw match. The raw
+        # table still contains positive openings for editorial notices.
+        status = "markerReceiptMatch"
     else:
         status = "changedIndex"
     return {
@@ -114,7 +119,7 @@ def _runs(chapters):
         yield [ch for _, ch in group]
 
 
-def _check_run(chapters, counts, receipt):
+def _check_run(chapters, counts, receipt, notices=()):
     status = receipt["indexStatus"]
     if status in ("notChecked", "missingTable"):
         return {status: len(chapters)}, []
@@ -127,7 +132,9 @@ def _check_run(chapters, counts, receipt):
     totals = Counter()
     examples = []
     for ch in chapters:
-        if ch <= len(counts) and counts[ch - 1]:
+        if status == "markerReceiptMatch" and ch in notices:
+            totals["noticeOnly"] += 1
+        elif ch <= len(counts) and counts[ch - 1]:
             totals["observedPresent"] += 1
             if len(examples) < MAX_EXAMPLES:
                 examples.append({"chapter": ch, "maximum": counts[ch - 1]})
@@ -156,19 +163,21 @@ def report(campaign, *, profile=None, indexes=None, limit=None, offset=0):
     items = []
     for pid, by_book in sorted(gaps.items()):
         edition = campaign.profiles[pid]
+        markers = campaign.marker_receipts.get(pid)
         observed = None
         receipt = {"indexStatus": "notChecked"}
         if indexes is not None:
             observed = read_index(indexes / f"{pid}.json")
-            receipt = _receipt(edition, observed) if observed is not None else {"indexStatus": "missingTable"}
+            receipt = _receipt(edition, observed, markers) if observed is not None else {"indexStatus": "missingTable"}
         editions[receipt["indexStatus"]] += 1
         for book, numbers in sorted(by_book.items()):
             books += 1
             counts = observed.get(book) if observed is not None else None
+            notices = {ch for b, ch in markers["notices"] if b == book} if markers else set()
             if observed is not None and counts is None:
                 missing_books += 1
             for run in _runs(numbers):
-                totals, examples = _check_run(run, counts, receipt)
+                totals, examples = _check_run(run, counts, receipt, notices)
                 chapters.update(totals)
                 if limit is not None and runs >= offset and len(items) < limit:
                     items.append({

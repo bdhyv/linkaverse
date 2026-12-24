@@ -1,0 +1,572 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-tampuan-notices",
+  "description": "Printed ranges, mixed and overlapping markers and editorial notices. See docs/audits/yvp-tampuan-notices.md.",
+  "cases": [
+    {
+      "id": "yvp-2718-tpu.exo.18.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "EXO 18:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.exo.18.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EXO 18:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.4.34.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 4:34",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1ki.4.34.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1KI 4:34",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.jer.1.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "JER 1:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.jer.1.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "JER 1:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.psa.3.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "PSA 3:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.psa.3.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 3:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.5.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:5",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1ki.2.5.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1KI 2:5",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.9.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:9",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1ki.2.9.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1KI 2:9",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.13.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:13",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1ki.2.13.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1KI 2:13",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1sa.13.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1SA 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1sa.13.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1SA 13:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1sa.13.15.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1SA 13:15",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1sa.13.15.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1SA 13:15",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1sa.10.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1SA 10:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1sa.10.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "1SA 10:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.deu.28.69.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "DEU 28:69",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.deu.28.69.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "DEU 28:69",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.jdg.2.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "JDG 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.jdg.2.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "JDG 2:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.zec.9.8.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "ZEC 9:8",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.zec.9.8.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ZEC 9:8",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.hos.11.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "HOS 11:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.hos.11.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "HOS 11:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.mic.4.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "MIC 4:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.mic.4.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "MIC 4:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.mic.5.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "MIC 5:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.mic.5.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "MIC 5:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.4.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 4:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.psa.3.8.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "PSA 3:8",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.13.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:13",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.deu.28.69.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "DEU 28:69",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.psa.2.1-4.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "PSA 2:1-4:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.gen.10.1.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "GEN 10:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "GEN 10:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.est.10.3.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "EST 10:3",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "EST 10:3"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.4.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:4",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "1KI 2:4"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.10.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:10",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "1KI 2:10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.deu.28.68.yvp-2718-tpu",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "DEU 28:68",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "DEU 28:68"
+        ]
+      }
+    },
+    {
+      "id": "eng.est.1.1.yvp-2718-tpu",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "EST 1:1",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EST 1:1-2"
+        ]
+      }
+    },
+    {
+      "id": "eng.2ki.17.18.yvp-2718-tpu",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "2KI 17:18",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2KI 17:17-18"
+        ]
+      }
+    },
+    {
+      "id": "eng.2th.2.17.yvp-2718-tpu",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "2TH 2:17",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2TH 2:16-17"
+        ]
+      }
+    },
+    {
+      "id": "eng.heb.6.20.yvp-2718-tpu",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "HEB 6:20",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "HEB 6:19-20"
+        ]
+      }
+    },
+    {
+      "id": "eng.1ki.2.4-10.yvp-2718-tpu",
+      "category": "range_mapping",
+      "source": "eng",
+      "sourceRef": "1KI 2:4-10",
+      "target": "yvp-2718-tpu",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "1KI 2:4",
+          "1KI 2:10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.1ki.2.4-10.eng",
+      "category": "range_mapping",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "1KI 2:4-10",
+      "target": "eng",
+      "expected": {
+        "status": "partial",
+        "targets": [
+          "1KI 2:4",
+          "1KI 2:10"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2718-tpu.jon.2.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2718-tpu",
+      "sourceRef": "JON 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "JON 1:17"
+        ]
+      }
+    }
+  ]
+}
