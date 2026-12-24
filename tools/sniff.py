@@ -4,7 +4,7 @@
 Pairs directly with tools/extract_structure.py:
 
     python3 tools/extract_structure.py /path/to/edition | \\
-      python3 tools/sniff.py --id my-bible --abbr MYB --name "My Bible" --lang en
+      python3 tools/sniff.py --report
 
 Accepts structural JSON (maxVerses, optional skippedVerses, optional bridges) via
 --structure <file> or stdin. Zero Scripture text is accepted or emitted.
@@ -16,18 +16,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
+from extract_structure import validate_structure
 from profile_counts import chapter_overrides, compute_fingerprint
+from schema_checks import Schema, parse_json, read_json
+from swarm.prefilter import prefilter_structure
 
 SCHEMES_DIR = REPO_ROOT / "data/compiled/schemes"
 PROFILES_DIR = REPO_ROOT / "registry/profiles"
 
-FORBIDDEN_KEYS = {"text", "verseText", "content", "scripture", "html"}
+DRAFT_SCHEMA = Schema(read_json(REPO_ROOT / "spec/schemas/translation-profile.schema.json"))
 
 PROTESTANT_66 = frozenset({
     "GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA",
@@ -44,17 +48,6 @@ NT_27 = frozenset({
     "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
 })
 OT_NON_PSA = PROTESTANT_66 - NT_27 - {"PSA"}
-
-
-def _assert_no_text_keys(obj: Any, path: str = "$") -> None:
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            if k in FORBIDDEN_KEYS:
-                raise ValueError(f"Forbidden text key {k!r} at {path}")
-            _assert_no_text_keys(v, f"{path}.{k}")
-    elif isinstance(obj, list):
-        for i, item in enumerate(obj):
-            _assert_no_text_keys(item, f"{path}[{i}]")
 
 
 def infer_canon(books: list[str]) -> dict[str, Any]:
@@ -89,16 +82,21 @@ def sniff_structure(
     structure: dict[str, Any],
     schemes_dir: Path = SCHEMES_DIR,
     profiles_dir: Path = PROFILES_DIR,
+    base_scheme: str | None = None,
 ) -> dict[str, Any]:
-    _assert_no_text_keys(structure)
-    max_verses = structure.get("maxVerses")
-    if not isinstance(max_verses, dict) or not max_verses:
-        raise ValueError("Structure JSON must include a non-empty 'maxVerses' mapping")
+    validate_structure(structure)
+    max_verses = structure["maxVerses"]
 
     schemes: dict[str, dict[str, Any]] = {}
     for path in sorted(schemes_dir.glob("*.json")):
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = read_json(path)
+        if raw["id"] != path.stem:
+            raise ValueError(f"Scheme ID does not match {path.name}")
         schemes[raw["id"]] = raw
+    if not schemes:
+        raise ValueError("No compiled schemes available")
+    if base_scheme is not None and base_scheme not in schemes:
+        raise ValueError("Unknown base scheme")
 
     candidates: list[dict[str, Any]] = []
     for sid, sch in schemes.items():
@@ -130,10 +128,11 @@ def sniff_structure(
 
     candidates.sort(key=lambda c: (c["mismatches"], c["missingBooks"], c["scheme"]))
     best = candidates[0]
-    best_id = best["scheme"]
-    best_sch_mv = schemes[best_id]["maxVerses"]
-
-    overrides = chapter_overrides(max_verses, best_sch_mv)
+    tied = [c["scheme"] for c in candidates
+            if (c["mismatches"], c["missingBooks"]) == (best["mismatches"], best["missingBooks"])]
+    selected = base_scheme or best["scheme"]
+    selected_scheme = schemes[selected]
+    overrides = chapter_overrides(max_verses, selected_scheme["maxVerses"])
 
     # Detect hybrid hints (e.g. org Psalms + eng OT boundaries)
     hybrid_hints: list[str] = []
@@ -158,8 +157,10 @@ def sniff_structure(
             if pdata.get("fingerprint") == fp:
                 matching_profiles.append(pdata["id"])
 
-    confidence_score = best["matchRate"]
-    if confidence_score >= 0.985 and not hybrid_hints:
+    confidence_score = next(c["matchRate"] for c in candidates if c["scheme"] == selected)
+    if len(tied) > 1 or selected not in tied:
+        confidence_label = "low"
+    elif confidence_score >= 0.985 and not hybrid_hints:
         confidence_label = "high"
     elif confidence_score >= 0.90:
         confidence_label = "medium"
@@ -167,7 +168,9 @@ def sniff_structure(
         confidence_label = "low"
 
     return {
-        "baseScheme": best_id,
+        "baseScheme": selected,
+        "bestSchemes": tied,
+        "requiresBaseChoice": base_scheme is None and len(tied) > 1,
         "confidence": confidence_label,
         "confidenceScore": confidence_score,
         "fingerprint": fp,
@@ -175,6 +178,7 @@ def sniff_structure(
         "maxVerseOverrides": overrides,
         "skippedVerses": list(structure.get("skippedVerses", [])),
         "bridges": list(structure.get("bridges", [])),
+        "prefilter": prefilter_structure(structure, selected_scheme),
         "hybridHints": hybrid_hints,
         "matchingProfiles": matching_profiles,
         "candidates": candidates[:5],
@@ -188,16 +192,26 @@ def build_draft_profile(
     name: str,
     language: str,
 ) -> dict[str, Any]:
-    omissions = [
-        {
-            "ref": ref,
-            "reason": "textual_variant",
-            "inFootnote": False,
-            "note": "Detected skipped verse during structural sniff; verify footnote/variant status.",
-        }
-        for ref in sniff["skippedVerses"]
-    ]
-    return {
+    if sniff["requiresBaseChoice"]:
+        raise ValueError("Tied base schemes; review --report and choose --base-scheme: "
+                         + ", ".join(sniff["bestSchemes"]))
+    if any(re.search("[a-z]", ref) for ref in sniff["bridges"]):
+        raise ValueError("Subverse bridges need manual review; use --report to preserve their exact labels")
+    guards = []
+    for item in sniff["prefilter"]["flaggedChapters"]:
+        if not item["targetMax"] and not item["baseMax"]:
+            continue
+        side = "both"
+        if not item["targetMax"]:
+            side = "parent"
+        elif not item["baseMax"]:
+            side = "source"
+        guards.append({
+            "ref": f"{item['book']} {item['chapter']}", "side": side,
+            "reason": "unverified_structural_delta",
+            "note": "Awaiting review of structural differences or a known divergence zone.",
+        })
+    draft = {
         "schemaVersion": "1.0.0",
         "id": profile_id,
         "abbreviation": abbreviation,
@@ -206,11 +220,16 @@ def build_draft_profile(
         "baseScheme": sniff["baseScheme"],
         "canon": sniff["canon"],
         "maxVerseOverrides": sniff["maxVerseOverrides"],
-        "omissions": omissions,
+        "omissions": [],
+        "unmapped": guards,
         "bridges": sniff["bridges"],
         "mappingOverrides": [],
         "fingerprint": sniff["fingerprint"],
     }
+    error = next(DRAFT_SCHEMA.errors(draft), None)
+    if error:
+        raise ValueError(f"Invalid draft: {error}")
+    return draft
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -225,6 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--abbr", default="DRAFT")
     parser.add_argument("--name", default="Draft Translation Profile")
     parser.add_argument("--lang", default="und")
+    parser.add_argument("--base-scheme", help="Select a compiled scheme explicitly (required for tied drafts)")
     parser.add_argument(
         "--report",
         action="store_true",
@@ -238,22 +258,13 @@ def main(argv: list[str] | None = None) -> int:
             if args.structure is not None
             else sys.stdin.read()
         )
-        structure = json.loads(raw_text)
-        sniff = sniff_structure(structure)
+        sniff = sniff_structure(parse_json(raw_text), base_scheme=args.base_scheme)
+        result = sniff if args.report else build_draft_profile(
+            sniff, args.profile_id, args.abbr, args.name, args.lang)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{parser.prog}: {exc}\n")
 
-    if args.report:
-        print(json.dumps(sniff, indent=2, ensure_ascii=False))
-    else:
-        draft = build_draft_profile(
-            sniff,
-            profile_id=args.profile_id,
-            abbreviation=args.abbr,
-            name=args.name,
-            language=args.lang,
-        )
-        print(json.dumps(draft, indent=2, ensure_ascii=False))
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 

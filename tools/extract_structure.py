@@ -167,6 +167,48 @@ def read_book(markers: Iterable[tuple[str, str]]):
     return book, chapters, bridges
 
 
+def validate_structure(structure: dict) -> None:
+    """Check local summary JSON against the extractor's marker and bounds rules."""
+    if not isinstance(structure, dict) or structure.keys() - {"maxVerses", "skippedVerses", "bridges"}:
+        raise ValueError("Expected only maxVerses, skippedVerses and bridges")
+    maxima = structure.get("maxVerses")
+    if not isinstance(maxima, dict) or not maxima:
+        raise ValueError("Expected a nonempty maxVerses object")
+    for book, counts in maxima.items():
+        if (not isinstance(book, str) or not re.fullmatch(r"[A-Z0-9]{3}", book)
+                or not isinstance(counts, list) or not 1 <= len(counts) <= 9999
+                or any(type(n) is not int or not 0 <= n <= 9999 for n in counts)):
+            raise ValueError("Invalid book code or chapter counts in maxVerses")
+
+    # Replay the same marker parser so a subverse bridge cannot silently be
+    # rounded to its whole-verse endpoints or intersect a reported gap.
+    grouped = {}
+    for field in ("skippedVerses", "bridges"):
+        refs = structure.get(field, [])
+        if not isinstance(refs, list):
+            raise ValueError(f"{field} must be an array")
+        for index, ref in enumerate(refs):
+            where = f"{field}[{index}]"
+            if not isinstance(ref, str):
+                raise ValueError(f"Invalid reference in {where}")
+            book, _, tail = ref.partition(" ")
+            chapter, _, label = tail.partition(":")
+            match = VERSE.fullmatch(label)
+            if book not in maxima or not CHAPTER.fullmatch(chapter) or not match:
+                raise ValueError(f"Invalid reference in {where}")
+            ch = int(chapter)
+            limit = maxima[book][ch - 1] if ch <= len(maxima[book]) else 0
+            start, part, end, _ = match.groups()
+            if field == "skippedVerses":
+                if part or end or not 0 < int(start) < limit:
+                    raise ValueError(f"Expected an interior numeric gap in {where}")
+            elif not end or not limit or int(end) > limit:
+                raise ValueError(f"Expected an in-bounds bridge in {where}")
+            grouped.setdefault((book, chapter), []).append(("v", label))
+    for (book, chapter), markers in grouped.items():
+        read_book([("id", book), ("c", chapter), *markers])
+
+
 def extract_structure(directory: Path) -> dict:
     if not directory.is_dir():
         raise ValueError("expected an edition directory")

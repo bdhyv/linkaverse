@@ -49,3 +49,41 @@ that all parts are present.
 The extractor cannot infer missing books, trailing chapters or verses,
 or correspondence between editions. It is not a full USFM/USX validator.
 Use the [verification workflow](swarm-verification.md) before proposing mappings.
+
+## From an import to a reviewable draft
+
+Run the sniffer on the complete observed edition before selecting a base:
+
+```sh
+python3 tools/sniff.py --structure .cache/structure.json --report
+```
+
+The report ranks schemes by observed chapter differences and missing books.
+`confidenceScore` is the selected scheme's fraction of matching chapter maxima,
+not a probability of correct verse alignment. On a tie, `baseScheme` previews
+the first candidate for diagnostics. `bestSchemes` lists **all** tied schemes,
+even if there are more than five. When `requiresBaseChoice` is true, use edition
+documentation to choose a base explicitly or stop at the report. Matching
+fingerprints do not authorize copying another edition's decisions.
+
+For example, **only if `eng` was independently established**:
+
+```sh
+python3 tools/swarm/run_pilot.py --structure .cache/structure.json \
+  --id example-edition --abbreviation EX --language en --base-scheme eng \
+  --profile-out .cache/example-edition.json --report-out .cache/example-review.json
+```
+
+Both `sniff.py` and the full-edition pilot require an explicit `--base-scheme`
+to emit a tied draft. Local JSON imports accept only the three extractor fields.
+Invalid counts, duplicate keys, overlapping markers and gaps inside a bridge
+stop processing. Subverse bridges remain visible in the report but cannot be
+silently rounded into the registry's numeric bridge format.
+
+The draft guards flagged chapters with `unmapped`. A skipped marker by itself
+does not establish a textual variant, footnote or safe fallback. Retain the
+report for the list of gaps and complete the [chapter reviews](swarm-verification.md#applying-chapter-proposals-to-a-draft).
+Review the canon, including any partial books. Before proposing a profile,
+attach structural provenance, add independent conformance cases and follow
+the [contribution checks](../CONTRIBUTING.md). Never publish a working cache,
+unedited draft, worker response or source file.

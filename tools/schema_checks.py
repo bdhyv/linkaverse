@@ -33,9 +33,12 @@ def _float(raw):
     return value
 
 
+def parse_json(raw):
+    return json.loads(raw, object_pairs_hook=_object, parse_constant=_invalid_number, parse_float=_float)
+
+
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_object,
-                      parse_constant=_invalid_number, parse_float=_float)
+    return parse_json(path.read_text(encoding="utf-8"))
 
 
 TYPES = {dict: "object", list: "array", str: "string", int: "integer", bool: "boolean",

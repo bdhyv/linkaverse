@@ -268,9 +268,14 @@ for collecting independent witness evidence.
   `consensusAbstentionCount`. An `absent_canon` or `absent_textual_variant`
   claim requires separate structural evidence. The runner holds that chapter
   for review instead of inferring a canon change or an omission.
-- Rejected and disputed chapters receive a chapter-level `unmapped` guard.
-  Missing proposal pairs remain pending. Check `rejectedChapters`,
-  `disputedChapters` and `pendingChapters` before using any draft.
+- [Local drafts](structural-import.md#from-an-import-to-a-reviewable-draft)
+  start with `unmapped` guards for flagged chapters, scoped to the side(s)
+  with numbered coordinates. Pending, disputed and rejected chapters retain
+  those guards. Only successful consensus releases the chapter. Skipped
+  markers are excluded from the worker input, so even in an accepted chapter
+  they remain individually guarded until omission evidence is available.
+  Check `skippedVerses`, `rejectedChapters`, `disputedChapters` and
+  `pendingChapters` before using any draft.
 
 Both worker files must be distinct, without duplicate JSON fields. If
 either supplies review checks, both must supply complete checks for every

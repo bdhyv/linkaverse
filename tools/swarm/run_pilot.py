@@ -23,6 +23,9 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+from schema_checks import read_json
+
 FORBIDDEN_KEYS = {"text", "verseText", "content", "scripture", "html"}
 
 
@@ -60,25 +63,16 @@ def run_pilot(
     _assert_no_text_keys(structure)
 
     sniff = _load_tool("sniff", "tools/sniff.py")
-    prefilter = _load_tool("prefilter", "tools/swarm/prefilter.py")
     adjudicate_mod = _load_tool("adjudicate", "tools/swarm/adjudicate.py")
     apply_mod = _load_tool("apply_consensus", "tools/swarm/apply_consensus.py")
 
     s_dir = schemes_dir or (REPO_ROOT / "data/compiled/schemes")
     p_dir = profiles_dir or (REPO_ROOT / "registry/profiles")
 
-    analysis = sniff.sniff_structure(structure, schemes_dir=s_dir, profiles_dir=p_dir)
-    chosen_base_id = base_scheme_override or analysis["baseScheme"]
-
-    base_scheme_path = s_dir / f"{chosen_base_id}.json"
-    if not base_scheme_path.exists():
-        raise FileNotFoundError(f"Compiled base scheme not found: {base_scheme_path}")
-    base_scheme = json.loads(base_scheme_path.read_text(encoding="utf-8"))
-
-    # If the caller explicitly overrode baseScheme, recompute maxVerseOverrides relative to it.
-    if chosen_base_id != analysis["baseScheme"]:
-        recomputed = sniff.chapter_overrides(structure["maxVerses"], base_scheme["maxVerses"])
-        analysis = {**analysis, "baseScheme": chosen_base_id, "maxVerseOverrides": recomputed}
+    analysis = sniff.sniff_structure(structure, schemes_dir=s_dir, profiles_dir=p_dir,
+                                     base_scheme=base_scheme_override)
+    chosen_base_id = analysis["baseScheme"]
+    base_scheme = read_json(s_dir / f"{chosen_base_id}.json")
 
     draft = sniff.build_draft_profile(
         sniff=analysis,
@@ -88,7 +82,7 @@ def run_pilot(
         language=language,
     )
 
-    prefilter_report = prefilter.prefilter_structure(structure, base_scheme)
+    prefilter_report = analysis["prefilter"]
     flagged = prefilter_report["flaggedChapters"]
 
     consensus_chapters: list[str] = []
@@ -108,7 +102,7 @@ def run_pilot(
         book = item["book"]
         ch = int(item["chapter"])
         label = f"{book} {ch}"
-        if proposals_dir is None:
+        if proposals_dir is None or not item["targetMax"]:
             pending_chapters.append(label)
             continue
 
@@ -169,10 +163,22 @@ def run_pilot(
             disputed_chapters.append({"chapter": label, **adj})
         else:
             rejected_chapters.append({"chapter": label, **adj})
-        # A rejected or disputed chapter is not evidence for identity.
-        draft.setdefault("unmapped", []).append({
-            "ref": label, "side": "both", "reason": "unverified_structural_delta",
-            "note": "Chapter proposals require review before applying any alignments.",
+
+    # Only accepted chapters can release an initial chapter guard. The worker
+    # contract excludes gaps, so agreement cannot establish why a marker is missing.
+    accepted = set(consensus_chapters)
+    draft["unmapped"] = [entry for entry in draft["unmapped"] if entry["ref"] not in accepted]
+    for ref in sorted(skipped_set):
+        label, verse = ref.split(":")
+        if label not in accepted:
+            continue
+        book, ch = label.split()
+        limits = base_max.get(book, [])
+        in_parent = int(ch) <= len(limits) and int(verse) <= limits[int(ch) - 1]
+        draft["unmapped"].append({
+            "ref": ref, "side": "both" if in_parent else "source",
+            "reason": "unverified_structural_delta",
+            "note": "Skipped marker requires independent omission evidence.",
         })
 
     return {
@@ -181,6 +187,8 @@ def run_pilot(
             "profileId": profile_id,
             "fingerprint": analysis["fingerprint"],
             "recommendedBaseScheme": chosen_base_id,
+            "bestSchemes": analysis["bestSchemes"],
+            "skippedVerses": analysis["skippedVerses"],
             "hybridHints": analysis.get("hybridHints", []),
             "exactClusterMatches": analysis.get("matchingProfiles", []),
             "prefilter": {
@@ -236,21 +244,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--disputes-dir", type=Path, default=None, help="Optional directory for dispute packets.")
     args = parser.parse_args(argv)
 
-    if args.source_dir is not None:
-        ext = _load_tool("extract_structure", "tools/extract_structure.py")
-        structure = ext.extract_structure(args.source_dir)
-    else:
-        structure = json.loads(args.structure.read_text(encoding="utf-8"))
+    try:
+        if args.source_dir is not None:
+            ext = _load_tool("extract_structure", "tools/extract_structure.py")
+            structure = ext.extract_structure(args.source_dir)
+        else:
+            structure = read_json(args.structure)
 
-    outcome = run_pilot(
-        structure=structure,
-        profile_id=args.profile_id,
-        abbreviation=args.abbreviation,
-        language=args.language,
-        name=args.name,
-        base_scheme_override=args.base_scheme,
-        proposals_dir=args.proposals_dir,
-    )
+        outcome = run_pilot(
+            structure=structure,
+            profile_id=args.profile_id,
+            abbreviation=args.abbreviation,
+            language=args.language,
+            name=args.name,
+            base_scheme_override=args.base_scheme,
+            proposals_dir=args.proposals_dir,
+        )
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
     if args.profile_out:
         args.profile_out.parent.mkdir(parents=True, exist_ok=True)
