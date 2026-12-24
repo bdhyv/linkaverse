@@ -33,7 +33,11 @@ of the preceding chapter. Zero maxima are source gaps, not completed reviews.
    registry digest. Only the 21 editions with these bridges need a new
    fingerprint. The other 22 retain their original one.
 
-## Still open
+## Follow-up editions
+
+These three editions were held out of the first pass. The
+[second replay](yvp-index-replay.md) resolved each one, including a separate
+[Tampuan marker audit](yvp-tampuan-notices.md). The original findings were:
 
 - `yvp-2545-brb`: the current index adds `1JN`, `2JN`, `3JN`, `GAL`, `JHN`,
   `JUD` and `REV` relative to the profile. The 40-chapter Psalm tail alone

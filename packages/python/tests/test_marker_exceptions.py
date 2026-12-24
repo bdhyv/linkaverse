@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/swarm"))
 import source_gaps
+from linkaverse.ref import parse_span
+from linkaverse.resolver import LinkaverseEngine
 from marker_exceptions import replay
 from profile_counts import compute_fingerprint
 from review_plan import Campaign
@@ -72,6 +74,22 @@ class MarkerReceiptTest(unittest.TestCase):
                 file.write_text(json.dumps(table))
                 result = source_gaps.report(campaign, indexes=Path(tmp))
                 self.assertEqual(result["chaptersByStatus"], {status: 1})
+
+    def test_tampuan_exceptions_abstain_in_both_directions(self):
+        record = json.loads((ROOT / "data/yvp/marker-exceptions/yvp-2718-tpu.json").read_text())
+        engine = LinkaverseEngine.from_directories()
+        pid = record["profile"]
+        # The index digest alone cannot detect deletion of an interior notice.
+        for group, count in (("notice", 554), ("punctuation", 1), ("mixed", 2), ("overlap", 2)):
+            self.assertEqual(len(record[group]), count)
+            for ref in record[group]:
+                span = parse_span(ref)
+                for verse in range(span.start_verse, span.end_verse + 1):
+                    point = f"{span.book} {span.start_chapter}:{verse}"
+                    for source, target in ((pid, "eng"), ("eng", pid)):
+                        result = engine.resolve(point, source, target)
+                        self.assertEqual(result.status, "unmapped", (point, source, target))
+                        self.assertFalse(result.targets, (point, source, target))
 
     def test_receipted_windows_are_never_automatic_anchors_or_targets(self):
         c = Campaign.load()

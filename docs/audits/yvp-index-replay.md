@@ -4,9 +4,17 @@ At `8c34865` the registry had 8,549 zero-maximum assignments across 68
 editions. Reading one complete Platform `/v1/bibles/{id}/index` per edition
 plus CPDV (69 total) found 7,416 consistent absences, 872 absent positions
 on changed receipts, and 261 positive openings. The three
-[previously held editions](yvp-index-tails.md#still-open) are now accounted
+[previously held editions](yvp-index-tails.md#follow-up-editions) are now accounted
 for. All changes are `tier_0_mechanical` structure or explicit abstentions;
 none of these comparisons establishes translated equivalence.
+
+Replaying the same 69 snapshots after correction gives 36 raw matches,
+32 matches after terminal bridge adjustment and one Tampuan marker receipt.
+The 9,070 zero-maximum assignments form 1,580 runs across 360 edition/book
+pairs: 8,625 absent from the index and 445 with only an editorial notice.
+Across the ten changed profiles, 119,325 checks of missing chapters against
+the base and within the edition returned no targets. The Tampuan regression
+test separately checks 24,138 cross-edition resolutions in both directions.
 
 ## Edition-specific evidence
 
