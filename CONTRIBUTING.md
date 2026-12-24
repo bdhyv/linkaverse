@@ -50,6 +50,33 @@ review its structural changes, update the revision and digests together in
 `tools/copenhagen.py` or `tools/audit_tvtms.py`, reproduce both audits, and
 reconcile affected patches before rebuilding. Never commit the cache.
 
+## Proposing an edition or challenging a mapping
+
+1. Check `registry/profiles/` for the edition and external ID. Describe the
+   edition, publication or revision, language, canon, source location and
+   license in an audit under `docs/audits/`. Do not include verse text.
+2. For a new edition, [import its structure and inspect a local draft](docs/structural-import.md).
+   For a refreshed YouVersion edition, [compare the draft and extraction task](docs/index-reconciliation.md)
+   against the current profile. Never replace reviewed rules with a fresh extraction.
+3. Cite the source for each mapping, its confidence tier and checks in the
+   audit. A structural match alone is not alignment evidence. Use the
+   [chapter workflow](docs/swarm-verification.md#applying-chapter-proposals-to-a-draft)
+   for independent comparisons. Preserve `unmapped` for unresolved deltas.
+4. If evidence conflicts, follow the [dispute policy](spec/dispute-policy.json)
+   and [registry instructions](docs/DISPUTES.md#how-humans-and-agents-submit-or-challenge-a-resolution).
+   Append a challenge to an existing decision rather than rewriting history.
+   For a new decision, use a separate `data/disputes/<scheme-or-profile>/<topic>.json`.
+   Run `python3 tools/disputes.py render` and `python3 tools/disputes.py check`.
+5. Submit one reviewed `registry/profiles/<id>.json` and targeted
+   `conformance/v1/` cases with the audit. Exercise the changed boundary and
+   its neighbors, both directions where justified, and any fallback or
+   abstention. Rebuild `web/bundle.json` with `python3 tools/build_bundle.py`.
+6. Run the gate above, `python3 tools/check_invariants.py` and
+   `node --test packages/ts/tests/conformance.test.ts` (Node 22.18+).
+   Open a focused pull request summarizing the evidence, limitations and
+   results. Check that the staged diff excludes raw inputs, keys and cache
+   files. Discard transient verse packets after review.
+
 ## Profile coordinates
 
 The gate checks mapping sources against the edition's canon and effective

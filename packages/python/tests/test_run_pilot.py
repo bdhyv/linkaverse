@@ -98,6 +98,39 @@ class TestSwarmPilotRunner(unittest.TestCase):
         inverse = self._resolve(profile, "AAA 2:1", "anchor", "example")
         self.assertEqual(inverse.targets[0].format(), "AAA 1:1")
 
+    def test_no_workers_or_one_worker_cannot_silently_certify_an_identity(self):
+        self._propose([[("exact", ["AAA 1:1"])]])
+        root = self.profiles.parent
+        (root / "AAA_1.worker_b.json").unlink()
+        for directory in (None, root):
+            result = _load_pilot().run_pilot(
+                structure={"maxVerses": {"AAA": [1, 3]}}, profile_id="example",
+                abbreviation="EX", language="en", schemes_dir=self.schemes,
+                profiles_dir=self.profiles, proposals_dir=directory)
+            self.assertEqual(result["report"]["adjudication"]["pendingChapters"], ["AAA 1"])
+            for source, target in (("example", "anchor"), ("anchor", "example")):
+                self.assertEqual(self._resolve(result["profile"], "AAA 1:1", source, target).status, "unmapped")
+                self.assertEqual(self._resolve(result["profile"], "AAA 2:1", source, target).status, "exact")
+
+    def test_consensus_releases_reviewed_chapter_but_not_the_skipped_marker(self):
+        self._propose([[("exact", ["AAA 1:1"])]])
+        root = self.profiles.parent
+        rows = [{"source": f"AAA 1:{v}", "targets": [f"AAA 1:{v}"], "kind": "exact"} for v in (1, 3, 4)]
+        for worker in ("a", "b"):
+            (root / f"AAA_1.worker_{worker}.json").write_text(json.dumps({"alignments": rows}))
+        result = _load_pilot().run_pilot(
+            structure={"maxVerses": {"AAA": [4]}, "skippedVerses": ["AAA 1:2"]},
+            profile_id="example", abbreviation="EX", language="en", schemes_dir=self.schemes,
+            profiles_dir=self.profiles, proposals_dir=root)
+        self.assertEqual(result["report"]["adjudication"]["consensusChapters"], ["AAA 1"])
+        self.assertEqual(result["report"]["skippedVerses"], ["AAA 1:2"])
+        self.assertEqual(result["profile"]["omissions"], [])
+        for source, target in (("example", "anchor"), ("anchor", "example")):
+            for verse in (1, 3, 4):
+                self.assertEqual(self._resolve(result["profile"], f"AAA 1:{verse}", source, target).status, "exact")
+            missing = self._resolve(result["profile"], "AAA 1:2", source, target)
+            self.assertEqual((missing.status, missing.targets, missing.fallback), ("unmapped", (), None))
+
     def test_many_to_one_merge_preserves_both_source_points(self):
         result = self._propose([[("merged", ["AAA 1:3"]), ("merged", ["AAA 1:3"])]])
         rule, = result["profile"]["mappingOverrides"]

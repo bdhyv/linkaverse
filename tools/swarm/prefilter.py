@@ -123,6 +123,10 @@ def prefilter_structure(
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from extract_structure import validate_structure
+    from schema_checks import read_json
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--structure", type=Path, required=True, help="Target structure JSON path.")
     parser.add_argument(
@@ -134,9 +138,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=None, help="Output JSON path.")
     args = parser.parse_args(argv)
 
-    target = json.loads(args.structure.read_text(encoding="utf-8"))
-    base = json.loads(args.base_scheme.read_text(encoding="utf-8"))
-    report = prefilter_structure(target, base)
+    try:
+        target = read_json(args.structure)
+        validate_structure(target)
+        base = read_json(args.base_scheme)
+        report = prefilter_structure(target, base)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     rendered = json.dumps(report, indent=2) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
