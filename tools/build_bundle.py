@@ -14,6 +14,8 @@ import argparse
 import gzip
 import json
 import re
+import reprlib
+import shlex
 import sys
 from pathlib import Path
 from typing import Any
@@ -106,8 +108,9 @@ def build_bundle(schemes_dir: Path, profiles_dir: Path) -> dict[str, Any]:
     }
 
 
-# Only parallel, whole-verse ranges within a chapter have constant numeric offsets.
-WHOLE_RANGE = re.compile(r"([A-Z0-9]{3}) (\d+):(\d+)(?:-(\d+))?")
+# Numeric rows render canonical decimal labels and omit repeated endpoints.
+# Keep other spellings literal so decoding preserves the original references.
+WHOLE_RANGE = re.compile(r"([A-Z0-9]{3}) (0|[1-9][0-9]*):(0|[1-9][0-9]*)(?:-(0|[1-9][0-9]*))?")
 
 
 def compact_rule(rule):
@@ -117,7 +120,8 @@ def compact_rule(rule):
         book, chapter, start, end = source.groups()
         other_book, other_chapter, other_start, other_end = target.groups()
         vs, ve = int(start), int(end or start)
-        if ve - vs == int(other_end or other_start) - int(other_start):
+        if (start != end and other_start != other_end
+                and ve - vs == int(other_end or other_start) - int(other_start)):
             # book, chapter, vs, ve, chapter offset, verse offset, relation, optional target book
             row = [book, int(chapter), vs, ve, int(other_chapter) - int(chapter),
                    int(other_start) - vs, rule["k"]]
@@ -187,6 +191,9 @@ def compact_bundle(bundle):
                 for book, changes in value.items():
                     prior = 0
                     deltas = []
+                    for ch in changes:
+                        if not re.fullmatch(r"[1-9][0-9]*", ch):
+                            raise ValueError(f"profiles.{pid}.mvo.{book}: cannot encode chapter key {ch!r} losslessly")
                     for chapter, maximum in sorted((int(ch), v) for ch, v in changes.items()):
                         deltas.extend([chapter - prior, maximum])
                         prior = chapter
@@ -195,6 +202,43 @@ def compact_bundle(bundle):
             row[field] = intern(field, value)
         profiles[pid] = row
     return {"bundleVersion": "2.0.0", "tables": pools, "schemes": schemes, "profiles": profiles}
+
+
+def bundle_bytes(bundle: dict) -> bytes:
+    return (json.dumps(bundle, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def compare_json(expected, actual, path: str) -> None:
+    """Fail at the first differing JSON path, including bool vs integer drift."""
+    if type(expected) is not type(actual):
+        raise ValueError(f"{path}: expected {type(expected).__name__}, got {type(actual).__name__}")
+    if isinstance(expected, dict):
+        if different := expected.keys() ^ actual.keys():
+            key = min(different)
+            raise ValueError(f"{path}.{key}: {'missing' if key in expected else 'unexpected'} key")
+        for key in sorted(expected):
+            compare_json(expected[key], actual[key], f"{path}.{key}")
+    elif isinstance(expected, list):
+        if len(expected) != len(actual):
+            raise ValueError(f"{path}: expected {len(expected)} entries, got {len(actual)}")
+        for index, (left, right) in enumerate(zip(expected, actual)):
+            compare_json(left, right, f"{path}[{index}]")
+    elif expected != actual:
+        raise ValueError(f"{path}: expected {reprlib.repr(expected)}, got {reprlib.repr(actual)}")
+
+
+def check_fresh(path: Path, expected: bytes, *, compact: bool = False) -> None:
+    """Require exact output bytes, even if only display metadata or formatting changed."""
+    try:
+        actual = path.read_bytes()
+        if actual == expected:
+            return
+        compare_json(json.loads(expected), json.loads(actual), "bundle")
+        reason = "JSON formatting or key order differs"
+    except (OSError, ValueError) as exc:
+        reason = str(exc)
+    command = f"python3 tools/build_bundle.py {'--compact ' if compact else ''}--out {shlex.quote(str(path))}"
+    raise ValueError(f"Bundle out of date: {path}: {reason}\nRun `{command}`")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -215,22 +259,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.out is None:
         args.out = REPO_ROOT / "web" / ("bundle.compact.json" if args.compact else "bundle.json")
 
-    bundle = build_bundle(
-        REPO_ROOT / "data/compiled/schemes",
-        REPO_ROOT / "registry/profiles",
-    )
-    if args.compact:
-        bundle = compact_bundle(bundle)
-    serialized = json.dumps(bundle, separators=(",", ":"), ensure_ascii=False) + "\n"
-    raw_bytes = serialized.encode("utf-8")
+    try:
+        bundle = build_bundle(
+            REPO_ROOT / "data/compiled/schemes",
+            REPO_ROOT / "registry/profiles",
+        )
+        if args.compact:
+            bundle = compact_bundle(bundle)
+        raw_bytes = bundle_bytes(bundle)
+        if args.check:
+            check_fresh(args.out, raw_bytes, compact=args.compact)
+    except (OSError, ValueError) as exc:
+        sys.stderr.write(f"{exc}\n")
+        return 1
     gz_bytes = gzip.compress(raw_bytes, compresslevel=9)
 
     if args.check:
-        if not args.out.exists() or args.out.read_bytes() != raw_bytes:
-            sys.stderr.write(
-                f"Bundle out of date: run `python3 tools/build_bundle.py {'--compact ' if args.compact else ''}--out {args.out}`\n"
-            )
-            return 1
         print(
             f"Bundle OK: {len(bundle['schemes'])} schemes, {len(bundle['profiles'])} profiles "
             f"({len(raw_bytes) / 1024:.1f} KB raw, {len(gz_bytes) / 1024:.1f} KB gzipped)."
