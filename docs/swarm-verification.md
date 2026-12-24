@@ -275,9 +275,15 @@ The planner compares triage order with grouping identical anchor windows in
 first-seen order. It groups only when that reduces total chapter reads. Each
 batch starts with an empty in-memory cache. `schedule.batchChapterReads` is
 the estimated number of distinct chapters needed on this page, not an HTTP
-quota or an elapsed time. On the 2026-12-24 catalog, 12,572 candidates fit
-503 pages of up to 25 pairs. Grouping reduced the projected reads from
-15,963 to 14,745. No verse text is shared between batches.
+quota or an elapsed time. After the [Geneva comparisons](audits/yvp-geneva-remaining.md)
+and [partial-book repairs](audits/yvp-index-tails.md) on 2026-12-24,
+14,156 candidates fit 567 pages of up to 25 pairs. Grouping reduced
+projected reads from 18,371 to 16,694. No verse text is shared between batches.
+
+The larger candidate count reflects editions released from index review.
+The 8,549 `sourceGap` entries have no printed markers. Group those by edition
+and contiguous missing chapters for index review; do not schedule them as
+8,549 additional text comparisons or mark them verified.
 
 ### Applying chapter proposals to a draft
 

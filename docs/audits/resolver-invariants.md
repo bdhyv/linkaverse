@@ -11,14 +11,14 @@ The optional JSONL file contains each failure with the source, destination, refe
 
 ## Cross-SDK checks (2026-12-24)
 
-The Python/Node/browser scan passed 712,761 forward checks, 139,059 reverse
-resolutions, 82,677 round trips, 273,432 invalid-source checks and 61,198
+The Python/Node/browser scan passed 770,400 forward checks, 139,305 reverse
+resolutions, 82,907 round trips, 324,815 invalid-source checks and 61,372
 declared bijection directions. All 94 pinned reading-order sequences matched.
 
 The [SDK test commands](../../README.md#sdks) also compare each bundle reader
 against a smaller Python-generated corpus, in both full and compact mode.
 `python3 tools/sdk_probes.py --summary` reports the current size. At this
-snapshot there are 32,342 distinct requests across all 1,490 profiles and
+snapshot there are 32,390 distinct requests across all 1,490 profiles and
 seven schemes, covering all eight statuses. The tests also check the 1,480
 numeric Bible IDs, including those shared with a curated counterpart.
 
