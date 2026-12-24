@@ -191,6 +191,22 @@ def target_marker_count(row):
     return len(printed_markers(row["book"], row["chapter"], maximum, skipped, bridges))
 
 
+def assignments(queue, *, shard=(1, 1), profile=None):
+    """Expand ranked groups into stable, disjoint edition assignments."""
+    index, total = shard
+    assigned = {}
+    for lane in ("humanReview", "dualAgentVerification"):
+        for row in queue[lane]:
+            action = route(row)
+            for pid in row["profiles"]:
+                if profile and profile != pid:
+                    continue
+                if pid not in assigned:
+                    assigned[pid] = int(hashlib.sha256(pid.encode()).hexdigest(), 16) % total + 1
+                if assigned[pid] == index:
+                    yield action, pid, row
+
+
 def workload(queue, *, select=None, limit=0, shard=(1, 1), profile=None):
     """Count edition-chapters before limiting; never assign a profile to two shards."""
     index, total = shard
@@ -198,24 +214,14 @@ def workload(queue, *, select=None, limit=0, shard=(1, 1), profile=None):
     counts = Counter()
     markers = Counter()
     items = []
-    assigned = {}
-    for lane in ("humanReview", "dualAgentVerification"):
-        for row in queue[lane]:
-            action = route(row)
-            size = target_marker_count(row)
-            for pid in row["profiles"]:
-                if profile and profile != pid:
-                    continue
-                if pid not in assigned:
-                    assigned[pid] = int(hashlib.sha256(pid.encode()).hexdigest(), 16) % total + 1
-                if assigned[pid] != index:
-                    continue
-                profiles[action].add(pid)
-                counts[action] += 1
-                markers[action] += size
-                if action == select and (not limit or len(items) < limit):
-                    items.append({"profile": pid, "targetMarkerCount": size, **{k: row[k] for k in (
-                        "book", "chapter", "chapterSignature", "evidence", "score", "disputedSources")}})
+    for action, pid, row in assignments(queue, shard=shard, profile=profile):
+        size = target_marker_count(row)
+        profiles[action].add(pid)
+        counts[action] += 1
+        markers[action] += size
+        if action == select and (not limit or len(items) < limit):
+            items.append({"profile": pid, "targetMarkerCount": size, **{k: row[k] for k in (
+                "book", "chapter", "chapterSignature", "evidence", "score", "disputedSources")}})
     result = {
         "shard": f"{index}/{total}",
         "pendingProfiles": len(set.union(*profiles.values())),

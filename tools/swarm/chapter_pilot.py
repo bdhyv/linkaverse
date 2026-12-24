@@ -40,6 +40,11 @@ def read(path):
 def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, context=None):
     if not isinstance(pair, dict):
         raise ValueError("Expected a chapter pair object")
+    if "planId" in pair and not (context and context.get("planId")):
+        raise ValueError("Planned pairs require a current registry plan")
+    if context and "planId" in context:
+        from swarm.review_plan import check_pair
+        check_pair(context, pair)
     if "targetBibleId" in pair and pair["targetBibleId"] == pair.get("anchorBibleId"):
         raise ValueError("Comparison requires a distinct anchor Bible ID")
     if context:
@@ -71,6 +76,8 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, conte
               "baseScheme": base["id"]}
     if context:
         packet["chapterSignature"] = context["chapterSignature"]
+        if "planId" in context:
+            packet["planId"] = context["planId"]
     if not legacy:
         packet["rubric"] = RUBRIC
     for key in ("targetBibleId", "anchorBibleId"):
@@ -137,6 +144,7 @@ def run_chapter(argv, prefilter, adjudicator):
     source.add_argument("--profile", help="Use a registered YVP edition and its compiled base")
     parser.add_argument("--base", type=Path, help="Compiled base scheme JSON (required with --structure)")
     parser.add_argument("--expect-signature", help="Require the current triage chapterSignature for --profile")
+    parser.add_argument("--expect-plan", help="Require this current planId and complete anchor window")
     parser.add_argument("--chapter", required=True, help="Target USFM chapter, e.g. PSA.147")
     parser.add_argument("--legacy-packet", action="store_true",
                         help="Replay a packet prepared before rubric v2 using its original digest")
@@ -156,6 +164,8 @@ def run_chapter(argv, prefilter, adjudicator):
         parser.error("--structure requires --base; --inspect and --expect-signature require --profile")
     if args.inspect == bool(args.pair):
         parser.error("Supply --pair for comparison only, not for --inspect")
+    if args.expect_plan is not None and (not args.profile or args.inspect):
+        parser.error("--expect-plan needs --profile and a comparison pair")
     book, chapter = match[1], int(match[2])
     try:
         context = None
@@ -171,8 +181,17 @@ def run_chapter(argv, prefilter, adjudicator):
         else:
             structure, base = read(args.structure), read(args.base)
         pair_path = cache_path(args.pair)
-        summary, packet = prepare(read(pair_path), structure, base, book, chapter, prefilter,
-                                  args.legacy_packet, context)
+        pair = adjudicator.load_response(pair_path.read_text(encoding="utf-8"))
+        if args.expect_plan is not None or (isinstance(pair, dict) and "planId" in pair):
+            from swarm.review_plan import current_plan
+            if not context or not isinstance(pair, dict):
+                raise ValueError("Planned pairs require --profile and a valid pair")
+            digest = args.expect_plan if args.expect_plan is not None else pair["planId"]
+            plan = current_plan(args.profile, book, chapter, digest)
+            if context["chapterSignature"] != plan["chapterSignature"]:
+                raise ValueError("Registry changed during plan lookup")
+            context.update(plan)
+        summary, packet = prepare(pair, structure, base, book, chapter, prefilter, args.legacy_packet, context)
         if context:
             summary.update(context, anchorBibleId=packet["anchorBibleId"])
         if packet is not None and args.prepare:

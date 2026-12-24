@@ -32,6 +32,9 @@ jobs:
       - name: Run Python gatekeeper and conformance suite
         run: python3 tools/validate_repo.py
 
+      - name: Rehearse all eligible comparison windows with synthetic markers
+        run: python3 tools/swarm/review_batch.py --rehearse
+
       - name: Enforce append-only scholarly dispute history against PR base
         if: github.event_name == 'pull_request'
         run: python3 tools/disputes.py check --base-ref "origin/${{ github.base_ref }}"
