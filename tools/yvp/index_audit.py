@@ -125,8 +125,16 @@ def decision_conflicts(profile, adjusted, base):
     for i, row in enumerate(profile.get("unmapped", [])):
         for side, table in (("source", adjusted), ("parent", base)):
             if row.get("side", "both") in ("both", side):
+                # A whole-book barrier can also block pass-through from a
+                # more distant ancestor (e.g. org EST via vul into CPDV).
+                # It does not assert that the intermediate parent has this
+                # book. Explicit parent claims and numbered refs still must fit.
+                ref = row["ref"]
+                if (side == "parent" and row.get("side", "both") == "both"
+                        and ref not in base and adjusted.get(ref)):
+                    continue
                 try:
-                    _check_abstention(row["ref"], table)
+                    _check_abstention(ref, table)
                 except ValueError:
                     conflicts.append({"field": "unmapped", "index": i, "side": side,
                                       "reason": f"Outside indexed bounds: {row['ref']}"})

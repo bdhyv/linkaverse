@@ -132,7 +132,8 @@
       "147": 9
     },
     "SIR": {
-      "29": 34
+      "29": 34,
+      "52": 0
     },
     "SNG": {
       "1": 21,
@@ -223,7 +224,7 @@
       "ref": "EST",
       "side": "both",
       "reason": "editorial_reordering",
-      "note": "CPDV restructures Esther and its Deuterocanonical Additions across 15 non-standard chapters ([11,6,22,23,13,9,30,19,30,14,10,12,29,32,14]) incompatible with vul's 10-chapter Esther."
+      "note": "CPDV indexes 15 chapters under EST. The Vulgate parent has ESG (10 chapters), not EST. Block both upward identity and EST passing through from other editions; no EST/ESG equivalence asserted. See docs/audits/yvp-index-replay.md."
     },
     {
       "ref": "SNG 1",
