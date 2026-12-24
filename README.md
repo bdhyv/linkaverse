@@ -105,9 +105,9 @@ See [`docs/prior-art.md`](docs/prior-art.md) for the full comparison across Para
 
 ## Current coverage
 
-- **7 compiled base schemes:** Patched from 64 cited files under `data/patches/`, with [zero failures across 82,907 checked round trips](docs/audits/resolver-invariants.md). The [dispute registry](docs/DISPUTES.md) tracks 60 closed decisions and two open questions.
+- **7 compiled base schemes:** Patched from 64 cited files under `data/patches/`, with [zero failures across 82,923 checked round trips](docs/audits/resolver-invariants.md). The [dispute registry](docs/DISPUTES.md) tracks 60 closed decisions and two open questions.
 - **1,490 translation profiles (`registry/profiles/`):** 1,480 YouVersion Platform Bibles (1,475 public catalog editions plus KJV 1, ESV 59, NKJV 114, NLT 116, and RVR1960 149 prepared for BYOL) across 1,250+ languages, plus 10 curated public-domain editions, clustered by structural fingerprint (`docs/audits/yvp-fingerprint-clusters.md`), with zero Scripture text committed.
-- **1,245 conformance vectors:** All six SDKs run the shared cases. In addition, the five bundle readers compare [32,390 catalog probes](docs/audits/resolver-invariants.md#cross-sdk-checks-2026-12-24) and 1,480 numeric IDs against Python in full v1 and compact v2 modes.
+- **1,335 conformance vectors:** All six SDKs run the shared cases. In addition, the five bundle readers compare [32,536 catalog probes](docs/audits/resolver-invariants.md#cross-sdk-checks-2026-12-24) and 1,480 numeric IDs against Python in full v1 and compact v2 modes.
 - **Interactive web explorer ([Linkaverse Atlas](https://bdhyv.github.io/linkaverse/)):** Test single verses, ranges, and `linkaverse:v1` URIs across all 7 schemes and 1,490 profiles in the browser, with optional client-side YouVersion Platform API verse preview.
 
 ## Quick start

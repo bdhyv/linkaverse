@@ -1,14 +1,1 @@
-{
-  "yvp-2545-brb": {
-    "reconstructed": "sha256:054fb49d132657ae8493654d28bd66524ea1fd4e49472e1104652229346ec1cf",
-    "recorded": "sha256:63a9c4722ff596620574865cf19cd81ea12c5b19252c72bfecf92dd1dd7d9bc1"
-  },
-  "yvp-2718-tpu": {
-    "reconstructed": "sha256:1f6d61db16a9a7e4f54fbd9e2a842a79e31c42b58531f5eacf14204bfa1a1e76",
-    "recorded": "sha256:bd33a855eb01a1f36ed13eed319597b59f5aa82475bd728c6636b3263fc1a84a"
-  },
-  "yvp-42-cpdv": {
-    "reconstructed": "sha256:b9ab8f598529ebd790cd6fbf3652bda52aaad62601c0f692b8b313bd99f3e715",
-    "recorded": "sha256:76be3292651d69c5ed263e80fb9e8d3c66a2a159a78e4fceb31e0ac332f24183"
-  }
-}
+{}

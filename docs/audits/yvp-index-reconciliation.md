@@ -1,8 +1,13 @@
 # Reconciling YouVersion index counts
 
-After [replaying all 46 indexes](yvp-index-tails.md) on 2026-12-24, 1,477
-of 1,480 editions reproduce their fingerprints. The [remaining three](../../data/yvp/index-discrepancies.json)
-need edition-specific follow-up. The 43 corrected editions retain all 438
+The [second replay](yvp-index-replay.md) on 2026-12-24 resolved the last
+three discrepancies and found seven hidden partial-book tails. All 1,480
+registered YVP editions now reproduce their **effective** fingerprints. This
+does not certify the current live catalog; [Tampuan](yvp-tampuan-notices.md)
+in particular has different raw and effective limits.
+
+After [replaying all 46 indexes](yvp-index-tails.md) earlier that day, 1,477
+of 1,480 editions reproduced their fingerprints. The 43 corrected editions retain all 438
 curated records; checking every removed position in both directions and
 within the same edition returned no targets in 154,149 probes.
 
