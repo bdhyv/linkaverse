@@ -105,6 +105,57 @@ class CandidateTest(unittest.TestCase):
         self.assertCountEqual(sum(shards, []), list(c.items()))
 
 
+class ScheduleTest(unittest.TestCase):
+    def test_grouped_windows_cover_every_candidate_once_and_exclude_holds(self):
+        c = campaign(edition(1), *(target(i) for i in range(10, 15)))
+        rows = list(c.items())
+        for i in (1, 3):
+            rows[i] = {**rows[i], "anchorChapters": [2], "anchorMaxima": [3]}
+        with patch.object(c, "items", return_value=[*rows, {"status": "sourceGap"}]):
+            pages = [plan.schedule(c, n, size=2) for n in (1, 2, 3)]
+        self.assertEqual(len({p["schedule"]["id"] for p in pages}), 1)
+        self.assertEqual([len(p["items"]) for p in pages], [2, 2, 1])
+        self.assertCountEqual([r for p in pages for r in p["items"]], rows)
+        meta = pages[0]["schedule"]
+        self.assertEqual(meta["count"], 3)
+        self.assertEqual(meta["order"], "sharedAnchor")
+        self.assertEqual(meta["scheduledChapterReads"], sum(p["schedule"]["batchChapterReads"] for p in pages))
+        self.assertLess(meta["scheduledChapterReads"], meta["triageChapterReads"])
+        self.assertEqual(pages[0]["byStatus"], {"candidate": 5, "sourceGap": 1})
+
+    def test_stale_even_if_only_a_later_page_disappears(self):
+        c = campaign(edition(1), target(8), target(9))
+        first = plan.schedule(c, 1, size=1)
+        self.assertEqual(first["schedule"]["order"], "triage")
+        second = plan.schedule(c, 2, size=1, expected=first["schedule"]["id"])
+        reviewed, = second["items"]
+        key = reviewed["profile"], reviewed["book"], reviewed["chapter"]
+        updated = campaign(edition(1), target(8), target(9), reviews={key: reviewed["chapterSignature"]})
+        self.assertEqual(plan.schedule(updated, 1, size=1)["items"], first["items"])
+        with self.assertRaisesRegex(ValueError, "Stale schedule"):
+            batch.select(updated, first)
+        with self.assertRaisesRegex(ValueError, "Stale schedule"):
+            plan.schedule(c, 1, size=2, expected=first["schedule"]["id"])
+
+    def test_scope_bounds_and_manifest_edits_fail_closed(self):
+        c = campaign(edition(1), target(), target(9))
+        page = plan.schedule(c, 1, profile=target()["id"])
+        self.assertEqual(batch.select(c, page), page["items"])
+        for args in ({"size": 0}, {"size": 26}, {"size": True}, {"shard": (2, 1)},
+                     {"shard": (True, 1)}, {"shard": (1, 2), "profile": target()["id"]}):
+            with self.assertRaises(ValueError):
+                plan.schedule(c, 1, **args)
+        for n in (0, -1, 2, True):
+            with self.assertRaises(ValueError):
+                plan.schedule(c, n)
+        full = plan.schedule(c, 1)
+        for edit in ({"schedule": None}, {"schedule": {}}, {"items": full["items"][::-1]},
+                     {"items": full["items"][:1]}, {"schedule": {**full["schedule"], "size": 25.0}},
+                     {"schedule": {**full["schedule"], "batchChapterReads": 1}}):
+            with self.assertRaises(ValueError):
+                batch.select(c, {**full, **edit})
+
+
 class ReviewBatchTest(unittest.TestCase):
     def setUp(self):
         self.c = campaign(edition(1), target(), target(9))
@@ -143,6 +194,7 @@ class ReviewBatchTest(unittest.TestCase):
                 patch.dict(os.environ, YVP_APP_KEY="fixture"):
             stats = batch.run(self.c, self.items, mode="fetch", directory=self.directory)
             self.assertEqual(stats["chapterRequests"], 3)
+            self.assertEqual(plan.schedule(self.c, 1)["schedule"]["batchChapterReads"], fetch.call_count)
             with self.assertRaisesRegex(ValueError, "already exists"):
                 batch.run(self.c, self.items, mode="fetch", directory=self.directory)
             stats = batch.run(self.c, self.items, mode="fetch", directory=self.directory, resume=True)
@@ -168,7 +220,8 @@ class ReviewBatchTest(unittest.TestCase):
     def test_check_pair_rejects_wrong_anchor_and_incomplete_window(self):
         item = self.items[0]
         pair = batch.make_pair(item, lambda p, b, ch: batch.synthetic_chapter(self.c.structures[p], b, ch))
-        for changes in ({"anchorBibleId": 2}, {"anchorBook": "BBB"}, {"anchorChapters": [1, 2]},
+        for changes in ({"anchorBibleId": 2}, {"anchorBibleId": True}, {"anchorChapters": [1.0]},
+                        {"anchorBook": "BBB"}, {"anchorChapters": [1, 2]},
                         {"chapters": [2]}, {"planId": "stale"}, {"anchorVerses": pair["anchorVerses"][:-1]}):
             with self.assertRaises(ValueError):
                 batch.preflight(self.c, item, {**pair, **changes})

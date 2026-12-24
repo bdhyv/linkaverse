@@ -24,6 +24,8 @@ from linkaverse.ref import parse_span
 from registry_chapter import edition_structure
 from witness_packets import checked_verses
 
+MAX_FETCH = 25
+
 
 def _chapters(ref):
     """Include book- and chapter-wide abstentions as well as verse ranges."""
@@ -176,7 +178,8 @@ def check_pair(item, pair):
         raise ValueError("No automatic comparison window for this assignment")
     expected = {k: item[k] for k in ("targetBibleId", "anchorBibleId", "book", "anchorBook", "anchorChapters")}
     expected["chapters"] = [item["chapter"]]
-    if (not isinstance(pair, dict) or any(pair.get(k) != v for k, v in expected.items())
+    if (not isinstance(pair, dict)
+            or json.dumps([pair.get(k) for k in expected]) != json.dumps(list(expected.values()))
             or pair.get("planId", item["planId"]) != item["planId"]):
         raise ValueError("Pair does not match planned editions and chapter windows")
     book, chapters = item["anchorBook"], item["anchorChapters"]
@@ -213,6 +216,57 @@ def report(items, *, status=None, limit=10):
     return result
 
 
+def chapter_reads(items):
+    """Distinct reads in a cold batch, matching review_batch's in-memory cache."""
+    coords = {(i["profile"], i["book"], i["chapter"]) for i in items}
+    coords.update((i["anchorProfile"], i["anchorBook"], chapter)
+                  for i in items for chapter in i["anchorChapters"])
+    return len(coords)
+
+
+def schedule(campaign, number, *, size=MAX_FETCH, profile=None, shard=(1, 1), expected=None):
+    """Page a fixed snapshot. Group identical anchor windows in first-seen order."""
+    if type(size) is not int or not 1 <= size <= MAX_FETCH:
+        raise ValueError(f"Batch size must be between 1 and {MAX_FETCH}")
+    if type(number) is not int or number < 1:
+        raise ValueError("Batch number must be a positive integer")
+    if profile is not None and (not isinstance(profile, str) or not profile or shard != (1, 1)):
+        raise ValueError("Invalid profile or shard scope")
+    if (not isinstance(shard, tuple) or len(shard) != 2 or not all(type(n) is int for n in shard)
+            or not 1 <= shard[0] <= shard[1]):
+        raise ValueError("Invalid schedule shard")
+
+    result = report(campaign.items(profile=profile, shard=shard), status="candidate", limit=0)
+    ranked = result.pop("items")
+    groups = defaultdict(list)
+    for item in ranked:
+        groups[item["anchorProfile"], item["anchorBook"], tuple(item["anchorChapters"])].append(item)
+    grouped = [item for group in groups.values() for item in group]
+
+    def cost(rows):
+        return sum(chapter_reads(rows[i:i + size]) for i in range(0, len(rows), size))
+
+    # A shard or edition may already have optimal locality in triage order.
+    baseline, grouped_cost = cost(ranked), cost(grouped)
+    ordered = grouped if grouped_cost < baseline else ranked
+    scope = {"size": size, "profile": profile, "shard": list(shard)}
+    schedule_id = triage.signature({**scope, "planIds": [i["planId"] for i in ordered]})
+    if expected is not None and schedule_id != expected:
+        raise ValueError("Stale schedule; regenerate the candidate batches")
+    count = (len(ordered) + size - 1) // size
+    if number > count:
+        raise ValueError(f"Batch {number} not available ({count} batches in scope)")
+    selected = ordered[(number - 1) * size:number * size]
+    result["schedule"] = {
+        **scope, "id": schedule_id, "number": number, "count": count,
+        "order": "sharedAnchor" if grouped_cost < baseline else "triage",
+        "triageChapterReads": baseline, "scheduledChapterReads": min(baseline, grouped_cost),
+        "batchChapterReads": chapter_reads(selected),
+    }
+    result["items"] = selected
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group()
@@ -221,10 +275,17 @@ def main(argv=None):
     parser.add_argument("--chapter", help="Inspect a single pending chapter of --profile, e.g. PSA.123")
     parser.add_argument("--list", choices=("all", "candidate", "humanReview", "sourceGap", "indexDrift",
                                            "outsideCatalog", "manualWindow", "noPlainAnchor"))
-    parser.add_argument("--limit", type=int, default=10, help="Number of items to display; 0 shows all")
+    parser.add_argument("--limit", type=int, help="Number of items to display; default 10, 0 shows all")
+    parser.add_argument("--batch", type=int, help="Select one numbered candidate batch (1-based)")
+    parser.add_argument("--batch-size", type=int, help=f"Maximum pairs per batch (default and limit {MAX_FETCH})")
+    parser.add_argument("--expect-schedule", help="Require the same schedule ID when selecting another batch")
     args = parser.parse_args(argv)
-    if args.limit < 0:
+    if args.limit is not None and args.limit < 0:
         parser.error("--limit must be nonnegative")
+    if args.batch is not None and (args.list or args.limit is not None or args.chapter):
+        parser.error("--batch selects candidates; do not combine with --list, --limit or --chapter")
+    if args.batch is None and (args.batch_size is not None or args.expect_schedule is not None):
+        parser.error("--batch-size and --expect-schedule require --batch")
     chapter = None
     if args.chapter is not None:
         if not args.profile or not re.fullmatch(r"[A-Z0-9]{3}\.[1-9][0-9]*", args.chapter):
@@ -232,8 +293,14 @@ def main(argv=None):
         book, ch = args.chapter.split(".")
         chapter = book, int(ch)
     try:
-        items = Campaign.load().items(profile=args.profile, shard=args.shard, chapter=chapter)
-        result = report(items, status=args.list or ("all" if chapter else None), limit=args.limit)
+        campaign = Campaign.load()
+        if args.batch is not None:
+            result = schedule(campaign, args.batch, size=MAX_FETCH if args.batch_size is None else args.batch_size,
+                              profile=args.profile, shard=args.shard, expected=args.expect_schedule)
+        else:
+            items = campaign.items(profile=args.profile, shard=args.shard, chapter=chapter)
+            result = report(items, status=args.list or ("all" if chapter else None),
+                            limit=10 if args.limit is None else args.limit)
         if chapter and not result["pending"]:
             raise ValueError("Not a pending chapter; inspect the registry and review ledger")
     except (OSError, TypeError, ValueError, KeyError, IndexError) as exc:

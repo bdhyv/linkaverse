@@ -249,6 +249,36 @@ binds the target signature, both editions and the entire anchor window into
 the worker packet ID. Do not edit a manifest, remove its ID or replace
 missing markers to bypass a check. Regenerate plans after registry changes.
 
+#### Scheduling more than one batch
+
+Use `--batch N` for a numbered page of **candidates only**. It supports the
+same `--profile` or `--shard I/N` scope. `--batch-size` accepts 1–25 pairs
+(default 25). The ordinary `--list` mode still follows triage priority.
+To prepare two pages offline:
+
+```sh
+mkdir -p .cache/swarm
+python3 tools/swarm/review_plan.py --batch 1 > .cache/swarm/page1.json
+schedule=$(python3 -c 'import json; print(json.load(open(".cache/swarm/page1.json"))["schedule"]["id"])')
+python3 tools/swarm/review_plan.py --batch 2 --expect-schedule "$schedule" > .cache/swarm/page2.json
+python3 tools/swarm/review_batch.py --rehearse --manifest .cache/swarm/page2.json
+```
+
+`schedule.count` is the number of pages. Keep the same scope, size and ID
+when traversing them. The ID binds the full ordered candidate list. A change
+to a later page can invalidate an earlier manifest. The batch runner rebuilds
+the entire scheduled page before any request. When reviews change the queue,
+start a new schedule at page one instead of resuming at an old page number.
+The ID is a freshness check, not approval to use an edition.
+
+The planner compares triage order with grouping identical anchor windows in
+first-seen order. It groups only when that reduces total chapter reads. Each
+batch starts with an empty in-memory cache. `schedule.batchChapterReads` is
+the estimated number of distinct chapters needed on this page, not an HTTP
+quota or an elapsed time. On the 2026-12-24 catalog, 12,572 candidates fit
+503 pages of up to 25 pairs. Grouping reduced the projected reads from
+15,963 to 14,745. No verse text is shared between batches.
+
 ### Applying chapter proposals to a draft
 
 Use `tools/swarm/run_pilot.py --proposals-dir ...` with the **complete**
