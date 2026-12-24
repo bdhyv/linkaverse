@@ -6,7 +6,8 @@
   "sources": [
     {
       "name": "Copenhagen Alliance standard-mappings/lxx.json",
-      "url": "https://github.com/nida-institute/versification/blob/master/versification-mappings/standard-mappings/lxx.json",
+      "url": "https://github.com/nida-institute/versification/blob/519af776ab65d89a51e37f750779250f940459ef/versification-mappings/standard-mappings/lxx.json",
+      "commit": "519af776ab65d89a51e37f750779250f940459ef",
       "license": "CC-BY-SA-4.0"
     },
     {

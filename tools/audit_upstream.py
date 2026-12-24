@@ -20,18 +20,18 @@ import argparse
 import json
 import re
 import sys
-import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-UPSTREAM_RAW_BASE = (
-    "https://raw.githubusercontent.com/nida-institute/versification/master/"
-    "versification-mappings/standard-mappings"
-)
-SCHEMES = ["org", "eng", "lxx", "vul", "rsc", "rso", "ethiopian_custom"]
+if __package__:
+    from .copenhagen import REVISION, SHA256, fetch_scheme
+else:
+    from copenhagen import REVISION, SHA256, fetch_scheme
+
+SCHEMES = list(SHA256)
 
 REF_RE = re.compile(
     r"^(?P<book>[A-Z0-9]{3})\s+"
@@ -83,20 +83,6 @@ def parse_span(raw: str) -> ParsedSpan | None:
     v2 = int(m.group("v2")) if m.group("v2") else v1
     p2 = m.group("p2") if m.group("v2") else p1
     return ParsedSpan(raw.strip(), m.group("book"), ch1, v1, p1, ch2, v2, p2)
-
-
-def fetch_scheme(name: str, cache_dir: Path | None) -> dict[str, Any]:
-    if cache_dir is not None:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        cached = cache_dir / f"{name}.json"
-        if cached.exists():
-            return json.loads(cached.read_text(encoding="utf-8"))
-    url = f"{UPSTREAM_RAW_BASE}/{name}.json"
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        data = resp.read().decode("utf-8")
-    if cache_dir is not None:
-        (cache_dir / f"{name}.json").write_text(data, encoding="utf-8")
-    return json.loads(data)
 
 
 def max_verse_for(scheme: dict[str, Any], book: str, chapter: int) -> int | None:
@@ -280,7 +266,7 @@ def render_markdown(results: list[dict[str, Any]]) -> str:
     lines.append("")
     lines.append(
         f"Generated on {date.today().isoformat()} by `tools/audit_upstream.py` against "
-        "`nida-institute/versification` (`versification-mappings/standard-mappings/*.json`)."
+        f"`nida-institute/versification` at `{REVISION}` (`versification-mappings/standard-mappings/*.json`)."
     )
     lines.append("")
     lines.append("## Summary")
@@ -406,9 +392,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Write the full JSON audit report to this path.",
     )
+    parser.add_argument("--offline", action="store_true", help="Require verified cached inputs.")
     args = parser.parse_args(argv)
-
-    loaded = {name: fetch_scheme(name, args.cache_dir) for name in SCHEMES}
+    try:
+        loaded = {name: fetch_scheme(name, args.cache_dir, offline=args.offline) for name in SCHEMES}
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     org = loaded["org"]
     results = [audit_scheme(name, loaded[name], org) for name in SCHEMES]
 

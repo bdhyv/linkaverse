@@ -32,6 +32,24 @@ too, use `expected.fallback` with `ref` and `inFootnote` (including `false`).
 If both assertions appear, they must agree. `fallbackAnchor` belongs to profile
 omissions, not conformance expectations.
 
+## Reproducing a scheme build
+
+`python3 tools/compile_schemes.py --check` downloads any missing Copenhagen
+inputs into `.cache/copenhagen-alliance/`, verifies their exact bytes, replays
+the patches and compares every output with the committed files. CI runs this
+separately from the offline gate. Add `--offline` to forbid downloads; the
+same flag works for `tools/audit_upstream.py` and `tools/audit_tvtms.py`.
+The latter also needs `.cache/stepbible/tvtms.txt`. An unexpected checksum
+stops the build without overwriting the local input. Use a fresh `--cache-dir`
+to compare with a clean download.
+
+Patches run in filename order. `remove` must name an active source rule.
+Replace a rule by removing it explicitly and adding its replacement, either
+in the same patch or a later one. If a new upstream release is intentional,
+review its structural changes, update the revision and digests together in
+`tools/copenhagen.py` or `tools/audit_tvtms.py`, reproduce both audits, and
+reconcile affected patches before rebuilding. Never commit the cache.
+
 ## Profile coordinates
 
 The gate checks mapping sources against the edition's canon and effective
