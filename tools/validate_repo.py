@@ -29,6 +29,7 @@ from disputes import validate_disputes_dir
 from swarm.triage import review_index
 from yvp.bridge_bounds import reconstruct_profile_max_verses, terminal_extensions
 from yvp.index_audit import check_baseline, discrepancies
+from yvp import marker_exceptions
 from profile_coordinates import validate_coordinates
 from schema_checks import Schema, read_json
 
@@ -192,7 +193,9 @@ def main() -> int:
     baseline = REPO_ROOT / "data/yvp/index-discrepancies.json"
     try:
         errors.extend(check_baseline(discrepancies(editions, bases), parsed.get(baseline)))
-    except (KeyError, ValueError) as exc:
+        by_id = {edition["id"]: edition for edition in editions}
+        marker_exceptions.load(REPO_ROOT, by_id, lambda p: reconstruct_profile_max_verses(p, bases[p["baseScheme"]]))
+    except (KeyError, ValueError, TypeError, IndexError, OSError) as exc:
         errors.append(f"YVP index audit: {exc}")
 
     # 5. Validate conformance suites

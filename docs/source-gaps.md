@@ -67,20 +67,25 @@ results. A missing file in an existing directory is counted, not an error.
 
 ## Reading the result
 
-`profilesByIndex` counts each affected edition once. Without `--indexes` the
+`profilesByIndex` counts each affected edition once. Without a snapshot the
 status is `notChecked`; without that edition's file it is `missingTable`.
 For each available table, `index_audit.compare` checks the entire edition:
 
 - `rawMatch`: the raw fingerprint equals the recorded fingerprint.
 - `bridgeAdjustedMatch`: only the fingerprint after extending known terminal
   bridges to their printed ends matches the recorded fingerprint.
-- `changedIndex`: neither fingerprint matches. Even a change in a different
+- `markerReceiptMatch`: the full raw digest matches a separately validated
+  [editorial-marker replay](audits/yvp-tampuan-notices.md). Raw differences
+  remain visible; the snapshot alone cannot establish the content of a marker.
+- `changedIndex`: no applicable receipt matches. Even a change in a different
   book prevents confirmation of **every** gap in this edition.
 
 `chaptersByStatus` counts individual edition-chapters. Unchecked or missing
 tables retain the statuses above. For supplied tables:
 
-- `observedPresent` is a conflict: the raw index gives a positive maximum.
+- `noticeOnly` is a positive opening for a documented whole-chapter notice
+  at the pinned raw and effective digests, not an absent index entry.
+- `observedPresent` is a conflict: an unexplained positive maximum.
 - `missingBook` means the entire book is absent. `missingProfileBooks` counts
   these affected edition/book pairs once, even across several runs.
 - `confirmedAbsent` means a zero or a chapter past the array end **in a

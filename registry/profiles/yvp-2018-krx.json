@@ -49,7 +49,13 @@
       "28": 0,
       "29": 0,
       "30": 0,
-      "31": 0
+      "31": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0
     },
     "GEN": {
       "35": 28
@@ -99,5 +105,5 @@
     "LUK 23:50-51"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:f5aacf5f3234aef47c2be246f22df9fcb0787d306f7cb0db2db7ad1a4f52811f"
+  "fingerprint": "sha256:1ed1586fb88729869401f13e859ed6abde8efebe6dcb4d3b953dfdee89f29388"
 }

@@ -1,0 +1,496 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-index-replay",
+  "description": "Hidden partial books, Brao additions and CPDV transit guards. See docs/audits/yvp-index-replay.md.",
+  "cases": [
+    {
+      "id": "yvp-1355-wbp.psa.24.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-1355-wbp",
+      "sourceRef": "PSA 24:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.psa.24.1.yvp-1355-wbp",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 24:1",
+      "target": "yvp-1355-wbp",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1410-xlapb.exo.35.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-1410-xlapb",
+      "sourceRef": "EXO 35:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.exo.35.1.yvp-1410-xlapb",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EXO 35:1",
+      "target": "yvp-1410-xlapb",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2018-krx.exo.40.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2018-krx",
+      "sourceRef": "EXO 40:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.exo.40.1.yvp-2018-krx",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EXO 40:1",
+      "target": "yvp-2018-krx",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-353-emp.2ch.6.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-353-emp",
+      "sourceRef": "2CH 6:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.2ch.6.1.yvp-353-emp",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "2CH 6:1",
+      "target": "yvp-353-emp",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-683-xavbp.psa.141.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-683-xavbp",
+      "sourceRef": "PSA 141:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.psa.141.1.yvp-683-xavbp",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 141:1",
+      "target": "yvp-683-xavbp",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-720-hubdbl.zec.10.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-720-hubdbl",
+      "sourceRef": "ZEC 10:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.zec.10.1.yvp-720-hubdbl",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "ZEC 10:1",
+      "target": "yvp-720-hubdbl",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-867-tbg.jos.9.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-867-tbg",
+      "sourceRef": "JOS 9:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.jos.9.1.yvp-867-tbg",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "JOS 9:1",
+      "target": "yvp-867-tbg",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.1co.5.10.yvp-1355-wbp",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:10",
+      "target": "yvp-1355-wbp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1CO 5:9-11"
+        ]
+      }
+    },
+    {
+      "id": "eng.1co.5.3.yvp-1355-wbp",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:3",
+      "target": "yvp-1355-wbp",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1CO 5:3-4"
+        ]
+      }
+    },
+    {
+      "id": "eng.1co.5.4.yvp-867-tbg",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1CO 5:4",
+      "target": "yvp-867-tbg",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1CO 5:3-4"
+        ]
+      }
+    },
+    {
+      "id": "yvp-42-cpdv.sir.52.1.vul",
+      "category": "chapter_boundary",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "SIR 52:1",
+      "target": "vul",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "vul.sir.52.1.yvp-42-cpdv",
+      "category": "chapter_boundary",
+      "source": "vul",
+      "sourceRef": "SIR 52:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-42-cpdv.est.1.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "EST 1:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.est.1.1.yvp-42-cpdv",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EST 1:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-42-cpdv.est.1.1.vul",
+      "category": "canon_deuterocanon",
+      "source": "yvp-42-cpdv",
+      "sourceRef": "EST 1:1",
+      "target": "vul",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "vul.esg.1.1.yvp-42-cpdv",
+      "category": "canon_deuterocanon",
+      "source": "vul",
+      "sourceRef": "ESG 1:1",
+      "target": "yvp-42-cpdv",
+      "expected": {
+        "status": "absent_canon",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2545-brb.psa.111.1.eng",
+      "category": "chapter_boundary",
+      "source": "yvp-2545-brb",
+      "sourceRef": "PSA 111:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.psa.111.1.yvp-2545-brb",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 111:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "eng.psa.110.7.yvp-2545-brb",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "PSA 110:7",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "PSA 110:7"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.jhn.5.4.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "JHN 5:4",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "JHN 5:4"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.gal.6.1.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "GAL 6:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "GAL 6:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.1jn.5.1.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "1JN 5:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "1JN 5:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.2jn.1.1.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "2JN 1:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "2JN 1:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.3jn.1.15.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "3JN 1:15"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.jud.1.1.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "JUD 1:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "JUD 1:1"
+        ]
+      }
+    },
+    {
+      "id": "yvp-2545-brb.rev.22.21.yvp-2545-brb",
+      "category": "canon_deuterocanon",
+      "source": "yvp-2545-brb",
+      "sourceRef": "REV 22:21",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "REV 22:21"
+        ]
+      }
+    },
+    {
+      "id": "eng.1ti.5.9.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "1TI 5:9",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1TI 5:9-10"
+        ]
+      }
+    },
+    {
+      "id": "eng.2co.1.15.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "2CO 1:15",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2CO 1:15-16"
+        ]
+      }
+    },
+    {
+      "id": "eng.gen.37.18.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "GEN 37:18",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "GEN 37:18-19"
+        ]
+      }
+    },
+    {
+      "id": "eng.gen.38.18.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "GEN 38:18",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "GEN 38:18-19"
+        ]
+      }
+    },
+    {
+      "id": "eng.luk.1.1.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "LUK 1:1",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "LUK 1:1-2"
+        ]
+      }
+    },
+    {
+      "id": "eng.mat.2.9.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "MAT 2:9",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MAT 2:9-10"
+        ]
+      }
+    },
+    {
+      "id": "eng.mrk.6.17.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "MRK 6:17",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "MRK 6:17-18"
+        ]
+      }
+    },
+    {
+      "id": "eng.rom.9.11.yvp-2545-brb",
+      "category": "verse_bridge",
+      "source": "eng",
+      "sourceRef": "ROM 9:11",
+      "target": "yvp-2545-brb",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ROM 9:11-12"
+        ]
+      }
+    }
+  ]
+}

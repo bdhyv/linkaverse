@@ -208,7 +208,17 @@
       "136": 0,
       "137": 0,
       "138": 0,
-      "139": 0
+      "139": 0,
+      "141": 0,
+      "142": 0,
+      "143": 0,
+      "144": 0,
+      "145": 0,
+      "146": 0,
+      "147": 0,
+      "148": 0,
+      "149": 0,
+      "150": 0
     },
     "RUT": {
       "4": 18
@@ -236,5 +246,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:fa68fb52de9ea6a434f3c6c63bc5f30122337e42ac5619a7e839f1b3bf8d9e61"
+  "fingerprint": "sha256:61f941a4b2bd1b47e897f588626698fb82fa14833ea26797a197d4e1970299c6"
 }

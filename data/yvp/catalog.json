@@ -45449,7 +45449,7 @@
       "title": "Brao Bible",
       "languageTag": "brb",
       "publisherName": "Wycliffe Bible Translators",
-      "bookCount": 23,
+      "bookCount": 30,
       "books": [
         "GEN",
         "RUT",
@@ -45458,10 +45458,12 @@
         "MAT",
         "MRK",
         "LUK",
+        "JHN",
         "ACT",
         "ROM",
         "1CO",
         "2CO",
+        "GAL",
         "EPH",
         "PHP",
         "COL",
@@ -45473,7 +45475,12 @@
         "PHM",
         "JAS",
         "1PE",
-        "2PE"
+        "2PE",
+        "1JN",
+        "2JN",
+        "3JN",
+        "JUD",
+        "REV"
       ],
       "deepLink": "https://www.bible.com/versions/2545"
     },
@@ -46424,7 +46431,7 @@
       "title": "Tampuan New Testament",
       "languageTag": "tpu",
       "publisherName": "Wycliffe Bible Translators",
-      "bookCount": 51,
+      "bookCount": 52,
       "books": [
         "GEN",
         "EXO",
@@ -46439,6 +46446,7 @@
         "1KI",
         "2KI",
         "NEH",
+        "EST",
         "PSA",
         "PRO",
         "ISA",

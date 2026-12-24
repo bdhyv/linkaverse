@@ -94,6 +94,16 @@ class IndexAuditTest(unittest.TestCase):
                     self.assertRaises(ValueError):
                 audit.fetch_index(8, "fixture")
 
+    def test_whole_book_barrier_can_stop_transit_through_a_parent_without_that_book(self):
+        observed = {**self.table, "CCC": [7]}
+        for ref, side, rejected in (("CCC", "both", []), ("CCC", "parent", ["parent"]),
+                                    ("CCC 1", "both", ["parent"]), ("CCC 1:1", "both", ["parent"]),
+                                    ("DDD", "both", ["source", "parent"])):
+            with self.subTest(ref=ref, side=side):
+                profile = {"unmapped": [{"ref": ref, "side": side}]}
+                errors = audit.decision_conflicts(profile, observed, self.base)
+                self.assertEqual([e["side"] for e in errors], rejected)
+
     def run_cli(self, *flags, fails=False):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

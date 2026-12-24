@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "tools/swarm"))
 import triage
 from cluster_fingerprints import _load_validated_profiles
 from index_audit import discrepancies, edition_id
+import marker_exceptions
 from linkaverse.ref import parse_span
 from registry_chapter import edition_structure
 from witness_packets import checked_verses
@@ -87,6 +88,7 @@ class Campaign:
         self.drift = discrepancies(profiles, {s: b["maxVerses"] for s, b in schemes.items()})
         self.catalog = {entry["id"]: set(entry["books"]) for entry in catalog}
         self.structures = {}
+        self.marker_receipts = {}
         self.excluded = {}
         self.by_scheme = defaultdict(list)
         self.by_language = defaultdict(list)
@@ -111,8 +113,14 @@ class Campaign:
                    for p in (root / "data/compiled/schemes").glob("*.json")}
         catalog = json.loads((root / "data/yvp/catalog.json").read_text(encoding="utf-8"))
         reviews = json.loads((root / "data/yvp/verified-chapters.json").read_text(encoding="utf-8"))
-        return cls(profiles, schemes, catalog["bibles"], triage.review_index(reviews, root),
-                   triage.load_disputes(root / "data/disputes"))
+        campaign = cls(profiles, schemes, catalog["bibles"], triage.review_index(reviews, root),
+                       triage.load_disputes(root / "data/disputes"))
+        campaign.marker_receipts = marker_exceptions.load(
+            root, campaign.profiles, lambda p: campaign.structures[p["id"]]["maxVerses"])
+        for pid, receipt in campaign.marker_receipts.items():
+            if pid in campaign.excluded:
+                campaign.excluded[pid].update(receipt["holds"])
+        return campaign
 
     def _anchor(self, target, book, chapters):
         sid = target["baseScheme"]
@@ -148,6 +156,8 @@ class Campaign:
             return {**item, "status": "indexDrift"}
         if book not in self.catalog.get(bid, ()):
             return {**item, "status": "outsideCatalog"}
+        if pid in self.marker_receipts and (book, ch) in self.marker_receipts[pid]["holds"]:
+            return {**item, "status": "manualWindow"}
         base = self.schemes[p["baseScheme"]]
         window = anchor_window(row, base)
         if not window:
