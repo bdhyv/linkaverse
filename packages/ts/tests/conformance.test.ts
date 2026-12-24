@@ -194,7 +194,21 @@ test("compact data retains all resolver inputs and matches both engines across t
 
   // Numeric YouVersion ID lookup parity across directory SDK, compact v2 SDK, and compact v2 browser runtime
   const fullWeb = new LinkaverseBundleEngine(JSON.parse(fs.readFileSync(path.join(repoRoot, "web/bundle.json"), "utf-8")));
-  for (const runtime of [engine, sdk, web, fullWeb]) {
+  const fullSdk = LinkaverseEngine.fromBundle(JSON.parse(fs.readFileSync(path.join(repoRoot, "web/bundle.json"), "utf-8")));
+  const probes = JSON.parse(execFileSync("python3", [path.join(repoRoot, "tools/sdk_probes.py")], {
+    encoding: "utf-8", maxBuffer: 64 * 1024 * 1024,
+  }));
+  assert.ok(probes.cases.length);
+  for (const [name, runtime] of Object.entries({ engine, sdk, web, fullWeb, fullSdk })) {
+    for (const [id, profile] of Object.entries(probes.aliases)) {
+      assert.equal(runtime.profileIdForYouVersion(Number(id)), profile, `${name}: Bible ${id}`);
+    }
+    for (const expected of probes.cases) {
+      const { sourceRef, source, target } = expected;
+      const { note: _note, ...actual } = runtime.resolve(sourceRef, source, target);
+      assert.deepEqual({ ...actual, fallback: actual.fallback ?? null }, expected,
+        `${name}: ${source} ${sourceRef} -> ${target}`);
+    }
     assert.equal(runtime.profileIdForYouVersion(1), "yvp-1-kjv");
     assert.equal(runtime.profileIdForYouVersion(59), "yvp-59-esv");
     assert.equal(runtime.profileIdForYouVersion(111), "yvp-111-niv11");

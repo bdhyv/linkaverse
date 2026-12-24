@@ -81,6 +81,78 @@ fn entire_v1_conformance_suite() -> Result<()> {
     Ok(())
 }
 
+fn check_catalog(engines: &[&Engine]) -> Result<()> {
+    let output = Command::new("python3")
+        .arg(Path::new(ROOT).join("tools/sdk_probes.py"))
+        .output()
+        .expect("invoke tools/sdk_probes.py");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let corpus = json::parse(std::str::from_utf8(&output.stdout).unwrap())?;
+    let aliases = corpus.get("aliases")?.object()?;
+    for (id, profile) in aliases {
+        for engine in engines {
+            assert_eq!(
+                engine.profile_id_for_youversion(id.parse().unwrap()),
+                Some(profile.text()?)
+            );
+        }
+    }
+    let cases = corpus.get("cases")?.array()?;
+    assert!(!cases.is_empty());
+    for case in cases {
+        let source = case.get("source")?.text()?;
+        let target = case.get("target")?.text()?;
+        let reference = case.get("sourceRef")?.text()?;
+        let id = format!("{source} {reference} -> {target}");
+        let targets = case
+            .get("targets")?
+            .array()?
+            .iter()
+            .map(Value::text)
+            .collect::<Result<Vec<_>>>()?;
+        let mut hops = Vec::new();
+        for hop in case.get("hops")?.array()? {
+            hops.push(Hop {
+                from: hop.get("from")?.text()?.to_owned(),
+                to: hop.get("to")?.text()?.to_owned(),
+                reference: hop.get("ref")?.text()?.to_owned(),
+            });
+        }
+        let fallback = match case.opt("fallback")? {
+            Some(fb) => Some((
+                fb.get("ref")?.text()?,
+                fb.get("kind")?.text()?,
+                fb.get("inFootnote")?.boolean()?,
+            )),
+            None => None,
+        };
+        for engine in engines {
+            let r = engine.resolve(reference, source, target)?;
+            assert_eq!(r.source, source, "{id}");
+            assert_eq!(r.target, target, "{id}");
+            assert_eq!(r.source_ref, reference, "{id}");
+            assert_eq!(r.status.as_str(), case.get("status")?.text()?, "{id}");
+            assert_eq!(r.targets, targets, "{id}");
+            assert_eq!(r.hops, hops, "{id}");
+            let actual = r
+                .fallback
+                .as_ref()
+                .map(|f| (f.reference.as_str(), f.kind, f.in_footnote));
+            assert_eq!(actual, fallback, "{id}");
+        }
+    }
+    println!(
+        "Rust catalog parity: {} probes, {} numeric IDs",
+        cases.len(),
+        aliases.len()
+    );
+    Ok(())
+}
+
 #[test]
 fn entire_v2_compact_conformance_suite() -> Result<()> {
     let root = Path::new(ROOT);
@@ -128,6 +200,7 @@ fn entire_v2_compact_conformance_suite() -> Result<()> {
         assert!(eng.resolve_youversion("JHN 3:16", 59, 0).is_err());
     }
     let count = run_conformance(&compact, Some(&full))?;
+    check_catalog(&[&full, &compact])?;
     println!(
         "Passed {count} v2 compact conformance cases with exact v1 parity ({} bytes)",
         compact_data.len()

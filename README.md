@@ -23,7 +23,7 @@ Most Bible software assumes every translation fits one of seven `.vrs` files, or
 
 ## SDKs
 
-Linkaverse ships **six zero-dependency runtime SDKs**, all passing the same **863/863** language-agnostic conformance vectors in `conformance/v1/` in CI. Every runtime executes **100% offline** with zero network calls and zero embedded Scripture text, supports both string profile IDs (`"yvp-59-esv"`) and numeric YouVersion Bible IDs (`59` for ESV, `116` for NLT), and implements the portable `linkaverse:v1` URI/JSON codec (`spec/link-format.md`).
+Linkaverse ships **six zero-dependency runtime SDKs**, tested against the same [language-agnostic conformance vectors](conformance/v1/) in CI. Every runtime executes **100% offline** with zero network calls and zero embedded Scripture text, supports both string profile IDs (`"yvp-59-esv"`) and numeric YouVersion Bible IDs (`59` for ESV, `116` for NLT), and implements the portable `linkaverse:v1` URI/JSON codec (`spec/link-format.md`).
 
 | Runtime | Location | Data input | Numeric YouVersion ID API | Test command |
 |---|---|---|---|---|
@@ -105,9 +105,9 @@ See [`docs/prior-art.md`](docs/prior-art.md) for the full comparison across Para
 
 ## Current coverage
 
-- **7 compiled base schemes (`data/compiled/schemes/`):** Patched from 64 cited files under `data/patches/`, with **0 round-trip failures** across 81,497 checked round trips (`710,135` forward checks; `docs/audits/resolver-invariants.md`) and **60/61** scholarly disputes closed (1 open cross-edition policy dispute; `docs/DISPUTES.md`).
+- **7 compiled base schemes:** Patched from 64 cited files under `data/patches/`, with [zero failures across 82,677 checked round trips](docs/audits/resolver-invariants.md). The [dispute registry](docs/DISPUTES.md) tracks 60 closed decisions and two open questions.
 - **1,490 translation profiles (`registry/profiles/`):** 1,480 YouVersion Platform Bibles (1,475 public catalog editions plus KJV 1, ESV 59, NKJV 114, NLT 116, and RVR1960 149 prepared for BYOL) across 1,250+ languages, plus 10 curated public-domain editions, clustered by structural fingerprint (`docs/audits/yvp-fingerprint-clusters.md`), with zero Scripture text committed.
-- **863/863 conformance vectors (`conformance/v1/`):** Verified across all 6 SDKs on both full v1 (`web/bundle.json`) and ~79 KiB gzipped compact v2 bundles.
+- **1,134 conformance vectors:** All six SDKs run the shared cases. In addition, the five bundle readers compare [32,342 catalog probes](docs/audits/resolver-invariants.md#cross-sdk-checks-2026-12-24) and 1,480 numeric IDs against Python in full v1 and compact v2 modes.
 - **Interactive web explorer ([Linkaverse Atlas](https://bdhyv.github.io/linkaverse/)):** Test single verses, ranges, and `linkaverse:v1` URIs across all 7 schemes and 1,490 profiles in the browser, with optional client-side YouVersion Platform API verse preview.
 
 ## Quick start

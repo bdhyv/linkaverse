@@ -71,6 +71,42 @@ class LinkaverseTest {
         println("Kotlin v1 conformance passed: $count vectors across ${engine.availableIds().size} catalog IDs")
     }
 
+    private fun checkCatalog(engines: List<LinkaverseEngine>) {
+        val proc = ProcessBuilder("python3", repoRoot.resolve("tools/sdk_probes.py").toString())
+            .redirectError(ProcessBuilder.Redirect.INHERIT).start()
+        val output = proc.inputStream.bufferedReader().use { it.readText() }
+        assertEquals(0, proc.waitFor(), "tools/sdk_probes.py failed")
+        val corpus = JsonParser.parse(output)
+        val aliases = corpus.get("aliases").asObject("aliases")
+        val cases = corpus.get("cases").asArray("cases")
+        assertTrue(cases.isNotEmpty())
+        for ((id, profile) in aliases) {
+            for (engine in engines) {
+                assertEquals(profile.asText(), engine.profileIdForYouVersion(id.toInt()))
+            }
+        }
+        for (c in cases) {
+            val source = c.get("source").asText()
+            val ref = c.get("sourceRef").asText()
+            val target = c.get("target").asText()
+            val status = c.get("status").asText()
+            val expected = Resolution(
+                source, ref, target, ResolutionStatus.entries.single { it.wireValue == status },
+                c.get("targets").asArray().map { it.asText() },
+                c.get("hops").asArray().map {
+                    Hop(it.get("from").asText(), it.get("to").asText(), it.get("ref").asText())
+                },
+                c.opt("fallback")?.let {
+                    Fallback(it.get("ref").asText(), it.get("kind").asText(), it.get("inFootnote").asBoolean())
+                },
+            )
+            for (engine in engines) {
+                assertEquals(expected, engine.resolve(ref, source, target).copy(note = null))
+            }
+        }
+        println("Kotlin catalog parity: ${cases.size} probes, ${aliases.size} numeric IDs")
+    }
+
     @Test
     fun entireV2CompactConformanceSuite() {
         val tmp = Files.createTempFile("linkaverse-kotlin-compact-", ".json")
@@ -119,6 +155,7 @@ class LinkaverseTest {
                 assertFailsWith<LinkaverseException> { eng.resolveYouVersion("JHN 3:16", 59, 0) }
             }
             val count = runConformance(compact, compare = full)
+            checkCatalog(listOf(full, compact))
             println("Kotlin v2 compact conformance passed: $count vectors with exact v1 parity (${compactJson.length} bytes)")
         } finally {
             Files.deleteIfExists(tmp)

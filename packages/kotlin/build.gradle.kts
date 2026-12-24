@@ -29,6 +29,14 @@ tasks.withType<KotlinCompile>().configureEach {
 }
 
 tasks.test {
+    // The catalog and comparison corpus live outside Gradle's normal source sets.
+    val repo = projectDir.resolve("../..")
+    inputs.files(repo.resolve("tools/sdk_probes.py"), repo.resolve("tools/build_bundle.py"),
+        repo.resolve("web/bundle.json"))
+    inputs.files(fileTree(repo.resolve("packages/python/linkaverse")) { include("**/*.py") })
+    for (path in listOf("conformance/v1", "registry/profiles", "data/compiled/schemes")) {
+        inputs.files(fileTree(repo.resolve(path)) { include("*.json") })
+    }
     useJUnitPlatform()
     testLogging {
         showStandardStreams = true

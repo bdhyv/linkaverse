@@ -9,6 +9,27 @@ python3 tools/check_invariants.py --failures .cache/invariant-findings.jsonl
 
 The optional JSONL file contains each failure with the source, destination, reference and check name. Exit code 1 means at least one check failed. CI runs the full catalog, not just a sample edition.
 
+## Cross-SDK checks (2026-12-24)
+
+The Python/Node/browser scan passed 712,761 forward checks, 139,059 reverse
+resolutions, 82,677 round trips, 273,432 invalid-source checks and 61,198
+declared bijection directions. All 94 pinned reading-order sequences matched.
+
+The [SDK test commands](../../README.md#sdks) also compare each bundle reader
+against a smaller Python-generated corpus, in both full and compact mode.
+`python3 tools/sdk_probes.py --summary` reports the current size. At this
+snapshot there are 32,342 distinct requests across all 1,490 profiles and
+seven schemes, covering all eight statuses. The tests also check the 1,480
+numeric Bible IDs, including those shared with a curated counterpart.
+
+Inputs include both directions of literal rules and omissions, a bridge's
+last point in the parent and its full printed range in the edition, root
+paths and one out-of-bounds input per edition. The tests compare ordered
+targets, fallback details and the entire hop trace; notes are deliberately
+absent from compact data. Generated results travel through a pipe and are not
+committed. They detect implementation drift, **not** errors shared by every
+runtime. The independently reviewed `conformance/v1` vectors remain separate.
+
 ## Source bounds (2026-12-17)
 
 At `87bb1fe`, 1,031 profiles had a chapter shorter than their base. Across
