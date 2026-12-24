@@ -69,6 +69,39 @@ final class LinkaverseTests: XCTestCase {
         print("Swift v1 conformance passed: \(count) vectors across \(engine.availableIds().count) catalog IDs")
     }
 
+    private struct CatalogProbes: Decodable {
+        let aliases: [String: String]
+        let cases: [Resolution]
+    }
+
+    private func checkCatalog(_ engines: [LinkaverseEngine]) throws {
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+        proc.arguments = ["python3", repoRoot.appendingPathComponent("tools/sdk_probes.py").path]
+        let output = Pipe()
+        proc.standardOutput = output
+        try proc.run()
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        proc.waitUntilExit()
+        XCTAssertEqual(proc.terminationStatus, 0)
+        let probes = try JSONDecoder().decode(CatalogProbes.self, from: data)
+        XCTAssertFalse(probes.cases.isEmpty)
+        for engine in engines {
+            for (id, profile) in probes.aliases {
+                let numeric = try XCTUnwrap(Int(id))
+                XCTAssertEqual(engine.profileId(forYouVersionId: numeric), profile)
+            }
+            for expected in probes.cases {
+                let r = try engine.resolve(expected.sourceRef, from: expected.source, to: expected.target)
+                // Explanatory notes are deliberately absent in compact bundles.
+                let actual = Resolution(source: r.source, sourceRef: r.sourceRef, target: r.target,
+                                        status: r.status, targets: r.targets, hops: r.hops, fallback: r.fallback)
+                XCTAssertEqual(actual, expected)
+            }
+        }
+        print("Swift catalog parity: \(probes.cases.count) probes, \(probes.aliases.count) numeric IDs")
+    }
+
     func testEntireV2CompactConformanceSuite() throws {
         let tmp = FileManager.default.temporaryDirectory
             .appendingPathComponent("linkaverse-swift-compact-\(ProcessInfo.processInfo.processIdentifier).json")
@@ -121,6 +154,7 @@ final class LinkaverseTests: XCTestCase {
             XCTAssertThrowsError(try eng.resolve("JHN 3:16", fromYouVersion: 59, toYouVersion: 0))
         }
         let count = try runConformance(engine: compact, compare: full)
+        try checkCatalog([full, compact])
         print("Swift v2 compact conformance passed: \(count) vectors with exact v1 parity (\(compactData.count) bytes)")
     }
 
