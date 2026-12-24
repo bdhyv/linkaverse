@@ -77,7 +77,13 @@
       "29": 0,
       "30": 0,
       "31": 0,
-      "34": 34
+      "34": 34,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0
     },
     "GEN": {
       "16": 15,
@@ -138,5 +144,5 @@
       "note": "Live HTML-marker verified: 2CO 13 ends at plain v=13 (org 13-verse numbering); 13:13 maps to eng 13:14 (= org 13:13)."
     }
   ],
-  "fingerprint": "sha256:10f31c1e6e51672117e25e4bf8d88f6a123b21cbb7607ae832e5d4133598f4dc"
+  "fingerprint": "sha256:ce4a62eb23efede244c0ffbbde77a9a517a9e14adeb8333795f4451adc21d767"
 }
