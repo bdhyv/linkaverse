@@ -18,34 +18,106 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 
-MARKER = re.compile(r"\\(id|c|v)(?=\s|$)[ \t]*([^\s\\]*)")
-VERSE = re.compile(r"([0-9]+)([a-z]*)(?:-([0-9]+)([a-z]*))?")
+MARKER = re.compile(r"\\(\+?[a-z0-9-]+)(\*|(?=[\s\\]|$))")
+ARGUMENT = re.compile(r"[ \t]*([^\s\\]*)")
+# Notes, figures, alternative/published numbers and sidebars can themselves
+# contain marker-like strings. Unlike a remark, they can cross line boundaries.
+PAIRED = {"f", "fe", "ef", "x", "ex", "ref", "fig", "ca", "va", "vp", "cat"}
+USX_IGNORED = {"note", "figure", "sidebar", "ref", "optbreak"}
+
+# Bound expansion of dense chapter arrays, verse bridges and gap lists. This
+# is an input-format limit, not a claim about the canon of an edition.
+CHAPTER = re.compile(r"[1-9][0-9]{0,3}")
+NUMBER = r"(0|[1-9][0-9]{0,3})([a-z]?)"
+VERSE = re.compile(rf"{NUMBER}(?:-{NUMBER})?")
 
 
 def usfm_markers(path: Path) -> Iterator[tuple[str, str]]:
+    ends = []
     with path.open(encoding="utf-8-sig") as source:
-        for line in source:
-            # A translator's remark may quote marker syntax as prose.
-            line = re.split(r"\\rem(?=\s|$)", line, maxsplit=1)[0]
-            yield from (match.groups() for match in MARKER.finditer(line))
+        for lineno, line in enumerate(source, 1):
+            for match in MARKER.finditer(line):
+                name, star = match.groups()
+                if ends and name + star == ends[-1]:
+                    ends.pop()
+                elif name == "rem" and not ends:
+                    break
+                elif not star and name.lstrip("+") in PAIRED:
+                    ends.append(name + "*")
+                elif name == "esb" and not star:
+                    ends.append("esbe")
+                elif ends:
+                    continue
+                elif (star and name.lstrip("+") in PAIRED) or name == "esbe":
+                    raise ValueError(f"unexpected USFM closing marker at line {lineno}")
+                elif name in {"id", "c", "v"} and not star:
+                    yield name, ARGUMENT.match(line, match.end()).group(1)
+                elif name in {"id", "c", "v"} or re.match(r"[cv]-?[0-9]", name):
+                    raise ValueError(f"malformed USFM structural marker at line {lineno}")
+    if ends:
+        raise ValueError("unterminated USFM non-structural span")
 
 
 def usx_markers(path: Path) -> Iterator[tuple[str, str]]:
     fields = {"book": ("id", "code"), "chapter": ("c", "number"), "verse": ("v", "number")}
+    namespace = None
+    ignored_depth = 0
+    book = chapter = verse = None
     for event, element in ET.iterparse(path, events=("start", "end")):
         if event == "end":
+            if ignored_depth:
+                ignored_depth -= 1
             element.clear()
             continue
-        tag = element.tag.rsplit("}", 1)[-1]
-        if tag in fields and "eid" not in element.attrib:
-            marker, attribute = fields[tag]
-            yield marker, element.get(attribute, "")
+        ns, _, tag = element.tag.rpartition("}")
+        if namespace is None:
+            if tag != "usx":
+                raise ValueError("expected a USX document")
+            namespace = ns
+        style = element.get("style", "")
+        if (
+            ignored_depth or ns != namespace or tag in USX_IGNORED
+            or style in PAIRED or style in {"rem", "cp"}
+        ):
+            ignored_depth += 1
+            continue
+        if tag not in fields:
+            continue
+
+        # XML closing tags close the *element*, not the passage. USX 2
+        # starts need no IDs. When present, USX 3 milestones must agree
+        # with the primary coordinates, never supply a second numbering.
+        sid, eid = element.get("sid"), element.get("eid")
+        if eid is not None:
+            expected = chapter if tag == "chapter" else verse
+            if tag == "book" or sid is not None or eid != expected:
+                raise ValueError(f"conflicting or unmatched USX {tag} end milestone")
+            if tag == "chapter":
+                chapter = None
+            verse = None
+            continue
+
+        marker, attribute = fields[tag]
+        value = element.get(attribute, "")
+        if tag == "book":
+            book = value
+            expected = book
+        elif tag == "chapter":
+            chapter = expected = f"{book} {value}"
+            verse = None
+        else:
+            if chapter is None:
+                raise ValueError("verse outside an open USX chapter")
+            verse = expected = f"{chapter}:{value}"
+        if sid is not None and sid != expected:
+            raise ValueError(f"conflicting USX {tag} start milestone")
+        yield marker, value
 
 
 def read_book(markers: Iterable[tuple[str, str]]):
     book = None
     chapter = None
-    chapters = {}
+    spans = {}
     bridges = set()
     for marker, value in markers:
         if marker == "id":
@@ -53,13 +125,13 @@ def read_book(markers: Iterable[tuple[str, str]]):
                 raise ValueError("expected one three-character book ID per file")
             book = value
         elif marker == "c":
-            if book is None or not re.fullmatch(r"[0-9]+", value) or int(value) < 1:
+            if book is None or not CHAPTER.fullmatch(value):
                 raise ValueError("expected a positive chapter number after the book ID")
             chapter = int(value)
-            if chapter in chapters:
+            if chapter in spans:
                 raise ValueError(f"repeated chapter {book} {chapter}")
-            chapters[chapter] = set()
-        else:
+            spans[chapter] = []
+        elif marker == "v":
             if chapter is None:
                 raise ValueError("verse before chapter")
             match = VERSE.fullmatch(value)
@@ -67,13 +139,31 @@ def read_book(markers: Iterable[tuple[str, str]]):
                 raise ValueError(f"unsupported verse number in {book} {chapter}")
             first, start_part, last, end_part = match.groups()
             start, end = int(first), int(last or first)
-            if end < start or (last and end == start and start_part > end_part):
-                raise ValueError(f"reversed verse range in {book} {chapter}")
-            chapters[chapter].update(range(start, end + 1))
-            if last is not None:
+            if last is None:
+                end_part = start_part
+            else:
+                if end < start or (end == start and start_part > end_part):
+                    raise ValueError(f"reversed verse range in {book} {chapter}")
+                if end == start and (not start_part or start_part == end_part):
+                    raise ValueError(f"ambiguous verse range in {book} {chapter}")
                 bridges.add((chapter, start, end, value))
+            # An unsuffixed endpoint includes every part of that verse.
+            # Keep parts until after overlap checks (1a, 1b-2a, 2b is valid).
+            spans[chapter].append(((start, start_part), (end, end_part or "z")))
+        else:
+            raise ValueError("unknown structural marker")
     if book is None:
         raise ValueError("missing book ID")
+    chapters = {}
+    for number, intervals in spans.items():
+        covered = set()
+        previous = None
+        for left, right in sorted(intervals):
+            if previous is not None and left <= previous:
+                raise ValueError(f"duplicate or overlapping verse markers in {book} {number}")
+            covered.update(range(left[0], right[0] + 1))
+            previous = right
+        chapters[number] = covered
     return book, chapters, bridges
 
 
@@ -83,7 +173,7 @@ def extract_structure(directory: Path) -> dict:
     maxima = {}
     gaps = []
     bridges = []
-    seen_books = set()
+    seen_books = {}
     for path in sorted(directory.rglob("*")):
         suffix = path.suffix.lower()
         if suffix not in {".usfm", ".sfm", ".usx"} or not path.is_file():
@@ -94,11 +184,13 @@ def extract_structure(directory: Path) -> dict:
         except ET.ParseError as exc:
             line, column = exc.position
             raise ValueError(f"{path}: malformed USX at line {line}, column {column}") from exc
+        except (LookupError, UnicodeError) as exc:
+            raise ValueError(f"{path}: invalid or unsupported text encoding") from exc
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
         if book in seen_books:
-            raise ValueError(f"{path}: duplicate book {book}; supply one edition")
-        seen_books.add(book)
+            raise ValueError(f"{path}: duplicate book {book} (also in {seen_books[book]})")
+        seen_books[book] = path
         if not chapters:  # Front matter and other unnumbered peripheral books.
             continue
         counts = [0] * max(chapters)

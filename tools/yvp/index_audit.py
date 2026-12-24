@@ -3,6 +3,7 @@
 
 Offline by default. Compare one registered edition with --draft PATH or
 --live --bible-id ID. Use --live --limit N for the first N discrepancies.
+For the offline ledger and paired refresh drafts, run reconcile_index.py.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from bridge_bounds import (compute_fingerprint, reconstruct_profile_max_verses,
 from cluster_fingerprints import FINGERPRINT_RE, _load_validated_profiles
 from extract_profile import api_get, parse_index_structure
 from linkaverse.model import NT_27_BOOKS, PROTESTANT_66_BOOKS
+from profile_coordinates import checked_span, validate_coordinates
 
 
 def edition_id(profile):
@@ -92,11 +94,55 @@ def check_baseline(actual, baseline):
     return errors
 
 
+def _check_abstention(ref, table):
+    if ":" in ref:
+        checked_span(ref, table)
+        return
+    book, _, chapter = ref.partition(" ")
+    counts = table.get(book, [])
+    if not counts:
+        raise ValueError("Missing book")
+    if chapter and (not 1 <= int(chapter) <= len(counts) or not counts[int(chapter) - 1]):
+        raise ValueError("Outside indexed chapters")
+
+
+def decision_conflicts(profile, adjusted, base):
+    """Locate records at risk without changing their direction or adopting the draft base."""
+    conflicts = []
+    for field in ("omissions", "mappingOverrides"):
+        for i, row in enumerate(profile.get(field, [])):
+            try:
+                validate_coordinates({field: [row]}, adjusted, base)
+            except ValueError as exc:
+                conflicts.append({"field": field, "index": i, "reason": str(exc).split(": ", 1)[-1]})
+    if not conflicts:
+        # A longer intervening chapter can introduce overlapping source claims.
+        try:
+            validate_coordinates({k: profile.get(k, []) for k in ("omissions", "mappingOverrides")},
+                                 adjusted, base)
+        except ValueError as exc:
+            conflicts.append({"reason": str(exc)})
+    for i, row in enumerate(profile.get("unmapped", [])):
+        for side, table in (("source", adjusted), ("parent", base)):
+            if row.get("side", "both") in ("both", side):
+                try:
+                    _check_abstention(row["ref"], table)
+                except ValueError:
+                    conflicts.append({"field": "unmapped", "index": i, "side": side,
+                                      "reason": f"Outside indexed bounds: {row['ref']}"})
+    return conflicts
+
+
 def compare(profile, observed):
     """Show both raw and bridge-adjusted evidence; never infer a verse alignment."""
     if not observed:
         raise ValueError("No indexed books; cannot infer an empty edition")
-    current = profile_table(profile, scheme_maxima(profile["baseScheme"]))
+    base = scheme_maxima(profile["baseScheme"])
+    current = profile_table(profile, base)
+    # Check the set together first: two overlapping spans must not compete to
+    # extend the same observed opening position.
+    if terminal_extensions(profile.get("bridges", []), current):
+        raise ValueError("Printed bridge exceeds registry bounds")
     adjusted = {b: list(counts) for b, counts in observed.items()}
     extensions, conflicts = [], []
     for ref in profile.get("bridges", []):
@@ -124,15 +170,31 @@ def compare(profile, observed):
         "registryOnlyBooks": sorted(current.keys() - adjusted.keys()),
         "observedOnlyBooks": sorted(adjusted.keys() - current.keys()),
         "terminalExtensions": sorted(extensions), "bridgeConflicts": sorted(conflicts),
+        "decisionConflicts": decision_conflicts(profile, adjusted, base),
         "chapterDifferences": deltas,
     }
 
 
+class StaleDraftFingerprint(ValueError):
+    """The draft's structural data and fingerprint disagree."""
+
+
 def draft_table(draft):
     edition_id(draft)
-    table = profile_table(draft, scheme_maxima(draft["baseScheme"]))
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", draft["baseScheme"]):
+        raise ValueError("Invalid draft base scheme")
+    # Bound sparse expansion before allocating a list based on an external key.
+    for changes in draft.get("maxVerseOverrides", {}).values():
+        for ch, count in changes.items():
+            if not re.fullmatch("[1-9][0-9]{0,3}", ch) or type(count) is not int or not 0 <= count <= 9999:
+                raise ValueError("Invalid or oversized draft chapter override")
+    base = scheme_maxima(draft["baseScheme"])
+    table = profile_table(draft, base)
     if compute_fingerprint(table) != draft["fingerprint"]:
-        raise ValueError("Draft does not reproduce its own index fingerprint")
+        raise StaleDraftFingerprint("Draft does not reproduce its own index fingerprint")
+    if terminal_extensions(draft.get("bridges", []), table):
+        raise ValueError("Printed bridge exceeds draft bounds")
+    validate_coordinates(draft, table, base)
     return table
 
 
