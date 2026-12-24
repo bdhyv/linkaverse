@@ -19,12 +19,10 @@ sys.path.insert(0, str(ROOT / "tools/swarm"))
 import chapter_pilot
 import prefilter
 from adjudicate import load_response
-from review_plan import Campaign
+from review_plan import Campaign, MAX_FETCH, schedule
 from fetch_chapter_pair import fetch_chapters
 from passage_markers import extract_verse_blocks
 from witness_packets import cache_path, write_packet
-
-MAX_FETCH = 25
 
 
 def select(campaign, manifest):
@@ -32,6 +30,16 @@ def select(campaign, manifest):
     requested = manifest.get("items") if isinstance(manifest, dict) else None
     if not isinstance(requested, list) or not requested:
         raise ValueError("Expected a nonempty candidate list")
+    if "schedule" in manifest:
+        meta = manifest["schedule"]
+        if not isinstance(meta, dict) or not isinstance(meta.get("shard"), list):
+            raise ValueError("Invalid batch schedule")
+        current = schedule(campaign, meta.get("number"), size=meta.get("size"),
+                           profile=meta.get("profile"), shard=tuple(meta["shard"]), expected=meta.get("id"))
+        # Compare the entire page, including order, scope, bounds and cost estimates.
+        if json.dumps(current, sort_keys=True) != json.dumps(manifest, sort_keys=True):
+            raise ValueError("Stale or edited scheduled batch; regenerate the manifest")
+        return current["items"]
     current = {i["planId"]: i for i in campaign.items() if i["status"] == "candidate"}
     selected = []
     for item in requested:
