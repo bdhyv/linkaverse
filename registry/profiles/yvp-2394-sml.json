@@ -180,7 +180,9 @@
       "144": 0,
       "145": 0,
       "146": 0,
-      "147": 0
+      "147": 0,
+      "149": 0,
+      "150": 0
     },
     "REV": {
       "20": 14
@@ -195,5 +197,5 @@
     "ROM 16:25-26"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:b383b9a4e06226bfdae06f13b78603f2b517025c052fab9d2f334dd97a9e405f"
+  "fingerprint": "sha256:f9af0ad0f68aa26e342db6a4c69a55d842b8247adac9fe0862cf2305efb48b9c"
 }

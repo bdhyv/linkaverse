@@ -1,5 +1,5 @@
 {
-  "generatedDate": "2026-12-21",
+  "generatedDate": "2026-12-24",
   "totalProfiles": 1480,
   "uniqueFingerprints": 871,
   "dedupRatio": 1.7,
@@ -9312,8 +9312,12 @@
       "memberCount": 2,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 0,
-      "sampleOverrides": [],
+      "overrideCount": 20,
+      "sampleOverrides": [
+        "EXO 21=0",
+        "EXO 22=0",
+        "EXO 23=0"
+      ],
       "members": [
         {
           "id": "yvp-2052-kbo",
@@ -9322,9 +9326,13 @@
           "language": "kbo",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 0,
+          "overrideCount": 20,
           "omissionCount": 0,
-          "sampleOverrides": []
+          "sampleOverrides": [
+            "EXO 21=0",
+            "EXO 22=0",
+            "EXO 23=0"
+          ]
         },
         {
           "id": "yvp-2576-tex",
@@ -9333,9 +9341,13 @@
           "language": "tex",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 0,
+          "overrideCount": 20,
           "omissionCount": 0,
-          "sampleOverrides": []
+          "sampleOverrides": [
+            "EXO 21=0",
+            "EXO 22=0",
+            "EXO 23=0"
+          ]
         }
       ]
     },
@@ -9524,7 +9536,7 @@
       "memberCount": 2,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 22,
+      "overrideCount": 149,
       "sampleOverrides": [
         "PSA 1=0",
         "PSA 2=0",
@@ -9538,7 +9550,7 @@
           "language": "zza",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 22,
+          "overrideCount": 149,
           "omissionCount": 0,
           "sampleOverrides": [
             "PSA 1=0",
@@ -9553,7 +9565,7 @@
           "language": "kiu",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 22,
+          "overrideCount": 149,
           "omissionCount": 0,
           "sampleOverrides": [
             "PSA 1=0",
@@ -12470,14 +12482,16 @@
     },
     {
       "clusterId": "cluster-163",
-      "fingerprint": "sha256:86df3facdd37af94d09ce26ad940015a665d3191f01f917b19dd5502856ca61a",
+      "fingerprint": "sha256:cddc5c9aa105bbd1e317064d71feb0407560da48388bcb46373a24e947ac8e29",
       "representative": "yvp-1116-bgs",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 4,
+      "overrideCount": 24,
       "sampleOverrides": [
         "EXO 20=17",
+        "EXO 21=0",
+        "EXO 22=0",
         "HEB 6=19",
         "REV 12=17",
         "ROM 8=38"
@@ -12490,10 +12504,12 @@
           "language": "bgs",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 4,
+          "overrideCount": 24,
           "omissionCount": 0,
           "sampleOverrides": [
             "EXO 20=17",
+            "EXO 21=0",
+            "EXO 22=0",
             "HEB 6=19",
             "REV 12=17",
             "ROM 8=38"
@@ -14348,15 +14364,20 @@
     },
     {
       "clusterId": "cluster-219",
-      "fingerprint": "sha256:6b69b3a29b56edcd9f291da543453ba0c88cb89eb174e5f23ace334a727b7e47",
+      "fingerprint": "sha256:6d97c2206824157a57922452175e49caebf7747271f9499ab3d9b046d3ed106e",
       "representative": "yvp-1271-spsntpo",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 3,
+      "overrideCount": 65,
       "sampleOverrides": [
         "2TH 2=16",
+        "GEN 7=0",
+        "GEN 8=0",
+        "GEN 9=0",
         "JOS 2=23",
+        "JOS 7=0",
+        "JOS 8=0",
         "ROM 7=24"
       ],
       "members": [
@@ -14367,11 +14388,16 @@
           "language": "sps",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 3,
+          "overrideCount": 65,
           "omissionCount": 0,
           "sampleOverrides": [
             "2TH 2=16",
+            "GEN 7=0",
+            "GEN 8=0",
+            "GEN 9=0",
             "JOS 2=23",
+            "JOS 7=0",
+            "JOS 8=0",
             "ROM 7=24"
           ]
         }
@@ -14379,12 +14405,12 @@
     },
     {
       "clusterId": "cluster-220",
-      "fingerprint": "sha256:accdffdd732b532a1b9a157bfb35b2c76d6c6931bbbef0645edb0734f3a74212",
+      "fingerprint": "sha256:446f6f078e227e1df783d8ba43ff36e5d098e747c6a02ebca4be13f8fe5c42cc",
       "representative": "yvp-1280-ssd",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 61,
+      "overrideCount": 160,
       "sampleOverrides": [
         "1CO 9=26",
         "1SA 4=21",
@@ -14402,7 +14428,7 @@
           "language": "ssd",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 61,
+          "overrideCount": 160,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 9=26",
@@ -14423,7 +14449,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 11,
+      "overrideCount": 17,
       "sampleOverrides": [
         "1TH 2=19",
         "2CO 13=13",
@@ -14431,8 +14457,8 @@
         "ACT 13=51",
         "ACT 20=37",
         "ACT 23=34",
-        "GEN 20=17",
-        "GEN 41=56"
+        "DAN 7=0",
+        "DAN 8=0"
       ],
       "members": [
         {
@@ -14442,7 +14468,7 @@
           "language": "bhl",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 11,
+          "overrideCount": 17,
           "omissionCount": 0,
           "sampleOverrides": [
             "1TH 2=19",
@@ -14451,8 +14477,8 @@
             "ACT 13=51",
             "ACT 20=37",
             "ACT 23=34",
-            "GEN 20=17",
-            "GEN 41=56"
+            "DAN 7=0",
+            "DAN 8=0"
           ]
         }
       ]
@@ -14614,12 +14640,12 @@
     },
     {
       "clusterId": "cluster-227",
-      "fingerprint": "sha256:0a4f21fd5952f5832586ec8578bb0f2f161e062dcda0ea952f352fc873d83174",
+      "fingerprint": "sha256:eccdeff87241c93c0c9c325625384e80ff3e89d78d7a0654d996816324d51a84",
       "representative": "yvp-1295-acu",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 88,
+      "overrideCount": 91,
       "sampleOverrides": [
         "2CO 10=17",
         "2PE 1=20",
@@ -14638,7 +14664,7 @@
           "language": "acu",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 88,
+          "overrideCount": 91,
           "omissionCount": 0,
           "sampleOverrides": [
             "2CO 10=17",
@@ -15244,14 +15270,16 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 7,
+      "overrideCount": 46,
       "sampleOverrides": [
         "2CO 11=31",
         "2CO 13=13",
         "2TH 2=16",
         "EPH 2=20",
-        "JUD 1=24",
-        "MRK 16=8"
+        "GEN 12=0",
+        "GEN 13=0",
+        "GEN 14=0",
+        "JUD 1=24"
       ],
       "members": [
         {
@@ -15261,15 +15289,17 @@
           "language": "nuy",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 7,
+          "overrideCount": 46,
           "omissionCount": 0,
           "sampleOverrides": [
             "2CO 11=31",
             "2CO 13=13",
             "2TH 2=16",
             "EPH 2=20",
-            "JUD 1=24",
-            "MRK 16=8"
+            "GEN 12=0",
+            "GEN 13=0",
+            "GEN 14=0",
+            "JUD 1=24"
           ]
         }
       ]
@@ -15479,7 +15509,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 908,
+      "overrideCount": 1025,
       "sampleOverrides": [
         "1CO 1=31",
         "1CO 2=16",
@@ -15498,7 +15528,7 @@
           "language": "cpy",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 908,
+          "overrideCount": 1025,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 1=31",
@@ -15725,12 +15755,12 @@
     },
     {
       "clusterId": "cluster-260",
-      "fingerprint": "sha256:57d742ddb0f98bfcd6070d1154650f47e561a2f5c2e92134fa7f10f450f2d460",
+      "fingerprint": "sha256:7fbcb312f3aefa35cc3c4471ecf19106aba94760ab249c6d22a1112d7bbdcfa3",
       "representative": "yvp-1375-gvn",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 611,
+      "overrideCount": 715,
       "sampleOverrides": [
         "1CO 1=31",
         "1CO 2=16",
@@ -15749,7 +15779,7 @@
           "language": "gvn",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 611,
+          "overrideCount": 715,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 1=31",
@@ -16680,12 +16710,12 @@
     },
     {
       "clusterId": "cluster-289",
-      "fingerprint": "sha256:76e3d19c68d976b98b510ab183739ec8ccfff13e9a704668e889adaaebd72e20",
+      "fingerprint": "sha256:2998b6361983c37dbf58ac7ebcf9ef9d30a1344e78ed7fa937bf7cf9a954cf16",
       "representative": "yvp-1482-mpx",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 44,
+      "overrideCount": 46,
       "sampleOverrides": [
         "1SA 22=0",
         "1SA 23=14",
@@ -16704,7 +16734,7 @@
           "language": "mpx",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 44,
+          "overrideCount": 46,
           "omissionCount": 2,
           "sampleOverrides": [
             "1SA 22=0",
@@ -16850,8 +16880,11 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 41,
+      "overrideCount": 56,
       "sampleOverrides": [
+        "EXO 26=0",
+        "EXO 27=0",
+        "EXO 28=0",
         "ISA 1=0",
         "ISA 2=0",
         "ISA 3=0",
@@ -16866,9 +16899,12 @@
           "language": "xtn",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 41,
+          "overrideCount": 56,
           "omissionCount": 0,
           "sampleOverrides": [
+            "EXO 26=0",
+            "EXO 27=0",
+            "EXO 28=0",
             "ISA 1=0",
             "ISA 2=0",
             "ISA 3=0",
@@ -16948,12 +16984,12 @@
     },
     {
       "clusterId": "cluster-297",
-      "fingerprint": "sha256:270959cab8aaf4f7a829361dc0c6066d84376929d791b09a1abcc4348534fc0a",
+      "fingerprint": "sha256:b616b4ba3b369aca4f633e53ebab1658504a6468a6256286b5406fe9b32ede0a",
       "representative": "yvp-1572-tuo",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 32,
+      "overrideCount": 37,
       "sampleOverrides": [
         "1CO 6=19",
         "1TH 2=19",
@@ -16971,7 +17007,7 @@
           "language": "tuo",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 32,
+          "overrideCount": 37,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 6=19",
@@ -17956,12 +17992,12 @@
     },
     {
       "clusterId": "cluster-327",
-      "fingerprint": "sha256:e924275bdb193ffe11f5e950e62328252f5d331ad1f444beca7f726b6afac1d1",
+      "fingerprint": "sha256:22c21636aa0a89da23b4f611d34aa84ce6efc620a61b97b8281c2f569ef3c9a8",
       "representative": "yvp-1739-gnwpb",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 884,
+      "overrideCount": 996,
       "sampleOverrides": [
         "1CH 1=0",
         "1CH 2=0",
@@ -17980,7 +18016,7 @@
           "language": "gnw",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 884,
+          "overrideCount": 996,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=0",
@@ -18704,8 +18740,12 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 0,
-      "sampleOverrides": [],
+      "overrideCount": 16,
+      "sampleOverrides": [
+        "EXO 25=0",
+        "EXO 26=0",
+        "EXO 27=0"
+      ],
       "members": [
         {
           "id": "yvp-1890-did",
@@ -18714,9 +18754,13 @@
           "language": "did",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 0,
+          "overrideCount": 16,
           "omissionCount": 0,
-          "sampleOverrides": []
+          "sampleOverrides": [
+            "EXO 25=0",
+            "EXO 26=0",
+            "EXO 27=0"
+          ]
         }
       ]
     },
@@ -19500,7 +19544,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 930,
+      "overrideCount": 1025,
       "sampleOverrides": [
         "1CO 1=31",
         "1CO 2=16",
@@ -19519,7 +19563,7 @@
           "language": "prq",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 930,
+          "overrideCount": 1025,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 1=31",
@@ -20295,12 +20339,12 @@
     },
     {
       "clusterId": "cluster-398",
-      "fingerprint": "sha256:b383b9a4e06226bfdae06f13b78603f2b517025c052fab9d2f334dd97a9e405f",
+      "fingerprint": "sha256:f9af0ad0f68aa26e342db6a4c69a55d842b8247adac9fe0862cf2305efb48b9c",
       "representative": "yvp-2394-sml",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 124,
+      "overrideCount": 126,
       "sampleOverrides": [
         "1SA 4=21",
         "2CO 11=32",
@@ -20318,7 +20362,7 @@
           "language": "sml",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 124,
+          "overrideCount": 126,
           "omissionCount": 0,
           "sampleOverrides": [
             "1SA 4=21",
@@ -20376,16 +20420,16 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 103,
+      "overrideCount": 138,
       "sampleOverrides": [
         "ACT 1=11",
+        "ACT 2=0",
+        "ACT 3=0",
         "GEN 1=0",
         "GEN 2=0",
         "GEN 3=0",
         "LUK 1=38",
-        "LUK 2=52",
-        "LUK 3=0",
-        "MRK 1=20"
+        "LUK 2=52"
       ],
       "members": [
         {
@@ -20395,17 +20439,17 @@
           "language": "jao",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 103,
+          "overrideCount": 138,
           "omissionCount": 1,
           "sampleOverrides": [
             "ACT 1=11",
+            "ACT 2=0",
+            "ACT 3=0",
             "GEN 1=0",
             "GEN 2=0",
             "GEN 3=0",
             "LUK 1=38",
-            "LUK 2=52",
-            "LUK 3=0",
-            "MRK 1=20"
+            "LUK 2=52"
           ]
         }
       ]
@@ -20417,7 +20461,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 15,
+      "overrideCount": 24,
       "sampleOverrides": [
         "LUK 1=0",
         "LUK 2=0",
@@ -20431,7 +20475,7 @@
           "language": "yij",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 15,
+          "overrideCount": 24,
           "omissionCount": 0,
           "sampleOverrides": [
             "LUK 1=0",
@@ -20448,7 +20492,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 5,
+      "overrideCount": 24,
       "sampleOverrides": [
         "GEN 5=31",
         "GEN 7=25",
@@ -20462,7 +20506,7 @@
           "language": "dji",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 5,
+          "overrideCount": 24,
           "omissionCount": 0,
           "sampleOverrides": [
             "GEN 5=31",
@@ -21125,9 +21169,12 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 2,
+      "overrideCount": 22,
       "sampleOverrides": [
         "3JN 1=14",
+        "EXO 21=0",
+        "EXO 22=0",
+        "EXO 23=0",
         "REV 12=17"
       ],
       "members": [
@@ -21138,10 +21185,13 @@
           "language": "krs",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 2,
+          "overrideCount": 22,
           "omissionCount": 0,
           "sampleOverrides": [
             "3JN 1=14",
+            "EXO 21=0",
+            "EXO 22=0",
+            "EXO 23=0",
             "REV 12=17"
           ]
         }
@@ -21186,12 +21236,12 @@
     },
     {
       "clusterId": "cluster-425",
-      "fingerprint": "sha256:0012f43dcbb3e3286ca253e940a992c968efdd71754f821728af549b7674d194",
+      "fingerprint": "sha256:26befa2a8f10eb2c64a9ff78cbc4acc8fa4d59596c9cc2f7b0f119b35ea31d24",
       "representative": "yvp-2530-pev",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 198,
+      "overrideCount": 230,
       "sampleOverrides": [
         "1SA 2=26",
         "1SA 4=18",
@@ -21210,7 +21260,7 @@
           "language": "en",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 198,
+          "overrideCount": 230,
           "omissionCount": 0,
           "sampleOverrides": [
             "1SA 2=26",
@@ -21227,14 +21277,17 @@
     },
     {
       "clusterId": "cluster-426",
-      "fingerprint": "sha256:94fd62b4e47cb91b9b85b91d8bf4f79fa5a2d36d7bcbf454dee8f40cd8df5f0c",
+      "fingerprint": "sha256:29d0ed252fe5fa89e1ebe2adc8a1df9160390ac721a4c9fbf9a00fa16f617e0e",
       "representative": "yvp-2544-blt",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 2,
+      "overrideCount": 22,
       "sampleOverrides": [
         "1CO 6=19",
+        "EXO 21=0",
+        "EXO 22=0",
+        "EXO 23=0",
         "REV 12=17"
       ],
       "members": [
@@ -21245,10 +21298,13 @@
           "language": "blt",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 2,
+          "overrideCount": 22,
           "omissionCount": 1,
           "sampleOverrides": [
             "1CO 6=19",
+            "EXO 21=0",
+            "EXO 22=0",
+            "EXO 23=0",
             "REV 12=17"
           ]
         }
@@ -21378,12 +21434,12 @@
     },
     {
       "clusterId": "cluster-431",
-      "fingerprint": "sha256:0a378413b3a8ab0d500dbd9a2fc64026dd3ffc5905820fc882710fc03b94e6f4",
+      "fingerprint": "sha256:f07b590f5f7e17e9c9c001234303f257aa4d91859196d298e33315281a5daf99",
       "representative": "yvp-2571-aly",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 87,
+      "overrideCount": 93,
       "sampleOverrides": [
         "1SA 2=26",
         "1SA 4=18",
@@ -21402,7 +21458,7 @@
           "language": "aly",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 87,
+          "overrideCount": 93,
           "omissionCount": 12,
           "sampleOverrides": [
             "1SA 2=26",
@@ -21630,8 +21686,11 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 123,
+      "overrideCount": 160,
       "sampleOverrides": [
+        "EXO 21=0",
+        "EXO 22=0",
+        "EXO 23=0",
         "PSA 2=0",
         "PSA 3=0",
         "PSA 4=0"
@@ -21644,9 +21703,12 @@
           "language": "eko",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 123,
+          "overrideCount": 160,
           "omissionCount": 0,
           "sampleOverrides": [
+            "EXO 21=0",
+            "EXO 22=0",
+            "EXO 23=0",
             "PSA 2=0",
             "PSA 3=0",
             "PSA 4=0"
@@ -21656,12 +21718,12 @@
     },
     {
       "clusterId": "cluster-439",
-      "fingerprint": "sha256:cf0ff12a6c171ca5077004c356befbfe013cb2062d0f6a3e16e41e8e8a3ff2b4",
+      "fingerprint": "sha256:808267f4920b821e43fe144b00bac554b3f1c67dc2323cbdc9d5744543b89494",
       "representative": "yvp-266-qvs",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 116,
+      "overrideCount": 127,
       "sampleOverrides": [
         "MAT 7=28",
         "PSA 9=0",
@@ -21676,7 +21738,7 @@
           "language": "qvs",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 116,
+          "overrideCount": 127,
           "omissionCount": 0,
           "sampleOverrides": [
             "MAT 7=28",
@@ -22257,12 +22319,12 @@
     },
     {
       "clusterId": "cluster-458",
-      "fingerprint": "sha256:d9ad5e3787f69532de8093a268fd568864e9e3c22f8b60270b4181855be5d8f8",
+      "fingerprint": "sha256:45200432863afd489e459760b14d188151ccc7367ce95efe41c00c89f6e0c0d2",
       "representative": "yvp-288-tbl",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 278,
+      "overrideCount": 295,
       "sampleOverrides": [
         "1CH 1=0",
         "1CH 2=0",
@@ -22281,7 +22343,7 @@
           "language": "tbl",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 278,
+          "overrideCount": 295,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=0",
@@ -22822,13 +22884,16 @@
     },
     {
       "clusterId": "cluster-475",
-      "fingerprint": "sha256:96e505318055e96113d4f9ce3631ea4f7ed389db8ea79756df3f76849ce78e54",
+      "fingerprint": "sha256:f15eea1dca499b8ba7b0b7a31e6c27a6520c6d69db37295ed9fb21a09e9e0c24",
       "representative": "yvp-3295-knt",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 4,
+      "overrideCount": 43,
       "sampleOverrides": [
+        "GEN 12=0",
+        "GEN 13=0",
+        "GEN 14=0",
         "HEB 6=19",
         "JON 1=16",
         "JON 2=11",
@@ -22842,9 +22907,12 @@
           "language": "kdt",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 4,
+          "overrideCount": 43,
           "omissionCount": 14,
           "sampleOverrides": [
+            "GEN 12=0",
+            "GEN 13=0",
+            "GEN 14=0",
             "HEB 6=19",
             "JON 1=16",
             "JON 2=11",
@@ -23015,7 +23083,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 341,
+      "overrideCount": 556,
       "sampleOverrides": [
         "1KI 1=0",
         "1KI 2=0",
@@ -23034,7 +23102,7 @@
           "language": "omb",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 341,
+          "overrideCount": 556,
           "omissionCount": 0,
           "sampleOverrides": [
             "1KI 1=0",
@@ -23277,12 +23345,12 @@
     },
     {
       "clusterId": "cluster-490",
-      "fingerprint": "sha256:b192a670727ef45c3d18d79c32af460a67a605c524aec2266a3c93588ec702aa",
+      "fingerprint": "sha256:1a8a6536eb2338d64c13be1cea96d51d1572a599fd9828ef39f7f944d8da2bac",
       "representative": "yvp-3508-cbrpb",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 441,
+      "overrideCount": 486,
       "sampleOverrides": [
         "1KI 2=12",
         "1KI 4=0",
@@ -23301,7 +23369,7 @@
           "language": "cbr",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 441,
+          "overrideCount": 486,
           "omissionCount": 0,
           "sampleOverrides": [
             "1KI 2=12",
@@ -23584,12 +23652,12 @@
     },
     {
       "clusterId": "cluster-499",
-      "fingerprint": "sha256:0c5fa7a662e2eb2d4849fc5508f7060c49601f43e4a3586a38521506b8a47949",
+      "fingerprint": "sha256:d8e0d0b841d171e650d939569ae3ac0088b3586490353e1d1ba58bc49df45618",
       "representative": "yvp-3574-tof",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 638,
+      "overrideCount": 777,
       "sampleOverrides": [
         "1CO 1=31",
         "1CO 2=16",
@@ -23608,7 +23676,7 @@
           "language": "tof",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 638,
+          "overrideCount": 777,
           "omissionCount": 12,
           "sampleOverrides": [
             "1CO 1=31",
@@ -26891,7 +26959,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 284,
+      "overrideCount": 399,
       "sampleOverrides": [
         "DAN 1=0",
         "DAN 2=49",
@@ -26910,7 +26978,7 @@
           "language": "sax",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 284,
+          "overrideCount": 399,
           "omissionCount": 0,
           "sampleOverrides": [
             "DAN 1=0",
@@ -27149,12 +27217,12 @@
     },
     {
       "clusterId": "cluster-628",
-      "fingerprint": "sha256:c8bf6c360457dc1a7c03a245df615b37e1826fd863d907173077ef2255bff376",
+      "fingerprint": "sha256:68321b9c4221ce818e5111786d5ee781e1c9d4871ac254e395a694c07c946b9f",
       "representative": "yvp-519-arl",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 256,
+      "overrideCount": 293,
       "sampleOverrides": [
         "1CH 1=0",
         "1CH 2=0",
@@ -27173,7 +27241,7 @@
           "language": "arl",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 256,
+          "overrideCount": 293,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CH 1=0",
@@ -27219,12 +27287,12 @@
     },
     {
       "clusterId": "cluster-630",
-      "fingerprint": "sha256:f1c0381adba6d8928bb162a3db36f4c9c91e27b16fab299ab769b297feeee688",
+      "fingerprint": "sha256:7b0b31c93c0021c8a93654c9fbff22ccd16d584838ee1cda5490aa8a8245887b",
       "representative": "yvp-522-mcd",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 253,
+      "overrideCount": 263,
       "sampleOverrides": [
         "1SA 4=21",
         "1SA 5=0",
@@ -27243,7 +27311,7 @@
           "language": "mcd",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 253,
+          "overrideCount": 263,
           "omissionCount": 0,
           "sampleOverrides": [
             "1SA 4=21",
@@ -27572,7 +27640,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 963,
+      "overrideCount": 1029,
       "sampleOverrides": [
         "1CO 1=31",
         "1CO 2=16",
@@ -27591,7 +27659,7 @@
           "language": "con",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 963,
+          "overrideCount": 1029,
           "omissionCount": 0,
           "sampleOverrides": [
             "1CO 1=31",
@@ -27995,12 +28063,12 @@
     },
     {
       "clusterId": "cluster-652",
-      "fingerprint": "sha256:f05e7d9243eb88ea86e38f631df40ca2cf1e040fe3918dc77b47875e44174037",
+      "fingerprint": "sha256:9ef541732b548332ad8a6bac5aaf1992d744ac3cc3f61ddb373877453f1730b4",
       "representative": "yvp-597-jiv",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 222,
+      "overrideCount": 224,
       "sampleOverrides": [
         "1SA 2=27",
         "1SA 5=6",
@@ -28019,7 +28087,7 @@
           "language": "jiv",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 222,
+          "overrideCount": 224,
           "omissionCount": 0,
           "sampleOverrides": [
             "1SA 2=27",
@@ -31618,12 +31686,12 @@
     },
     {
       "clusterId": "cluster-757",
-      "fingerprint": "sha256:840cef0b1a19d17f40763536330844cc19f80805e0208932b208d29ce0a8b9e6",
+      "fingerprint": "sha256:539693c60f2ddd161619eb7f954da0d2a6bd5bb42db456f5d33e898244f02ce9",
       "representative": "yvp-929-kew",
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "custom",
-      "overrideCount": 14,
+      "overrideCount": 42,
       "sampleOverrides": [
         "2CO 13=13",
         "GEN 1=0",
@@ -31638,7 +31706,7 @@
           "language": "kew",
           "baseScheme": "eng",
           "canonType": "custom",
-          "overrideCount": 14,
+          "overrideCount": 42,
           "omissionCount": 0,
           "sampleOverrides": [
             "2CO 13=13",
@@ -32260,7 +32328,7 @@
       "memberCount": 1,
       "baseScheme": "eng",
       "canonType": "protestant_66",
-      "overrideCount": 40,
+      "overrideCount": 41,
       "sampleOverrides": [
         "1CH 6=66",
         "1CH 27=33",
@@ -32278,7 +32346,7 @@
           "language": "mg",
           "baseScheme": "eng",
           "canonType": "protestant_66",
-          "overrideCount": 40,
+          "overrideCount": 41,
           "omissionCount": 14,
           "sampleOverrides": [
             "1CH 6=66",
@@ -33220,7 +33288,7 @@
       "memberCount": 1,
       "baseScheme": "org",
       "canonType": "custom",
-      "overrideCount": 121,
+      "overrideCount": 131,
       "sampleOverrides": [
         "ACT 4=36",
         "EPH 3=20",
@@ -33239,7 +33307,7 @@
           "language": "knf",
           "baseScheme": "org",
           "canonType": "custom",
-          "overrideCount": 121,
+          "overrideCount": 131,
           "omissionCount": 0,
           "sampleOverrides": [
             "ACT 4=36",
@@ -35082,16 +35150,16 @@
       "memberCount": 1,
       "baseScheme": "rsc",
       "canonType": "custom",
-      "overrideCount": 247,
+      "overrideCount": 298,
       "sampleOverrides": [
         "1KI 2=12",
         "1KI 4=0",
         "1KI 5=0",
         "2KI 2=17",
-        "DEU 1=0",
-        "DEU 2=0",
-        "DEU 3=0",
-        "EXO 20=21"
+        "2KI 3=0",
+        "2KI 4=0",
+        "DAN 8=0",
+        "DAN 9=0"
       ],
       "members": [
         {
@@ -35101,17 +35169,17 @@
           "language": "tkr",
           "baseScheme": "rsc",
           "canonType": "custom",
-          "overrideCount": 247,
+          "overrideCount": 298,
           "omissionCount": 0,
           "sampleOverrides": [
             "1KI 2=12",
             "1KI 4=0",
             "1KI 5=0",
             "2KI 2=17",
-            "DEU 1=0",
-            "DEU 2=0",
-            "DEU 3=0",
-            "EXO 20=21"
+            "2KI 3=0",
+            "2KI 4=0",
+            "DAN 8=0",
+            "DAN 9=0"
           ]
         }
       ]
@@ -35301,7 +35369,7 @@
       "memberCount": 1,
       "baseScheme": "vul",
       "canonType": "custom",
-      "overrideCount": 23,
+      "overrideCount": 24,
       "sampleOverrides": [
         "2CO 1=23",
         "3JN 1=14",
@@ -35319,7 +35387,7 @@
           "language": "la",
           "baseScheme": "vul",
           "canonType": "custom",
-          "overrideCount": 23,
+          "overrideCount": 24,
           "omissionCount": 0,
           "sampleOverrides": [
             "2CO 1=23",

@@ -1,0 +1,590 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-index-tails",
+  "description": "Partial books must not inherit unindexed chapter tails. See docs/audits/yvp-index-tails.md.",
+  "cases": [
+    {
+      "id": "yvp-1116-bgs.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1116-bgs",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1116-bgs.missing-tail.reverse",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "EXO 21:1",
+      "target": "yvp-1116-bgs",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1116-bgs.crosses-tail",
+      "category": "range_mapping",
+      "source": "yvp-1116-bgs",
+      "sourceRef": "EXO 20:1-21:1",
+      "target": "yvp-1116-bgs",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1214-knf.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1214-knf",
+      "sourceRef": "EXO 35:1",
+      "target": "org",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1214-knf.missing-tail.reverse",
+      "category": "chapter_boundary",
+      "source": "org",
+      "sourceRef": "EXO 35:1",
+      "target": "yvp-1214-knf",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1214-knf.crosses-tail",
+      "category": "range_mapping",
+      "source": "yvp-1214-knf",
+      "sourceRef": "EXO 34:1-35:1",
+      "target": "yvp-1214-knf",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1271-spsntpo.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1271-spsntpo",
+      "sourceRef": "GEN 7:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1280-ssd.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1280-ssd",
+      "sourceRef": "PSA 52:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1281-bhl.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1281-bhl",
+      "sourceRef": "DAN 7:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1295-acu.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1295-acu",
+      "sourceRef": "PSA 148:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1333-nuydbl.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1333-nuydbl",
+      "sourceRef": "GEN 12:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1350-cpyb.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1350-cpyb",
+      "sourceRef": "1KI 19:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1375-gvn.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1375-gvn",
+      "sourceRef": "2KI 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1482-mpx.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1482-mpx",
+      "sourceRef": "EZR 9:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1561-xtnntplus.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1561-xtnntplus",
+      "sourceRef": "EXO 26:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1572-tuo.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1572-tuo",
+      "sourceRef": "JDG 17:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1739-gnwpb.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1739-gnwpb",
+      "sourceRef": "2CH 34:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-1890-did.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-1890-did",
+      "sourceRef": "EXO 25:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2052-kbo.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2052-kbo",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2136-prq.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2136-prq",
+      "sourceRef": "1KI 19:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2394-sml.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2394-sml",
+      "sourceRef": "PSA 149:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2400-jao.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2400-jao",
+      "sourceRef": "ACT 2:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2402-yij.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2402-yij",
+      "sourceRef": "LUK 16:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2403-dji.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2403-dji",
+      "sourceRef": "GEN 32:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2522-gba.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2522-gba",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2530-pev.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2530-pev",
+      "sourceRef": "2SA 22:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2544-blt.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2544-blt",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2571-aly.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2571-aly",
+      "sourceRef": "2SA 19:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2576-tex.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2576-tex",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2646-eko.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2646-eko",
+      "sourceRef": "EXO 21:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-266-qvs.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-266-qvs",
+      "sourceRef": "PSA 140:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2751-diq.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2751-diq",
+      "sourceRef": "PSA 24:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2752-tkr.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-2752-tkr",
+      "sourceRef": "2KI 3:1",
+      "target": "rsc",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2752-tkr.missing-tail.reverse",
+      "category": "chapter_boundary",
+      "source": "rsc",
+      "sourceRef": "2KI 3:1",
+      "target": "yvp-2752-tkr",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-2752-tkr.crosses-tail",
+      "category": "range_mapping",
+      "source": "yvp-2752-tkr",
+      "sourceRef": "2KI 2:1-3:1",
+      "target": "yvp-2752-tkr",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-288-tbl.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-288-tbl",
+      "sourceRef": "EZK 48:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-3295-knt.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-3295-knt",
+      "sourceRef": "GEN 12:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-3364-havots.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-3364-havots",
+      "sourceRef": "1KI 20:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-3508-cbrpb.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-3508-cbrpb",
+      "sourceRef": "2SA 24:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-3560-kiu.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-3560-kiu",
+      "sourceRef": "PSA 24:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-3574-tof.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-3574-tof",
+      "sourceRef": "1KI 17:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-4781-sa-otp.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-4781-sa-otp",
+      "sourceRef": "DAN 5:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-519-arl.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-519-arl",
+      "sourceRef": "1KI 22:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-522-mcd.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-522-mcd",
+      "sourceRef": "2SA 23:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-567-con.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-567-con",
+      "sourceRef": "2SA 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-597-jiv.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-597-jiv",
+      "sourceRef": "LAM 4:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-823-vulg.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-823-vulg",
+      "sourceRef": "SIR 52:1",
+      "target": "vul",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-823-vulg.missing-tail.reverse",
+      "category": "chapter_boundary",
+      "source": "vul",
+      "sourceRef": "SIR 52:1",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-823-vulg.crosses-tail",
+      "category": "range_mapping",
+      "source": "yvp-823-vulg",
+      "sourceRef": "SIR 51:1-52:1",
+      "target": "yvp-823-vulg",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-929-kew.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-929-kew",
+      "sourceRef": "GEN 23:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-96-mg1865.missing-tail",
+      "category": "chapter_boundary",
+      "source": "yvp-96-mg1865",
+      "sourceRef": "MAL 4:1",
+      "target": "eng",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-96-mg1865.missing-tail.reverse",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "MAL 4:1",
+      "target": "yvp-96-mg1865",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "yvp-96-mg1865.crosses-tail",
+      "category": "range_mapping",
+      "source": "yvp-96-mg1865",
+      "sourceRef": "MAL 3:1-4:1",
+      "target": "yvp-96-mg1865",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    }
+  ]
+}

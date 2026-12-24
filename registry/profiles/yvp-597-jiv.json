@@ -288,6 +288,10 @@
     "JUD": {
       "1": 24
     },
+    "LAM": {
+      "4": 0,
+      "5": 0
+    },
     "LEV": {
       "2": 3,
       "3": 5,
@@ -378,5 +382,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:f05e7d9243eb88ea86e38f631df40ca2cf1e040fe3918dc77b47875e44174037"
+  "fingerprint": "sha256:9ef541732b548332ad8a6bac5aaf1992d744ac3cc3f61ddb373877453f1730b4"
 }
