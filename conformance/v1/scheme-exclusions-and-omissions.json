@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.0.0",
-  "suite": "scheme-exclusions-and-omissions",
+  "suiteVersion": "1.0.0",
+  "name": "scheme-exclusions-and-omissions",
   "cases": [
     {
       "id": "exclusions.vul-wis-6-1-to-org",

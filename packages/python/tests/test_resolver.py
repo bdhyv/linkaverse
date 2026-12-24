@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from linkaverse import LinkaverseEngine, parse_span
+from linkaverse.cli import matches_fallback
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -31,9 +32,17 @@ class TestConformanceSuite(unittest.TestCase):
                     exp = case["expected"]
                     self.assertEqual(res.status, exp["status"])
                     self.assertEqual([t.format() for t in res.targets], exp["targets"])
-                    if "fallbackRef" in exp:
-                        got_fb = res.fallback.ref if res.fallback else None
-                        self.assertEqual(got_fb, exp["fallbackRef"])
+                    self.assertTrue(matches_fallback(res, exp), (res.fallback, exp))
+
+    def test_fallback_ref_and_footnote_are_independent_assertions(self):
+        res = self.engine.resolve("MAT 18:11", "kjv-1769", "niv-2011")
+        self.assertIsNotNone(res.fallback)
+        detail = {"ref": res.fallback.ref, "inFootnote": res.fallback.in_footnote}
+        self.assertTrue(matches_fallback(res, {"fallback": detail}))
+        self.assertFalse(matches_fallback(res, {"fallbackRef": None, "fallback": detail}))
+        self.assertFalse(matches_fallback(res, {"fallbackRef": detail["ref"],
+                                                "fallback": {"ref": "AAA 1:1"}}))
+        self.assertFalse(matches_fallback(res, {"fallback": {**detail, "inFootnote": not detail["inFootnote"]}}))
 
     def test_identity_resolution(self) -> None:
         res = self.engine.resolve("JHN 3:16", "eng", "eng")

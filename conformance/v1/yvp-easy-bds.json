@@ -121,7 +121,11 @@
       "target": "yvp-21-bds",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "JHN 5:3-5",
+          "inFootnote": false
+        }
       }
     },
     {
@@ -132,7 +136,11 @@
       "target": "yvp-21-bds",
       "expected": {
         "status": "absent_textual_variant",
-        "targets": []
+        "targets": [],
+        "fallback": {
+          "ref": "ACT 28:28-30",
+          "inFootnote": false
+        }
       }
     }
   ]

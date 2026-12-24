@@ -28,6 +28,7 @@ interface ConformanceCase {
   expected: {
     status: string;
     targets: string[];
+    fallbackRef?: string | null;
     fallback?: { ref: string; inFootnote?: boolean };
   };
 }
@@ -35,6 +36,19 @@ interface ConformanceCase {
 interface ConformanceSuite {
   name: string;
   cases: ConformanceCase[];
+}
+
+function checkFallback(vec: ConformanceCase, actual?: { ref: string; inFootnote?: boolean } | null) {
+  const { fallback, fallbackRef } = vec.expected;
+  if (fallbackRef !== undefined) {
+    assert.equal(actual?.ref ?? null, fallbackRef, `${vec.id}: fallbackRef`);
+  }
+  if (fallback) {
+    assert.equal(actual?.ref, fallback.ref, `${vec.id}: fallback.ref`);
+    if (fallback.inFootnote !== undefined) {
+      assert.equal(actual?.inFootnote, fallback.inFootnote, `${vec.id}: fallback.inFootnote`);
+    }
+  }
 }
 
 test("all v1 conformance vectors pass in TypeScript runtime", () => {
@@ -60,13 +74,7 @@ test("all v1 conformance vectors pass in TypeScript runtime", () => {
         vec.expected.targets,
         `[${file}::${vec.id}] targets mismatch`,
       );
-      if (vec.expected.fallback) {
-        assert.ok(res.fallback, `[${file}::${vec.id}] expected fallback anchor`);
-        assert.equal(res.fallback.ref, vec.expected.fallback.ref);
-        if (vec.expected.fallback.inFootnote !== undefined) {
-          assert.equal(res.fallback.inFootnote, vec.expected.fallback.inFootnote);
-        }
-      }
+      checkFallback(vec, res.fallback);
     }
   }
   assert.ok(total >= 80, `Expected at least 80 conformance vectors, ran ${total}`);
@@ -138,10 +146,7 @@ test("packed browser bundle + web/engine.js passes all v1 conformance vectors", 
       const res = webEngine.resolve(vec.sourceRef, vec.source, vec.target);
       assert.equal(res.status, vec.expected.status, `[web::${file}::${vec.id}] status mismatch`);
       assert.deepEqual(res.targets, vec.expected.targets, `[web::${file}::${vec.id}] targets mismatch`);
-      if (vec.expected.fallback) {
-        assert.ok(res.fallback, `[web::${file}::${vec.id}] expected fallback`);
-        assert.equal(res.fallback.ref, vec.expected.fallback.ref);
-      }
+      checkFallback(vec, res.fallback);
     }
   }
   assert.ok(total >= 120, `Expected at least 120 vectors in web bundle check, ran ${total}`);
