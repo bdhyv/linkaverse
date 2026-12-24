@@ -83,7 +83,9 @@ def make_pair(item, read_chapter):
     return pair
 
 
-def preflight(campaign, item, pair):
+def prepare_pair(campaign, item, pair):
+    if not isinstance(pair, dict) or pair.get("planId") != item["planId"]:
+        raise ValueError("Pair belongs to another plan")
     summary, packet = chapter_pilot.prepare(
         pair, campaign.structures[item["profile"]], campaign.schemes[item["baseScheme"]],
         item["book"], item["chapter"], prefilter, context=item,
@@ -91,7 +93,11 @@ def preflight(campaign, item, pair):
     if (summary["decision"] != "flagged" or packet["chapterSignature"] != item["chapterSignature"]
             or packet["planId"] != item["planId"]):
         raise ValueError("Pilot did not bind the planned review")
-    return summary
+    return summary, packet
+
+
+def preflight(campaign, item, pair):
+    return prepare_pair(campaign, item, pair)[0]
 
 
 def run(campaign, items, *, mode, directory=None, resume=False):
@@ -132,14 +138,12 @@ def run(campaign, items, *, mode, directory=None, resume=False):
         try:
             if reuse:
                 pair = load_response(path.read_text(encoding="utf-8"))
-                if not isinstance(pair, dict) or pair.get("planId") != item["planId"]:
-                    raise ValueError("Pair belongs to another plan")
                 stats["reusedPairs"] += 1
             else:
                 pair = make_pair(item, read_chapter)
             summary = preflight(campaign, item, pair)
             if mode == "fetch" and not reuse:
-                write_packet(path, pair)
+                write_packet(path, pair, create_only=True)
         except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
             # A response or parser error can contain private input. Report only the coordinate.
             reason = f"HTTP {exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__

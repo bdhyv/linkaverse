@@ -243,6 +243,11 @@ when those pairs are still current. It rechecks existing files but cannot
 detect a new textual revision with unchanged structure. `--check` is offline.
 Discard private pairs and worker packets after review.
 
+For an entire page, [prepare packets and compare independent responses](review-responses.md)
+offline with `review_responses.py`. It checks collisions across chapters as
+well as each pair. For chapters with no printed markers, use the separate
+[source gap report](source-gaps.md) to compare whole index tables instead.
+
 The chapter pilot recomputes the plan automatically for a pair carrying
 `planId`. `--expect-plan` also pins the assignment externally. The digest
 binds the target signature, both editions and the entire anchor window into
