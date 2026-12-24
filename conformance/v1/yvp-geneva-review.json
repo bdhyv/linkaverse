@@ -1,0 +1,759 @@
+{
+  "suiteVersion": "1.0.0",
+  "name": "yvp-geneva-review",
+  "description": "Geneva chapter redistributions, composite markers and reverse numbering; docs/audits/yvp-geneva-remaining.md.",
+  "cases": [
+    {
+      "id": "gnv.review.1sa.20.42.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "1SA 20:42",
+      "target": "eng",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1SA 20:42"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.1sa.20.43.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "1SA 20:43",
+      "target": "eng",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "1SA 20:42"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2co.13.12.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "2CO 13:12",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "2CO 13:12-13"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2co.13.13.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "2CO 13:13",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2CO 13:12"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2jn.1.11.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "2JN 1:11",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "2JN 1:11-12"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2jn.1.12.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "2JN 1:12",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2JN 1:11"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2sa.1.26.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "2SA 1:26",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "2SA 1:26-27"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2sa.1.27.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "2SA 1:27",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "2SA 1:26"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.3jn.1.14.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "3JN 1:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "3JN 1:14-15"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.3jn.1.15.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "3JN 1:15",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "3JN 1:14"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.est.2.22.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "EST 2:22",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "EST 2:22-23"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.est.2.23.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "EST 2:23",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EST 2:22"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ezk.1.28.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "EZK 1:28",
+      "target": "eng",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 1:28"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ezk.1.29.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "EZK 1:29",
+      "target": "eng",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 1:28"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ezk.20.48.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "EZK 20:48",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "EZK 20:48-49"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ezk.20.49.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "EZK 20:49",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "EZK 20:48"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.gal.1.21.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "GAL 1:21",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "GAL 1:21-22"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.gal.1.22.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "GAL 1:22",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "GAL 1:21"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.isa.52.14.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ISA 52:14",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "ISA 52:14-15"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.isa.52.15.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "ISA 52:15",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ISA 52:14"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.jer.49.38.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JER 49:38",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "JER 49:38-39"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.jer.49.39.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "JER 49:39",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "JER 49:38"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.job.6.29.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "JOB 6:29",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "JOB 6:29-30"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.job.6.30.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "JOB 6:30",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "JOB 6:29"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.luk.15.31.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "LUK 15:31",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "LUK 15:31-32"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.luk.15.32.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "LUK 15:32",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "LUK 15:31"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.pro.8.33.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "PRO 8:33",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "PRO 8:33-34"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.pro.8.34.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "PRO 8:34",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "PRO 8:33"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.psa.13.5.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "PSA 13:5",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "PSA 13:5-6"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.psa.13.6.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "PSA 13:6",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "PSA 13:5"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.psa.72.19.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "PSA 72:19",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "PSA 72:19-20"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.psa.72.20.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "PSA 72:20",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "PSA 72:19"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.rom.1.30.forward",
+      "category": "split_merge",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ROM 1:30",
+      "target": "eng",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "ROM 1:30-31"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.rom.1.31.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "ROM 1:31",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "merged",
+        "targets": [
+          "ROM 1:30"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.1sa.20.42.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "1SA 20:42",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "1SA 20:42-43"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ezk.1.28.reverse",
+      "category": "split_merge",
+      "source": "eng",
+      "sourceRef": "EZK 1:28",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "split",
+        "targets": [
+          "EZK 1:28-29"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ecc.7.1-2.forward",
+      "category": "chapter_boundary",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ECC 7:1-2",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ECC 6:11-12"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ecc.6.11-12.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "ECC 6:11-12",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ECC 7:1-2"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ecc.7.3-31.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ECC 7:3-31",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ECC 7:1-29"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ecc.7.1-29.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "ECC 7:1-29",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ECC 7:3-31"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.num.13.1.forward",
+      "category": "chapter_boundary",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "NUM 13:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 12:16"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.num.12.16.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "NUM 12:16",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 13:1"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.num.13.2-34.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "NUM 13:2-34",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 13:1-33"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.num.13.1-33.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "NUM 13:1-33",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "NUM 13:2-34"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.sng.1.1-16.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "SNG 1:1-16",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "SNG 1:2-17"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.sng.1.2-17.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "SNG 1:2-17",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "SNG 1:1-16"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.gal.1.22-23.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "GAL 1:22-23",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "GAL 1:23-24"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.gal.1.23-24.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "GAL 1:23-24",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "GAL 1:22-23"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2jn.1.12.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "2JN 1:12",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2JN 1:13"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.2jn.1.13.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "2JN 1:13",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "2JN 1:12"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.pro.8.34-35.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "PRO 8:34-35",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PRO 8:35-36"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.pro.8.35-36.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "PRO 8:35-36",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "PRO 8:34-35"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.rom.1.31.forward",
+      "category": "range_mapping",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ROM 1:31",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 1:32"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.rom.1.32.reverse",
+      "category": "round_trip",
+      "source": "eng",
+      "sourceRef": "ROM 1:32",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "ROM 1:31"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.sng.1.1.reverse",
+      "category": "chapter_boundary",
+      "source": "eng",
+      "sourceRef": "SNG 1:1",
+      "target": "yvp-2163-enggnv",
+      "expected": {
+        "status": "unmapped",
+        "targets": []
+      }
+    },
+    {
+      "id": "gnv.review.sng.1.1.forward",
+      "category": "chapter_boundary",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "SNG 1:1",
+      "target": "eng",
+      "expected": {
+        "status": "renumbered",
+        "targets": [
+          "SNG 1:2"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.ecc.6.10.forward",
+      "category": "chapter_boundary",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "ECC 6:10",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "ECC 6:10"
+        ]
+      }
+    },
+    {
+      "id": "gnv.review.num.12.15.forward",
+      "category": "chapter_boundary",
+      "source": "yvp-2163-enggnv",
+      "sourceRef": "NUM 12:15",
+      "target": "eng",
+      "expected": {
+        "status": "exact",
+        "targets": [
+          "NUM 12:15"
+        ]
+      }
+    }
+  ]
+}

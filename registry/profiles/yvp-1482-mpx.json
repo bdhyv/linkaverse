@@ -90,7 +90,9 @@
     },
     "EZR": {
       "2": 0,
-      "8": 32
+      "8": 32,
+      "9": 0,
+      "10": 0
     },
     "GEN": {
       "20": 17
@@ -137,5 +139,5 @@
     "MRK 7:11-12"
   ],
   "mappingOverrides": [],
-  "fingerprint": "sha256:76e3d19c68d976b98b510ab183739ec8ccfff13e9a704668e889adaaebd72e20"
+  "fingerprint": "sha256:2998b6361983c37dbf58ac7ebcf9ef9d30a1344e78ed7fa937bf7cf9a954cf16"
 }

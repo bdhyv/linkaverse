@@ -1,10 +1,16 @@
 # Reconciling YouVersion index counts
 
-At `2fd75bb`, 1,434 of 1,480 registered YVP editions reproduce their recorded
+After [replaying all 46 indexes](yvp-index-tails.md) on 2026-12-24, 1,477
+of 1,480 editions reproduce their fingerprints. The [remaining three](../../data/yvp/index-discrepancies.json)
+need edition-specific follow-up. The 43 corrected editions retain all 438
+curated records; checking every removed position in both directions and
+within the same edition returned no targets in 154,149 probes.
+
+At `2fd75bb`, 1,434 of 1,480 registered YVP editions reproduced their recorded
 index fingerprint from the canon, base scheme and sparse overrides. The
-[remaining 46](../../data/yvp/index-discrepancies.json) use English (42),
+46 discrepancies used English (42),
 Vulgate (2), Original (1) or Russian Synodal (Canonical) (1, `rsc`)
-as their base. They contain 489 existing bridge, omission, mapping and
+as their base. They contained 489 existing bridge, omission, mapping and
 abstention records. Re-extraction alone cannot replace those decisions.
 
 This is a structural audit, not a verse comparison. A mismatch does **not**

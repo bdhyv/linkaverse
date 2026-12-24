@@ -302,6 +302,125 @@
   },
   {
     "profile": "yvp-2163-enggnv",
+    "book": "1SA",
+    "chapter": 20,
+    "chapterSignature": "48b1dab109f00ceb8d47807771aee60b88648368e8f57bac866c524ccb908874",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "1SA",
+    "chapter": 23,
+    "chapterSignature": "432c0ca0da59fb216f4200ec8de4ab7bef297ddb6ef593513ec38582ce9ce929",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "1SA",
+    "chapter": 24,
+    "chapterSignature": "537ec003423c6489eae102bdf68b239fbb46d1ff89e53156990fbb230f75f781",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "2CO",
+    "chapter": 13,
+    "chapterSignature": "80339a54a62daf38a2a8fd570935e42c0ea50cf016283de2d66a9d9262fbeb43",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "2JN",
+    "chapter": 1,
+    "chapterSignature": "6a84aa4796003ecf5a203aac8bfe3462b068b6ff46fb06e8dd65b1464f7a9d37",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "2SA",
+    "chapter": 1,
+    "chapterSignature": "6726946ba4c3d2d659e109bbef7d24cec6aacc5eb6b5a6c597a048f00a832b7e",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "3JN",
+    "chapter": 1,
+    "chapterSignature": "4ee0952478c9ef1bdc1ef2fd5c9bf6de3827a197027cfd4886697087130d5864",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "DAN",
+    "chapter": 3,
+    "chapterSignature": "6aee11c895a090cf6fe160e360b10c1ac6bd0627e3ab8b7d2b7276dc784aca17",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "DAN",
+    "chapter": 4,
+    "chapterSignature": "1fb66cba941f91546431514b5d0e053e55f2d043e2d5a283c9a358ba6ab011fc",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ECC",
+    "chapter": 4,
+    "chapterSignature": "4b073b0364b71960b22e36c991ed554a7f96bb372b244ca9bf72487f0fd47d4a",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ECC",
+    "chapter": 5,
+    "chapterSignature": "cf5a18f6d0e3b52d342e4c121e56147cf55c4c6836009876f00e92dc01cfb617",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ECC",
+    "chapter": 6,
+    "chapterSignature": "4377b27918609c1f77f19c0292b52fb2386b78f4cdb40bf86754eeec3bd960cc",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ECC",
+    "chapter": 7,
+    "chapterSignature": "4b3e69127b5edd4d0e9b2bbaf07de8e873f483831fb00920bc2290fd8af4cf44",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "EST",
+    "chapter": 2,
+    "chapterSignature": "d42f635cc7e4b733733e7f5e1e66374f10b554618ee2e408728f3b625c3e12e1",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "EZK",
+    "chapter": 1,
+    "chapterSignature": "89eaa6b3eadf140aeb832578159f263d62e0c29da173c5036eaafe65505cdb89",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "EZK",
+    "chapter": 20,
+    "chapterSignature": "006bd7d7276f4f47c897f4dc998159a5db9cfc1129b07025c1ca24c1b946a122",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "GAL",
+    "chapter": 1,
+    "chapterSignature": "f841020beee51b10f5006c317bf2d6becf2f04f209036eab2d776a2f71a19e87",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
     "book": "HAG",
     "chapter": 1,
     "chapterSignature": "8132a400c64be95767606bffa749a405d494f225a81177511a3d85028b0878b8",
@@ -313,6 +432,41 @@
     "chapter": 2,
     "chapterSignature": "c03bcf8c8340812555fb9ec50694f8656e5a456b08ee48bbbb7d6b533c8964a6",
     "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "HOS",
+    "chapter": 13,
+    "chapterSignature": "f803c8d05f3bc52350c0a41c01d44f6f840a1f4d79486ceac7127e730930d2f4",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "HOS",
+    "chapter": 14,
+    "chapterSignature": "22d8a98a4a41e8101e41bd11f6085dc4a496f66b6c86aebee0a99895f2b26868",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ISA",
+    "chapter": 52,
+    "chapterSignature": "7f0136557c81128b90367be18f1d6523f6a9b64667ff23289a9be71ec2f3c7ff",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JER",
+    "chapter": 49,
+    "chapterSignature": "8fa6edc98e6d0baaf5230bc64218726ce716602dd8b1d76af0aa2a1f613571fc",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "JOB",
+    "chapter": 6,
+    "chapterSignature": "47b38416156fd58778acc91f0ee2f074efc449edc63bc97676f16533f1ce8cea",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
   },
   {
     "profile": "yvp-2163-enggnv",
@@ -341,6 +495,76 @@
     "chapter": 41,
     "chapterSignature": "81250071e3b6b1eb9e1766aef974fadaac680ee9de6fb97bfd3e68c23bfa0fed",
     "evidence": "docs/audits/yvp-geneva-webus-triage.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "LUK",
+    "chapter": 15,
+    "chapterSignature": "ef384403bac04f4cffac3b00a0b4a8ddb3b58b798e80d0c384e92d5e06efeb13",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "NUM",
+    "chapter": 12,
+    "chapterSignature": "f803c8d05f3bc52350c0a41c01d44f6f840a1f4d79486ceac7127e730930d2f4",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "NUM",
+    "chapter": 13,
+    "chapterSignature": "b1b9f3a37298ad32338f8c72222164f0cba8f14cabf27377d3233d15831a5c0a",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "NUM",
+    "chapter": 29,
+    "chapterSignature": "dc9c115f825580603790905c2afbcacfc412a8296e2871cb7ff240b942661dd1",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "NUM",
+    "chapter": 30,
+    "chapterSignature": "8bb84002e7269ecd7b193d68c2f649d6f6d9348a2f1928e38068ff6bc2c5a304",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "PRO",
+    "chapter": 8,
+    "chapterSignature": "051a13ace339aa0d00b79de82cb0410c5f59ef9b1776242f7b41a8afe787a37c",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "PSA",
+    "chapter": 13,
+    "chapterSignature": "04e9589fda57c9a40ae235f004a456e0250260804bf5d24021d79619e6bc1b3b",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "PSA",
+    "chapter": 72,
+    "chapterSignature": "690d1d8451bb6a935528309e26553ce60a47f519909b85ccd8172bcd8efcd004",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "ROM",
+    "chapter": 1,
+    "chapterSignature": "63319ab785864ddd0e1ea7495355cd51f1edc47a4d97258e9340003d38de74a2",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
+  },
+  {
+    "profile": "yvp-2163-enggnv",
+    "book": "SNG",
+    "chapter": 1,
+    "chapterSignature": "68e10b4489590f7a321a18eea0bd984e781ac1bc5e60d42caa004c4832a11125",
+    "evidence": "docs/audits/yvp-geneva-remaining.md"
   },
   {
     "profile": "yvp-2163-enggnv",

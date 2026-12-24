@@ -45,7 +45,27 @@
   },
   "maxVerseOverrides": {
     "EXO": {
-      "20": 17
+      "20": 17,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0,
+      "33": 0,
+      "34": 0,
+      "35": 0,
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0
     },
     "HEB": {
       "6": 19
@@ -75,5 +95,5 @@
       "note": "Live HTML-marker verified: REV 12 ends at plain v=17 (no 17-18 bridge); org REV 12:18 opens REV 13:1."
     }
   ],
-  "fingerprint": "sha256:86df3facdd37af94d09ce26ad940015a665d3191f01f917b19dd5502856ca61a"
+  "fingerprint": "sha256:cddc5c9aa105bbd1e317064d71feb0407560da48388bcb46373a24e947ac8e29"
 }
