@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -22,8 +23,8 @@ def cache_path(path: Path) -> Path:
     return resolved
 
 
-def write_packet(path: Path, packet: dict) -> None:
-    """Replace only after a complete, owner-only JSON file has been closed."""
+def write_packet(path: Path, packet: dict, *, create_only: bool = False) -> None:
+    """Publish only a complete, owner-only file, optionally refusing concurrent writers."""
     destination = cache_path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     temp = NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False)
@@ -32,7 +33,10 @@ def write_packet(path: Path, packet: dict) -> None:
         with temp:
             json.dump(packet, temp, ensure_ascii=False)
             temp.write("\n")
-        pending.replace(destination)
+        if create_only:
+            os.link(pending, destination)
+        else:
+            pending.replace(destination)
     finally:
         pending.unlink(missing_ok=True)
 
