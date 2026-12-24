@@ -31,7 +31,6 @@ RUBRIC = {
         "Confidence measures your own certainty and cannot establish agreement.",
     ],
 }
-CHECK_RESULTS = {"verified", "ambiguous", "insufficient_context"}
 
 
 def read(path):
@@ -39,10 +38,14 @@ def read(path):
 
 
 def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, context=None):
+    if not isinstance(pair, dict):
+        raise ValueError("Expected a chapter pair object")
+    if "targetBibleId" in pair and pair["targetBibleId"] == pair.get("anchorBibleId"):
+        raise ValueError("Comparison requires a distinct anchor Bible ID")
     if context:
         if pair.get("targetBibleId") != context["targetBibleId"]:
             raise ValueError("Pair target Bible ID does not match the registry profile")
-        if "anchorBibleId" not in pair or pair["anchorBibleId"] == pair["targetBibleId"]:
+        if "anchorBibleId" not in pair:
             raise ValueError("Registry checks require a distinct anchor Bible ID")
     prefix = f"{book} {chapter}:"
     if pair.get("book", book) != book:
@@ -82,6 +85,11 @@ def prepare(pair, structure, base, book, chapter, prefilter, legacy=False, conte
 
 
 def compare(packet, answers, adjudicator):
+    if not isinstance(answers, (list, tuple)) or len(answers) != 2:
+        raise ValueError("Expected exactly two worker responses")
+    if "rubric" in packet and (not isinstance(packet["rubric"], dict)
+                               or packet["rubric"].get("version") != RUBRIC["version"]):
+        raise ValueError("Unsupported worker rubric")
     anchors = [v["ref"] for v in packet["anchorVerses"]]
     anchor_order = {ref: i for i, ref in enumerate(anchors)}
     for answer in answers:
@@ -112,36 +120,12 @@ def compare(packet, answers, adjudicator):
                               ref[len(ref.rstrip("abcdefghijklmnopqrstuvwxyz")):]) for ref in targets]
                 if positions != sorted(positions):
                     raise ValueError("Worker range targets must follow anchor reading order")
-                confidence = row.get("confidence")
-                if type(confidence) is not int or not 0 <= confidence <= 100:
-                    raise ValueError("Worker confidence must be an integer from 0 to 100")
-                for key in ("adjacentCheck", "boundaryCheck"):
-                    if row.get(key) not in CHECK_RESULTS:
-                        raise ValueError(f"Invalid worker {key}")
+                adjudicator.check_evidence(row)
 
     sources = [v["ref"] for v in packet["targetVerses"]]
     result = adjudicator.adjudicate(*answers, sources, anchors)
-    if "rubric" not in packet or result["decision"] == "rejected_invalid_output":
-        return result
-
-    # Copy only validated coordinates, controlled check outcomes and scores into evidence.
-    worker_rows = [{r["source"]: r for r in a["alignments"]} for a in answers]
-    disputes = {d["source"]: d for d in result.get("disputes", [])}
-    evidence = []
-    for ref in sources:
-        rows = [worker[ref] for worker in worker_rows]
-        checks = [{k: row[k] for k in ("confidence", "adjacentCheck", "boundaryCheck")} for row in rows]
-        evidence.append({"source": ref, "workerA": checks[0], "workerB": checks[1]})
-        if any(c[key] != "verified" for c in checks for key in ("adjacentCheck", "boundaryCheck")):
-            disputes[ref] = {
-                "source": ref,
-                "workerA": {k: rows[0][k] for k in ("targets", "kind")},
-                "workerB": {k: rows[1][k] for k in ("targets", "kind")},
-            }
-    if disputes:
-        result = {"decision": "dispute", "tier": None, "disputeCount": len(disputes),
-                  "disputes": [disputes[ref] for ref in sources if ref in disputes]}
-    result.update(rubricVersion=RUBRIC["version"], reviewChecks=evidence)
+    if "rubric" in packet and "reviewChecks" in result:
+        result["rubricVersion"] = packet["rubric"]["version"]
     return result
 
 
@@ -201,13 +185,13 @@ def run_chapter(argv, prefilter, adjudicator):
             if paths[0].samefile(paths[1]):
                 raise ValueError("Supply separate responses or adapters for the two workers")
             if args.responses:
-                answers = [read(p) for p in paths]
+                answers = [adjudicator.load_response(p.read_text(encoding="utf-8")) for p in paths]
             else:
                 answers = []
                 for path in paths:
                     result = subprocess.run([str(path.resolve())], input=json.dumps(packet),
                                             text=True, capture_output=True, timeout=600, check=True)
-                    answers.append(json.loads(result.stdout))
+                    answers.append(adjudicator.load_response(result.stdout))
             summary.update(compare(packet, answers, adjudicator))
         print(json.dumps(summary, indent=2))
         return 0 if summary["decision"] in ("not_flagged", "flagged", "consensus") else 2

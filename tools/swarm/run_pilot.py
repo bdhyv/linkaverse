@@ -99,7 +99,7 @@ def run_pilot(
     abstention_count = 0
     base_max = base_scheme["maxVerses"]
     anchors = None
-    claimed_anchors: set[str] = set()
+    claimed_anchors: dict[str, set[str]] = {}
 
     skipped_set = set(structure.get("skippedVerses", []))
     target_max = structure.get("maxVerses", {})
@@ -118,8 +118,10 @@ def run_pilot(
             pending_chapters.append(label)
             continue
 
-        wa = json.loads(wa_path.read_text(encoding="utf-8"))
-        wb = json.loads(wb_path.read_text(encoding="utf-8"))
+        if wa_path.samefile(wb_path):
+            raise ValueError("Supply two independent worker files")
+        wa = adjudicate_mod.load_response(wa_path.read_text(encoding="utf-8"))
+        wb = adjudicate_mod.load_response(wb_path.read_text(encoding="utf-8"))
         _assert_no_text_keys(wa, str(wa_path))
         _assert_no_text_keys(wb, str(wb_path))
 
@@ -140,16 +142,23 @@ def run_pilot(
                 rules, abstentions = apply_mod.chapter_rules(adj, target_max, base_max)
                 # Identities disappear from compact profiles, but their inverse
                 # coordinates must still be reserved across accepted chapters.
-                targets = {t for row in adj["alignments"] for t in row["targets"]}
-                if targets & claimed_anchors:
-                    raise ValueError("Another chapter already claims an anchor coordinate")
+                targets = set()
+                for row in adj["alignments"]:
+                    for ref in row["targets"]:
+                        whole = ref.rstrip("abcdefghijklmnopqrstuvwxyz")
+                        part = ref[len(whole):]
+                        prior = claimed_anchors.get(whole)
+                        if prior and (not part or "" in prior or part in prior):
+                            raise ValueError("Another chapter already claims an anchor coordinate")
+                        targets.add((whole, part))
                 draft, added = apply_mod.apply_consensus_to_profile(
                     draft, {"status": "consensus", "mappings": rules}, base_maxima=base_max)
             except ValueError as exc:
                 rejected_chapters.append({"chapter": label, "decision": "rejected_unrepresentable",
                                           "reason": str(exc)})
             else:
-                claimed_anchors.update(targets)
+                for whole, part in targets:
+                    claimed_anchors.setdefault(whole, set()).add(part)
                 if abstentions:
                     draft.setdefault("unmapped", []).extend(abstentions)
                 abstention_count += len(abstentions)
